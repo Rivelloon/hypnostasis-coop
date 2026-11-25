@@ -1,0 +1,396 @@
+extends Node
+## Host-authorized, once-per-campaign equipment entitlements.
+## A receipt is saved WITH the inventory that received it, never independently.
+const RewardLedger := preload("res://scripts/coop/reward_ledger.gd")
+const RETRY_INTERVAL := 2.0
+var _ledger = RewardLedger.new()
+var _token: String = ""
+var _campaign: String = ""
+var _local_receipts: Dictionary = {}
+var _local_owed: Dictionary = {}
+var _no_room_notified: Dictionary = {}
+var _approved: Dictionary = {}
+var _announced: Dictionary = {}
+var _begun: Dictionary = {}
+var _confirmed: Dictionary = {}
+var _local_begin: Dictionary = {}
+var _unidentified_collectors: Dictionary = {}
+var _local_ready: bool = false
+var _ready_player: Node
+var _accum: float = 0.0
+var _ready_nonce: String = ""
+var _retired_tutorial_world: WeakRef
+
+func _session() -> Node:
+	return get_parent()
+
+func _online() -> bool:
+	return _session().is_online()
+
+func _host() -> bool:
+	return not _online() or multiplayer.is_server()
+
+func _me() -> int:
+	return multiplayer.get_unique_id() if _online() else 1
+
+func _saves() -> Node:
+	return _session().get_node_or_null("MPSaves")
+
+func _player_id(peer: int) -> String:
+	var saves: Node = _saves()
+	if saves == null:
+		return ""
+	if saves.has_method("player_id_for_peer"):
+		return str(saves.player_id_for_peer(peer))
+	if peer == _me():
+		return str(saves.player_id)
+	return str(saves._peer_ids.get(peer, ""))
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	reset_campaign()
+	multiplayer.peer_disconnected.connect(_on_disconnected)
+	multiplayer.server_disconnected.connect(_on_server_disconnected)
+
+func reset_campaign() -> void:
+	var id := "%d-%08x" % [Time.get_ticks_usec(), randi()]
+	_ledger.reset(id)
+	_campaign = id if _host() else ""
+	_local_receipts.clear()
+	_retired_tutorial_world = null
+	_reset_delivery()
+
+func _reset_delivery() -> void:
+	_token = "%d-%08x" % [Time.get_ticks_usec(), randi()]
+	_ready_nonce = "%d-%08x" % [Time.get_ticks_usec(), randi()]
+	_local_owed.clear()
+	_no_room_notified.clear()
+	_approved.clear()
+	_announced.clear()
+	_begun.clear()
+	_confirmed.clear()
+	_local_begin.clear()
+	_unidentified_collectors.clear()
+	_local_ready = false
+	_ready_player = null
+
+## Only the approved original tutorial departure calls this, on every member,
+## immediately before clearing the temporary inventory and saving the scene.
+func retire_tutorial_equipment() -> void:
+	var world = Util.World()
+	if not _online() or world == null or world.scene_file_path != "res://scenes/transition/tutorial.tscn":
+		return
+	if _retired_tutorial_world != null and _retired_tutorial_world.get_ref() == world:
+		return
+	if _host(): _ledger.retire_tutorial_equipment()
+	for item in RewardLedger.TUTORIAL_EQUIPMENT:
+		_local_receipts.erase(item)
+	_reset_delivery()
+	_retired_tutorial_world = weakref(world)
+	print("COOP_TUTORIAL_EQUIPMENT_RETIRED: campaign=", _campaign)
+
+func _delivery_context() -> String:
+	var world = Util.World()
+	if world == null or (_retired_tutorial_world != null and _retired_tutorial_world.get_ref() == world):
+		return ""
+	if not _online(): return world.scene_file_path
+	var barrier = _session().get_node_or_null("SceneBarrier")
+	var saves = _saves()
+	if barrier == null or barrier.is_waiting() or barrier._scene != world.scene_file_path:
+		return ""
+	if saves != null and (saves.loading() or saves.part_pending()): return ""
+	var epoch: int = barrier._epoch if _host() else barrier._completed_epoch
+	return "%s|%s|%d" % [barrier._scene, barrier._context, epoch]
+
+func _announce_local() -> void:
+	var context := _delivery_context()
+	if not _local_ready or context.is_empty(): return
+	if _host():
+		_approved[_me()] = true
+		_announced[_me()] = {"receipts": export_player_receipts(), "context": context, "nonce": _ready_nonce}
+		_try_begin(_me())
+	elif _online():
+		_ready_request.rpc_id(1, export_player_receipts(), context, _ready_nonce)
+
+func serialize_ledger() -> Dictionary:
+	return _ledger.serialize() if _host() else {}
+
+func restore_ledger(data: Dictionary) -> bool:
+	if not _host() or not _ledger.restore(data):
+		return false
+	_campaign = _ledger.campaign_id
+	_retired_tutorial_world = null
+	_reset_delivery()
+	return true
+
+func export_player_receipts() -> Dictionary:
+	return {"version": 1, "campaign_id": _campaign, "items": _local_receipts.duplicate(true)}
+
+## peer_id > 0: host reconciles the ledger with that player's SAVED inventory.
+## peer_id == 0: this process restores its own saved inventory receipts.
+func restore_player_receipts(data: Dictionary, peer_id: int = 0) -> void:
+	var items: Dictionary = data.get("items", {}) if data.get("items", {}) is Dictionary else {}
+	var campaign: String = str(data.get("campaign_id", ""))
+	if peer_id > 0 and _host():
+		_ledger.replace_receipts(_player_id(peer_id), items if campaign == _ledger.campaign_id else {})
+		_begun.erase(peer_id)
+		_confirmed.erase(peer_id)
+		_approved.erase(peer_id)
+		_announced.erase(peer_id)
+		return
+	_local_ready = false
+	_ready_player = null
+	_local_begin.clear()
+	_ready_nonce = "%d-%08x" % [Time.get_ticks_usec(), randi()]
+	_local_owed.clear()
+	_local_receipts.clear()
+	_campaign = campaign
+	for item in items:
+		if items[item] == true and _eligible(str(item)):
+			_local_receipts[str(item)] = true
+	if _host():
+		_ledger.replace_receipts(_player_id(_me()), _local_receipts if campaign == _ledger.campaign_id else {})
+		_begun.erase(_me())
+		_confirmed.erase(_me())
+		_approved.erase(_me())
+		_announced.erase(_me())
+
+## Call locally AFTER inventory restoration; the host also calls with the peer ID
+## after restoring/reconciling its saved part. Both gates must open before grants.
+func on_player_state_restored(peer_id: int = 0) -> void:
+	if peer_id > 0 and _host() and peer_id != _me():
+		_approved[peer_id] = true
+		_try_begin(peer_id)
+		return
+	var player = Util.Player()
+	if player == null or not player.is_inside_tree():
+		return
+	if _ready_player != player:
+		_local_begin.clear()
+		_confirmed.erase(_me())
+		_ready_nonce = "%d-%08x" % [Time.get_ticks_usec(), randi()]
+	_ready_player = player
+	_local_ready = true
+	_announce_local()
+
+@rpc("any_peer", "call_remote", "reliable")
+func _ready_request(receipts: Dictionary, context: String, nonce: String) -> void:
+	if not _host() or context.is_empty() or context != _delivery_context() or nonce.is_empty():
+		return
+	var peer: int = multiplayer.get_remote_sender_id()
+	_announced[peer] = {"receipts": receipts, "context": context, "nonce": nonce}
+	_try_begin(peer)
+
+func _begin_identity(campaign: String, token: String, context: String, nonce: String) -> Dictionary:
+	return {"campaign": campaign, "token": token, "context": context, "nonce": nonce}
+
+func _peer_confirmed(peer: int, context: String) -> bool:
+	if _begun.get(peer, "") != context or not _announced.has(peer): return false
+	var nonce: String = str(_announced[peer].get("nonce", ""))
+	return not nonce.is_empty() and _confirmed.get(peer, {}) == _begin_identity(_ledger.campaign_id, _token, context, nonce)
+
+## Save admission must precede freeze: freezing first would stop this handshake.
+## A sent begin is not proof the recipient accepted its campaign and receipts.
+func ready_for_checkpoint() -> bool:
+	if not _online(): return true
+	var context := _delivery_context()
+	if context.is_empty() or not _local_ready or _ready_player != Util.Player() or _campaign.is_empty(): return false
+	if _host():
+		if not _peer_confirmed(_me(), context): return false
+		for peer in multiplayer.get_peers():
+			if not _peer_confirmed(peer, context): return false
+		return true
+	return _local_begin == _begin_identity(_campaign, _token, context, _ready_nonce)
+
+func _try_begin(peer: int) -> void:
+	var context := _delivery_context()
+	if not _host() or context.is_empty() or not _approved.has(peer) or not _announced.has(peer): return
+	var announcement: Dictionary = _announced[peer]
+	if str(announcement.get("context", "")) != context or _peer_confirmed(peer, context): return
+	var id: String = _player_id(peer)
+	if id.is_empty(): return
+	if _begun.get(peer, "") != context:
+		# Reconcile only the first begin. Retries must not re-import stale receipts.
+		var advertised: Dictionary = announcement.receipts
+		if str(advertised.get("campaign_id", "")) == _ledger.campaign_id:
+			var items: Dictionary = advertised.get("items", {}) if advertised.get("items", {}) is Dictionary else {}
+			for item in items:
+				if items[item] == true and _eligible(str(item)):
+					_ledger.acknowledge(id, str(item))
+		if _unidentified_collectors.has(peer):
+			for item in _unidentified_collectors[peer]:
+				_ledger.acknowledge(id, str(item))
+			_unidentified_collectors.erase(peer)
+		_begun[peer] = context
+	var receipts: Dictionary = _ledger.receipts_for(id)
+	var identity := _begin_identity(_ledger.campaign_id, _token, context, str(announcement.nonce))
+	if peer == _me():
+		if _local_begin != identity:
+			_begin_local(_ledger.campaign_id, _token, receipts)
+			_local_begin = identity
+		_confirmed[peer] = identity
+		_offer_peer(peer)
+	else:
+		# Periodic ready announcements retry an unconfirmed begin, with the same
+		# delivery token. Acceptance on the recipient is idempotent.
+		_begin_delivery.rpc_id(peer, _ledger.campaign_id, _token, receipts, context, str(announcement.nonce))
+
+@rpc("authority", "call_remote", "reliable")
+func _begin_delivery(campaign: String, token: String, receipts: Dictionary, context: String, nonce: String) -> void:
+	if not _local_ready or context.is_empty() or context != _delivery_context() or nonce != _ready_nonce:
+		return
+	var identity := _begin_identity(campaign, token, context, nonce)
+	if _local_begin != identity:
+		_begin_local(campaign, token, receipts)
+		_local_begin = identity
+	_send_begin_accepted(campaign, token, context, nonce)
+
+func _send_begin_accepted(campaign: String, token: String, context: String, nonce: String) -> void:
+	_begin_accepted.rpc_id(1, campaign, token, context, nonce)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _begin_accepted(campaign: String, token: String, context: String, nonce: String) -> void:
+	if not _host() or context.is_empty() or context != _delivery_context() or campaign != _ledger.campaign_id or token != _token: return
+	var peer: int = multiplayer.get_remote_sender_id()
+	if not _approved.has(peer) or not _announced.has(peer) or _begun.get(peer, "") != context: return
+	if str(_announced[peer].get("nonce", "")) != nonce or nonce.is_empty(): return
+	_confirmed[peer] = _begin_identity(campaign, token, context, nonce)
+	_offer_peer(peer)
+
+func _begin_local(campaign: String, token: String, receipts: Dictionary) -> void:
+	_campaign = campaign
+	_token = token
+	_local_receipts = receipts.duplicate(true)
+	_local_owed.clear()
+	_no_room_notified.clear()
+
+func _eligible(item: String) -> bool:
+	if not Items.item_table.has(item):
+		return false
+	return item == "utility_flashlight" or Items.item_table[item] is InventoryItemDataWeapon
+
+## Called only by host NetPickups AFTER the collector reports successful insertion
+## and the host verifies the outstanding claim, before the world pickup is removed.
+func host_confirm_pickup(item: InventoryItemData, collector_peer: int) -> void:
+	if not _host() or item == null or not _eligible(item.unique_name):
+		return
+	_authorize(item.unique_name, collector_peer)
+
+## Integration hook for an authoritative scripted reward, not a client RPC.
+func authorize_scripted_reward(item: String, collector_peer: int = 0) -> bool:
+	if not _host() or not _eligible(item):
+		return false
+	_authorize(item, collector_peer)
+	return true
+
+func _authorize(item: String, collector_peer: int) -> void:
+	_ledger.unlock(item)
+	if collector_peer > 0:
+		var id: String = _player_id(collector_peer)
+		if not id.is_empty():
+			_ledger.acknowledge(id, item)
+		else:
+			if not _unidentified_collectors.has(collector_peer):
+				_unidentified_collectors[collector_peer] = {}
+			_unidentified_collectors[collector_peer][item] = true
+		if collector_peer == _me():
+			_local_receipts[item] = true
+	for peer in _begun:
+		_offer_peer(int(peer))
+
+## A local successful pickup is proof for its own receipt, not permission to unlock
+## any teammate's equipment. The host's successful-claim hook authorizes sharing.
+func local_picked_up(item: String) -> void:
+	if _eligible(item) and not _campaign.is_empty():
+		_local_receipts[item] = true
+
+func _offer_peer(peer: int) -> void:
+	var context := _delivery_context()
+	if context.is_empty() or not _peer_confirmed(peer, context):
+		return
+	var pending: Array[String] = _ledger.pending(_player_id(peer))
+	if pending.is_empty():
+		return
+	if peer == _me():
+		_accept_offer(_ledger.campaign_id, _token, pending)
+	else:
+		_offer.rpc_id(peer, _ledger.campaign_id, _token, pending)
+
+@rpc("authority", "call_remote", "reliable")
+func _offer(campaign: String, token: String, items: Array[String]) -> void:
+	_accept_offer(campaign, token, items)
+
+func _accept_offer(campaign: String, token: String, items: Array[String]) -> void:
+	if not _local_ready or campaign != _campaign or token != _token:
+		return
+	for item in items:
+		if _eligible(item):
+			_local_owed[item] = true
+	_give_owed()
+
+func _give_owed() -> void:
+	if not _local_ready or _local_owed.is_empty() or _delivery_context().is_empty():
+		return
+	var p = Util.Player()
+	var saves: Node = _saves()
+	if p == null or p != _ready_player or not p.is_inside_tree() or p._dead or get_tree().paused:
+		return
+	if saves != null and saves.part_pending():
+		return
+	if p.inventory_control.grabbed_item_data:
+		return
+	for name in _local_owed.keys():
+		var item: String = str(name)
+		if not _local_receipts.has(item) and not p.has_item_anywhere(item):
+			var data: InventoryItemData = Items.item_table[item].duplicate(true)
+			data.quantity = 1
+			if not p.inventory_data.can_pick_up_item_data(data):
+				if not _no_room_notified.has(item):
+					_no_room_notified[item] = true
+					Util.simple_message("Co-op equipment is waiting. Make room in your bag: %s" % data.get_display_name())
+				continue
+			if not p.give_item_data(data):
+				continue
+		# Commit receipt immediately after insertion; a lost ACK only retries the ACK.
+		_local_receipts[item] = true
+		_local_owed.erase(item)
+		_no_room_notified.erase(item)
+		if _host():
+			_ledger.acknowledge(_player_id(_me()), item)
+		else:
+			_ack.rpc_id(1, _campaign, _token, item)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _ack(campaign: String, token: String, item: String) -> void:
+	if not _host() or campaign != _ledger.campaign_id or token != _token:
+		return
+	var peer: int = multiplayer.get_remote_sender_id()
+	if _begun.has(peer) and _eligible(item):
+		_ledger.acknowledge(_player_id(peer), item)
+
+func _process(delta: float) -> void:
+	_accum += delta
+	if _accum < RETRY_INTERVAL:
+		return
+	_accum = 0.0
+	_announce_local()
+	if _host():
+		for peer in _approved:
+			_try_begin(int(peer))
+		for peer in _begun:
+			_offer_peer(int(peer))
+	_give_owed()
+
+func _on_disconnected(peer: int) -> void:
+	_approved.erase(peer)
+	_announced.erase(peer)
+	_begun.erase(peer)
+	_confirmed.erase(peer)
+	_unidentified_collectors.erase(peer)
+
+func _on_server_disconnected() -> void:
+	_local_begin.clear()
+	_confirmed.clear()
+	_local_ready = false
+	_ready_player = null
+	_local_owed.clear()

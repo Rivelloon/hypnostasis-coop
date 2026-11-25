@@ -1,0 +1,2 @@
+* -text
+# Preserve reviewed source bytes and fingerprints; do not normalize CRLF on checkout.

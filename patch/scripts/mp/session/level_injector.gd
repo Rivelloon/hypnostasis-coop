@@ -19,6 +19,17 @@ const SYNC_NODES: = {
 }
 
 const SWAPS: = {
+	"res://scripts/props/prop_lighthouse_seed.gd": "res://scripts/mp/world/prop_lighthouse_seed_mp.gd",
+	"res://scripts/npc/cultist_acolyte.gd": "res://scripts/mp/world/cultist_acolyte_mp.gd",
+	"res://scripts/npc/masked_servant.gd": "res://scripts/mp/world/masked_servant_mp.gd",
+	"res://scripts/npc/masked_sorrow.gd": "res://scripts/mp/world/masked_sorrow_mp.gd",
+	"res://scripts/npc/masked_fear.gd": "res://scripts/mp/world/masked_fear_mp.gd",
+	"res://scripts/npc/masked_wrath.gd": "res://scripts/mp/world/venue_wrath_mp.gd",
+	"res://scripts/props/prop_puzzle_psyche.gd": "res://scripts/mp/world/prop_puzzle_psyche_mp.gd",
+	"res://scripts/props/prop_contraption_occult_spin.gd": "res://scripts/mp/world/prop_contraption_occult_spin_mp.gd",
+	"res://scripts/sequence/sequence_chapel.gd": "res://scripts/mp/world/sequence_chapel_mp.gd",
+	"res://scripts/props/prop_incense.gd": "res://scripts/mp/world/prop_incense_mp.gd",
+	"res://scripts/puzzle_incense.gd": "res://scripts/mp/world/puzzle_incense_mp.gd",
 	"res://scripts/props/prop_vertical_platform.gd": "res://scripts/mp/world/prop_vertical_platform_mp.gd",
 	"res://scripts/props/prop_puzzle_stele_control.gd": "res://scripts/mp/world/prop_puzzle_stele_control_mp.gd",
 	"res://scripts/props/prop_puzzle_stele.gd": "res://scripts/mp/world/prop_puzzle_stele_mp.gd",
@@ -142,8 +153,40 @@ func _on_node_added(n: Node) -> void :
 
 func _mp_script_for(n: Node) -> Script:
 	var s: Script = n.get_script()
+	# Only the authored cave1 introduction. EventProperties adds its plain
+	# targets to Persist at ready time, so handle those before the null guard.
+	if _level.scene_file_path == "res://scenes/cave/cave1.tscn":
+		var intro_path := String(_level.get_path_to(n))
+		if s == null and n is Node3D and intro_path in ["NPCs/cultists_squad", "ViewportContainer/Viewport/crane"]:
+			return load("res://scripts/mp/world/cave1_intro_spatial_mp.gd")
+		if s != null:
+			if intro_path == "NPCs/TriggerArea" and s.resource_path == "res://scripts/triggers/trigger_area.gd":
+				return load("res://scripts/mp/world/cave1_intro_trigger_mp.gd")
+			if intro_path == "NPCs/AnimationPlayerFall" and s.resource_path == "res://scripts/animation_player_dynamic.gd":
+				return load("res://scripts/mp/world/cave1_intro_fall_mp.gd")
+			if intro_path == "NPCs/dolores" and s.resource_path == "res://scripts/npc/dolores.gd":
+				return load("res://scripts/mp/world/cave1_intro_dolores_mp.gd")
 	if s == null:
 		return null
+	if _level.scene_file_path == "res://scenes/garden/garden1.scn" and s.resource_path == "res://scripts/triggers/trigger_interact.gd":
+		if String(_level.get_path_to(n)) in ["NPCs/corpse_interact1", "NPCs/corpse_interact9", "NPCs/corpse_interact10"]:
+			return load("res://scripts/mp/world/garden_corpse_interact_mp.gd")
+	# The authored adjustable antique clock focuses its child Focus node.
+	if s.resource_path == "res://scripts/clock.gd" and n.has_node("Focus") and n.has_node("Interactable/EventFocus"):
+		if n.get_node("Interactable/EventFocus").target == n.get_node("Focus"):
+			return load("res://scripts/mp/world/clock_mp.gd")
+	# Only the two authored rope installations. The third existing descent
+	# and unrelated RopeAccessDescent instances retain their original behavior.
+	if s.resource_path == "res://scripts/rope_access_descent.gd" and _level.scene_file_path == "res://scenes/garden/garden1.scn" and String(_level.get_path_to(n)) in ["WellInteract1", "WellInteract2"]:
+		return load("res://scripts/mp/world/rope_access_descent_mp.gd")
+	# Only the authored sewer2a four-second Dolores camera trigger.
+	if s.resource_path == "res://scripts/triggers/trigger_area.gd" and _level.scene_file_path in ["res://scenes/sewer/sewer2a.tscn", "res://scenes/sewer/sewer2a.scn"] and String(_level.get_path_to(n)) == "NPCs/TriggerArea3":
+		return load("res://scripts/mp/world/sewer2a_camera_adapter.gd")
+	if s.resource_path == "res://scripts/button_3d_spin.gd" and n.emit_target != null and n.emit_target.has_method("coop_can_spin") and n.emit_target.get_script().resource_path == "res://scripts/mp/world/prop_contraption_occult_spin_mp.gd":
+		return load("res://scripts/mp/world/occult_ring_mp.gd")
+	# Living green-elixir recipient only; sewer3's dead namesake stays original.
+	if s.resource_path == "res://scripts/npc/afflicted.gd" and _level.scene_file_path in ["res://scenes/sewer/sewer1.tscn", "res://scenes/sewer/sewer1.scn"] and String(_level.get_path_to(n)) == "NPCs/afflicted" and n.pose != "dead" and not n.disable_interact and is_instance_valid(n.hidden_wall) and n.hidden_wall == _level.get_node_or_null("ViewportContainer/Viewport/NavigationRegion3D/Map/sewer_straight6/hidden2"):
+		return load("res://scripts/mp/world/afflicted_mp.gd")
 	if n is TriggerArea and String(_level.get_path_to(n)) in PULL_TRIGGERS.get(_level.scene_file_path, []):
 		return load(PULL_TRIGGER_SCRIPT)
 	# Only authored ValveControl children; unrelated venue spins stay original.
@@ -157,6 +200,14 @@ func _mp_script_for(n: Node) -> Script:
 			if target_script.resource_path == "res://scripts/props/prop_vertical_platform.gd":
 				return load("res://scripts/mp/world/prop_pressure_plate_platform_mp.gd")
 			target_script = target_script.get_base_script()
+	# Only the two authored abyss2 ambush triggers and their release roots.
+	# Serialize original enter/release chains together; no global emit whitelist.
+	if _level.scene_file_path == "res://scenes/abyss/abyss2.tscn":
+		var local_path = String(_level.get_path_to(n))
+		if s.resource_path == "res://scripts/triggers/trigger_area.gd" and local_path in ["ViewportContainer/Viewport/TriggerAreaLeft", "ViewportContainer/Viewport/TriggerAreaRight"]:
+			return load("res://scripts/mp/world/abyss2_ambush_trigger_mp.gd")
+		if s.resource_path == "res://scripts/events/event_emit.gd" and local_path in ["ViewportContainer/Viewport/NavigationRegion3D/Map/abyss2/abyss_button_left/EventDisableAmbush", "ViewportContainer/Viewport/NavigationRegion3D/Map/abyss2/abyss_button_right/EventDisableAmbush"]:
+			return load("res://scripts/mp/world/abyss2_release_event_mp.gd")
 	if SWAPS.has(s.resource_path):
 		return load(SWAPS[s.resource_path])
 	return MPScripts.npc_mp_script_for(n)

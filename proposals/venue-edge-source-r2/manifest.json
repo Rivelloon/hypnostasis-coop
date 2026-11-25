@@ -1,0 +1,72 @@
+{
+  "proposal": "venue-edge-source-r2",
+  "status": "ARCHIVE_ONLY_UNAPPLIED_UNAPPROVED_UNVALIDATED",
+  "authorization": false,
+  "applied_to_current_product": false,
+  "build_or_runtime_validation": false,
+  "apply_ready": false,
+  "historical_origin": {
+    "bundle_id": "venue-edge-source-r2",
+    "historical_base_patch_sha256": "8f95f6e9059a79baad1a560452eaa82613a3cb232e78b2313f7d41ee0703bb89",
+    "input_manifest_sha256": "cfa0a00638de2c1480e70fc2a32926dab7bcb91315e25c89f19b5528b1d7320f",
+    "import_record_sha256": "8297371edc0b443de33ae9bee4a31fc0c8c772bd391355f287a8db92bccf73d5",
+    "note": "Historical source-only staging record; any import record describes temporary integration before rollback, not current authorization."
+  },
+  "archive_derivation": "Diff of current143 snapshot to quarantined deferred144 snapshot, limited to this proposal; no source tree copied.",
+  "files": [
+    {
+      "path": "patch/scripts/mp/world/venue_wrath_mp.gd",
+      "change": "modify",
+      "historical_import_ancestor_sha256": "1d6d8c42d489a89907152d60d8b3389d01044665cb2ee056e9e7f22564536fce",
+      "current_143_sha256": "1d6d8c42d489a89907152d60d8b3389d01044665cb2ee056e9e7f22564536fce",
+      "deferred_proposal_sha256": "c77c32ae0b9eee0e660a2b862dc3bbf0a070672c5529ddba8cf970f6beb63b7c",
+      "historical_source_input_sha256": "c77c32ae0b9eee0e660a2b862dc3bbf0a070672c5529ddba8cf970f6beb63b7c",
+      "baseline_status": "MATCHES_HISTORICAL_ANCESTOR_ONLY_NOT_APPROVAL"
+    }
+  ],
+  "omitted_historical_bundle_files": [
+    {
+      "path": "patch/scripts/mp/session/level_injector.gd",
+      "historical_standalone_input_sha256": "c120c3677a4850e2d6ea653517a6660bbac700bc43dc273da8383ba8e1465931",
+      "current_143_sha256": "fcbb4721c67580745a3a443ab20420f66fbf5299458a594361bf21d5a2648773",
+      "deferred_snapshot_sha256": "fcbb4721c67580745a3a443ab20420f66fbf5299458a594361bf21d5a2648773",
+      "reason": "UNCHANGED_BETWEEN_CURRENT_AND_DEFERRED_NOT_A_PENDING_DELTA",
+      "standalone_input_status": "OBSOLETE_STANDALONE_OVERLAY_INPUT"
+    },
+    {
+      "path": "patch/scripts/mp/world/masked_fear_mp.gd",
+      "historical_standalone_input_sha256": "f504e1fb319e56a56b0b9b65ac03365a15a987726e591e2b2ec7474229eae213",
+      "current_143_sha256": "f504e1fb319e56a56b0b9b65ac03365a15a987726e591e2b2ec7474229eae213",
+      "deferred_snapshot_sha256": "f504e1fb319e56a56b0b9b65ac03365a15a987726e591e2b2ec7474229eae213",
+      "reason": "UNCHANGED_BETWEEN_CURRENT_AND_DEFERRED_NOT_A_PENDING_DELTA",
+      "standalone_input_status": "ALREADY_PRESENT_IN_CURRENT_143"
+    },
+    {
+      "path": "patch/scripts/mp/world/venue_fear_trigger_mp.gd",
+      "historical_standalone_input_sha256": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
+      "current_143_sha256": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
+      "deferred_snapshot_sha256": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
+      "reason": "UNCHANGED_BETWEEN_CURRENT_AND_DEFERRED_NOT_A_PENDING_DELTA",
+      "standalone_input_status": "ALREADY_PRESENT_IN_CURRENT_143"
+    },
+    {
+      "path": "patch/scripts/mp/world/masked_sorrow_mp.gd",
+      "historical_standalone_input_sha256": "b362def6c0fd4904cbbecbb6af0d3218ae82cf01da04eae3e9d7175033d37e81",
+      "current_143_sha256": "b362def6c0fd4904cbbecbb6af0d3218ae82cf01da04eae3e9d7175033d37e81",
+      "deferred_snapshot_sha256": "b362def6c0fd4904cbbecbb6af0d3218ae82cf01da04eae3e9d7175033d37e81",
+      "reason": "UNCHANGED_BETWEEN_CURRENT_AND_DEFERRED_NOT_A_PENDING_DELTA",
+      "standalone_input_status": "ALREADY_PRESENT_IN_CURRENT_143"
+    },
+    {
+      "path": "patch/scripts/mp/world/masked_servant_mp.gd",
+      "historical_standalone_input_sha256": "8f899f05ec0bd251de4c46259b50c8d9e5e6cb5f90b230587e3488a9e0cb551f",
+      "current_143_sha256": "8f899f05ec0bd251de4c46259b50c8d9e5e6cb5f90b230587e3488a9e0cb551f",
+      "deferred_snapshot_sha256": "8f899f05ec0bd251de4c46259b50c8d9e5e6cb5f90b230587e3488a9e0cb551f",
+      "reason": "UNCHANGED_BETWEEN_CURRENT_AND_DEFERRED_NOT_A_PENDING_DELTA",
+      "standalone_input_status": "ALREADY_PRESENT_IN_CURRENT_143"
+    }
+  ],
+  "diff_sha256": "19ac7841098d2078115e8a433d8a6d5a6585d1adb9522ac2d405f2980e277775",
+  "diff_path": "proposals/venue-edge-source-r2/changes.diff",
+  "line_endings": "Diff normalizes source text to LF; recorded source SHA256 describes original byte content. No git apply/build/runtime command was run."
+}

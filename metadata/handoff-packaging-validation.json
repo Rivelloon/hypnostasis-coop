@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "Packaging only; no game or installer UI launched",
+  "original_sha256": "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b",
+  "engine_sha256": "47fafdb79f6ec0fdb7d8fae7b0ef0d96f3c288eb82e7f9ae79fafefa19a00158",
+  "runtime_patch_sha256": "1c801ffa629486450eabd8ad4f98a6197cff840660ff46dd49154fb61f581908",
+  "pck_sha256": "f44da5aec40e04e099f0cc98999cf265760f9e450608137703f158ed948bbc53",
+  "python_csharp_packs_identical": true,
+  "source_ui_compilation": true,
+  "source_bundle_integrity_install": true,
+  "marked_runtime_uninstall_preserved_separate_profile": true,
+  "as_of": "2026-11-25",
+  "frozen_product_files_verified_in_pck": 143,
+  "game_processes_launched": 0
+}

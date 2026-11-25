@@ -1,0 +1,50 @@
+--- /dev/null
++++ b/patch/scripts/water.gd
+@@ -0,0 +1,47 @@
++extends Area3D
++class_name Water
++
++@export var water_color: Color = Color(0, 164, 199, 0.18)
++@export var inflict_nausea: bool = false
++@export var toxic: bool = false
++
++var _hurt_cooldown: float = 0
++const HURT_INTERVAL = 0.5
++
++
++func _ready():
++	collision_mask = 2
++	add_to_group("water_area")
++	connect("body_entered", _on_body_entered)
++	connect("body_exited", _on_body_exited)
++
++func _on_body_exited(body: Node3D):
++	if body is Player:
++		body.set_in_water(false, water_color)
++
++func _on_body_entered(body: Node3D):
++	if body is Player:
++		body.set_in_water(true, water_color)
++		if inflict_nausea and !Util.Player().has_equipment("body_hazmat_suit"):
++			body.set_status_effect(G.StatusEffect.NAUSEA, true)
++
++func _physics_process(delta):
++	if !toxic:
++		return
++	# During whole-scene teardown Util.Player can already be null, or belong
++	# to the replacement World while this old water still receives a tick.
++	var player = Util.Player()
++	if not is_instance_valid(player) or not player.is_inside_tree() or player.is_queued_for_deletion():
++		return
++	var world = get_parent()
++	while world != null and not world is Scene:
++		world = world.get_parent()
++	if world == null or world != Util.World() or not world.is_ancestor_of(player):
++		return
++	if _hurt_cooldown <= 0:
++		if overlaps_body(player):
++			_hurt_cooldown = HURT_INTERVAL
++			if !player.has_equipment("body_hazmat_suit"):
++				player.take_damage(5, 1, G.DamageType.ACID)
++	else:
++		_hurt_cooldown -= delta

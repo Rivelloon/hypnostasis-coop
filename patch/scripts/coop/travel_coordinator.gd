@@ -6,6 +6,7 @@ extends Node
 const VOTE_TIMEOUT_MS: int = 45000
 const COMMIT_TIMEOUT_MS: int = 10000
 const ALLOWED_SOURCES: Array[String] = [
+	"res://scripts/mp/world/cultist_acolyte_mp.gd",
 	"res://scripts/mp/world/door_teleport_mp.gd",
 	"res://scripts/mp/world/door_teleport_void_mp.gd",
 	"res://scripts/mp/world/door_teleport_owl_mp.gd",

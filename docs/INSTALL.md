@@ -1,0 +1,78 @@
+# 构建、安装和回退
+
+这是开发候选，存在已知推进/存档问题，不是已完成通关验收的朋友开玩版。每台电脑须有自己的正版游戏和正常 Steam 环境。当前只接受 `metadata/game-version.json` 记录的 build **26898169**，不是“兼容任何最新版”；Steam 更新后哈希不符必须先审更新，不能删校验继续装。
+
+仓库包含完整 Mod 覆盖源码和装配工具，**不包含原游戏 EXE、PCK、DLL、贴图、声音、原个人存档或解包密钥**。本机工具从自己的游戏只读复制资源，在另一个新目录生成运行版。未修改的原代码和资产由这份游戏提供，因此不能直接把 `patch/` 当完整 Godot 项目运行，也不能用普通下载的 Godot 替代作者自定义引擎。
+
+## A. 开发者：Python 3.11+ 构建
+
+在仓库根目录执行，替换自己的游戏路径：
+
+```powershell
+python tools/check_repo.py
+python tools/build_local.py --game "D:\SteamLibrary\steamapps\common\Hypnostasis\hypnostasis\hypnostasis.exe" --runtime ".local\runtime-dev"
+```
+
+`--index` 默认 `metadata/game-index-26898169.json`，`--patch` 默认 `patch/`。测试工具可以传入自己的私有 overlay patch。运行目录必须是新的、与源码和游戏目录分开的路径；工具不覆盖已有运行版。输出的 `build.json` 和 PCK 内 `coop_build_manifest.json` 记录原游戏、引擎、原生库和补丁指纹。两端必须由同一源码/游戏组合构建；版本相同但补丁字节不同也会拒绝入队。
+
+启动使用独立存档：
+
+```powershell
+python tools/run_local.py --runtime ".local\runtime-dev" --profile host -- --host --mp-port=7777
+python tools/run_local.py --runtime ".local\runtime-dev" --profile guest -- --join=127.0.0.1 --mp-port=7777
+```
+
+第二条是本机双进程开发示例，跨电脑要换成主机的可达地址。实际 Steam 好友连接代码在 `steam_lobby.gd`，LAN 使用 ENet；本机 LAN 通过不能替代独立 Steam 账号/不同电脑的真实网络验收。游戏内从主菜单进入合作房间；不要从正在进行的单人局强接入。2–4 人使用同一版 Mod。
+
+Python 启动器等待游戏退出，日志和存档位于 `.local/profiles/<profile>/`，不是原版存档。不同玩家用不同 profile，恢复时保留其 canonical 身份，不要随意把两个玩家档混拼。原有正式 Mod 运行目录和原游戏启动选项不会自动切换到这个候选。
+
+## B. Windows 无 Python：制作源码安装包
+
+使用 **Windows PowerShell 5.1**（`powershell.exe`，不是 `pwsh`），系统 .NET Framework 即可。首先在开发者电脑从仓库打包：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/Build-SourceBundle.ps1 -Patch patch -Index metadata/game-index-26898169.json -Destination .local/source-bundle
+```
+
+如需中文图形安装/启动/卸载入口：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/ui/Build-UiBundle.ps1 -Patch patch -CoreTools installer/windows -Index metadata/game-index-26898169.json -Destination .local/source-bundle-ui
+```
+
+这会在新包本地编译管理工具，并生成 `安装合作版.cmd` / `启动合作版.cmd` / `卸载合作版.cmd`。打包结果在忽略目录里，GitHub 不提交编译 EXE；开发者可以在确认版本之后分发**源码安装包**，不把本机已装配的原游戏资源包上传。
+
+朋友拿到源码包后，在包目录执行（或使用图形入口）：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Coop-Local.ps1 -Action Install -Game "D:\SteamLibrary\steamapps\common\Hypnostasis\hypnostasis\hypnostasis.exe" -Target "D:\Mods\HypnostasisCoop-dev"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Coop-Local.ps1 -Action Launch -Target "D:\Mods\HypnostasisCoop-dev" -Profile friends
+```
+
+目标父目录应已存在，目标运行目录必须未存在。`ExecutionPolicy Bypass` 只作用于该进程，不改系统策略。源码包检查所有源文件和索引，安装时检查游戏哈希及每个原资源校验值。Steam 初始化不被绕过。启动不会自动修改 Steam 启动参数。
+
+## 更新、存档和防火墙
+
+- 更新用新目录构建，不覆盖正在测试的运行版；先保存旧构建标识和完整队伍档。能否复用旧档以存档 schema 和实际恢复验证为准，不凭“能读 JSON”认定兼容。
+- Windows 防火墙按 EXE 路径识别程序。使用稳定且由用户允许的运行入口；不要关闭防火墙，也不要自动给任意新程序放行。新电脑是否弹出许可要实机确认。
+- `.local/` 包括运行版、profiles、日志、缓存及本地测试产物，全部被 Git 忽略。原资料从未纳入安装包。
+
+## 卸载
+
+仅 **C# 安装工具创建且带完整安装标记**的目录使用：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Coop-Local.ps1 -Action Uninstall -Target "D:\Mods\HypnostasisCoop-dev"
+```
+
+它只移除标记中精确列出且校验一致的运行文件，保留独立 profiles/存档。运行目录被搬动、有额外文件或文件被改动时会拒绝删除，先检查原因。Python 开发构建没有该卸载标记，不能混用此卸载命令；关闭进程后人工确认 `.local/` 中自己的开发目录再清理。
+
+## 查看原资源
+
+`metadata/game-index-26898169.json` 只含原资源路径、偏移、大小和校验值（19,085 项），不含资源正文。需要检查某个原资源时：
+
+```powershell
+python tools/extract_resource.py --game "D:\...\hypnostasis.exe" --resource "res://scripts/example.gdc" --output ".local/reference/example.gdc"
+```
+
+路径应先从索引检索；此工具只提取原始字节，不把二进制场景/字节码冒充文本，不提供解密/认证绕过。反编译或转换所需的第三方工具与本地引用文件不属于运行 Mod 的构建依赖，也不应把整份恢复出的游戏上传进仓库。

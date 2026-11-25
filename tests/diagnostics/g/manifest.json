@@ -1,0 +1,43 @@
+{
+  "original_game_sha256": "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b",
+  "game_build": "26898169",
+  "files": {
+    "scripts/filesystem/fs.gd": {
+      "sha256": "9cfd0a7bbdc9562d1c915acb7f3fe210bc212fafd16c32b3dda32a1897b962f6",
+      "ancestor_sha256": "bc8e57d7301d4c48902135c0ccfd82c017731bd0c5f94506d7f823a7306bcb85",
+      "ancestor_kind": "original-game-derived",
+      "purpose": "Logging only; never a product fix."
+    },
+    "scripts/util.gd": {
+      "sha256": "2d445b35a485dcc0054628cc686d6c5bc57ae240f244169819204dc132218cf7",
+      "ancestor_sha256": "3513e9f97d431f025532c0fb234f8bfc1d3abe8af7ab87e26569fafbb0d34536",
+      "ancestor_kind": "production",
+      "purpose": "Logging only; never a product fix."
+    },
+    "scripts/vgui/loading.gd": {
+      "sha256": "1368fd16121b1d14234ef437038d5d262db5a07e8570b3fd897ee3e438c34de5",
+      "ancestor_sha256": "cede9ba98acc6626d40e1c6d097df18a8fd2b424e96a46e6f65ba6f6d6448c68",
+      "ancestor_kind": "production",
+      "purpose": "Logging only; never a product fix."
+    },
+    "scripts/coop/acolyte_red_elixir_transactions.gd": {
+      "sha256": "1bbb1d52a0d810f9225b382ac3eb17e97a7beabc443de4724d963c575adc4d4a",
+      "ancestor_sha256": "db738599f0b5275d6eac6d353f75736a45508695a9693d5fea8510fc5f2c9253",
+      "ancestor_kind": "production",
+      "purpose": "Logging only; never a product fix."
+    },
+    "scripts/mp/world/cultist_acolyte_mp.gd": {
+      "sha256": "cdc28d68608e4af16c2a599d7db88fb01a5e3d916a2e585a775575fd5927dc23",
+      "ancestor_sha256": "fd419bfe1d6bad486a54dee7be41d1ae00d2fa5b4145c6cf6b94f576456dac16",
+      "ancestor_kind": "production",
+      "purpose": "Logging only; never a product fix."
+    }
+  },
+  "original_fs_identity": {
+    "build": 26898169,
+    "resource": "scripts/filesystem/fs.gdc",
+    "raw_md5": "3a3189ac5fc251162f4c6d529d6d4d87",
+    "index_md5": "3a3189ac5fc251162f4c6d529d6d4d87"
+  },
+  "default_enabled": false
+}

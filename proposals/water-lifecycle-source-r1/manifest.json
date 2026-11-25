@@ -1,0 +1,43 @@
+{
+  "proposal": "water-lifecycle-source-r1",
+  "status": "ARCHIVE_ONLY_UNAPPLIED_UNAPPROVED_UNVALIDATED",
+  "authorization": false,
+  "applied_to_current_product": false,
+  "build_or_runtime_validation": false,
+  "apply_ready": false,
+  "historical_origin": {
+    "bundle_id": "water-lifecycle-source-r1",
+    "historical_base_patch_sha256": "8f95f6e9059a79baad1a560452eaa82613a3cb232e78b2313f7d41ee0703bb89",
+    "input_manifest_sha256": "f3d43dedd240ed11286ae56104d4d9be03fa2846f6215013ca6b125e8940039f",
+    "import_record_sha256": "b8d2024c08b9a4a909a3b7f55d0ef385bc9d02d22db1c4716eff2595d0021c7b",
+    "note": "Historical source-only staging record; any import record describes temporary integration before rollback, not current authorization."
+  },
+  "archive_derivation": "Diff of current143 snapshot to quarantined deferred144 snapshot, limited to this proposal; no source tree copied.",
+  "files": [
+    {
+      "path": "patch/scripts/water.gd",
+      "change": "add",
+      "historical_import_ancestor_sha256": null,
+      "current_143_sha256": null,
+      "deferred_proposal_sha256": "65b48a13993e9aa5829f1015eeeeb04285dcff69a3efc436ccd191958e48b596",
+      "historical_source_input_sha256": "65b48a13993e9aa5829f1015eeeeb04285dcff69a3efc436ccd191958e48b596",
+      "baseline_status": "MATCHES_HISTORICAL_ANCESTOR_ONLY_NOT_APPROVAL"
+    }
+  ],
+  "omitted_historical_bundle_files": [],
+  "diff_sha256": "99e2b5feea275af7650f8bcfbce5dc0ff1fc1bfe619d105e275ebed21677eb83",
+  "diff_path": "proposals/water-lifecycle-source-r1/changes.diff",
+  "line_endings": "Diff normalizes source text to LF; recorded source SHA256 describes original byte content. No git apply/build/runtime command was run.",
+  "underlying_original_resource": {
+    "game_build": "26898169",
+    "bytecode_resource": "scripts/water.gdc",
+    "bytecode_sha256": "791ee699b9abc95e30138cbca9a6fa87a484c764928d4ba5fe3eb6b42b908bf4",
+    "decoded_ancestor_sha256": "895daadcc2c43f1475957770ec67c9c4822872906386a2bfa9db79612c7c3708",
+    "note": "Current patch has no water.gd, so changes.diff is an added overlay; this underlying original is a separate provenance ancestor, not an existing repository file."
+  },
+  "review_only_original_diff": {
+    "path": "proposals/water-lifecycle-source-r1/original-resource-review.diff",
+    "sha256": "d6e15afb4b4c4271aa0080df6beaf3c489c26b9e26a3e26ce890047b501332af",
+    "status": "REVIEW_ONLY_NOT_A_PATCH_AGAINST_CURRENT_REPOSITORY"
+  }
+}

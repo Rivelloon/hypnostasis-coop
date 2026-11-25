@@ -1,0 +1,1380 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-25",
+  "game_build": "26898169",
+  "product_source_count": 143,
+  "product_unchanged_during_g7": true,
+  "inventory_warning_zh": "资源清单不是章节清单，不从83项之类数量计算完成率；没有把原资源或个人档纳仓。",
+  "repository_layout": {
+    "mod": "patch/",
+    "docs": "docs/game/",
+    "private_tests": "tests/",
+    "case_index": "tests/history/case_index.json",
+    "latest_seven_results": "tests/history/latest_seven_results.json"
+  },
+  "features": [
+    {
+      "id": "equipment",
+      "title_zh": "装备与耗材",
+      "regions": [
+        "transition",
+        "opening",
+        "apartment"
+      ],
+      "design_zh": "按身份领取装备；耗材实际单份",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "foundation-three-26898169-a",
+        "foundation-four-26898169-a"
+      ],
+      "limit_zh": "存在服务注册RPC错误；不是自然通关"
+    },
+    {
+      "id": "community_phase",
+      "title_zh": "社区共同阶段",
+      "regions": [
+        "community_center"
+      ],
+      "design_zh": "原资格聚合，物品仍个人",
+      "status": "HISTORICAL_PASS",
+      "cases": [],
+      "limit_zh": "26871657历史阶段/重入证据，不是26898169完整回归"
+    },
+    {
+      "id": "battery",
+      "title_zh": "默认电池协议",
+      "regions": [
+        "parking_lot"
+      ],
+      "design_zh": "真实持有人扣物/退款/共同恢复",
+      "status": "BLOCKED_BEFORE_FEATURE",
+      "cases": [
+        "battery-refund-rejoin-26898169-b"
+      ],
+      "limit_zh": "G7 approach失败；退款/三次供电/重连未到达"
+    },
+    {
+      "id": "sewer_camera",
+      "title_zh": "原四秒相机",
+      "regions": [
+        "sewer"
+      ],
+      "design_zh": "阅读保留、全员实际完成",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "camera-idle-26898169-a",
+        "camera-reader-26898169-b"
+      ],
+      "limit_zh": "下水道North2局部夹具，不证明North2到C走通"
+    },
+    {
+      "id": "sewer_route",
+      "title_zh": "下水道B下层到C",
+      "regions": [
+        "sewer"
+      ],
+      "design_zh": "原门及实际地面连接",
+      "status": "CONTINUOUS_ROUTE_OPEN",
+      "cases": [
+        "sewer-boundary-observe-26898169-a"
+      ],
+      "limit_zh": "观察通过，弯廊/长厅地面连通未闭合"
+    },
+    {
+      "id": "alchemy",
+      "title_zh": "炼金完整链",
+      "regions": [
+        "sewer",
+        "sulfur_pit"
+      ],
+      "design_zh": "永久共享安装、个人原配方",
+      "status": "PARTIAL_THEN_BLOCKED",
+      "cases": [
+        "alchemy-original-chain-26898169-a"
+      ],
+      "limit_zh": "供血/材料竞争/部分档通过；配方press失败，最终药剂未到达"
+    },
+    {
+      "id": "red",
+      "title_zh": "红药交付邀请",
+      "regions": [
+        "sewer",
+        "sulfur_pit"
+      ],
+      "design_zh": "请求者唯一扣药，旅行全队同意",
+      "status": "CONFIRMED_PRODUCT_CAUSE_NOT_REPAIRED",
+      "cases": [
+        "material-red-4-26898169-late-attach",
+        "material-red-4-26898169-detached-poll"
+      ],
+      "limit_zh": "药剂fixture；F已确证持久根服务轮询离树acolyte，NPC调用空multiplayer.is_server导致原生崩溃；私有driver不是旧NPC调用者；产品尚未修复，硫区旅行未完成。",
+      "diagnosis_summary": "docs/status-roadmap.md"
+    },
+    {
+      "id": "green",
+      "title_zh": "绿药墙",
+      "regions": [
+        "sewer"
+      ],
+      "design_zh": "请求者扣药、个人阅读、共享原墙",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "escrow-green-26898169-c"
+      ],
+      "limit_zh": "药剂fixture，不能证明调配/采集"
+    },
+    {
+      "id": "rope",
+      "title_zh": "两井绳索",
+      "regions": [
+        "garden"
+      ],
+      "design_zh": "供物单份，共享安装，个人下井",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "rope-two-wells-26898169-c"
+      ],
+      "limit_zh": "物品与局部位置fixture，不是自然绳索探索"
+    },
+    {
+      "id": "offering",
+      "title_zh": "三槽献祭",
+      "regions": [
+        "cave"
+      ],
+      "design_zh": "真实三类供物唯一扣除与原完成",
+      "status": "CONFIRMED_PRODUCT_DEFECT",
+      "cases": [
+        "escrow-offering-26898169-b",
+        "escrow-offering-live-first-26898169-a"
+      ],
+      "limit_zh": "现场三槽和演出通过；部分/完成档数字类型恢复失败"
+    },
+    {
+      "id": "cave_intro",
+      "title_zh": "洞穴原入场",
+      "regions": [
+        "cave"
+      ],
+      "design_zh": "原演出和共同完成",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "late-cave-intro-26898169-a"
+      ],
+      "limit_zh": "不代表平台/石碑/全洞穴实际走通"
+    },
+    {
+      "id": "rings",
+      "title_zh": "三环",
+      "regions": [
+        "venue"
+      ],
+      "design_zh": "原聚焦与操作权交接",
+      "status": "BLOCKED_BEFORE_FEATURE",
+      "cases": [
+        "venue-rings-2-26898169-c"
+      ],
+      "limit_zh": "host focus/lease ACK失败，旋转交接恢复未到达"
+    },
+    {
+      "id": "psyche",
+      "title_zh": "五符号",
+      "regions": [
+        "venue"
+      ],
+      "design_zh": "同一机关输入排序/原答案",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "venue-psyche-4-26898169-c"
+      ],
+      "limit_zh": "四人fixture；真人瞄准/完整探索未覆盖"
+    },
+    {
+      "id": "sorrow",
+      "title_zh": "Sorrow问答",
+      "regions": [
+        "venue"
+      ],
+      "design_zh": "个人原阅读与结束、原出口",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "venue-sorrow-2-26898169-b"
+      ],
+      "limit_zh": "不等于完整会场"
+    },
+    {
+      "id": "chapel",
+      "title_zh": "原资格与审判下沉",
+      "regions": [
+        "venue",
+        "abyss"
+      ],
+      "design_zh": "原8香/Sorrow资格、共同演出",
+      "status": "PARTIAL_THEN_BLOCKED",
+      "cases": [
+        "venue-chapel-earned-2-26898169-b"
+      ],
+      "limit_zh": "资格实际完成，保存失败；审判下沉与深渊出口未执行"
+    },
+    {
+      "id": "wrath",
+      "title_zh": "图书馆客机触发",
+      "regions": [
+        "venue"
+      ],
+      "design_zh": "原生成请求转主机",
+      "status": "CONFIRMED_PRODUCT_DEFECT",
+      "cases": [
+        "library-wrath-guest-26898169-b"
+      ],
+      "limit_zh": "路由白名单遗漏library"
+    },
+    {
+      "id": "abyss2",
+      "title_zh": "左右陷阱",
+      "regions": [
+        "abyss"
+      ],
+      "design_zh": "原enter/release主机排序",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "late-abyss2-2-26898169-c"
+      ],
+      "limit_zh": "独立机制，不代表深渊连续链"
+    },
+    {
+      "id": "lighthouse",
+      "title_zh": "种子与长树",
+      "regions": [
+        "lighthouse"
+      ],
+      "design_zh": "原种植及真实触发/恢复",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "late-lighthouse-grow-26898169-a",
+        "late-lighthouse-restore-planted-26898169-a"
+      ],
+      "limit_zh": "原前置fixture，不证明种子来源"
+    },
+    {
+      "id": "owl",
+      "title_zh": "令牌解锁与返回",
+      "regions": [
+        "owl_room",
+        "abyss"
+      ],
+      "design_zh": "一次扣令牌，解锁与第二次进门分离",
+      "status": "UNLOCK_PASS_ROUNDTRIP_UNCLOSED",
+      "cases": [
+        "material-owl-2-26898169-a",
+        "owl-roundtrip-26898169-a"
+      ],
+      "limit_zh": "解锁通过；独立往返未通过"
+    },
+    {
+      "id": "gehenna",
+      "title_zh": "惩罚区个人返回",
+      "regions": [
+        "gehenna"
+      ],
+      "design_zh": "共同进入/原个人威胁/原返回点",
+      "status": "CONFIRMED_PRODUCT_DEFECT",
+      "cases": [
+        "late-gehenna-2-26898169-c",
+        "late-gehenna-spaced-26898169-a"
+      ],
+      "limit_zh": "近距离返回避让改姿势；站远变体PASS不消除缺陷"
+    },
+    {
+      "id": "ending",
+      "title_zh": "三种原结局演出",
+      "regions": [
+        "ending"
+      ],
+      "design_zh": "每端完成后片尾/退出",
+      "status": "ISOLATED_PASS",
+      "cases": [
+        "late-ending-1-26898169-a",
+        "late-ending-2-26898169-a",
+        "late-ending-3-26898169-a"
+      ],
+      "limit_zh": "不是自然资格/审判出口/完整通关证据"
+    }
+  ],
+  "maps": [
+    {
+      "scene": "res://scenes/abyss/abyss1.tscn",
+      "region": "abyss",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "chapel",
+        "abyss2",
+        "owl"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/abyss/abyss2.tscn",
+      "region": "abyss",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-abyss2-26898169-a"
+      ],
+      "feature_context_ids": [
+        "chapel",
+        "abyss2",
+        "owl"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/abyss/abyss3.tscn",
+      "region": "abyss",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "chapel",
+        "abyss2",
+        "owl"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/abyss/abyss4.tscn",
+      "region": "abyss",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "chapel",
+        "abyss2",
+        "owl"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/abyss/dark_room.scn",
+      "region": "abyss",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-dark_room-26898169-a"
+      ],
+      "feature_context_ids": [
+        "chapel",
+        "abyss2",
+        "owl"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/apartment/apartment1.scn",
+      "region": "apartment",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/apartment/apartment1_basement.tscn",
+      "region": "apartment",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/apartment/apartment1a.scn",
+      "region": "apartment",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/backalley/residential1.tscn",
+      "region": "backalley",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/backalley/residential2.tscn",
+      "region": "backalley",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/cave/arena_descension.tscn",
+      "region": "cave",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-arena_descension-26898169-a"
+      ],
+      "feature_context_ids": [
+        "offering",
+        "cave_intro"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/cave/cave1.tscn",
+      "region": "cave",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-cave1-26898169-a"
+      ],
+      "feature_context_ids": [
+        "offering",
+        "cave_intro"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/cave/cave1a.tscn",
+      "region": "cave",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "offering",
+        "cave_intro"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/cave/cave2.scn",
+      "region": "cave",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "offering",
+        "cave_intro"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/cave/cave2a.tscn",
+      "region": "cave",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "offering",
+        "cave_intro"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/cave/cave3.scn",
+      "region": "cave",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-cave3-26898169-a"
+      ],
+      "feature_context_ids": [
+        "offering",
+        "cave_intro"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/cave/cave4.scn",
+      "region": "cave",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-cave4-26898169-a"
+      ],
+      "feature_context_ids": [
+        "offering",
+        "cave_intro"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/community_center/community_center1.tscn",
+      "region": "community_center",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "community_phase"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/community_center/community_center1_alt.scn",
+      "region": "community_center",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "community_phase"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/ending/ending1.tscn",
+      "region": "ending",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "ending"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/ending/ending2.tscn",
+      "region": "ending",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "ending"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/ending/ending3.tscn",
+      "region": "ending",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "ending"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/flower_field/flower_field.scn",
+      "region": "flower_field",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/garden/arena_surgery_room.tscn",
+      "region": "garden",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "rope"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/garden/deep_forest1.tscn",
+      "region": "garden",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "rope"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/garden/garden1.scn",
+      "region": "garden",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-garden1-26898169-a"
+      ],
+      "feature_context_ids": [
+        "rope"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/garden/garden3.scn",
+      "region": "garden",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "rope"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/gehenna/gehenna1.tscn",
+      "region": "gehenna",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "gehenna"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/gehenna/gehenna2.tscn",
+      "region": "gehenna",
+      "resource_role": "NO_PRODUCTION_ENTRY_FOUND",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "gehenna"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/gehenna/gehenna_0.tscn",
+      "region": "gehenna",
+      "resource_role": "NO_PRODUCTION_ENTRY_FOUND",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "gehenna"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/gehenna/gehenna_cell.tscn",
+      "region": "gehenna",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "gehenna"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/highway/highway1.tscn",
+      "region": "highway",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-highway1-26898169-a"
+      ],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/highway/room_highway.tscn",
+      "region": "highway",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/lighthouse/lighthouse1.tscn",
+      "region": "lighthouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-lighthouse1-26898169-a"
+      ],
+      "feature_context_ids": [
+        "lighthouse"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/owl_room/owl_room.tscn",
+      "region": "owl_room",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "owl"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot0_normal.tscn",
+      "region": "parking_lot",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot1.scn",
+      "region": "parking_lot",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot1a.scn",
+      "region": "parking_lot",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot2.scn",
+      "region": "parking_lot",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot3.scn",
+      "region": "parking_lot",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot_room_power.tscn",
+      "region": "parking_lot",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot_stair_room.tscn",
+      "region": "parking_lot",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot_stair_room2.tscn",
+      "region": "parking_lot",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_lot_stair_room_right.tscn",
+      "region": "parking_lot",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/parking_seq_3.tscn",
+      "region": "parking_lot",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/parking_lot/room_security.tscn",
+      "region": "parking_lot",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "battery"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/room.scn",
+      "region": "opening",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/sewer/sewer1.tscn",
+      "region": "sewer",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-sewer1-26898169-a"
+      ],
+      "feature_context_ids": [
+        "sewer_camera",
+        "sewer_route",
+        "alchemy",
+        "red",
+        "green"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/sewer/sewer2.tscn",
+      "region": "sewer",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-sewer2-26898169-a"
+      ],
+      "feature_context_ids": [
+        "sewer_camera",
+        "sewer_route",
+        "alchemy",
+        "red",
+        "green"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/sewer/sewer2a.tscn",
+      "region": "sewer",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-sewer2a-26898169-a"
+      ],
+      "feature_context_ids": [
+        "sewer_camera",
+        "sewer_route",
+        "alchemy",
+        "red",
+        "green"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/sewer/sewer3.tscn",
+      "region": "sewer",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-sewer3-26898169-a"
+      ],
+      "feature_context_ids": [
+        "sewer_camera",
+        "sewer_route",
+        "alchemy",
+        "red",
+        "green"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/shooting_range/shooting_range.tscn",
+      "region": "shooting_range",
+      "resource_role": "TRAINING_OR_TEST_ONLY",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/slaughterhouse/arena_guilt.tscn",
+      "region": "slaughterhouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/slaughterhouse/slaughterhouse1.scn",
+      "region": "slaughterhouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/slaughterhouse/slaughterhouse1a.tscn",
+      "region": "slaughterhouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2.scn",
+      "region": "slaughterhouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2a.scn",
+      "region": "slaughterhouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/slaughterhouse/slaughterhouse3.scn",
+      "region": "slaughterhouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/slaughterhouse/slaughterhouse3a.scn",
+      "region": "slaughterhouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/slaughterhouse/slaughterhouse4.scn",
+      "region": "slaughterhouse",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-slaughterhouse4-26898169-a"
+      ],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+      "region": "sulfur_pit",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-sulfur_pit1-26898169-a"
+      ],
+      "feature_context_ids": [
+        "alchemy",
+        "red"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/sulfur_pit/sulfur_pit2.tscn",
+      "region": "sulfur_pit",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-sulfur_pit2-26898169-a"
+      ],
+      "feature_context_ids": [
+        "alchemy",
+        "red"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/sulfur_pit/sulfur_pit3.tscn",
+      "region": "sulfur_pit",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-sulfur_pit3-26898169-a"
+      ],
+      "feature_context_ids": [
+        "alchemy",
+        "red"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/sulfur_pit/sulfur_pit3a.tscn",
+      "region": "sulfur_pit",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "alchemy",
+        "red"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/loading.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/transition1.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/transition1_hard.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/transition2.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/transition3.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/transition4.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/transition_defeated_madness.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/transition_defeated_surgeon.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/transition_defeated_trio.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/tutorial.tscn",
+      "region": "transition",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/tutorial_light_group1.tscn",
+      "region": "transition",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/transition/tutorial_light_group2.tscn",
+      "region": "transition",
+      "resource_role": "SUPPORT_RESOURCE",
+      "verified_wiring_cases": [],
+      "feature_context_ids": [
+        "equipment"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/venue/venue1.scn",
+      "region": "venue",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-venue1-26898169-a"
+      ],
+      "feature_context_ids": [
+        "rings",
+        "psyche",
+        "sorrow",
+        "chapel",
+        "wrath"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/venue/venue1_chapel.scn",
+      "region": "venue",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-venue1_chapel-26898169-a"
+      ],
+      "feature_context_ids": [
+        "rings",
+        "psyche",
+        "sorrow",
+        "chapel",
+        "wrath"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/venue/venue1_hotel.scn",
+      "region": "venue",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-venue1_hotel-26898169-a"
+      ],
+      "feature_context_ids": [
+        "rings",
+        "psyche",
+        "sorrow",
+        "chapel",
+        "wrath"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/venue/venue1_hotel2.scn",
+      "region": "venue",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-venue1_hotel2-26898169-a"
+      ],
+      "feature_context_ids": [
+        "rings",
+        "psyche",
+        "sorrow",
+        "chapel",
+        "wrath"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/venue/venue1_library.scn",
+      "region": "venue",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-venue1_library-26898169-a"
+      ],
+      "feature_context_ids": [
+        "rings",
+        "psyche",
+        "sorrow",
+        "chapel",
+        "wrath"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/venue/venue1_lounge.scn",
+      "region": "venue",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-venue1_lounge-26898169-a"
+      ],
+      "feature_context_ids": [
+        "rings",
+        "psyche",
+        "sorrow",
+        "chapel",
+        "wrath"
+      ],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    },
+    {
+      "scene": "res://scenes/world_clock/world_clock.tscn",
+      "region": "world_clock",
+      "resource_role": "SCENE_RESOURCE_NOT_CHAPTER_COUNT",
+      "verified_wiring_cases": [
+        "wiring-world_clock-26898169-a"
+      ],
+      "feature_context_ids": [],
+      "feature_context_warning_zh": "区域检索关联，不表示每个机制都绑定此图或本图已通过；须读feature及具体case范围。",
+      "campaign_completion": "NOT_ESTABLISHED"
+    }
+  ],
+  "latest_g7": [
+    {
+      "case": "rope-two-wells-26898169-c",
+      "title_zh": "两口井与绳索",
+      "status": "PASS_WITHIN_DECLARED_SCOPE",
+      "observed_zh": "本用例的绳索供物、共享安装、个人取消/确认、上下井与完整存读检查通过。",
+      "unreached_zh": "未声称自然探索取得绳索或连续通关。",
+      "first_failure": null,
+      "result_sha256": "d464e8ae2346d5bd73161f957e91569534f9dd3e2dc06d5dda5d3d72646554da"
+    },
+    {
+      "case": "battery-refund-rejoin-26898169-b",
+      "title_zh": "电池退款与重连",
+      "status": "FAILED_OR_BLOCKED_NOT_REPAIRED",
+      "observed_zh": "双人初始共同档与发电机场景就绪通过；接近原交互点的测试操作未成功。",
+      "unreached_zh": "退款、三次供电、断线重连均未测到，不能据此认定这些功能有故障。",
+      "first_failure": {
+        "role": "host",
+        "message": "OPENING_CHECK FAIL battery original/declared operation approach"
+      },
+      "result_sha256": "ecbef0e2136afc1f5ab2307d2488ab734529bd01a618ac5241697bd74560afc3"
+    },
+    {
+      "case": "venue-psyche-4-26898169-c",
+      "title_zh": "五符号谜题（Psyche）",
+      "status": "PASS_WITHIN_DECLARED_SCOPE",
+      "observed_zh": "四人并发不同按钮、错误顺序重置、正确解谜、未解/已解完整存读检查通过。",
+      "unreached_zh": "未声称真人自然瞄准操作或探索通关。",
+      "first_failure": null,
+      "result_sha256": "ba628e8f7c57e1741da79af7a24ca029aa15dbb84f5830a64ff76cd140b48b72"
+    },
+    {
+      "case": "venue-rings-2-26898169-c",
+      "title_zh": "三环机关",
+      "status": "FAILED_OR_BLOCKED_NOT_REPAIRED",
+      "observed_zh": "初始场景与原接口操作检查通过；主机取得焦点和操作权的确认未通过。",
+      "unreached_zh": "后续旋转、队友交接与恢复未测到；未深挖原因。",
+      "first_failure": {
+        "role": "host",
+        "message": "VENUE_PUZZLE_CHECK FAIL host original focus and canonical lease ACK"
+      },
+      "result_sha256": "945a579c3a7c87966bec79354dba7beb2e9d7cdd98d70d1c839d7645655df466"
+    },
+    {
+      "case": "venue-sorrow-2-26898169-b",
+      "title_zh": "Sorrow 对话",
+      "status": "PASS_WITHIN_DECLARED_SCOPE",
+      "observed_zh": "原问答、个人最终阅读期间拒存、原结束演出、完整存读及原出口转场检查通过。",
+      "unreached_zh": "未声称完整会场篇连续通关。",
+      "first_failure": null,
+      "result_sha256": "df7ef3fa05d91437d00fa634d7793541d56fb05e11ed569daea4b612093e1c27"
+    },
+    {
+      "case": "venue-chapel-earned-2-26898169-b",
+      "title_zh": "礼拜堂资格与剧情",
+      "status": "FAILED_OR_BLOCKED_NOT_REPAIRED",
+      "observed_zh": "实际Sorrow问答、跨图点满8次香与双方资格检查通过；资格后的共同存档未成功。",
+      "unreached_zh": "审判、下沉演出与深渊出口未测到；未深挖保存未成功的原因。",
+      "first_failure": {
+        "role": "host",
+        "message": "VENUE_PUZZLE_CHECK FAIL complete party save"
+      },
+      "result_sha256": "1e30d1306b9bee411928ab5b53556969e35c04d03b42b7e3c66df6cb1b96d109"
+    },
+    {
+      "case": "alchemy-original-chain-26898169-a",
+      "title_zh": "炼金完整配方链",
+      "status": "FAILED_OR_BLOCKED_NOT_REPAIRED",
+      "observed_zh": "原血坛只对供血者扣血取血、共享材料安装、金材料竞争与保留、部分整档恢复和全部安装预算检查通过；随后原配方按钮操作未成功。",
+      "unreached_zh": "完整红绿药产出、最终个人产物归属与完成档恢复未测到；未深挖按钮失败原因。",
+      "first_failure": {
+        "role": "host",
+        "message": "OPENING_CHECK FAIL alchemy original/declared operation press"
+      },
+      "result_sha256": "1d83e4004301a1f0cd55660819c850a554f349b1f98312f33fd7e40eba547090"
+    }
+  ],
+  "source_notes_zh": [
+    "G7最终结果优先于早期SOURCE_ONLY或未执行文字。",
+    "当前case可引用摘要，历史26871657结果只提供旧版范围。",
+    "地图索引来自源审资源名，未复制direct_scripts、原节点、原资产或完整反编译源码。"
+  ]
+}

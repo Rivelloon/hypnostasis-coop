@@ -1,0 +1,49 @@
+{
+  "label": "template-late-gehenna-spaced-26898169-a",
+  "scope": "Isolated original mechanism scene/position fixture, tutorial real initial save. No completed natural route/AI/combat claim.",
+  "port": 25871,
+  "timeout": 390,
+  "args": [
+    "--late-case=gehenna",
+    "--late-players=2",
+    "--gehenna-visits=2",
+    "--gehenna-source-spacing=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "late-gehenna-2-26898169-a-host",
+      "gpu": true,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "late-gehenna-2-26898169-a-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "GEHENNA_FINAL"
+  ],
+  "failure_markers": [
+    "GEHENNA_CHECK FAIL"
+  ],
+  "historical_case": "late-gehenna-spaced-26898169-a",
+  "launch_enabled": false,
+  "historical_status": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+  "driver_resources": [
+    "scripts/coop/full_campaign_gehenna_fixture.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "Isolated original mechanism scene/position fixture, tutorial real initial save. No completed natural route/AI/combat claim.",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "NOT_A_REPLAY_OF_OLD_RESULT",
+  "external_profile_required": false,
+  "next_acceptance": "First reproduce only after test launch authorization; classify earliest failed precondition before accepting later assertions. Do not infer a product defect from fixture placement/timeout alone.",
+  "historical_first_failure": []
+}

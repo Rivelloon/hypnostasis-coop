@@ -1,0 +1,42 @@
+{
+  "status": "PYTHON_TOOLING_AND_REAL_OVERLAY_ASSEMBLY_PASS_ONLY",
+  "game_engine_started": false,
+  "GDScript_compiler_parser_started": false,
+  "native_tests_run": false,
+  "unittest_passed": 9,
+  "python_syntax_files": 7,
+  "cli_help_passed": [
+    "build_overlay.py",
+    "run_case.py"
+  ],
+  "readonly_real_case_plan": "venue-psyche-4-26898169-c",
+  "fixed_issue": "Misclassified G original-derived FS logging source was removed from private manifest/autoload only; retained byte-identical historical file. Strict coop-only autoload validator preserved. All autoload declarations are preflighted before output directory creation.",
+  "source_hashes": {
+    "build_overlay.py": "54128f85e7d28f9a08d222527267bcad27735989f648ca6feddcf2c66805d2ce",
+    "common.py": "5fec61c5869bad720a083e0d560cea8adddb3ca010f3e53b89e31dd77b5b4619",
+    "fixture_project.py": "e4f5bcced785b70de522f7ac3c8fbf33602b559325523366e10e7ad172c06db5",
+    "native_crash_capture.py": "e28a18f4cc5a9e04da95d29517998e00f0d593bba19b86e13ddc4f4a5ddb86eb",
+    "run_case.py": "979b7edc8cebf7e57497a90ed35cb20220565e974fa6433a7418a8af854f191d",
+    "test_tooling.py": "70a70470678bdc7271928f84521b1d2c7118d184796f772731eb59cd3d0eb4b0",
+    "verify_pack.py": "541486c32c8ba7634729dcf468985a95afcde2211c50f86d316e279812fc3668"
+  },
+  "revision": "portable-tooling-r3",
+  "assembly": {
+    "output": ".local/packaging-check/overlay-r2",
+    "inputs": 166,
+    "active_private_resources": 23,
+    "private_autoloads": 20,
+    "default_FS_override": false,
+    "original_FS_autoload_count": 1,
+    "diagnostics_enabled": false,
+    "production_sources_unchanged": 143,
+    "private_driver_bytes_unchanged": true,
+    "failed_overlay_preserved": true,
+    "build_or_engine_launched": false
+  },
+  "drivers_manifest_sha256": "1a91394e1d85b5a36797d71564610ecb35e5e42b768c949d1eb2204cd1d67468",
+  "integration_tests": [
+    "real private manifest + current repository project assemble with each autoload exactly once and no default FS override",
+    "invalid FS autoload rejected before output directory creation"
+  ]
+}

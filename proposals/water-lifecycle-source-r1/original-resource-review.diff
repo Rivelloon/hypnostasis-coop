@@ -1,0 +1,26 @@
+--- original-resource/scripts/water.gd
++++ proposed-overlay/scripts/water.gd
+@@ -28,10 +28,20 @@
+ func _physics_process(delta):
+ 	if !toxic:
+ 		return
++	# During whole-scene teardown Util.Player can already be null, or belong
++	# to the replacement World while this old water still receives a tick.
++	var player = Util.Player()
++	if not is_instance_valid(player) or not player.is_inside_tree() or player.is_queued_for_deletion():
++		return
++	var world = get_parent()
++	while world != null and not world is Scene:
++		world = world.get_parent()
++	if world == null or world != Util.World() or not world.is_ancestor_of(player):
++		return
+ 	if _hurt_cooldown <= 0:
+-		if overlaps_body(Util.Player()):
++		if overlaps_body(player):
+ 			_hurt_cooldown = HURT_INTERVAL
+-			if !Util.Player().has_equipment("body_hazmat_suit"):
+-				Util.Player().take_damage(5, 1, G.DamageType.ACID)
++			if !player.has_equipment("body_hazmat_suit"):
++				player.take_damage(5, 1, G.DamageType.ACID)
+ 	else:
+ 		_hurt_cooldown -= delta

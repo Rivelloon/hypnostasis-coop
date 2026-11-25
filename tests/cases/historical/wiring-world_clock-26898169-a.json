@@ -1,0 +1,49 @@
+{
+  "label": "template-wiring-world_clock-26898169-a",
+  "scope": "Independent fresh original map boot plus live two-peer script binding checks only. No route, completed mechanism, save or natural progression claim.",
+  "port": 25917,
+  "timeout": 190,
+  "args": [
+    "--coop-clients=1",
+    "--coop-autostart",
+    "--coop-test-scene=res://scenes/world_clock/world_clock.tscn",
+    "--batch-map-wiring=res://scenes/world_clock/world_clock.tscn"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "wiring-world_clock-26898169-a-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "wiring-world_clock-26898169-a-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "BATCH_MAP_RESULT PASS"
+  ],
+  "failure_markers": [
+    "BATCH_MAP_RESULT FAIL"
+  ],
+  "historical_case": "wiring-world_clock-26898169-a",
+  "launch_enabled": false,
+  "historical_status": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+  "driver_resources": [
+    "scripts/coop/batch_map_wiring.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "Independent fresh original map boot plus live two-peer script binding checks only. No route, completed mechanism, save or natural progression claim.",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "NOT_A_REPLAY_OF_OLD_RESULT",
+  "external_profile_required": false,
+  "next_acceptance": "First reproduce only after test launch authorization; classify earliest failed precondition before accepting later assertions. Do not infer a product defect from fixture placement/timeout alone.",
+  "historical_first_failure": []
+}

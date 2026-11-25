@@ -1,0 +1,52 @@
+{
+  "label": "template-sewer-boundary-observe-26898169-a",
+  "scope": "READ_ONLY bounded native observations after exact camera-idle whole-party slot4. Input provenance is linked checkpoint with prior local camera approach fixture. No movement, corridor traversal, doorway completion, health/item/AI edits or natural campaign completion claim.",
+  "port": 25964,
+  "timeout": 125,
+  "args": [
+    "--sewer-continuation=observe",
+    "--sewer-resume-slot=4"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": true,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "e85447480ca00c6171b4702e05f97547303c3935de1f342f6d0b045b0998bdd1"
+        }
+      ],
+      "profile_input": "sewer-boundary-observe-26898169-a:host"
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": true,
+      "profile_input": "sewer-boundary-observe-26898169-a:guest"
+    }
+  ],
+  "required_markers": [
+    "SEWER_BOUNDARY_RESULT OBSERVED_ONLY_NOT_ROUTE_PASS"
+  ],
+  "failure_markers": [
+    "SEWER_BOUNDARY_RESULT FAIL",
+    "SEWER_BOUNDARY_RESULT STOP"
+  ],
+  "historical_case": "sewer-boundary-observe-26898169-a",
+  "launch_enabled": false,
+  "historical_status": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+  "driver_resources": [
+    "scripts/coop/sewer_boundary_probe.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "READ_ONLY bounded native observations after exact camera-idle whole-party slot4. Input provenance is linked checkpoint with prior local camera approach fixture. No movement, corridor traversal, doorway completion, health/item/AI edits or natural campaign completion claim.",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "NOT_A_REPLAY_OF_OLD_RESULT",
+  "external_profile_required": true,
+  "next_acceptance": "First reproduce only after test launch authorization; classify earliest failed precondition before accepting later assertions. Do not infer a product defect from fixture placement/timeout alone.",
+  "historical_first_failure": []
+}

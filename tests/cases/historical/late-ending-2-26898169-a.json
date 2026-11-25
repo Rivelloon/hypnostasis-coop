@@ -1,0 +1,50 @@
+{
+  "label": "template-late-ending-2-26898169-a",
+  "scope": "isolated author mechanism/sequence only; original flags, health, AI and resource conditions unchanged; no game execution by this agent; declared isolated original scene/item/position input fixture, not earned route proof.",
+  "port": 25995,
+  "timeout": 480,
+  "args": [
+    "--late-case=ending",
+    "--late-players=2",
+    "--ending-number=2"
+  ],
+  "required_markers": [
+    "ENDING_SCOPE",
+    "ENDING_FINAL "
+  ],
+  "failure_markers": [
+    "ENDING_CHECK FAIL",
+    "MATERIAL_CHECK FAIL"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "late-ending-2-26898169-a-host",
+      "gpu": true,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "late-ending-2-26898169-a-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "historical_case": "late-ending-2-26898169-a",
+  "launch_enabled": false,
+  "historical_status": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+  "driver_resources": [
+    "scripts/coop/full_campaign_ending_fixture.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "isolated author mechanism/sequence only; original flags, health, AI and resource conditions unchanged; no game execution by this agent; declared isolated original scene/item/position input fixture, not earned route proof.",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "NOT_A_REPLAY_OF_OLD_RESULT",
+  "external_profile_required": false,
+  "next_acceptance": "First reproduce only after test launch authorization; classify earliest failed precondition before accepting later assertions. Do not infer a product defect from fixture placement/timeout alone.",
+  "historical_first_failure": []
+}

@@ -1,0 +1,55 @@
+{
+  "label": "template-camera-idle-26898169-a",
+  "scope": "LINKED_CHECKPOINT_ISOLATED_LOCAL_MECHANISM; full accepted lower-entry slot3 -> explicitly declared north-side local fixture -> original North2 Input/body trigger -> original four-second presentation -> whole save/reload; no corridor traversal/combat claim",
+  "port": 25841,
+  "timeout": 360,
+  "args": [
+    "--opening-resume=3",
+    "--camera-case=idle",
+    "--route-start-scene=res://scenes/sewer/sewer2a.tscn"
+  ],
+  "required_markers": [
+    "OPENING_ROUTE_SEGMENT_PASS",
+    "CAMERA_TRACE"
+  ],
+  "failure_markers": [
+    "OPENING_CHECK FAIL",
+    "OPENING_ROUTE_TIMEOUT",
+    "OPENING_ROUTE_SEGMENT_FAIL"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": true,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "43c15018bebb3a18c6c95562e4e648c27de916bcbe350f0fe35888b1fe15fe8e"
+        }
+      ],
+      "profile_input": "camera-idle-26898169-a:host"
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": true,
+      "profile_input": "camera-idle-26898169-a:guest"
+    }
+  ],
+  "historical_case": "camera-idle-26898169-a",
+  "launch_enabled": false,
+  "historical_status": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+  "driver_resources": [
+    "scripts/coop/sewer_camera_driver.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "LINKED_CHECKPOINT_ISOLATED_LOCAL_MECHANISM; full accepted lower-entry slot3 -> explicitly declared north-side local fixture -> original North2 Input/body trigger -> original four-second presentation -> whole save/reload; no corridor traversal/combat claim",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "NOT_A_REPLAY_OF_OLD_RESULT",
+  "external_profile_required": true,
+  "next_acceptance": "First reproduce only after test launch authorization; classify earliest failed precondition before accepting later assertions. Do not infer a product defect from fixture placement/timeout alone.",
+  "historical_first_failure": []
+}

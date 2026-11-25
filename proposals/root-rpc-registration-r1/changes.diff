@@ -1,0 +1,13 @@
+--- a/patch/scripts/mp/session/mp_session.gd
++++ b/patch/scripts/mp/session/mp_session.gd
+@@ -209,6 +209,10 @@
+ 		var t: Node = (load("res://scripts/mp/test/session_test_driver.gd") as GDScript).new()
+ 		t.name = "SessionTest"
+ 		add_child(t)
++	# Fixed RPC endpoints exist before any peer can send an initial hello.
++	# Source binding and generation/readiness checks remain in each service.
++	load("res://scripts/coop/valve_transactions.gd").install(self)
++	load("res://scripts/coop/dark_altar_transactions.gd").install(self)
+ 	multiplayer.peer_connected.connect(_on_peer_connected)
+ 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+ 	multiplayer.connected_to_server.connect(_on_connected_to_server)

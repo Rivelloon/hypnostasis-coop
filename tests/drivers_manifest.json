@@ -1,0 +1,59 @@
+{
+  "version": "G-26898169-exact-private-resources",
+  "files": {
+    "coop_batch_map_cases.json": "acbc18a8aa2fd775ef9ce5949daf4cb4a138a515c65565befc737a1d87f3ad3d",
+    "coop_source_audit_paths.json": "bcb755686ac57f73107c3ddfa7cd578c90b115d5cc9ad34ac8226862fcc751bf",
+    "scripts/coop/alchemy_chain_driver.gd": "0a900803c997c77ff9885b642bbdf8bcf19b00800c0ae3d4ad596ec2a69d0949",
+    "scripts/coop/batch_map_wiring.gd": "2e98e8569ee1fb5eeaa752ff04e18f16e5c56f76c8e0b1c33514c7be14833038",
+    "scripts/coop/batch_source_audit.gd": "d301c492420080178f08f59d7b88abe012c800418e54ea63ac8f3d083dbcd461",
+    "scripts/coop/battery_recovery_driver.gd": "9b5898168f85a2cf9478a163a6b3edd87113300eba64dd28ecae7593d3131254",
+    "scripts/coop/camera_opening_driver.gd": "08a7d2bf8ec4659d91373828e57fe50b3475cc8ce46ac38b9bacc3b82d2fc43d",
+    "scripts/coop/full_campaign_abyss2_fixture.gd": "6431eef601d9e78de345e8e2302c284f0c47f667a8a778ef47eadc03441884aa",
+    "scripts/coop/full_campaign_cave_intro_fixture.gd": "9cc5ad03917c2e37277583d4d1540c94311bc2f74f0f6f1b2a149474b723e0d7",
+    "scripts/coop/full_campaign_ending_fixture.gd": "a54a1c26c3a37bb2d56e02fb1d7eba4e60a15b8788833bf36f417e1e0c403724",
+    "scripts/coop/full_campaign_gehenna_fixture.gd": "3bfa9d821a2690c5eb845355bfa9ceb6da37e223fae1a9dcad0b7d792edcb493",
+    "scripts/coop/full_campaign_lighthouse_fixture.gd": "34ed2d53fdfd3242b2f001cdf7253abb8b6f2740d7363f4f33e1ee91ae794eba",
+    "scripts/coop/full_campaign_material_fixture.gd": "ae30c2e0d0fb373d5d5ba71e70fc7279c5240b840c6a85a74706ecddef1a258d",
+    "scripts/coop/library_wrath_fixture.gd": "c6a58908f7ff5d453d4967cbc9ae0f2780950481d2060f55065bccbff22cd413",
+    "scripts/coop/ordinary_escrow_driver.gd": "7b2b5f8dddbfd0061f3fc151858d7277fb40f98788b43aa04db247c8a5b45030",
+    "scripts/coop/owl_trip_fixture.gd": "44547cea9ff54cee026489f92bfc5d68b9b45025eb382db84d2895ecd7db9a2f",
+    "scripts/coop/rope_escrow_driver.gd": "a2e0f532894253d4a9015f95268cf332e30ae30749064780c6a7f6e0b1e48ee4",
+    "scripts/coop/sewer_boundary_probe.gd": "2f3e6667d7ba2ce9b7e568490ae5a02656662fb27bf49093b391fad5c42c20aa",
+    "scripts/coop/sewer_camera_driver.gd": "b48c0fc24836381e10f759a2fa7290e55d358d0aba80697870dfe2733aef998d",
+    "scripts/coop/venue_batch_driver.gd": "a04eb55394d6285d9ce4cece15f33792b968ec864e9e3207aae8b818679552bb",
+    "scripts/coop/venue_incense_fixture.gd": "844c2f5a76e774da871925eb4b42a2374aa4ce79360d0db463f561fab252576b",
+    "scripts/coop/venue_puzzle_fixture.gd": "219e0e824175fe930929fa6ab8f7d050daccc8f0e23a61c727517860309f407c",
+    "scripts/coop/venue_story_fixture.gd": "98921c261cd38fa9773408e0d9b669eec1564e8548d4874305f18f361aa4364e"
+  },
+  "autoloads": {
+    "VenueStoryFixture": "res://scripts/coop/venue_story_fixture.gd",
+    "OwlTripFixture": "res://scripts/coop/owl_trip_fixture.gd",
+    "AlchemyChainCase": "res://scripts/coop/alchemy_chain_driver.gd",
+    "BatteryRecoveryCase": "res://scripts/coop/battery_recovery_driver.gd",
+    "FullCampaignCaveIntroFixture": "res://scripts/coop/full_campaign_cave_intro_fixture.gd",
+    "FullCampaignEndingFixture": "res://scripts/coop/full_campaign_ending_fixture.gd",
+    "FullCampaignLighthouseFixture": "res://scripts/coop/full_campaign_lighthouse_fixture.gd",
+    "VenuePuzzleFixture": "res://scripts/coop/venue_puzzle_fixture.gd",
+    "RopeEscrowCase": "res://scripts/coop/rope_escrow_driver.gd",
+    "FullCampaignGehennaFixture": "res://scripts/coop/full_campaign_gehenna_fixture.gd",
+    "FullCampaignAbyss2Fixture": "res://scripts/coop/full_campaign_abyss2_fixture.gd",
+    "OrdinaryEscrowCase": "res://scripts/coop/ordinary_escrow_driver.gd",
+    "VenueIncenseFixture": "res://scripts/coop/venue_incense_fixture.gd",
+    "VenueBatchControl": "res://scripts/coop/venue_batch_driver.gd",
+    "FullCampaignMaterialFixture": "res://scripts/coop/full_campaign_material_fixture.gd",
+    "CameraCampaignCase": "res://scripts/coop/sewer_camera_driver.gd",
+    "CoopBatchMapWiring": "res://scripts/coop/batch_map_wiring.gd",
+    "SewerBoundaryProbe": "res://scripts/coop/sewer_boundary_probe.gd",
+    "LibraryWrathFixture": "res://scripts/coop/library_wrath_fixture.gd",
+    "CoopBatchSourceAudit": "res://scripts/coop/batch_source_audit.gd"
+  },
+  "compiled_or_run_after_port": false,
+  "unloaded_historical_artifacts": {
+    "scripts/filesystem/fs.gd": {
+      "sha256": "9cfd0a7bbdc9562d1c915acb7f3fe210bc212fafd16c32b3dda32a1897b962f6",
+      "loaded_by_default": false,
+      "reason": "G logging-only original-derived FS was misclassified as private in first migration; retained byte-identical only for history. Actual use requires explicit diagnostics/g overlay."
+    }
+  },
+  "revision": "portable-private-resource-classification-r2"
+}

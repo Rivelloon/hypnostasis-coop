@@ -1,5 +1,5 @@
 extends Node
-## Bounded transaction protocol for the authored parking generator only.
+## Shared escrow protocol. Defaults retain the authored parking generator.
 ## A battery stays in escrow until a host commit or an explicit host abort.
 ## Unknown host outcome requires a complete group checkpoint, never a guess.
 
@@ -14,6 +14,7 @@ var _generation := ""
 var _scene := ""
 var _path := ""
 var _ready_peers: Dictionary = {}
+var _hello_offers: Dictionary = {}
 var _queue: Array = []
 var _tx: Dictionary = {}
 var _decisions: Dictionary = {}
@@ -58,8 +59,17 @@ func _session() -> Node:
 func _generator() -> Node:
 	return _source.get_ref() if _source != null else null
 
+# Narrow specialization points; all transaction/recovery machinery is shared.
+func _item_names() -> Array: return [ITEM]
+func _accepts_source(source: Node) -> bool: return source.get_script().resource_path == SOURCE
+func _capacity() -> int: return CAPACITY
+func _committed_count() -> int: return _generator()._inserted_batteries
+func _presentation_ms(count: int) -> int: return 5200 if count in [1, 3] else 0
+func _apply_commit(token: String, count: int, donor: String, requester: int, _item_name: String) -> void:
+	_generator().coop_apply_commit(token, count, donor, requester)
+
 func bind_generator(source: Node, refresh_handshake: bool = false) -> void:
-	if source.get_script().resource_path != SOURCE:
+	if not _accepts_source(source):
 		return
 	# Child readiness can precede Scene._ready refreshing Util's cached World.
 	# Bind the source's real owner, never a previous/preview World instance.
@@ -82,6 +92,7 @@ func bind_generator(source: Node, refresh_handshake: bool = false) -> void:
 	_scene = world.scene_file_path
 	_path = str(world.get_path_to(source))
 	_ready_peers.clear()
+	_hello_offers.clear()
 	_hello_nonce = "%d-%08x" % [Time.get_ticks_usec(), randi()]
 	_next_hello = Time.get_ticks_msec() + 1000
 	if multiplayer.is_server():
@@ -199,8 +210,8 @@ func _start_next() -> void:
 		_send(request.peer, "_result", [request.ticket, "busy"])
 		_start_next.call_deferred()
 		return
-	var count: int = _generator()._inserted_batteries
-	if count >= CAPACITY:
+	var count: int = _committed_count()
+	if count >= _capacity():
 		_send(request.peer, "_result", [request.ticket, "full"])
 		_start_next.call_deferred()
 		return
@@ -231,7 +242,7 @@ func _local_can_supply() -> bool:
 	# The author's HUD count refresh is deferred. Inspect the real inventory so
 	# a just-returned resource can be supplied without waiting for that cache.
 	for item in player.inventory_data.item_datas.values():
-		if item.unique_name == ITEM:
+		if item.unique_name in _item_names():
 			return true
 	return false
 
@@ -268,28 +279,31 @@ func _consume(token: String, generation: String) -> void:
 	var success := _held.has(token)
 	if not success and _active_token == token and _local_can_supply():
 		var player: Node = Util.Player()
-		for uuid in player.inventory_data.item_datas.keys():
-			var item: Resource = player.inventory_data.item_datas[uuid]
-			if item.unique_name != ITEM:
-				continue
-			_held[token] = {"item": item, "player": weakref(player)}
-			player.inventory_data.clear_item_data(item, uuid)
-			success = true
-			break
+		# Ordered names preserve original choice priority for multi-item users.
+		for allowed_name in _item_names():
+			for uuid in player.inventory_data.item_datas.keys():
+				var item: Resource = player.inventory_data.item_datas[uuid]
+				if item.unique_name != allowed_name: continue
+				_held[token] = {"item": item, "player": weakref(player)}
+				player.inventory_data.clear_item_data(item, uuid)
+				success = true
+				break
+			if success: break
+	var item_name: String = str(_held[token].item.unique_name) if success else ""
 	if multiplayer.is_server():
-		_consume_reply(1, token, success)
+		_consume_reply(1, token, success, item_name)
 	else:
-		_consumed.rpc_id(1, token, success)
+		_consumed.rpc_id(1, token, success, item_name)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _consumed(token: String, success: bool) -> void:
+func _consumed(token: String, success: bool, item_name: String) -> void:
 	if multiplayer.is_server():
-		_consume_reply(multiplayer.get_remote_sender_id(), token, success)
+		_consume_reply(multiplayer.get_remote_sender_id(), token, success, item_name)
 
-func _consume_reply(peer: int, token: String, success: bool) -> void:
+func _consume_reply(peer: int, token: String, success: bool, item_name: String) -> void:
 	if _tx.get("token", "") != token or _tx.phase != "consume" or peer != _tx.donor:
 		return
-	if not success or _blocked() or _generator()._inserted_batteries != _tx.expected:
+	if not success or _blocked() or _committed_count() != _tx.expected or item_name not in _item_names():
 		_abort("changed")
 		return
 	_tx.phase = "commit"
@@ -297,15 +311,16 @@ func _consume_reply(peer: int, token: String, success: bool) -> void:
 	_tx.deadline = Time.get_ticks_msec() + TIMEOUT_MS
 	var count: int = _tx.expected + 1
 	_decisions[token] = true
-	_publish("_committed", [token, count, _peer_id(peer), int(_tx.requester)])
+	_publish("_committed", [token, count, _peer_id(peer), int(_tx.requester), item_name])
 
 @rpc("authority", "call_remote", "reliable")
-func _committed(token: String, count: int, donor: String, requester: int) -> void:
+func _committed(token: String, count: int, donor: String, requester: int, item_name: String) -> void:
 	if not token.begins_with(_generation + "/") or not is_instance_valid(_generator()):
 		return
-	_generator().coop_apply_commit(token, count, donor, requester)
-	if count in [1, 3] and not _local_decisions.has(token):
-		_presentation_until = Time.get_ticks_msec() + 5200
+	_apply_commit(token, count, donor, requester, item_name)
+	var duration := _presentation_ms(count)
+	if duration > 0 and not _local_decisions.has(token):
+		_presentation_until = Time.get_ticks_msec() + duration
 	_local_decisions[token] = true
 	_held.erase(token)
 	_refunding.erase(token)
@@ -439,6 +454,7 @@ func _host_lost() -> void:
 
 func _disconnected(peer: int) -> void:
 	_ready_peers.erase(peer)
+	_hello_offers.erase(peer)
 	if not multiplayer.is_server():
 		return
 	for request in _queue.duplicate():
@@ -491,17 +507,32 @@ func _uncertain() -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func _hello(scene: String, path: String, nonce: String) -> void:
 	var peer := multiplayer.get_remote_sender_id()
-	if not multiplayer.is_server() or not _ready_for_network() or scene != _scene or path != _path or peer not in _peers():
+	if not multiplayer.is_server() or not _ready_for_network() or is_busy() or scene != _scene or path != _path or peer not in _peers():
 		return
-	_ready_peers[peer] = true
+	# An offered snapshot is not proof the receiver accepted this generation.
+	# Otherwise a readiness change can drop welcome yet allow a host consume.
+	_ready_peers.erase(peer)
+	_hello_offers[peer] = nonce
 	_welcome.rpc_id(peer, nonce, _generation, _generator().coop_state())
 
 @rpc("authority", "call_remote", "reliable")
 func _welcome(nonce: String, generation: String, data: Dictionary) -> void:
-	if nonce != _hello_nonce or not _ready_for_network() or _recovery:
+	if nonce != _hello_nonce or generation == "" or not _ready_for_network() or is_busy():
 		return
 	_generation = generation
 	_generator().coop_apply_state(data)
+	_welcome_ack.rpc_id(1, nonce, generation)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _welcome_ack(nonce: String, generation: String) -> void:
+	var peer := multiplayer.get_remote_sender_id()
+	if not multiplayer.is_server() or generation != _generation or generation == "" or _hello_offers.get(peer, "") != nonce:
+		return
+	if not is_instance_valid(_generator()) or peer not in _peers(): return
+	# This acknowledges the current source generation, not current readiness;
+	# _host_request/_blocked separately gate readiness before any transaction.
+	_ready_peers[peer] = true
+	_hello_offers.erase(peer)
 
 func _send(peer: int, method: String, args: Array) -> void:
 	if peer == multiplayer.get_unique_id():

@@ -1,0 +1,47 @@
+{
+  "label": "template-venue-rings-2-26898169-b",
+  "scope": "Independent rings original mechanism fixture from normal tutorial initial party checkpoint. Declared scene/floor and original interface input stimuli. No task completion flags, item/health/AI writes or natural route/prerequisite claim.",
+  "port": 25979,
+  "timeout": 470,
+  "args": [
+    "--venue-case=rings"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "venue-rings-2-26898169-a-host",
+      "gpu": true,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "venue-rings-2-26898169-a-guest1",
+      "gpu": true,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "VENUE_PUZZLE_PASS case=rings"
+  ],
+  "failure_markers": [
+    "VENUE_PUZZLE_FAIL",
+    "VENUE_PUZZLE_CHECK FAIL"
+  ],
+  "historical_case": "venue-rings-2-26898169-b",
+  "launch_enabled": false,
+  "historical_status": "NOT_EXECUTED",
+  "driver_resources": [
+    "scripts/coop/venue_puzzle_fixture.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "Independent rings original mechanism fixture from normal tutorial initial party checkpoint. Declared scene/floor and original interface input stimuli. No task completion flags, item/health/AI writes or natural route/prerequisite claim.",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "NOT_A_REPLAY_OF_OLD_RESULT",
+  "external_profile_required": false,
+  "next_acceptance": "First reproduce only after test launch authorization; classify earliest failed precondition before accepting later assertions. Do not infer a product defect from fixture placement/timeout alone.",
+  "historical_first_failure": []
+}

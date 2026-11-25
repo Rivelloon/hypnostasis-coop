@@ -1,0 +1,1072 @@
+{
+  "scripts/coop/alchemy_chain_driver.gd": {
+    "sha256": "0a900803c997c77ff9885b642bbdf8bcf19b00800c0ae3d4ad596ec2a69d0949",
+    "autoloads": [
+      "AlchemyChainCase"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/camera_opening_driver.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 18,
+        "code": "_enabled = \"--alchemy-case=original-chain\" in OS.get_cmdline_user_args()"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 40,
+        "code": "print(\"ALCHEMY_CHAIN_SCOPE scene_and_near_position_fixture=true gold_sulfur_mercury_inventory_fixture=true blood_original_altar=true no_Vicar_or_material_route_claim=true no_HP_AI_service_terminal_writes=true no_aim_claim=true\")"
+      },
+      {
+        "line": 54,
+        "code": "Util.change_to_scene(MAP,\"\",true)"
+      },
+      {
+        "line": 59,
+        "code": "for row in _rows.values(): _check(row.available==[false,false,true,false,false] and row.items.elixir_red==0 and row.items.elixir_green==0,\"original default vitriol only; no potion fixture\")"
+      },
+      {
+        "line": 259,
+        "code": "for row in _rows.values(): _check(row.alive and not row.recovery and not row.get(\"fixture_failed\",false),\"living original actor and no protocol recovery \"+str(row.peer))"
+      },
+      {
+        "line": 263,
+        "code": "var row:=_observation(); row[\"fixture_failed\"]=_failed"
+      }
+    ]
+  },
+  "scripts/coop/batch_map_wiring.gd": {
+    "sha256": "2e98e8569ee1fb5eeaa752ff04e18f16e5c56f76c8e0b1c33514c7be14833038",
+    "autoloads": [
+      "CoopBatchMapWiring"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      }
+    ],
+    "activation": [
+      {
+        "line": 14,
+        "code": "if arg.begins_with(\"--batch-map-wiring=\"):"
+      },
+      {
+        "line": 16,
+        "code": "_scene = arg.trim_prefix(\"--batch-map-wiring=\")"
+      },
+      {
+        "line": 17,
+        "code": "if arg.begins_with(\"--coop-clients=\"):"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 2,
+        "code": "## Private independent map fixtures. These never produce campaign checkpoints."
+      },
+      {
+        "line": 81,
+        "code": "row.health = player.get_health()"
+      }
+    ]
+  },
+  "scripts/coop/batch_source_audit.gd": {
+    "sha256": "d301c492420080178f08f59d7b88abe012c800418e54ea63ac8f3d083dbcd461",
+    "autoloads": [
+      "CoopBatchSourceAudit"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      }
+    ],
+    "activation": [
+      {
+        "line": 5,
+        "code": "if \"--coop-source-audit\" in OS.get_cmdline_user_args():"
+      }
+    ],
+    "setup_review_references": []
+  },
+  "scripts/coop/battery_recovery_driver.gd": {
+    "sha256": "9b5898168f85a2cf9478a163a6b3edd87113300eba64dd28ecae7593d3131254",
+    "autoloads": [
+      "BatteryRecoveryCase"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/camera_opening_driver.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 20,
+        "code": "_enabled = \"--battery-case=refund-rejoin\" in OS.get_cmdline_user_args()"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 175,
+        "code": "Util.change_to_scene(MAP,\"\",true)"
+      },
+      {
+        "line": 234,
+        "code": "p.global_position=point; p.velocity=Vector3.ZERO"
+      }
+    ]
+  },
+  "scripts/coop/camera_opening_driver.gd": {
+    "sha256": "08a7d2bf8ec4659d91373828e57fe50b3475cc8ce46ac38b9bacc3b82d2fc43d",
+    "autoloads": [],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      }
+    ],
+    "activation": [
+      {
+        "line": 29,
+        "code": "if arg.begins_with(\"--opening-resume=\"): _resume_slot=int(arg.get_slice(\"=\",1))"
+      },
+      {
+        "line": 125,
+        "code": "if \"--route-segment=transition\" in OS.get_cmdline_user_args() or \"--route-segment=transition-checks\" in OS.get_cmdline_user_args():"
+      },
+      {
+        "line": 133,
+        "code": "if \"--opening-equip-check\" in OS.get_cmdline_user_args():"
+      },
+      {
+        "line": 191,
+        "code": "if \"--route-segment=transition-checks\" in OS.get_cmdline_user_args():"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 93,
+        "code": "print(\"OPENING_ROUTE_BEGIN no-items/no-flags fixture; default natural intro; two canonical new identities\")"
+      },
+      {
+        "line": 367,
+        "code": "if p==null or not p.alive():return _check(false,\"navigation fixture requires live original player\")"
+      },
+      {
+        "line": 398,
+        "code": "p.global_position=position;p.velocity=Vector3.ZERO"
+      },
+      {
+        "line": 405,
+        "code": "Util.Player().global_position=position+Vector3(0.6 if multiplayer.is_server() else -0.6,0,0)"
+      },
+      {
+        "line": 415,
+        "code": "if data.get(\"fixture_failed\",false):_check(false,\"remote navigation or interaction fixture failed \"+label)"
+      },
+      {
+        "line": 420,
+        "code": "var data: Dictionary={\"scene\":_scene(),\"paused\":get_tree().paused,\"items\":{},\"keys\":[],\"position\":Vector3.ZERO,\"fixture_failed\":_failed}"
+      }
+    ]
+  },
+  "scripts/coop/full_campaign_abyss2_fixture.gd": {
+    "sha256": "6431eef601d9e78de345e8e2302c284f0c47f667a8a778ef47eadc03441884aa",
+    "autoloads": [
+      "FullCampaignAbyss2Fixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      },
+      {
+        "line": 3,
+        "code": "const Ready = preload(\"res://scripts/coop/world_readiness.gd\")"
+      }
+    ],
+    "activation": [
+      {
+        "line": 25,
+        "code": "if arg==\"--late-case=abyss2\": enabled=true"
+      },
+      {
+        "line": 26,
+        "code": "elif arg.begins_with(\"--late-players=\"): players=int(arg.get_slice(\"=\",1))"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 2,
+        "code": "## PRIVATE original-geometry/author-chain fixture. No NPC or completion writes."
+      },
+      {
+        "line": 29,
+        "code": "print(\"ABYSS2_SCOPE ISOLATED_ORIGINAL_MECHANISM fixture map/floor placement; actual body entry and original button.interact; no AI/HP/death/disabled/counter assignment\")"
+      },
+      {
+        "line": 57,
+        "code": "func fixture_scene() -> void:"
+      },
+      {
+        "line": 59,
+        "code": "Util.change_to_scene(MAP,\"\",true)"
+      },
+      {
+        "line": 69,
+        "code": "player.global_position=hit.position+Vector3.UP*.04"
+      },
+      {
+        "line": 121,
+        "code": "p.global_position = foot"
+      },
+      {
+        "line": 196,
+        "code": "if not check(row.operation_error==\"\" and not row.dead,\"actual fixture floor/body alive \"+row.role): return false"
+      },
+      {
+        "line": 212,
+        "code": "fixture_scene.rpc()"
+      },
+      {
+        "line": 226,
+        "code": "if not check(row.placement.get(\"ok\",false) and row.placement.get(\"kind\",\"\")==\"button\" and row.placement.get(\"side\",\"\")==\"left\" and float(row.placement.get(\"distance\",999))<=4.2,\"fixture left button placement ACK before original interaction\"): finish(false); return"
+      },
+      {
+        "line": 236,
+        "code": "if not check(operation_error==\"\" and placement.get(\"ok\",false),\"fixture host right button placement before race\"): finish(false); return"
+      }
+    ]
+  },
+  "scripts/coop/full_campaign_cave_intro_fixture.gd": {
+    "sha256": "9cc5ad03917c2e37277583d4d1540c94311bc2f74f0f6f1b2a149474b723e0d7",
+    "autoloads": [
+      "FullCampaignCaveIntroFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/full_campaign_material_fixture.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 15,
+        "code": "if arg==\"--late-case=cave_intro\":enabled=true"
+      },
+      {
+        "line": 16,
+        "code": "elif arg.begins_with(\"--late-players=\"):players=int(arg.get_slice(\"=\",1))"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/full_campaign_material_fixture.gd\""
+      },
+      {
+        "line": 2,
+        "code": "## PRIVATE physical trigger / real reader / authored camera-chain fixture."
+      },
+      {
+        "line": 20,
+        "code": "print(\"CAVE_INTRO_SCOPE ISOLATED_ORIGINAL_CHAIN real tutorial checkpoint; explicit cave and safe position fixtures; original reader API; no completion/AI/HP changes\")"
+      },
+      {
+        "line": 81,
+        "code": "p.global_position=foot;p.velocity=Vector3.ZERO"
+      },
+      {
+        "line": 89,
+        "code": "p.global_position=home;p.velocity=Vector3.ZERO"
+      },
+      {
+        "line": 107,
+        "code": "_fixture_entry.rpc(CAVE)"
+      }
+    ]
+  },
+  "scripts/coop/full_campaign_ending_fixture.gd": {
+    "sha256": "a54a1c26c3a37bb2d56e02fb1d7eba4e60a15b8788833bf36f417e1e0c403724",
+    "autoloads": [
+      "FullCampaignEndingFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/full_campaign_material_fixture.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 14,
+        "code": "if arg==\"--late-case=ending\": enabled=true"
+      },
+      {
+        "line": 15,
+        "code": "elif arg.begins_with(\"--late-players=\"): players=int(arg.get_slice(\"=\",1))"
+      },
+      {
+        "line": 16,
+        "code": "elif arg.begins_with(\"--ending-number=\"): ending_number=int(arg.get_slice(\"=\",1))"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/full_campaign_material_fixture.gd\""
+      },
+      {
+        "line": 2,
+        "code": "## PRIVATE sequence fixture. Derived from the earlier real-ending test contract,"
+      },
+      {
+        "line": 21,
+        "code": "print(\"ENDING_SCOPE ISOLATED_ORIGINAL_SEQUENCE original Chinese presentations; explicit map/item fixtures; no campaign ending eligibility or earned branch claim\")"
+      },
+      {
+        "line": 43,
+        "code": "Util.change_to_scene(ending_path,\"\",true)"
+      },
+      {
+        "line": 67,
+        "code": "_fixture_entry.rpc(ROOM)"
+      },
+      {
+        "line": 68,
+        "code": "if not check(await until(func():return ready(ROOM),80),\"declared room checkpoint fixture ready\"):finish(false);return"
+      },
+      {
+        "line": 69,
+        "code": "give_fixture.rpc(\"gauze\");await delay(.5)"
+      },
+      {
+        "line": 75,
+        "code": "if not check(row.gauze>=1 and str(row.locale).begins_with(\"zh\"),\"real ordinary inventory fixture and Chinese endpoint\"):finish(false);return"
+      }
+    ]
+  },
+  "scripts/coop/full_campaign_gehenna_fixture.gd": {
+    "sha256": "3bfa9d821a2690c5eb845355bfa9ceb6da37e223fae1a9dcad0b7d792edcb493",
+    "autoloads": [
+      "FullCampaignGehennaFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      },
+      {
+        "line": 5,
+        "code": "const Ready = preload(\"res://scripts/coop/world_readiness.gd\")"
+      }
+    ],
+    "activation": [
+      {
+        "line": 27,
+        "code": "if arg==\"--late-case=gehenna\": enabled=true"
+      },
+      {
+        "line": 28,
+        "code": "elif arg.begins_with(\"--late-players=\"): players=int(arg.get_slice(\"=\",1))"
+      },
+      {
+        "line": 29,
+        "code": "elif arg.begins_with(\"--gehenna-visits=\"): visits=int(arg.get_slice(\"=\",1))"
+      },
+      {
+        "line": 30,
+        "code": "elif arg.begins_with(\"--gehenna-source-spacing=\"): source_spacing=float(arg.get_slice(\"=\",1))"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 2,
+        "code": "## PRIVATE protocol fixture: invokes original send_player_to_gehenna, places"
+      },
+      {
+        "line": 33,
+        "code": "print(\"GEHENNA_SCOPE ISOLATED_PROTOCOL_FIXTURE original glitch/head interact/return; source-map and safe-head-position fixtures; no natural nightmare-trigger qualification or bot escape claim\")"
+      },
+      {
+        "line": 59,
+        "code": "func fixture_scene(scene: String) -> void:"
+      },
+      {
+        "line": 61,
+        "code": "Util.change_to_scene(scene,\"\",true)"
+      },
+      {
+        "line": 87,
+        "code": "p.global_position=actual; p.velocity=Vector3.ZERO"
+      },
+      {
+        "line": 131,
+        "code": "if not check(row.operation_error==\"\" and not row.dead and not row.sp_pending_file,\"no fixture error/death/SP pending file on \"+row.role): return false"
+      },
+      {
+        "line": 194,
+        "code": "fixture_scene.rpc(source)"
+      }
+    ]
+  },
+  "scripts/coop/full_campaign_lighthouse_fixture.gd": {
+    "sha256": "34ed2d53fdfd3242b2f001cdf7253abb8b6f2740d7363f4f33e1ee91ae794eba",
+    "autoloads": [
+      "FullCampaignLighthouseFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/full_campaign_material_fixture.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 12,
+        "code": "if arg==\"--late-case=lighthouse\": enabled=true"
+      },
+      {
+        "line": 13,
+        "code": "elif arg.begins_with(\"--late-players=\"): players=int(arg.get_slice(\"=\",1))"
+      },
+      {
+        "line": 14,
+        "code": "elif arg.begins_with(\"--seed-variant=\"): seed_variant=arg.get_slice(\"=\",1)"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/full_campaign_material_fixture.gd\""
+      },
+      {
+        "line": 2,
+        "code": "## PRIVATE original lighthouse stage fixture; no gameplay flags or NPC changes."
+      },
+      {
+        "line": 17,
+        "code": "print(\"LIGHTHOUSE_SCOPE ISOLATED_STAGE_FIXTURE real tutorial checkpoint then declared map/item/floor fixtures; not earned seed or natural travel\")"
+      },
+      {
+        "line": 32,
+        "code": "if abs(local.x)>half.x or abs(local.y)>half.y or abs(local.z)>half.z: operation_error=\"grow fixture floor lies outside original Area\""
+      },
+      {
+        "line": 58,
+        "code": "_fixture_entry.rpc(LIGHTHOUSE)"
+      },
+      {
+        "line": 64,
+        "code": "# Ordinary item API fixture; one shared key, not one per player."
+      },
+      {
+        "line": 65,
+        "code": "give_fixture(\"unsettling_seed\")"
+      }
+    ]
+  },
+  "scripts/coop/full_campaign_material_fixture.gd": {
+    "sha256": "ae30c2e0d0fb373d5d5ba71e70fc7279c5240b840c6a85a74706ecddef1a258d",
+    "autoloads": [
+      "FullCampaignMaterialFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      },
+      {
+        "line": 4,
+        "code": "const Ready = preload(\"res://scripts/coop/world_readiness.gd\")"
+      }
+    ],
+    "activation": [
+      {
+        "line": 28,
+        "code": "if arg.begins_with(\"--material-role=\"): role = arg.get_slice(\"=\", 1)"
+      },
+      {
+        "line": 29,
+        "code": "elif arg.begins_with(\"--material-case=\"): case_name = arg.get_slice(\"=\", 1)"
+      },
+      {
+        "line": 30,
+        "code": "elif arg.begins_with(\"--material-players=\"): players = int(arg.get_slice(\"=\", 1))"
+      },
+      {
+        "line": 62,
+        "code": "# The frozen-case runner owns --host / --join. Never create a second peer."
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 34,
+        "code": "print(\"MATERIAL_SCOPE ISOLATED_PROTOCOL_FIXTURE case=\",case_name,\" players=\",players,\" scene boot and item/position fixtures; not natural campaign, Vicar kill, material sourcing or human interaction validation\")"
+      },
+      {
+        "line": 59,
+        "code": "check(false,\"fixture deadline\"); finish(false); return"
+      },
+      {
+        "line": 108,
+        "code": "if not check(row.operation_error==\"\" and not row.dead,\"endpoint healthy / fixture operation succeeded \"+str(row.role)): return false"
+      },
+      {
+        "line": 150,
+        "code": "p.global_position = foot"
+      },
+      {
+        "line": 169,
+        "code": "func give_fixture(item: String) -> void:"
+      },
+      {
+        "line": 196,
+        "code": "if not check(case_name in [\"red\",\"owl\"],\"known exact fixture case\"): finish(false); return"
+      },
+      {
+        "line": 199,
+        "code": "_fixture_entry.rpc(entry)"
+      },
+      {
+        "line": 205,
+        "code": "func _fixture_entry(entry: String) -> void:"
+      },
+      {
+        "line": 207,
+        "code": "# fixture bypasses the campaign route, not readiness or any quest flag."
+      },
+      {
+        "line": 209,
+        "code": "Util.change_to_scene(entry, \"\", true)"
+      },
+      {
+        "line": 221,
+        "code": "if not await collect(\"before_fixture\"): finish(false); return"
+      },
+      {
+        "line": 224,
+        "code": "give_fixture.rpc(\"elixir_red\"); await delay(0.7)"
+      },
+      {
+        "line": 265,
+        "code": "give_fixture(\"token_owl\"); await delay(1.0)"
+      }
+    ]
+  },
+  "scripts/coop/library_wrath_fixture.gd": {
+    "sha256": "c6a58908f7ff5d453d4967cbc9ae0f2780950481d2060f55065bccbff22cd413",
+    "autoloads": [
+      "LibraryWrathFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      },
+      {
+        "line": 3,
+        "code": "const Ready = preload(\"res://scripts/coop/world_readiness.gd\")"
+      }
+    ],
+    "activation": [
+      {
+        "line": 26,
+        "code": "enabled=\"--venue-case=library-wrath\" in OS.get_cmdline_user_args()"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 51,
+        "code": "check(false,\"bounded fixture deadline\"); finish(false); return"
+      },
+      {
+        "line": 78,
+        "code": "Util.change_to_scene(LIBRARY,\"\",true)"
+      },
+      {
+        "line": 105,
+        "code": "if not check(row.ready and row.error==\"\" and row.alive,\"ready living actor/no fixture error \"+label+\" \"+str(row.peer)): return false"
+      },
+      {
+        "line": 138,
+        "code": "p.global_position=outside; p.velocity=Vector3.ZERO"
+      },
+      {
+        "line": 188,
+        "code": "print(\"LIBRARY_WRATH_SCOPE independent original-map fixture; host remains outside; guest real body trigger only; original AI/damage untouched, no combat-win requirement\")"
+      }
+    ]
+  },
+  "scripts/coop/ordinary_escrow_driver.gd": {
+    "sha256": "7b2b5f8dddbfd0061f3fc151858d7277fb40f98788b43aa04db247c8a5b45030",
+    "autoloads": [
+      "OrdinaryEscrowCase"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/camera_opening_driver.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 27,
+        "code": "if arg == \"--escrow-offering-defer-restore\": _offering_defer_restore = true"
+      },
+      {
+        "line": 28,
+        "code": "if arg.begins_with(\"--escrow-case=\"):"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 3,
+        "code": "## fixtures. No production completion, invulnerability, health or AI mutation."
+      },
+      {
+        "line": 93,
+        "code": "_fixture_entry.rpc(_destination())"
+      },
+      {
+        "line": 97,
+        "code": "await _sample_party(\"before_fixtures\")"
+      },
+      {
+        "line": 104,
+        "code": "func _fixture_entry(destination: String) -> void:"
+      },
+      {
+        "line": 106,
+        "code": "Util.change_to_scene(destination,\"\",true)"
+      },
+      {
+        "line": 115,
+        "code": "if not await _command(_guest,\"item_fixture\",\"elixir_green\"): return"
+      },
+      {
+        "line": 117,
+        "code": "await _sample_party(\"green_fixture\")"
+      },
+      {
+        "line": 142,
+        "code": "if not await _command(1,\"item_fixture\",\"homunculus1\"): return"
+      },
+      {
+        "line": 143,
+        "code": "if not await _command(_guest,\"item_fixture\",\"homunculus2\"): return"
+      },
+      {
+        "line": 144,
+        "code": "if not await _command(_guest,\"item_fixture\",\"homunculus3\"): return"
+      },
+      {
+        "line": 145,
+        "code": "await _sample_party(\"offering_fixtures\")"
+      },
+      {
+        "line": 253,
+        "code": "# A declared local position fixture is not an acknowledged network move."
+      },
+      {
+        "line": 258,
+        "code": "if not _check(await _until(func():return _host_actor_near(peer,value),8),\"host observed fixture actor at original interaction \"+value): return false"
+      },
+      {
+        "line": 264,
+        "code": "return _check(bool(_commands[serial]),\"original/declared fixture operation \"+command+\" \"+value)"
+      },
+      {
+        "line": 269,
+        "code": "\"item_fixture\":"
+      },
+      {
+        "line": 324,
+        "code": "p.global_position=point; p.velocity=Vector3.ZERO"
+      }
+    ]
+  },
+  "scripts/coop/owl_trip_fixture.gd": {
+    "sha256": "44547cea9ff54cee026489f92bfc5d68b9b45025eb382db84d2895ecd7db9a2f",
+    "autoloads": [
+      "OwlTripFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/full_campaign_material_fixture.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 8,
+        "code": "if not OS.get_cmdline_user_args().has(\"--owl-roundtrip\"):"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/full_campaign_material_fixture.gd\""
+      },
+      {
+        "line": 12,
+        "code": "print(\"OWL_TRIP_SCOPE original unlock + second-use travel + absent-room original phase + actual return; initial map/item/approach fixtures, not natural token earning or abnormal Owl qualification\")"
+      }
+    ]
+  },
+  "scripts/coop/rope_escrow_driver.gd": {
+    "sha256": "a2e0f532894253d4a9015f95268cf332e30ae30749064780c6a7f6e0b1e48ee4",
+    "autoloads": [
+      "RopeEscrowCase"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/camera_opening_driver.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 16,
+        "code": "_enabled = \"--rope-case=two-wells\" in OS.get_cmdline_user_args()"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 2,
+        "code": "## PRIVATE protocol fixtures only. No product flags, AI, HP or escrow writes."
+      },
+      {
+        "line": 73,
+        "code": "await _rope_sample(\"before_fixture\")"
+      },
+      {
+        "line": 107,
+        "code": "Util.change_to_scene(MAP,\"\",true)"
+      },
+      {
+        "line": 229,
+        "code": "print(\"ROPE_ORIGINAL_API_FIXTURE method=TriggerInteract.interact bottom=\",bottom.get_path(),\" no_position_fixture_for_return=true\")"
+      },
+      {
+        "line": 269,
+        "code": "p.global_position=point; p.velocity=Vector3.ZERO"
+      }
+    ]
+  },
+  "scripts/coop/sewer_boundary_probe.gd": {
+    "sha256": "2f3e6667d7ba2ce9b7e568490ae5a02656662fb27bf49093b391fad5c42c20aa",
+    "autoloads": [
+      "SewerBoundaryProbe"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      },
+      {
+        "line": 5,
+        "code": "const Ready = preload(\"res://scripts/coop/world_readiness.gd\")"
+      }
+    ],
+    "activation": [
+      {
+        "line": 22,
+        "code": "if arg.begins_with(\"--sewer-continuation=\"): mode=arg.get_slice(\"=\",1)"
+      },
+      {
+        "line": 23,
+        "code": "elif arg.begins_with(\"--sewer-resume-slot=\"): slot=int(arg.get_slice(\"=\",1))"
+      }
+    ],
+    "setup_review_references": []
+  },
+  "scripts/coop/sewer_camera_driver.gd": {
+    "sha256": "b48c0fc24836381e10f759a2fa7290e55d358d0aba80697870dfe2733aef998d",
+    "autoloads": [
+      "CameraCampaignCase"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/camera_opening_driver.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 25,
+        "code": "if arg.begins_with(\"--camera-case=\"):"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 2,
+        "code": "## PRIVATE TEST ONLY. Full input checkpoint, explicit local door-approach fixture,"
+      },
+      {
+        "line": 78,
+        "code": "print(\"CAMERA_SCOPE LINKED_CHECKPOINT_ISOLATED_LOCAL_MECHANISM: input full lower-entry-a slot3; only collision-checked north-side approach fixture, original North2 Input, original body entry, original four seconds. No natural corridor/navigation/combat claim; no item/HP/AI/terminal mutation.\")"
+      },
+      {
+        "line": 199,
+        "code": "p.global_position = point; p.velocity = Vector3.ZERO"
+      }
+    ]
+  },
+  "scripts/coop/venue_batch_driver.gd": {
+    "sha256": "a04eb55394d6285d9ce4cece15f33792b968ec864e9e3207aae8b818679552bb",
+    "autoloads": [
+      "VenueBatchControl"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      },
+      {
+        "line": 4,
+        "code": "const Readiness = preload(\"res://scripts/coop/world_readiness.gd\")"
+      }
+    ],
+    "activation": [
+      {
+        "line": 27,
+        "code": "if arg == \"--venue-case=control\": _enabled = true"
+      },
+      {
+        "line": 28,
+        "code": "elif arg.begins_with(\"--venue-role=\"): _role = arg.get_slice(\"=\", 1)"
+      },
+      {
+        "line": 29,
+        "code": "elif arg.begins_with(\"--venue-members=\"): _expected = int(arg.get_slice(\"=\", 1))"
+      },
+      {
+        "line": 30,
+        "code": "elif arg.begins_with(\"--venue-commands=\"): _mailbox = arg.trim_prefix(\"--venue-commands=\")"
+      }
+    ],
+    "setup_review_references": []
+  },
+  "scripts/coop/venue_incense_fixture.gd": {
+    "sha256": "844c2f5a76e774da871925eb4b42a2374aa4ce79360d0db463f561fab252576b",
+    "autoloads": [
+      "VenueIncenseFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      },
+      {
+        "line": 5,
+        "code": "const Ready = preload(\"res://scripts/coop/world_readiness.gd\")"
+      }
+    ],
+    "activation": [
+      {
+        "line": 25,
+        "code": "if arg == \"--venue-case=incense\": active = true"
+      },
+      {
+        "line": 26,
+        "code": "elif arg.begins_with(\"--venue-members=\"): players = int(arg.get_slice(\"=\", 1))"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 2,
+        "code": "## PRIVATE autonomous real-entity fixture, never part of a normal install."
+      },
+      {
+        "line": 4,
+        "code": "## are explicit fixtures; no campaign route / human interaction claim."
+      },
+      {
+        "line": 21,
+        "code": "var fixture_position := {}"
+      },
+      {
+        "line": 30,
+        "code": "print(\"VENUE_FIXTURE_SCOPE incense real TriggerButton + original Chinese choices + party checkpoint; scene/floor fixtures, not natural campaign navigation\")"
+      },
+      {
+        "line": 55,
+        "code": "check(false,\"fixture deadline\")"
+      },
+      {
+        "line": 71,
+        "code": "Util.change_to_scene(HOTEL,\"\",true)"
+      },
+      {
+        "line": 77,
+        "code": "var row = {\"peer\":multiplayer.get_unique_id(),\"scene\":Util.World().scene_file_path if Util.World()!=null else \"\",\"ready\":ready(HOTEL),\"error\":operation_error,\"position_fixture\":fixture_position,\"alive\":p!=null and not p._dead,\"frozen\":p.is_frozen() if p!=null else true,\"reading\":p.is_reading_messages() if p!=null else false,\"choice\":Util.HUD()._use_choice if p!=null else false,\"world\":Util.World().get_instance_id() if Util.World()!=null else 0,\"items\":{},\"visuals\":{},\"count\":-1,\"busy\":true}"
+      },
+      {
+        "line": 122,
+        "code": "# Only local placement fixture. Search actual floor, require an upright"
+      },
+      {
+        "line": 139,
+        "code": "p.global_position=hit.position+Vector3.UP*0.04; p.velocity=Vector3.ZERO"
+      },
+      {
+        "line": 141,
+        "code": "fixture_position={\"floor\":str(hit.position),\"collider\":str(hit.collider.get_path()),\"target\":path}"
+      },
+      {
+        "line": 142,
+        "code": "print(\"VENUE_FLOOR_FIXTURE \",JSON.stringify(fixture_position)); return"
+      }
+    ]
+  },
+  "scripts/coop/venue_puzzle_fixture.gd": {
+    "sha256": "219e0e824175fe930929fa6ab8f7d050daccc8f0e23a61c727517860309f407c",
+    "autoloads": [
+      "VenuePuzzleFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      },
+      {
+        "line": 3,
+        "code": "const Ready=preload(\"res://scripts/coop/world_readiness.gd\")"
+      }
+    ],
+    "activation": [
+      {
+        "line": 25,
+        "code": "if arg==\"--venue-case=psyche\": mode=\"psyche\"; players=4"
+      },
+      {
+        "line": 26,
+        "code": "elif arg==\"--venue-case=rings\": mode=\"rings\"; players=2"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 2,
+        "code": "## PRIVATE exact original mechanism fixtures. No puzzle/quest/health writes."
+      },
+      {
+        "line": 60,
+        "code": "func enter_fixture() -> void:"
+      },
+      {
+        "line": 62,
+        "code": "Util.change_to_scene(scene(),\"\",true)"
+      },
+      {
+        "line": 147,
+        "code": "p.global_position=position; p.velocity=Vector3.ZERO"
+      },
+      {
+        "line": 174,
+        "code": "operation_error=\"original fixture operation failed: \"+action+\" \"+arg"
+      },
+      {
+        "line": 270,
+        "code": "# This is a cursor/input fixture, not a raw angle or solved-state write."
+      },
+      {
+        "line": 316,
+        "code": "print(\"VENUE_PUZZLE_SCOPE \",mode,\" declared map/floor/original-interface fixture; no campaign qualification or completion claim\")"
+      },
+      {
+        "line": 319,
+        "code": "enter_fixture.rpc()"
+      }
+    ]
+  },
+  "scripts/coop/venue_story_fixture.gd": {
+    "sha256": "98921c261cd38fa9773408e0d9b669eec1564e8548d4874305f18f361aa4364e",
+    "autoloads": [
+      "VenueStoryFixture"
+    ],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/venue_puzzle_fixture.gd\""
+      }
+    ],
+    "activation": [
+      {
+        "line": 23,
+        "code": "if arg==\"--venue-case=sorrow\": mode=\"sorrow\""
+      },
+      {
+        "line": 24,
+        "code": "elif arg==\"--venue-case=chapel-earned\": mode=\"chapel-earned\""
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 1,
+        "code": "extends \"res://scripts/coop/venue_puzzle_fixture.gd\""
+      },
+      {
+        "line": 3,
+        "code": "## door/cache transitions; floor placements are explicit independent fixtures."
+      },
+      {
+        "line": 58,
+        "code": "func enter_fixture() -> void:"
+      },
+      {
+        "line": 61,
+        "code": "Util.change_to_scene(LOUNGE,\"\",true)"
+      },
+      {
+        "line": 115,
+        "code": "p.global_position=pos; p.velocity=Vector3.ZERO; p._peak_fall_velocity_y=0.0; p._airborne_velocity_y=0.0; p._is_airborne=false"
+      },
+      {
+        "line": 227,
+        "code": "# would not be a valid slow-reader fixture."
+      },
+      {
+        "line": 244,
+        "code": "# Explicit floor fixture must stand on the actual platform collider."
+      },
+      {
+        "line": 268,
+        "code": "enter_fixture.rpc()"
+      }
+    ]
+  },
+  "scripts/filesystem/fs.gd": {
+    "sha256": "9cfd0a7bbdc9562d1c915acb7f3fe210bc212fafd16c32b3dda32a1897b962f6",
+    "autoloads": [],
+    "inherits_or_preloads": [
+      {
+        "line": 1,
+        "code": "extends Node"
+      }
+    ],
+    "activation": [
+      {
+        "line": 1235,
+        "code": "if not \"--batch-native-diagnostics\" in OS.get_cmdline_user_args(): return"
+      }
+    ],
+    "setup_review_references": [
+      {
+        "line": 623,
+        "code": "Util.timer_absolute(self, 0.1, func(): Util.change_to_scene(GEHENNA_SCENE_PATH, \"\", true))"
+      },
+      {
+        "line": 1104,
+        "code": "Util.change_to_scene(target_scene, \"\", true)"
+      }
+    ],
+    "distribution_role": "UNLOADED_HISTORICAL_DIAGNOSTIC_COPY; not a private driver; explicit diagnostics/g only"
+  }
+}

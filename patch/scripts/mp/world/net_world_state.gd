@@ -337,12 +337,23 @@ func _send_state(n: Node, data: Dictionary) -> void :
 		if not base.has(k) or _differs(base[k], data[k]):
 			delta[k] = data[k]
 	_base[n] = data
+	# NPC deaths / host-authoritative breaks already execute this exact chain
+	# once per endpoint. Client playback is not a new progress write.
+	if not multiplayer.is_server(): delta = _without_client_event_progress(n, delta)
 	if delta.is_empty() or not is_inside_tree():
 		return
 	if multiplayer.is_server():
 		_session.scene_rpc(self, "_net_state", [_path(n), delta])
 	else:
 		_session.host_rpc(self, "_net_state_req", [_path(n), delta])
+
+
+func _without_client_event_progress(n: Node, delta: Dictionary) -> Dictionary:
+	if not n is Event or not _everywhere.has(n): return delta
+	var allowed = delta.duplicate()
+	allowed.erase("_activate_counter")
+	allowed.erase("_disabled")
+	return allowed
 
 
 static func _differs(a: Variant, b: Variant) -> bool:
@@ -368,6 +379,10 @@ func _net_state_req(path: String, delta: Dictionary) -> void :
 	var n: = _tracked(path)
 	if n == null:
 		return
+	# Reject even already-in-flight legacy echoes of these two host-owned
+	# Event fields. Keep every unrelated node/field on its existing path.
+	delta = _without_client_event_progress(n, delta)
+	if delta.is_empty(): return
 	var wallet: Node = _session.get_node_or_null("PurchaseCoordinator")
 	if wallet != null:
 		delta = delta.duplicate()

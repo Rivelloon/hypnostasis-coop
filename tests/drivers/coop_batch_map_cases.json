@@ -1,0 +1,130 @@
+{
+  "res://scenes/sewer/sewer2a.tscn": {
+    "exact": {
+      "NPCs/TriggerArea3": "res://scripts/mp/world/sewer2a_camera_adapter.gd"
+    }
+  },
+  "res://scenes/sewer/sewer1.tscn": {
+    "exact": {
+      "NPCs/afflicted": "res://scripts/mp/world/afflicted_mp.gd"
+    }
+  },
+  "res://scenes/sewer/sewer2.tscn": {
+    "required_adapters": [
+      "res://scripts/mp/world/cultist_acolyte_mp.gd"
+    ]
+  },
+  "res://scenes/garden/garden1.scn": {
+    "exact": {
+      "WellInteract1": "res://scripts/mp/world/rope_access_descent_mp.gd",
+      "WellInteract2": "res://scripts/mp/world/rope_access_descent_mp.gd"
+    }
+  },
+  "res://scenes/cave/cave1.tscn": {
+    "exact": {
+      "NPCs/TriggerArea": "res://scripts/mp/world/cave1_intro_trigger_mp.gd",
+      "NPCs/AnimationPlayerFall": "res://scripts/mp/world/cave1_intro_fall_mp.gd",
+      "NPCs/dolores": "res://scripts/mp/world/cave1_intro_dolores_mp.gd"
+    }
+  },
+  "res://scenes/cave/arena_descension.tscn": {
+    "required_adapters": [
+      "res://scripts/mp/world/prop_offering_altar_mp.gd"
+    ]
+  },
+  "res://scenes/abyss/abyss2.tscn": {
+    "exact": {
+      "ViewportContainer/Viewport/TriggerAreaLeft": "res://scripts/mp/world/abyss2_ambush_trigger_mp.gd",
+      "ViewportContainer/Viewport/TriggerAreaRight": "res://scripts/mp/world/abyss2_ambush_trigger_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/Map/abyss2/abyss_button_left/EventDisableAmbush": "res://scripts/mp/world/abyss2_release_event_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/Map/abyss2/abyss_button_right/EventDisableAmbush": "res://scripts/mp/world/abyss2_release_event_mp.gd"
+    }
+  },
+  "res://scenes/abyss/dark_room.scn": {
+    "exact": {
+      "ViewportContainer/Viewport/dark_room_base/Doors2/DoorOwl": "res://scripts/mp/world/door_teleport_void_mp.gd"
+    }
+  },
+  "res://scenes/lighthouse/lighthouse1.tscn": {
+    "required_adapters": [
+      "res://scripts/mp/world/prop_lighthouse_seed_mp.gd"
+    ]
+  },
+  "res://scenes/sewer/sewer3.tscn": {},
+  "res://scenes/sulfur_pit/sulfur_pit1.tscn": {},
+  "res://scenes/sulfur_pit/sulfur_pit2.tscn": {},
+  "res://scenes/sulfur_pit/sulfur_pit3.tscn": {},
+  "res://scenes/cave/cave3.scn": {},
+  "res://scenes/cave/cave4.scn": {},
+  "res://scenes/slaughterhouse/slaughterhouse4.scn": {},
+  "res://scenes/highway/highway1.tscn": {},
+  "res://scenes/world_clock/world_clock.tscn": {},
+  "res://scenes/venue/venue1.scn": {
+    "exact": {
+      "NPCs/Normal/masked_servant_entrance": "res://scripts/mp/world/masked_servant_mp.gd",
+      "NPCs/Normal/masked_servant_entrance2": "res://scripts/mp/world/masked_servant_mp.gd"
+    },
+    "required_adapters": []
+  },
+  "res://scenes/venue/venue1_hotel.scn": {
+    "exact": {
+      "ViewportContainer/Viewport/NavigationRegion3D/PuzzleIncense": "res://scripts/mp/world/puzzle_incense_mp.gd",
+      "NPCs/Normal/wrath": "res://scripts/mp/world/venue_wrath_mp.gd",
+      "NPCs/Normal/fear": "res://scripts/mp/world/masked_fear_mp.gd",
+      "ViewportContainer/Viewport/incense2": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/incense3": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/incense4": "res://scripts/mp/world/prop_incense_mp.gd"
+    },
+    "required_adapters": []
+  },
+  "res://scenes/venue/venue1_hotel2.scn": {
+    "exact": {
+      "ViewportContainer/Viewport/NavigationRegion3D/PuzzleIncense": "res://scripts/mp/world/puzzle_incense_mp.gd",
+      "NPCs/Normal/wrath": "res://scripts/mp/world/venue_wrath_mp.gd",
+      "NPCs/Normal/fear": "res://scripts/mp/world/masked_fear_mp.gd",
+      "ViewportContainer/Viewport/incense": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/incense2": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/incense3": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/incense4": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/incense5": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/incense6": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/incense7": "res://scripts/mp/world/prop_incense_mp.gd",
+      "NPCs/Normal/FearCenter/TriggerArea": "res://scripts/mp/world/venue_fear_trigger_mp.gd",
+      "NPCs/Normal/FearPool1/TriggerArea": "res://scripts/mp/world/venue_fear_trigger_mp.gd",
+      "NPCs/Normal/FearPool2/TriggerArea": "res://scripts/mp/world/venue_fear_trigger_mp.gd",
+      "NPCs/Normal/FearCurtain1/TriggerArea": "res://scripts/mp/world/venue_fear_trigger_mp.gd",
+      "NPCs/Normal/FearCurtain2/TriggerArea": "res://scripts/mp/world/venue_fear_trigger_mp.gd",
+      "NPCs/Normal/FearRoom/TriggerArea": "res://scripts/mp/world/venue_fear_trigger_mp.gd"
+    },
+    "required_adapters": []
+  },
+  "res://scenes/venue/venue1_library.scn": {
+    "exact": {
+      "ViewportContainer/Viewport/NavigationRegion3D/PuzzleIncense": "res://scripts/mp/world/puzzle_incense_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/contraption_occult_spin": "res://scripts/mp/world/prop_contraption_occult_spin_mp.gd",
+      "NPCs/Normal/wrath": "res://scripts/mp/world/venue_wrath_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/incense": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/incense2": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/incense3": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/incense4": "res://scripts/mp/world/prop_incense_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/contraption_occult_spin/Cylinder_107/spin_inner": "res://scripts/mp/world/occult_ring_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/contraption_occult_spin/Cylinder_107/spin_middle": "res://scripts/mp/world/occult_ring_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/contraption_occult_spin/Cylinder_107/spin_outer": "res://scripts/mp/world/occult_ring_mp.gd"
+    },
+    "required_adapters": []
+  },
+  "res://scenes/venue/venue1_lounge.scn": {
+    "exact": {
+      "NPCs/Normal/sorrow": "res://scripts/mp/world/masked_sorrow_mp.gd",
+      "NPCs/Normal/masked_servant": "res://scripts/mp/world/masked_servant_mp.gd"
+    },
+    "required_adapters": []
+  },
+  "res://scenes/venue/venue1_chapel.scn": {
+    "exact": {
+      "SequenceChapel": "res://scripts/mp/world/sequence_chapel_mp.gd",
+      "ViewportContainer/Viewport/NavigationRegion3D/venue1_base/Statue_Puzzle": "res://scripts/mp/world/prop_puzzle_psyche_mp.gd"
+    },
+    "required_adapters": []
+  }
+}

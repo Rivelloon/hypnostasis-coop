@@ -1,0 +1,40 @@
+{
+  "status": "ARCHIVE_ONLY_UNAPPLIED_UNAPPROVED_UNVALIDATED",
+  "game_build": "26898169",
+  "current_product_file_count": 143,
+  "deferred_snapshot_file_count": 144,
+  "current_source_map_sha256": "1f8281323f583240ad86739f58f25cffcfc4af187a0a0598c6c4b3a8ca490e40",
+  "source_map_hash_algorithm": "SHA256 of UTF-8 JSON mapping res-relative paths to byte SHA256; sorted keys; separators comma and colon; no trailing newline",
+  "changed_paths": [
+    "scripts/mp/session/mp_session.gd",
+    "scripts/mp/world/venue_wrath_mp.gd",
+    "scripts/water.gd"
+  ],
+  "unchanged_paths_count": 141,
+  "proposals": [
+    {
+      "id": "water-lifecycle-source-r1",
+      "manifest": "proposals/water-lifecycle-source-r1/manifest.json",
+      "diff": "proposals/water-lifecycle-source-r1/changes.diff",
+      "files": 1,
+      "historical_bundle_file_count": 1,
+      "apply_ready": false
+    },
+    {
+      "id": "venue-edge-source-r2",
+      "manifest": "proposals/venue-edge-source-r2/manifest.json",
+      "diff": "proposals/venue-edge-source-r2/changes.diff",
+      "files": 1,
+      "historical_bundle_file_count": 6,
+      "apply_ready": false
+    },
+    {
+      "id": "root-rpc-registration-r1",
+      "manifest": "proposals/root-rpc-registration-r1/manifest.json",
+      "diff": "proposals/root-rpc-registration-r1/changes.diff",
+      "files": 1,
+      "historical_bundle_file_count": 1,
+      "apply_ready": false
+    }
+  ]
+}

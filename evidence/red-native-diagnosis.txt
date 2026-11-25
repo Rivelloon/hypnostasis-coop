@@ -1,0 +1,33 @@
+RED NATIVE CRASH: late-attach source + binary read-only diagnosis
+
+Captured product execution (not startup-debugger harness): material-red-4-26898169-late-attach, all four endpoints exit0xC0000005. Host second-chance read address0 at main exe RVA13c04f4. native-crash.json/dmp/debug log are root-captured. NATIVE_CRASH_BINARY_IDENTITY.json records exact exe/crash hashes, bytes and registration references; NATIVE_PE_FRAME_BOUNDS.json records all main-module stack ranges from actual PE exception table. No guessed symbol names attached to other frames.
+
+Observed machine code:
+ 13c04f0 sub rsp,0x28
+ 13c04f4 mov rax,[rcx]     <-- fault; null receiver/vtable read
+ 13c04f7 call qword ptr [rax+0xc8]
+ 13c04fd cmp eax,1
+ 13c0500 sete al
+ 13c0503 add rsp,0x28
+ 13c0507 ret
+Registration pairs this exact implementation (LEA at13bc174) with literal is_server (LEA at13bc17b ->30cd768), beside get_unique_id / set_multiplayer_peer / get_remote_sender_id. This directly identifies the MultiplayerAPI is_server binding, without requiring a PDB. On-stack function10667bd..1068516 references literal _process at106682e, before return frame10668af; lower frame10440b4 follows notification argument0x11. The immediate execution is a process callback/script method path calling is_server on a null receiver. It is not evidence of graphics-driver fault or proof of old-World destructor.
+
+Best source candidate, frozen exact sources:
+ /root/CoopAcolyteRedElixir _process (acolyte_red_elixir_transactions.gd46-48)
+ -> parent QuestConsumption._process(delta)
+ -> regardless of parent's early return, if is_instance_valid(_generator()) call NPC.coop_poll()
+ -> cultist_acolyte_mp.gd238-240 only session-online, !_coop_failed, _coop_world==Util.World checks
+ -> multiplayer.is_server() on old NPC.
+Source detach is not free: original Util.World() only checks is_instance_valid, so removed old cached World can still equal _coop_world. Parent checks source.is_inside_tree but only protects its own body; it never clears weak _source on retire. Subclass poll executes every root frame even when parent throttles for200ms. Removed NPC can remain valid while its multiplayer getter is null. This matches all4 endpoints and two nested VM/script calls in stack; exact initiating GDScript line still requires log confirmation.
+
+Fixture exclusion to current source scope:
+After actual NPC emit(go_to_sulfur), driver samples preconsent and issues rejected save, then enable_vote.rpc and awaits ready(SULFUR). Its _process only queries persistent MPSession/TravelCoordinator and votes when voting; it does not call old NPC after change_scene. Arrival predicate short-circuits while cached old scene is sewer2. The author's one-second invitation callback ends immediately after Util.change_to_scene; no following stale NPC call exists in it. Thus there is no same-frame post-switch private-driver NPC invocation in this fixture. Other root-service callbacks are not exhaustively excluded until log confirmation; do not label the exact product line proven solely from these reads.
+
+Boundary: all Persist/player/scene saves, keep_resources and native switch returned0 completed; no new Loading.enter_tree and no next root process_frame marker. This brackets the failure before next frame and new Loading entry, consistent with a remaining root service process callback in same frame. No new scene-setup or scene-destructor attribution without evidence.
+
+F logging overlay: opt-in --batch-native-diagnostics, unchanged original flow. Service emits once per detached source before coop_poll; NPC emits once per detached stage at entry and immediately before original multiplayer.is_server. It does NOT skip/guard the failing call. Manifest hashes match frozen late-attach source byte-for-byte before insertion. Only 3 lines expected for this failure, no per-frame flood; root runs and captures.
+
+Symbols still missing: matching author custom-build PDB/MAP or Godot script stack within dump would name all remaining native frames. Standard Windows symbols cannot recover stripped custom engine/GDScript source lines. No production fix or native execution performed by this analysis.
+
+F CONFIRMATION (supersedes source-candidate wording above, historical reasoning retained):
+Evidence material-red-4-26898169-detached-poll all4 natural exit3221225477. Host process.log1710-1712: root service before_detached_coop_poll -> NPC entered -> NPC before_is_server. All show source_inside=false, world_inside=false, cached_world_same=true, service_inside=true, failed=false. Other three endpoints show the same chain immediately before native crash. Logging-only source preserves original calls/conditions exactly. Combined with late-attach machine is_server-null proof, root service polling detached acolyte is confirmed product cause. Private driver is not the stale-NPC caller. No repair applied.

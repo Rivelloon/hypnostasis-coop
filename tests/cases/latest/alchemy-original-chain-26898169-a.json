@@ -1,0 +1,50 @@
+{
+  "label": "template-alchemy-original-chain-26898169-a",
+  "scope": "Unchanged pre-fix143 original alchemy chain; material and local position fixtures; original blood damage, shared installation and actual personal red/green recipe outputs. Not natural Vicar/material collection or continuous sewer traversal.",
+  "port": 26016,
+  "timeout": 420,
+  "args": [
+    "--alchemy-case=original-chain"
+  ],
+  "required_markers": [
+    "OPENING_ROUTE_SEGMENT_PASS",
+    "ALCHEMY_CHAIN_SAMPLE",
+    "ALCHEMY_ORIGINAL_CHAIN_COMPLETE",
+    "ALCHEMY_ORIGINAL_BLOOD_DAMAGE"
+  ],
+  "failure_markers": [
+    "OPENING_CHECK FAIL",
+    "ALCHEMY_CHAIN_TIMEOUT",
+    "OPENING_ROUTE_SEGMENT_FAIL"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "alchemy-chain-host",
+      "gpu": true
+    },
+    {
+      "role": "guest",
+      "identity": "alchemy-chain-guest",
+      "gpu": true
+    }
+  ],
+  "historical_case": "alchemy-original-chain-26898169-a",
+  "launch_enabled": false,
+  "historical_status": "FAILED_OR_BLOCKED_NEEDS_CLASSIFICATION",
+  "driver_resources": [
+    "scripts/coop/alchemy_chain_driver.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "Unchanged pre-fix143 original alchemy chain; material and local position fixtures; original blood damage, shared installation and actual personal red/green recipe outputs. Not natural Vicar/material collection or continuous sewer traversal.",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "PRIVATE_BYTES_MATCH_G; inspect product/logging/engine differences before claiming replay",
+  "external_profile_required": false,
+  "next_acceptance": "完整红绿药产出、最终个人产物归属与完成档恢复未测到；未深挖按钮失败原因。",
+  "historical_first_failure": {
+    "role": "host",
+    "message": "OPENING_CHECK FAIL alchemy original/declared operation press"
+  }
+}

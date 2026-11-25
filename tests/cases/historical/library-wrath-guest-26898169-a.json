@@ -1,0 +1,51 @@
+{
+  "label": "template-library-wrath-guest-26898169-a",
+  "scope": "PRE-FIX known defect reproduction, not fixed-version regression. Independent original library body-entry regression after real tutorial initial party checkpoint. Guest placed only outside original trigger on sampled real floor with standing clearance, then bounded native forward input enters/exits/re-enters. Host stays outside. No direct emit, area callback, AI/health/progress mutation or combat-win requirement. Tests host guest-request receipt and dedup plus original NPC flags/one-shot.",
+  "port": 25972,
+  "timeout": 230,
+  "args": [
+    "--venue-case=library-wrath"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "library-wrath-guest-26898169-a-host",
+      "gpu": false
+    },
+    {
+      "role": "guest",
+      "identity": "library-wrath-guest-26898169-a-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "LIBRARY_WRATH_PASS"
+  ],
+  "failure_markers": [
+    "LIBRARY_WRATH_FAIL",
+    "LIBRARY_WRATH_CHECK FAIL"
+  ],
+  "historical_case": "library-wrath-guest-26898169-a",
+  "launch_enabled": false,
+  "historical_status": "FAILED_OR_BLOCKED_NEEDS_CLASSIFICATION",
+  "driver_resources": [
+    "scripts/coop/library_wrath_fixture.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "PRE-FIX known defect reproduction, not fixed-version regression. Independent original library body-entry regression after real tutorial initial party checkpoint. Guest placed only outside original trigger on sampled real floor with standing clearance, then bounded native forward input enters/exits/re-enters. Host stays outside. No direct emit, area callback, AI/health/progress mutation or combat-win requirement. Tests host guest-request receipt and dedup plus original NPC flags/one-shot.",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "NOT_A_REPLAY_OF_OLD_RESULT",
+  "external_profile_required": false,
+  "next_acceptance": "First reproduce only after test launch authorization; classify earliest failed precondition before accepting later assertions. Do not infer a product defect from fixture placement/timeout alone.",
+  "historical_first_failure": [
+    {
+      "role": "host",
+      "message": "LIBRARY_WRATH_CHECK FAIL ready living actor/no fixture error initial 234416741"
+    }
+  ]
+}

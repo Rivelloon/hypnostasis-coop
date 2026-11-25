@@ -111,6 +111,9 @@ func _begin_campaign(entry: String, seed_value: int) -> void:
 	var altar_transactions = get_node_or_null("/root/CoopDarkAltar")
 	if altar_transactions != null:
 		altar_transactions.reset_campaign()
+	for consumption_service_name in ["CoopRopeWell1", "CoopRopeWell2", "CoopOfferingSlot1", "CoopOfferingSlot2", "CoopOfferingSlot3", "CoopAcolyteRedElixir", "CoopAfflictedElixir"]:
+		var consumption_service = get_tree().root.get_node_or_null(consumption_service_name)
+		if consumption_service != null: consumption_service.reset_campaign()
 	var quest = get_node_or_null("/root/CoopQuestConsumption")
 	if quest != null:
 		quest.reset_campaign()

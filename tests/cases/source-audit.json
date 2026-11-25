@@ -1,0 +1,30 @@
+{
+  "label": "source-audit-local",
+  "launch_enabled": false,
+  "port": 25990,
+  "timeout": 120,
+  "args": [
+    "--coop-source-audit"
+  ],
+  "scope": "Loads/compiles exact frozen GDScript; no gameplay/network/continuous campaign validation.",
+  "fixture_declaration": {
+    "input_kind": "source load only"
+  },
+  "members": [
+    {
+      "role": "host",
+      "identity": "source-audit-local",
+      "gpu": false,
+      "connection": false
+    }
+  ],
+  "required_markers": [
+    "COOP_SOURCE_AUDIT RESULT"
+  ],
+  "failure_markers": [
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "driver_resources": [
+    "scripts/coop/batch_source_audit.gd"
+  ]
+}

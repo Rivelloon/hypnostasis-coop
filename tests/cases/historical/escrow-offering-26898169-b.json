@@ -1,0 +1,50 @@
+{
+  "label": "template-escrow-offering-26898169-b",
+  "scope": "ISOLATED_PROTOCOL_ITEM_AND_POSITION_FIXTURE; real tutorial bootstrap/initial checkpoint then explicit all-player map fixture, declared original Resource inventory inputs, collision-checked interaction approach, original Input/reading/animation and complete checkpoint restore; no natural campaign route or item-acquisition claim",
+  "port": 25864,
+  "timeout": 420,
+  "args": [
+    "--escrow-case=offering"
+  ],
+  "required_markers": [
+    "OPENING_ROUTE_SEGMENT_PASS",
+    "ESCROW_TRACE"
+  ],
+  "failure_markers": [
+    "OPENING_CHECK FAIL",
+    "ESCROW_TEST_TIMEOUT",
+    "OPENING_ROUTE_SEGMENT_FAIL"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "escrow-offering-host",
+      "gpu": true
+    },
+    {
+      "role": "guest",
+      "identity": "escrow-offering-guest",
+      "gpu": true
+    }
+  ],
+  "historical_case": "escrow-offering-26898169-b",
+  "launch_enabled": false,
+  "historical_status": "FAILED_OR_BLOCKED_NEEDS_CLASSIFICATION",
+  "driver_resources": [
+    "scripts/coop/ordinary_escrow_driver.gd"
+  ],
+  "fixture_declaration": {
+    "scope": "ISOLATED_PROTOCOL_ITEM_AND_POSITION_FIXTURE; real tutorial bootstrap/initial checkpoint then explicit all-player map fixture, declared original Resource inventory inputs, collision-checked interaction approach, original Input/reading/animation and complete checkpoint restore; no natural campaign route or item-acquisition claim",
+    "input_kind": "original-interface/local placement or item setup as declared by driver; not a natural campaign claim",
+    "review": "Read driver_catalog setup_review_references and the actual driver before accepting any route/input assertion."
+  },
+  "G_driver_compatibility": "NOT_A_REPLAY_OF_OLD_RESULT",
+  "external_profile_required": false,
+  "next_acceptance": "First reproduce only after test launch authorization; classify earliest failed precondition before accepting later assertions. Do not infer a product defect from fixture placement/timeout alone.",
+  "historical_first_failure": [
+    {
+      "role": "host",
+      "message": "OPENING_CHECK FAIL live original player and no recovery failure peer=1"
+    }
+  ]
+}

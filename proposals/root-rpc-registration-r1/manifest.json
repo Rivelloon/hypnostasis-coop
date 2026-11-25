@@ -1,0 +1,31 @@
+{
+  "proposal": "root-rpc-registration-r1",
+  "status": "ARCHIVE_ONLY_UNAPPLIED_UNAPPROVED_UNVALIDATED",
+  "authorization": false,
+  "applied_to_current_product": false,
+  "build_or_runtime_validation": false,
+  "apply_ready": false,
+  "historical_origin": {
+    "bundle_id": "root-rpc-registration-r1",
+    "historical_base_patch_sha256": "8f95f6e9059a79baad1a560452eaa82613a3cb232e78b2313f7d41ee0703bb89",
+    "input_manifest_sha256": "13b1734727639c2f4eefeac57dcefcfa949f3855395abf9269f2e8438fca9095",
+    "import_record_sha256": "d54c286ed06e669042b65886a35d4fff3685e5706044f61403a8fac4fbf7968b",
+    "note": "Historical source-only staging record; any import record describes temporary integration before rollback, not current authorization."
+  },
+  "archive_derivation": "Diff of current143 snapshot to quarantined deferred144 snapshot, limited to this proposal; no source tree copied.",
+  "files": [
+    {
+      "path": "patch/scripts/mp/session/mp_session.gd",
+      "change": "modify",
+      "historical_import_ancestor_sha256": "73f1be188f1e39923669136364d439690b532ac260435fab3f0040b0cd4e59c4",
+      "current_143_sha256": "73f1be188f1e39923669136364d439690b532ac260435fab3f0040b0cd4e59c4",
+      "deferred_proposal_sha256": "f5990ce49d16bc46aab1359bf9ca0eac721105e9cbef8a72bec74cb8eb7eb595",
+      "historical_source_input_sha256": "f5990ce49d16bc46aab1359bf9ca0eac721105e9cbef8a72bec74cb8eb7eb595",
+      "baseline_status": "MATCHES_HISTORICAL_ANCESTOR_ONLY_NOT_APPROVAL"
+    }
+  ],
+  "omitted_historical_bundle_files": [],
+  "diff_sha256": "c99afba539a7a8583b2e6c3881e3ceb541173332f26acb25b65e9ea62944b561",
+  "diff_path": "proposals/root-rpc-registration-r1/changes.diff",
+  "line_endings": "Diff normalizes source text to LF; recorded source SHA256 describes original byte content. No git apply/build/runtime command was run."
+}

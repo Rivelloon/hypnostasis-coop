@@ -285,7 +285,7 @@ func _coop_is_verified_release_build() -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 	var manifest = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return manifest is Dictionary and str(manifest.get("game_build", "")) == "26871657" and str(manifest.get("original_sha256", "")) == "2bcfa6bc6ee7c5fe75c8af812b5c8e86db29b31c5b6fff003c5879d43c8a90bc"
+	return manifest is Dictionary and str(manifest.get("game_build", "")) == "26898169" and str(manifest.get("original_sha256", "")) == "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b"
 
 func _ready():
 
@@ -1278,6 +1278,49 @@ var _sending_to_gehenna: bool = false
 func send_player_to_gehenna(glitch_color: Color = GEHENNA_GLITCH_BACKGROUND_COLOR) -> void :
 
 	if _sending_to_gehenna or not is_instance_valid(Player()):
+		return
+	var session = get_node_or_null("/root/MPSession")
+	if session != null and session.is_online():
+		# Online uses the existing whole-party transition protocol. Never mark
+		# a single-player FS slot or terminate one participant's process.
+		_sending_to_gehenna = true
+		var owner_player = weakref(Player())
+		var owner_world = weakref(World())
+		var held = {"active": true}
+		var cancel_owned = func():
+			_sending_to_gehenna = false
+			if not held.active: return
+			held.active = false
+			var original = owner_player.get_ref()
+			if original != null and original == Player() and owner_world.get_ref() == World() and original.alive():
+				original.unfreeze()
+				if original.hud != null: original.hud.clear_transition_fade()
+		Player().freeze()
+		screen_fade_in(false, GEHENNA_FADE_DURATION)
+		timer_absolute(self, GEHENNA_FADE_DURATION, func():
+			if owner_world.get_ref() == null or owner_player.get_ref() == null or owner_world.get_ref() != World() or owner_player.get_ref() != Player() or not is_instance_valid(session) or not session.is_online():
+				cancel_owned.call()
+				return
+			var layer = CanvasLayer.new()
+			layer.layer = GEHENNA_GLITCH_CANVAS_LAYER
+			layer.process_mode = Node.PROCESS_MODE_ALWAYS
+			get_tree().root.add_child(layer)
+			var background = ColorRect.new()
+			background.color = glitch_color
+			background.set_anchors_preset(Control.PRESET_FULL_RECT)
+			layer.add_child(background)
+			background.add_child(make_gehenna_glitch_overlay())
+			_play_gehenna_glitch_stutter()
+			get_tree().create_timer(GEHENNA_GLITCH_DURATION, true).timeout.connect(func():
+				if is_instance_valid(layer): layer.queue_free()
+				_sending_to_gehenna = false
+				if owner_world.get_ref() != null and owner_player.get_ref() != null and owner_world.get_ref() == World() and owner_player.get_ref() == Player() and is_instance_valid(session) and session.is_online() and Player().alive():
+					held.active = false
+					change_to_scene(FS.GEHENNA_SCENE_PATH)
+				else:
+					cancel_owned.call()
+			)
+		)
 		return
 	_sending_to_gehenna = true
 	Player().freeze()

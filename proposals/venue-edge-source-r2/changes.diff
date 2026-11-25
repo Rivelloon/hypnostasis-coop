@@ -1,0 +1,18 @@
+--- a/patch/scripts/mp/world/venue_wrath_mp.gd
++++ b/patch/scripts/mp/world/venue_wrath_mp.gd
+@@ -1,5 +1,5 @@
+ extends "res://scripts/mp/npc/masked_wrath_mp.gd"
+-## Two hotel TriggerAreas call emit directly, outside NetWorldState's Event hooks.
++## Venue TriggerAreas call emit directly, outside NetWorldState's Event hooks.
+ const Readiness = preload("res://scripts/coop/world_readiness.gd")
+ var _venue_pending := false
+ var _venue_failed := false
+@@ -23,7 +23,7 @@
+ func can_restore_checkpoint() -> bool: return _venue_failed or not _venue_pending
+ func _hotel() -> bool:
+ 	var world = Util.World()
+-	return world != null and world.scene_file_path.get_file().get_basename() in ["venue1_hotel", "venue1_hotel2"]
++	return world != null and world.scene_file_path.get_file().get_basename() in ["venue1_hotel", "venue1_hotel2", "venue1_library"]
+ func emit(command: String) -> void:
+ 	if _venue_was_online and (net == null or not net.online() or bool(net.session().get("_host_lost"))): return
+ 	if command != "spawn" or net == null or not net.online() or not _hotel():

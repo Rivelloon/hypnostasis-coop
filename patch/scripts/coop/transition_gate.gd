@@ -17,6 +17,8 @@ var _deferred_story: Dictionary = {}
 var _departing: Dictionary = {}
 var _role: int = 0
 var _gehenna_return: String = ""
+var _gehenna_context: Dictionary = {}
+var _gehenna_entry_pending := false
 var _subtitle_completed: Dictionary = {}
 
 func _coordinator() -> Node:
@@ -28,6 +30,13 @@ func _session() -> Node:
 func _world() -> Node:
 	var world: Node = Util.World()
 	return world if is_instance_valid(world) else get_tree().current_scene
+
+func _gehenna_return_scene() -> String:
+	var record = _world().get_node_or_null("CoopGehennaState") if is_instance_valid(_world()) else null
+	if record != null and record.has_method("return_context"):
+		var context: Dictionary = record.return_context()
+		return str(context.get("scene", ""))
+	return _gehenna_return
 
 func _scene() -> String:
 	var world: Node = _world()
@@ -55,7 +64,7 @@ func prepare(destination: String, door: String) -> int:
 	else:
 		if coordinator.is_voluntary_destination(destination):
 			return -1
-		story = StoryPolicy.find_source(_world(), destination, door, _gehenna_return)
+		story = StoryPolicy.find_source(_world(), destination, door, _gehenna_return_scene())
 		if story == "":
 			coordinator._notice("invalid")
 			return -1
@@ -120,7 +129,7 @@ func host_request(peer: int, request_id: int, scene: String, destination: String
 			_deny(peer, request_id, "invalid")
 			return
 	else:
-		var expected: String = StoryPolicy.find_source(_world(), destination, door, _gehenna_return)
+		var expected: String = StoryPolicy.find_source(_world(), destination, door, _gehenna_return_scene())
 		if story == "" or story != expected:
 			_deny(peer, request_id, "invalid")
 			return
@@ -151,7 +160,7 @@ func _subtitle_edge(packet: Dictionary) -> bool:
 	return int(packet.get("vote", 0)) == 0 and str(packet.get("story", "")).begins_with("subtitle:")
 
 func _local_subtitle_valid(packet: Dictionary) -> bool:
-	return _subtitle_edge(packet) and is_instance_valid(_world()) and str(packet.get("scene", "")) == _scene() and StoryPolicy.find_source(_world(), str(packet.get("destination", "")), str(packet.get("door", "")), _gehenna_return) == str(packet.get("story", ""))
+	return _subtitle_edge(packet) and is_instance_valid(_world()) and str(packet.get("scene", "")) == _scene() and StoryPolicy.find_source(_world(), str(packet.get("destination", "")), str(packet.get("door", "")), _gehenna_return_scene()) == str(packet.get("story", ""))
 
 func _local_subtitle_complete(packet: Dictionary) -> bool:
 	return not _subtitle_completed.is_empty() and _local_subtitle_valid(packet) and int(_subtitle_completed.world_id) == _world().get_instance_id() and _same_request(_subtitle_completed, str(packet.scene), str(packet.destination), str(packet.door)) and str(_subtitle_completed.story) == str(packet.story)
@@ -170,22 +179,34 @@ func _prepare(packet: Dictionary) -> void:
 		# acknowledge readiness until this member's own original timer fires.
 		if _subtitle_edge(packet) and not _local_subtitle_complete(packet):
 			return
+	var return_pose: Dictionary = {}
+	if reason == "" and str(packet.story) == "special:gehenna_enter":
+		var actor = Util.Player()
+		return_pose = {"position": [actor.global_position.x, actor.global_position.y, actor.global_position.z], "yaw": actor.eye.global_rotation.y}
 	if multiplayer.is_server():
-		_host_ready(multiplayer.get_unique_id(), int(packet.id), reason)
+		_host_ready(multiplayer.get_unique_id(), int(packet.id), reason, return_pose)
 	else:
-		_ready_report.rpc_id(1, int(packet.id), reason)
+		_ready_report.rpc_id(1, int(packet.id), reason, return_pose)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _ready_report(id: int, reason: String) -> void:
+func _ready_report(id: int, reason: String, return_pose: Dictionary = {}) -> void:
 	if multiplayer.is_server():
-		_host_ready(multiplayer.get_remote_sender_id(), id, reason)
+		_host_ready(multiplayer.get_remote_sender_id(), id, reason, return_pose)
 
-func _host_ready(peer: int, id: int, reason: String) -> void:
+func _host_ready(peer: int, id: int, reason: String, return_pose: Dictionary = {}) -> void:
 	if _inflight.is_empty() or int(_inflight.id) != id or str(_inflight.state) != "preparing" or peer not in _inflight.members:
 		return
 	if reason != "":
 		_cancel_preparation(reason)
 		return
+	if str(_inflight.story) == "special:gehenna_enter":
+		var pid: String = _session().get_node("MPSaves").player_id_for_peer(peer)
+		if pid.is_empty() or not _valid_gehenna_pose(return_pose):
+			_cancel_preparation("invalid")
+			return
+		if not _inflight.has("gehenna"):
+			_inflight.gehenna = {"scene": _scene(), "trigger": _session().get_node("MPSaves").player_id_for_peer(int(_inflight.peer)), "players": {}, "token": "%s:%d" % [_scene(), id]}
+		_inflight.gehenna.players[pid] = return_pose.duplicate(true)
 	_ready_acks[peer] = true
 	for member in _inflight.members:
 		if not _ready_acks.has(member):
@@ -296,7 +317,21 @@ func _execute(packet: Dictionary) -> void:
 		_restore_local_control()
 		return
 	if destination == StoryPolicy.GEHENNA:
+		if not packet.has("gehenna"): return
 		_gehenna_return = _scene()
+		_gehenna_context = packet.gehenna.duplicate(true)
+		_gehenna_entry_pending = true
+	elif str(packet.story) == "special:gehenna_return":
+		var record = world.get_node_or_null("CoopGehennaState")
+		if record == null: return
+		var context: Dictionary = record.return_context()
+		var pid: String = _session().get_node("MPSaves").player_id
+		if str(context.get("scene", "")) != destination or not context.get("players", {}).has(pid): return
+		var pose: Dictionary = context.players[pid]
+		if not _valid_gehenna_pose(pose): return
+		Util.pending_spawn_position = Vector3(pose.position[0], pose.position[1], pose.position[2])
+		Util.pending_spawn_eye_rotation_y = float(pose.yaw)
+		Util.gehenna_sanity_boost_pending = pid == str(context.trigger)
 	if destination == "res://scenes/owl_room/owl_room.tscn":
 		_coordinator()._owl_return_scene = _scene()
 		var entrance: Node = world.get_node_or_null(NodePath(str(packet.source))) if str(packet.source) != "" else null
@@ -351,6 +386,8 @@ func _process(_delta: float) -> void:
 			_deferred_story.clear()
 			_departing.clear()
 			_gehenna_return = ""
+			_gehenna_context.clear()
+			_gehenna_entry_pending = false
 			_subtitle_completed.clear()
 			_host_serial = 0
 		_role = role
@@ -389,3 +426,11 @@ func _process(_delta: float) -> void:
 		_restore_local_control()
 	elif now - int(_pending.sent) >= RETRY_MS:
 		_send_request()
+
+func _valid_gehenna_pose(data: Dictionary) -> bool:
+	var position = data.get("position")
+	if not position is Array or position.size() != 3: return false
+	for value in position:
+		if not (value is int or value is float) or not is_finite(float(value)): return false
+	var yaw = data.get("yaw")
+	return (yaw is int or yaw is float) and is_finite(float(yaw))

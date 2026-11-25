@@ -175,7 +175,7 @@ func prepare_fresh_follow(scene: String) -> void:
 		progress._full_owed.clear()
 		progress._baseline_player = null
 		progress._resync_after = 0
-	for name in ["CoopBossLoot", "CoopQuestConsumption", "CoopRoomSequence", "CoopAbyssTruth", "CoopEndingSequence", "CoopJudgementSequence", "CoopDarkAltar", "CoopAlchemyInstallation", "CoopWaterMachine", "CoopValveTransactions"]:
+	for name in ["CoopBossLoot", "CoopQuestConsumption", "CoopRopeWell1", "CoopRopeWell2", "CoopOfferingSlot1", "CoopOfferingSlot2", "CoopOfferingSlot3", "CoopAcolyteRedElixir", "CoopAfflictedElixir", "CoopRoomSequence", "CoopAbyssTruth", "CoopEndingSequence", "CoopJudgementSequence", "CoopDarkAltar", "CoopAlchemyInstallation", "CoopWaterMachine", "CoopValveTransactions"]:
 		var service: Node = get_tree().root.get_node_or_null(name)
 		if service != null: service.reset_campaign()
 	print("COOP_ADMISSION_FRESH_TIMELINE: ", ticket.server_nonce)

@@ -4,6 +4,7 @@ extends RefCounted
 
 const GEHENNA: String = "res://scenes/gehenna/gehenna1.tscn"
 const NODE_ROUTES: Dictionary = {
+	"res://scripts/scenes/scene_slaughterhouse4.gd": ["res://scenes/slaughterhouse/slaughterhouse3.scn", "ViewportContainer/Viewport/NavigationRegion3D/slaughterhouse3/NightmareExit"],
 	"res://scripts/npc/anima.gd": ["res://scenes/abyss/dark_room.scn", "@parking_lot3_dark_room_spawn"],
 	"res://scripts/npc/cultist_acolyte.gd": ["res://scenes/sulfur_pit/sulfur_pit3.tscn", ""],
 	"res://scripts/npc/surgeon.gd": ["res://scenes/transition/transition_defeated_surgeon.tscn", "dark_room_base/DoorAltar"],
@@ -25,7 +26,7 @@ static func find_source(world: Node, destination: String, door: String, gehenna_
 	if destination == GEHENNA and door == "" and world.scene_file_path != GEHENNA and not world.scene_file_path.begins_with("res://scenes/transition/"):
 		return "special:gehenna_enter"
 	if world.scene_file_path == GEHENNA and door == "":
-		if destination == gehenna_return or (gehenna_return == "" and destination == "res://scenes/abyss/dark_room.scn"):
+		if gehenna_return != "" and destination == gehenna_return:
 			return "special:gehenna_return"
 	var nodes: Array[Node] = [world]
 	nodes.append_array(world.find_children("*", "", true, false))

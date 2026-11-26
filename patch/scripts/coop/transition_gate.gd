@@ -19,6 +19,7 @@ var _role: int = 0
 var _gehenna_return: String = ""
 var _gehenna_context: Dictionary = {}
 var _gehenna_entry_pending := false
+var _personal_return_destination := ""
 var _subtitle_completed: Dictionary = {}
 
 func _coordinator() -> Node:
@@ -333,16 +334,16 @@ func _execute(packet: Dictionary) -> void:
 		Util.pending_spawn_eye_rotation_y = float(pose.yaw)
 		Util.gehenna_sanity_boost_pending = pid == str(context.trigger)
 	if destination == "res://scenes/owl_room/owl_room.tscn":
-		_coordinator()._owl_return_scene = _scene()
 		var entrance: Node = world.get_node_or_null(NodePath(str(packet.source))) if str(packet.source) != "" else null
 		if entrance != null:
-			_coordinator()._owl_return_door = str(entrance.get_path())
+			_coordinator().restore_owl_return({"scene": _scene(), "door": str(entrance.get_path())})
 	# Apply original door flags/tutorial inventory changes only after host
 	# acceptance, on every member, immediately before each member saves.
 	if str(packet.source) != "":
 		var source: Node = world.get_node_or_null(NodePath(str(packet.source)))
 		if source != null and source.has_method("_coop_before_scene_departure"):
 			source._coop_before_scene_departure(destination)
+	_personal_return_destination = destination if str(packet.story) == "special:gehenna_return" else ""
 	_applying = packet.duplicate(true)
 	_session()._go(destination, str(packet.door), true)
 	_applying.clear()
@@ -354,10 +355,17 @@ func follow_host(destination: String, door: String) -> bool:
 	if is_instance_valid(player) and bool(player.get("_dead")):
 		return false
 	_pending.clear()
+	_personal_return_destination = ""
 	_applying = {"destination": destination, "door": door}
 	_session()._go(destination, door, true)
 	_applying.clear()
 	return true
+
+# Consume the accepted return exactly once when its destination world loads.
+func take_personal_return(destination: String) -> bool:
+	var matches := destination != "" and destination == _personal_return_destination
+	_personal_return_destination = ""
+	return matches
 
 func _restore_local_control() -> void:
 	var player: Node = Util.Player()
@@ -386,6 +394,7 @@ func _process(_delta: float) -> void:
 			_deferred_story.clear()
 			_departing.clear()
 			_gehenna_return = ""
+			_personal_return_destination = ""
 			_gehenna_context.clear()
 			_gehenna_entry_pending = false
 			_subtitle_completed.clear()

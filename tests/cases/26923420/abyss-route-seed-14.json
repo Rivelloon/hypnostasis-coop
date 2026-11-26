@@ -1,0 +1,44 @@
+{
+  "label": "abyss-route-seed-14",
+  "scope": "Proven original retail AppID 3611760 altar fixture, two historical build tags corrected on a separate input only. Guest collects the actual unlocked seed.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "p0-offering-26923420-host",
+      "gpu": false,
+      "args": [],
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "5f351316d6ff06f6bdc750614566b7065c6d1947a729fd77488175204fddc0eb"
+        }
+      ],
+      "profile_input": "abyss-route-seed-14:host"
+    },
+    {
+      "role": "guest",
+      "identity": "p0-offering-26923420-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "abyss-route-seed-14:guest"
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/abyss_campaign_case.gd"
+  ],
+  "args": [
+    "--abyss-campaign",
+    "--abyss-from=seed"
+  ],
+  "port": 27551,
+  "timeout": 520
+}

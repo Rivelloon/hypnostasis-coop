@@ -1,0 +1,42 @@
+{
+  "label": "sewer-release-b-save-26923420",
+  "scope": "Restore the two B members from the original and save a release-format B checkpoint in the disposable profile.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "43c15018bebb3a18c6c95562e4e648c27de916bcbe350f0fe35888b1fe15fe8e"
+        }
+      ],
+      "profile_input": "camera-idle-26898169-a:host"
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "profile_input": "camera-idle-26898169-a:guest",
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "args": [
+    "--slot3-case=b-save"
+  ],
+  "port": 27524,
+  "timeout": 280
+}

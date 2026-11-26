@@ -1,0 +1,43 @@
+{
+  "label": "alchemy-handovers-26923420",
+  "scope": "Continuation of the isolated alchemy fixture with actual brewed potions, same two identities, original door and handovers.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "alchemy-chain-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save2.save",
+          "sha256": "4ec8de2bd631024002e684b3a7ca412fb87d7cfc97b4a53d0f51b49a1d397a38"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "alchemy-chain-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SULFUR_CHAIN PASS"
+  ],
+  "failure_markers": [
+    "SULFUR_CHAIN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/sulfur_campaign_case.gd"
+  ],
+  "args": [
+    "--sulfur-campaign",
+    "--sulfur-start=isolated_brewed_slot2"
+  ],
+  "port": 27528,
+  "timeout": 330,
+  "resume_case": "alchemy-personal-26923420",
+  "resume_result_sha256": "ab03bc1bf224fdb830acd80cf918d06202b055ec48c39e17e7ee48276e16adc6"
+}

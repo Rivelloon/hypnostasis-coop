@@ -1,0 +1,37 @@
+{
+  "label": "early-campaign-03",
+  "scope": "Retail ordinary, one pair from the SHA-pinned tutorial. Real pickups, original puzzle controls, powered lift, party travel, whole saves. Local floor placement skips walking. The isolated refund fork loses the donor transport after a verified debit before the host commit.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--early-campaign",
+    "--early-start=fresh",
+    "--early-slot=0"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "EARLY_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "EARLY_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/early_campaign_case.gd"
+  ],
+  "port": 28253,
+  "timeout": 650
+}

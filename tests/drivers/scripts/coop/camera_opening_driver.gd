@@ -141,6 +141,9 @@ func _resume() -> void:
 	if _resume_slot==4:
 		await _garden_segment()
 		return
+	await _apartment_puzzle()
+
+func _apartment_puzzle() -> void:
 	_action("gather",BASEMENT_DOOR)
 	_action("door",BASEMENT_DOOR)
 	await _delay(0.3)
@@ -219,6 +222,9 @@ func _garden_segment() -> void:
 	if not _check(not Util.World().get_node(garden_door).is_locked,"outward garden lock accepted restored earned key"): _finish.rpc(false);return
 	if not await _door(garden_door,GARDEN): _finish.rpc(false);return
 	if not await _save(0,"first garden entry; rotation slots0-4 only; previous slots archived"): _finish.rpc(false);return
+	await _garden_puzzle()
+
+func _garden_puzzle() -> void:
 	_action("pickup","Pickups/w_glock")
 	_action.rpc_id(multiplayer.get_peers()[0],"pickup","Pickups/ammo_9mm")
 	await _delay(3)

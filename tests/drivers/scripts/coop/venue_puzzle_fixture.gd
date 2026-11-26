@@ -75,7 +75,7 @@ func state() -> Dictionary:
 		row.puzzle.angles=[n.spin_inner.rotation.y,n.spin_middle.rotation.y,n.spin_outer.rotation.y]
 		row.puzzle.holder=n._lease_holder; row.puzzle.generation=n._lease_generation
 		row.puzzle.confirmed=n._lease_confirmed; row.puzzle.serial=n._serial; row.puzzle.ack=n._ack
-		row.puzzle.focus_holder=session().get_node("FocusLocks")._locks.get(str(n.get_path()),0)
+		row.puzzle.focus_holder=session().get_node("FocusLocks")._locks.get(str(n.get_node("EventFocus").target.get_path()),0)
 	return row
 @rpc("authority","call_local","reliable")
 func sample(id: int,label: String) -> void:
@@ -122,7 +122,7 @@ func place_near(target: Node3D,ordinal: int) -> bool:
 	# Mounted controls have authored hit shapes offset from their node pivot.
 	# Test the actual hit shape, accepting a first hit on that original trigger.
 	for aim in aims:
-		for radius in [1.2,1.8,2.4]:
+		for radius in ([0.4,0.7,0.95,1.2,1.8,2.4] if target is PickUp or target==Util.World().get_node_or_null("Notes/Note4/StaticBody3D") else [1.2,1.8,2.4]):
 			for attempt in 16:
 				var angle=TAU*float((attempt+ordinal*3)%16)/16.0
 				var point=aim+Vector3(cos(angle)*radius,0,sin(angle)*radius)
@@ -132,7 +132,14 @@ func place_near(target: Node3D,ordinal: int) -> bool:
 				if hit.normal.y<0.7: reasons.slope+=1; continue
 				var position: Vector3=hit.position+Vector3.UP*0.04
 				var eye=position+(p.cam.global_position-p.global_position)
-				if not original_reach(target,eye): reasons.range+=1; continue
+				if not original_reach(target,eye):
+					reasons.range+=1
+					if attempt==0 and target is PickUp:
+						var trace=PhysicsRayQueryParameters3D.create(eye,aim+(aim-eye).normalized()*.08,p.INTERACT_ASSIST_BLOCK_MASK)
+						trace.exclude=[p.get_rid()]
+						var first=p.get_world_3d().direct_space_state.intersect_ray(trace)
+						print("PICKUP_REACH_TRACE aim=",aim," eye=",eye," first=",first.collider.get_path() if not first.is_empty() else "none"," camera=",p.cam.global_position-p.global_position," layer=",target.collision_layer)
+					continue
 				var query=PhysicsShapeQueryParameters3D.new(); query.shape=p.collision_standing.shape
 				query.transform=p.collision_standing.global_transform; query.transform.origin+=position-p.global_position
 				query.collision_mask=32769; query.exclude=[p.get_rid()]; query.margin=0.001
@@ -167,7 +174,7 @@ func operate(id: int,action: String,arg: String,ordinal: int) -> void:
 			if ok: prepared.interact()
 		elif action=="messages": ok=await finish_messages()
 		elif action=="unfocus":
-			ok=p._focus_object==n
+			ok=p._focus_object==n.get_node("EventFocus").target
 			if ok: p.unfocus()
 		elif action=="drag": ok=await drag_ring(arg)
 	if not ok:
@@ -196,6 +203,7 @@ func all_messages() -> bool:
 	return await commands(rows)
 func save_slot(number: int) -> bool:
 	if not check(number>=0 and number<G.NUM_SAVE_SLOTS,"valid author save slot"): return false
+	if not check(await until(func():return session().get_node("SharedItems").ready_for_checkpoint(), 18),"equipment ledger ready before positive save"): return false
 	var result: Array=[]
 	session().get_node("MPSaves").save(number,func(header,error):result.assign([header,error]))
 	if not check(await until(func():return not result.is_empty(),30),"original save callback"): return false
@@ -265,16 +273,23 @@ func drag_ring(which: String) -> bool:
 	if mode!="rings" or not n.coop_can_spin(): return false
 	var ring=n.get_node_or_null("Cylinder_107/"+which)
 	if ring==null or not ring.has_method("press"): return false
-	var viewport=p.get_viewport(); var center=viewport.get_visible_rect().size*0.5
-	# Author cursor function + original Button3DSpin.press and frame processing.
-	# This is a cursor/input fixture, not a raw angle or solved-state write.
-	p.warp_focus_cursor(center+Vector2(80,0)); await get_tree().process_frame
-	var before=n._angles(); Input.action_press("fire1"); ring.press()
-	for i in range(1,13):
-		p.warp_focus_cursor(center+Vector2(cos(i*0.06),sin(i*0.06))*80.0)
-		await get_tree().process_frame
-	Input.action_release("fire1"); await get_tree().process_frame
+	# The hidden test windows have no moving hardware pointer. Supply only the
+	# preceding mouse sample, then use the original pressed-button frame.
+	var viewport=ring.get_viewport()
+	var before=n._angles()
+	Input.action_press("fire1")
+	ring.press()
+	for direction in [-1.0,1.0]:
+		for frame in 5:
+			ring._prev_mouse_pos=viewport.get_mouse_position()+Vector2(18.0*direction,0)
+			ring._process(1.0/60.0)
+			await get_tree().process_frame
+		if n._angles().distance_to(before)>0.001: break
+	Input.action_release("fire1")
+	await get_tree().process_frame
+	print("VENUE_RING_DRAG ",which," before=",before," after=",n._angles())
 	return n._angles().distance_to(before)>0.001 and not n._solved
+
 func ring_state(label: String,holder: int,expected: Array=[]) -> bool:
 	await delay(0.35)
 	if not await collect(label): return false

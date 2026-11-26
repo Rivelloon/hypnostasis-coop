@@ -1,5 +1,5 @@
 extends "res://scripts/mp/npc/masked_wrath_mp.gd"
-## Two hotel TriggerAreas call emit directly, outside NetWorldState's Event hooks.
+## Hotel and library TriggerAreas call emit directly, outside NetWorldState's Event hooks.
 const Readiness = preload("res://scripts/coop/world_readiness.gd")
 var _venue_pending := false
 var _venue_failed := false
@@ -21,12 +21,12 @@ func is_busy() -> bool: return _venue_pending or _venue_failed
 func requires_checkpoint() -> bool: return _venue_failed
 func has_active_transactions() -> bool: return _venue_pending and not _venue_failed
 func can_restore_checkpoint() -> bool: return _venue_failed or not _venue_pending
-func _hotel() -> bool:
+func _uses_spawn_trigger() -> bool:
 	var world = Util.World()
-	return world != null and world.scene_file_path.get_file().get_basename() in ["venue1_hotel", "venue1_hotel2"]
+	return world != null and world.scene_file_path.get_file().get_basename() in ["venue1_hotel", "venue1_hotel2", "venue1_library"]
 func emit(command: String) -> void:
 	if _venue_was_online and (net == null or not net.online() or bool(net.session().get("_host_lost"))): return
-	if command != "spawn" or net == null or not net.online() or not _hotel():
+	if command != "spawn" or net == null or not net.online() or not _uses_spawn_trigger():
 		super(command)
 		return
 	if _venue_pending or _venue_failed: return
@@ -52,7 +52,7 @@ func _venue_request(nonce: String, epoch: int, context: String) -> void:
 func _venue_host_spawn(peer: int, nonce: String, epoch: int, context: String) -> void:
 	var session = net.session()
 	var world = Util.World()
-	if not _hotel() or world != _venue_world or not world.is_ancestor_of(self) or not Readiness.ready(session, world): return
+	if not _uses_spawn_trigger() or world != _venue_world or not world.is_ancestor_of(self) or not Readiness.ready(session, world): return
 	var barrier = session.get_node("SceneBarrier")
 	if epoch != barrier._epoch or context != barrier._context: return
 	if peer != 1 and peer not in session.peers_in_scene(): return
@@ -61,7 +61,9 @@ func _venue_host_spawn(peer: int, nonce: String, epoch: int, context: String) ->
 		var p = Util.Player() if peer == 1 else session.get_remote_players().get(peer)
 		var trigger = world.get_node_or_null("NPCs/Normal/TriggerArea")
 		if p == null or trigger == null or trigger.target != self or trigger.emit_output_entered != "spawn": return
-		if not world.is_ancestor_of(p) or (p._dead if peer == 1 else p.is_dead()): return
+		# Remote avatars live under MPSession. Their scene was checked above.
+		if peer == 1 and (not world.is_ancestor_of(p) or p._dead): return
+		if peer != 1 and (not p.is_inside_tree() or p.is_dead()): return
 		var nearby := false
 		for child in trigger.get_children():
 			if child is CollisionShape3D and child.shape is BoxShape3D:

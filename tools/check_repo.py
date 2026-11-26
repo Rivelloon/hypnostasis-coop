@@ -13,11 +13,15 @@ def main():
     files=sorted({ROOT/p for p in paths if p and (ROOT/p).is_file()})
     lock=json.loads((ROOT/'metadata/production-lock.json').read_text(encoding='utf-8'))
     current={p.relative_to(ROOT/'patch').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'patch').rglob('*') if p.is_file()}
-    changed=sorted(k for k in current.keys()|lock['files'].keys() if current.get(k)!=lock['files'].get(k))
+    migration=json.loads((ROOT/'metadata/checkpoint-26923420.json').read_text(encoding='utf-8'))
+    p0=json.loads((ROOT/'metadata/p0-26923420.json').read_text(encoding='utf-8'))
+    slot3=json.loads((ROOT/'metadata/sewer-slot3-26923420.json').read_text(encoding='utf-8'))
+    accepted={**lock['files'],**migration['changed_sources_from_26898169'],**p0['changed_sources_from_checkpoint'],**slot3['changed_sources_from_p0']}
+    changed=sorted(k for k in current.keys()|accepted.keys() if current.get(k)!=accepted.get(k))
     if changed and not a.allow_product_changes:errors.append('Product differs from frozen evidence: '+', '.join(changed))
     if lock['source_count']!=len(lock['files']):errors.append('Invalid frozen source count')
     version=json.loads((ROOT/'metadata/game-version.json').read_text(encoding='utf-8'))
-    index=ROOT/'metadata/game-index-26898169.json'
+    index=ROOT/'metadata/game-index-26923420.json'
     if hashlib.sha256(index.read_bytes()).hexdigest()!=version['index_sha256']:errors.append('Audited game index hash changed')
     if len(json.loads(index.read_text(encoding='utf-8')))!=version['original_resource_count']:errors.append('Wrong indexed resource count')
     banned={'.exe','.dll','.pck','.bin','.save','.dmp','.log','.zip','.pyc'}

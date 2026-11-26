@@ -30,13 +30,16 @@ def main():
  ap.add_argument('--executable',type=Path,help='Stable locally built engine; defaults to runtime/HypnostasisCoop.exe')
  ap.add_argument('--output',type=Path,help='New private evidence directory')
  ap.add_argument('--profile-map',type=Path,help='Local JSON mapping external profile_input keys to complete Roaming directory paths')
+ ap.add_argument('--resume-from',type=Path,help='Completed local run supplying isolated profiles for a reviewed follow-up case')
  ap.add_argument('--execute',action='store_true',help='Still requires launch_policy authorization')
  ap.add_argument('--allow-template',action='store_true',help='Explicitly select a disabled historical/latest template; does not override user pause')
  ap.add_argument('--allow-native-debug',action='store_true',help='Explicit opt-in for spec debugger/attach diagnostics')
  a=ap.parse_args();spec=read(a.spec);identifier(spec['label']);policy=read(TESTS/'launch_policy.json')
+ scoped=policy.get('reviewed_cases',{}).get(spec['label'],{})
+ allowed=policy.get('launch_allowed') or (bool(scoped) and scoped.get('spec_sha256')==sha(a.spec))
  if not a.execute:
-  print(json.dumps({'not_executed':True,'label':spec['label'],'scope':spec['scope'],'members':len(spec['members']),'driver_resources':spec.get('driver_resources',[]),'external_profile_required':spec.get('external_profile_required',False),'launch_allowed':policy['launch_allowed'],'historical_status':spec.get('historical_status'),'next_acceptance':spec.get('next_acceptance')},ensure_ascii=False,indent=2));return
- if not policy.get('launch_allowed'):raise SystemExit('Tests remain paused by user. No process started.')
+  print(json.dumps({'not_executed':True,'label':spec['label'],'scope':spec['scope'],'members':len(spec['members']),'driver_resources':spec.get('driver_resources',[]),'external_profile_required':spec.get('external_profile_required',False),'launch_allowed':bool(allowed),'historical_status':spec.get('historical_status'),'next_acceptance':spec.get('next_acceptance')},ensure_ascii=False,indent=2));return
+ if not allowed:raise SystemExit('Tests remain paused by user. No process started.')
  if not spec.get('launch_enabled') and not a.allow_template:raise SystemExit('Template disabled. Review its scope and select explicitly with --allow-template.')
  if os.name!='nt':raise SystemExit('This native game runner is Windows-only')
  if not all([a.runtime,a.inputs,a.output]):raise SystemExit('--execute requires --runtime --inputs --output')
@@ -55,10 +58,31 @@ def main():
   item=diagnostic_files.get(rel,{})
   if not overlay.get('diagnostics_enabled') or item.get('ancestor_kind')!='production' or item.get('ancestor_sha256')!=digest or inputs.get(rel)!=item.get('sha256'):raise ValueError('Packed product differs without reviewed logging-only overlay: '+rel)
  if '--batch-native-diagnostics' in spec.get('args',[]) and not overlay.get('diagnostics_enabled'):raise ValueError('Diagnostic case requires explicit diagnostic overlay; a command flag alone is insufficient')
- if str(build['game_build'])!='26898169':raise ValueError('Templates need review for another game build')
+ if str(build['game_build'])!=scoped.get('game_build','26898169'):raise ValueError('Templates need review for another game build')
  executable=(a.executable or runtime/'HypnostasisCoop.exe').resolve();native=native_identity(runtime,executable,build)
  profiles=read(a.profile_map) if a.profile_map else {};external=read(TESTS/'external_profiles_manifest.json')
  seen=set();profile_sources={}
+ if spec.get('resume_case') or a.resume_from:
+  if not a.resume_from or not spec.get('resume_case'):raise ValueError('A resume case requires its recorded predecessor')
+  previous=a.resume_from.resolve()
+  if evidence.is_relative_to(previous):raise ValueError('Evidence must be outside the source run')
+  source_spec=read(previous/'case_spec.json')
+  if source_spec['label']!=spec['resume_case']:raise ValueError('Wrong predecessor')
+  if not read(previous/'result.json')['pass']:
+   # A longer campaign may stop after a valid, committed milestone. The
+   # reviewed continuation pins both its result and its host slot bytes.
+   host=next(m for m in spec['members'] if m['role']=='host')
+   if scoped.get('spec_sha256')!=sha(a.spec) or not host.get('checkpoint_checks') or spec.get('resume_result_sha256')!=sha(previous/'result.json'):
+    raise ValueError('Incomplete predecessor without a reviewed checkpoint')
+  past=read(previous/'run.json')
+  permitted_previous=spec.get('resume_previous_products',{}) if scoped.get('spec_sha256')==sha(a.spec) else {}
+  if past['build']['original_sha256']!=build['original_sha256'] or any(past['inputs'].get(k)!=inputs.get(k) and past['inputs'].get(k)!=permitted_previous.get(k,'') for k in production):raise ValueError('Predecessor game/product differs')
+  roster=lambda case:{m['role']:m['identity'] for m in case['members']}
+  if roster(source_spec)!=roster(spec):raise ValueError('Checkpoint roster identity changed')
+  for role in roster(spec):
+   source=previous/identifier(role)/'Roaming'
+   if not source.is_dir():raise ValueError('Missing isolated profile')
+   profile_sources[role]=source
  for member in spec['members']:
   role=identifier(member['role'])
   if role in seen:raise ValueError('Duplicate role')
@@ -89,6 +113,7 @@ def main():
     envelope=read(checkpoint)
     if hashlib.sha256(envelope['payload'].encode()).hexdigest()!=envelope['sha256']:raise ValueError('Checkpoint envelope checksum mismatch')
    command=[str(executable),'--main-pack',str(runtime/'hypnostasis_coop.pck'),'--max-fps','60','--language','zh_CN','--log-file',str(profile/'logs/godot.log')]
+   if spec.get('mute_audio',False):command+=['--audio-driver','Dummy']
    command+=['--windowed','--position','32,32','--resolution','1280x720'] if member.get('gpu') else ['--headless']
    command+=['--','--mp-port='+str(spec['port']),'--mp-player-id='+member['identity']]
    if member.get('connection',True):command+=['--host' if role=='host' else '--join=127.0.0.1']

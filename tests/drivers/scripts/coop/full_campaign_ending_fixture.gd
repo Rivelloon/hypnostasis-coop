@@ -77,46 +77,49 @@ func run() -> void:
 	# checkpoint, never a dark-beast death flag injected by this driver.
 	if ending_number==3 and not check(not Util.has_defeated_dark_beast(),"fresh original ordinary ending3 branch; no synthetic boss state"):finish(false);return
 	ending_command.rpc("enter")
-	if not check(await until(func():return ready(ending_path) and sequence()!=null and sequence()._mode=="waiting",80),"all actual ending worlds waiting"):finish(false);return
-	if not await collect("temporary_inventory"):finish(false);return
+	finish(await play_ending())
+
+func play_ending() -> bool:
+	if not check(await until(func():return ready(ending_path) and sequence()!=null and sequence()._mode=="waiting",80),"all actual ending worlds waiting"):return false
+	if not await collect("temporary_inventory"):return false
 	for row in reports.values():
-		if not check(row.items==0 and row.protected and row.busy and not row.started,"original temporary empty inventory is protected before trigger"):finish(false);return
+		if not check(row.items==0 and row.protected and row.busy and not row.started,"original temporary empty inventory is protected before trigger"):return false
 	var refused:Array=[]
 	saves().save(1,func(header,error):refused.assign([header,error]))
-	if not check(await until(func():return not refused.is_empty(),5),"ending overwrite callback returned"):finish(false);return
+	if not check(await until(func():return not refused.is_empty(),5),"ending overwrite callback returned"):return false
 	print("ENDING_SAVE_REFUSAL ",str(refused)," mode=",sequence()._mode," protected=",sequence()._protected)
-	if not check(str(refused[1])!="" and FileAccess.get_sha256(saves().mp_path(1))==checkpoint_hash,"real protected slot refuses overwrite and main checkpoint is byte-identical"):finish(false);return
+	if not check(str(refused[1])!="" and FileAccess.get_sha256(saves().mp_path(1))==checkpoint_hash,"real protected slot refuses overwrite and main checkpoint is byte-identical"):return false
 	clear_dialogue.rpc()
 	ending_command("trigger")
-	if not check(await until(func():return sequence()._mode=="voting",10),"original interact opens unanimous readiness"):finish(false);return
+	if not check(await until(func():return sequence()._mode=="voting",10),"original interact opens unanimous readiness"):return false
 	var late_peer=int(roster[-1])
 	for peer in roster:
 		if peer!=1 and peer!=late_peer:ending_command.rpc_id(int(peer),"vote")
 	ending_command("vote");await delay(1.5)
-	if not check(sequence()._mode=="voting" and sequence()._votes.size()==players-1,"duplicate host vote cannot substitute last human readiness"):finish(false);return
-	if not await collect("last_vote_pending"):finish(false);return
+	if not check(sequence()._mode=="voting" and sequence()._votes.size()==players-1,"duplicate host vote cannot substitute last human readiness"):return false
+	if not await collect("last_vote_pending"):return false
 	for row in reports.values():
-		if not check(not row.started,"author presentation has not started without final ready"):finish(false);return
+		if not check(not row.started,"author presentation has not started without final ready"):return false
 	ending_command.rpc_id(late_peer,"vote")
-	if not check(await until(func():return sequence()._mode=="playing",15),"all readiness starts author presentation"):finish(false);return
+	if not check(await until(func():return sequence()._mode=="playing",15),"all readiness starts author presentation"):return false
 	ending_command.rpc("confirm");await delay(.2)
-	if not check(sequence()._confirmed.is_empty(),"early F6 confirmation cannot skip original presentation"):finish(false);return
-	if not check(await until(func():return sequence()._finished.size()==players,150),"each actual Chinese presentation completed at original duration"):finish(false);return
+	if not check(sequence()._confirmed.is_empty(),"early F6 confirmation cannot skip original presentation"):return false
+	if not check(await until(func():return sequence()._finished.size()==players,150),"each actual Chinese presentation completed at original duration"):return false
 	for peer in roster:
 		if peer!=late_peer:ending_command.rpc_id(int(peer),"confirm")
 	await delay(1.5)
-	if not check(sequence()._mode=="playing" and sequence()._confirmed.size()==players-1,"last finished reader still owns final confirmation"):finish(false);return
-	if not await collect("last_confirmation_pending"):finish(false);return
+	if not check(sequence()._mode=="playing" and sequence()._confirmed.size()==players-1,"last finished reader still owns final confirmation"):return false
+	if not await collect("last_confirmation_pending"):return false
 	for row in reports.values():
-		if not check(row.scene==ending_path and row.finished and row.duration>10.0,"actual ending persists until all personally confirm"):finish(false);return
-		if ending_number==3 and not check(not row.branch,"ordinary original branch matches all peers"):finish(false);return
+		if not check(row.scene==ending_path and row.finished and row.duration>10.0,"actual ending persists until all personally confirm"):return false
+		if ending_number==3 and not check(not row.branch,"ordinary original branch matches all peers"):return false
 	ending_command.rpc_id(late_peer,"confirm")
-	if not check(await until(func():return get_tree().current_scene!=null and get_tree().current_scene.scene_file_path==CREDITS and sequence()._mode=="complete",40),"all original credits arrivals ACK complete"):finish(false);return
-	if not await collect("credits"):finish(false);return
+	if not check(await until(func():return get_tree().current_scene!=null and get_tree().current_scene.scene_file_path==CREDITS and sequence()._mode=="complete",40),"all original credits arrivals ACK complete"):return false
+	if not await collect("credits"):return false
 	for row in reports.values():
-		if not check(row.scene==CREDITS and not row.busy,"each endpoint actually in original credits without lingering lock"):finish(false);return
-	if not check(FileAccess.get_sha256(saves().mp_path(1))==checkpoint_hash,"ending did not overwrite earlier campaign checkpoint"):finish(false);return
-	finish(not failed)
+		if not check(row.scene==CREDITS and not row.busy,"each endpoint actually in original credits without lingering lock"):return false
+	if not check(FileAccess.get_sha256(saves().mp_path(1))==checkpoint_hash,"ending did not overwrite earlier campaign checkpoint"):return false
+	return not failed
 @rpc("authority","call_local","reliable")
 func _finish(ok: bool) -> void:
 	if finished:return

@@ -198,6 +198,7 @@ func _descriptor(path: String) -> Dictionary:
 
 func _host_request(peer: int, id: String, path: String, cohort: String) -> void:
 	if cohort != _cohort() or _mode != "" or _recovery or _retired.has(id) or _blocked() or peer not in _party() or not _near(peer, path):
+		print("AbyssTruth: declined ",path," mode=",_mode," near=",_near(peer,path)," blocked=",_blocked()," current_cohort=",cohort==_cohort())
 		_send(peer, "_rejected", [id]); return
 	var row := _descriptor(path)
 	if row.is_empty(): _send(peer, "_rejected", [id]); return
@@ -208,6 +209,7 @@ func _host_request(peer: int, id: String, path: String, cohort: String) -> void:
 	_session().get_node("MPSaves").save_checkpoint(func(_header, error):
 		if _mode != "checkpoint" or _tx.get("id", "") != id: return
 		if str(error) != "" or _cohort() != cohort:
+			print("AbyssTruth: cannot checkpoint ",path," reason=",error," current_cohort=",cohort==_cohort())
 			_send(peer, "_rejected", [id]); _clear(); return
 		_members = _party()
 		_tx.members = _members.duplicate()

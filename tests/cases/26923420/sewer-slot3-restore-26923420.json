@@ -1,0 +1,44 @@
+{
+  "label": "sewer-slot3-restore-26923420",
+  "scope": "Read the original paired lower-entry slot 3 on build 26923420 and observe both live players before route inputs.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "43c15018bebb3a18c6c95562e4e648c27de916bcbe350f0fe35888b1fe15fe8e"
+        }
+      ],
+      "profile_input": "camera-idle-26898169-a:host"
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "profile_input": "camera-idle-26898169-a:guest",
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SEWER_BOUNDARY_RESULT OBSERVED_ONLY_NOT_ROUTE_PASS"
+  ],
+  "failure_markers": [
+    "SEWER_BOUNDARY_RESULT FAIL",
+    "SEWER_BOUNDARY_RESULT STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_boundary_probe.gd"
+  ],
+  "args": [
+    "--sewer-continuation=observe",
+    "--sewer-resume-slot=3"
+  ],
+  "port": 27513,
+  "timeout": 125
+}

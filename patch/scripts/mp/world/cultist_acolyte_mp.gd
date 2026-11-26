@@ -66,6 +66,12 @@ func has_active_transactions() -> bool: return _coop_busy and not _coop_failed
 func can_restore_checkpoint() -> bool: return not _coop_busy or _coop_failed
 
 func scene_loaded():
+	# On the first visit there is no sulfur-local save row. The original
+	# sewer NPC owns the handoff record for both instances.
+	if _began_online and _coop_world.scene_file_path == SULFUR:
+		var sewer_record: Dictionary = _get_sewer2_acolyte_data()
+		if not sewer_record.is_empty():
+			_restore_trade(sewer_record)
 	super()
 	_coop_moved = _is_at_permanent_location()
 
@@ -271,25 +277,29 @@ func coop_red_released(token: String) -> void:
 
 func coop_state() -> Dictionary:
 	var data: Dictionary = {}
-	save_vars(data)
+	# The author's save_vars also writes through to the sewer World cache.
+	# A network observation must never overwrite that cache on scene entry.
+	FS.save_to_dict(self, data, ["_talked_to_times", "_has_consumed_red_elixir", "_has_gone_to_sulfur"])
+	FS.save_shop_limits(_shop_items, data)
+	data["_coop_red_receipts"] = _coop_receipts.duplicate(true)
 	data["moved"] = _coop_moved
 	data["revision"] = _coop_revision
 	data["enabled"] = process_mode != Node.PROCESS_MODE_DISABLED
 	return data
 
 func coop_apply_state(data: Dictionary) -> void:
+	_restore_trade(data)
+	_coop_revision = int(data.get("revision", 0))
+	_coop_moved = bool(data.get("moved", false))
+	if _coop_moved and is_instance_valid(cultist_permanent_location): global_position = cultist_permanent_location.global_position
+	if bool(data.get("enabled", true)): Util.enable(self)
+	else: Util.disable(self)
+
+func _restore_trade(data: Dictionary) -> void:
 	FS.load_if_exists(self, data, ["_talked_to_times", "_has_consumed_red_elixir", "_has_gone_to_sulfur"])
 	FS.load_shop_limits(_shop_items, data)
 	if event_shop: event_shop.shop_items = _shop_items
 	_coop_receipts = data.get("_coop_red_receipts", {}).duplicate(true)
-	_coop_revision = int(data.get("revision", 0))
-	_coop_moved = bool(data.get("moved", false))
-	if _coop_moved and is_instance_valid(cultist_permanent_location): global_position = cultist_permanent_location.global_position
-	# Original scene_loaded hides the workshop NPC on a later visit after red
-	# handoff, but live handoff leaves him there for Not now / invitation. The
-	# flags alone cannot distinguish these two author states; copy actual pose.
-	if bool(data.get("enabled", true)): Util.enable(self)
-	else: Util.disable(self)
 
 func save_vars(data):
 	super(data)

@@ -1,0 +1,45 @@
+{
+  "label": "abyss-route-seed_cold-20",
+  "scope": "Cold restore of the independent altar party after the original Madness interlude, both identities possess exactly one seed.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "p0-offering-26923420-host",
+      "gpu": false,
+      "args": [],
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "e7a18186e203fad574e1a9aeebff639bd8430133970cbdd3c671f7a9801fed47"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "p0-offering-26923420-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/abyss_campaign_case.gd"
+  ],
+  "args": [
+    "--abyss-campaign",
+    "--abyss-from=seed_cold"
+  ],
+  "port": 27557,
+  "timeout": 520,
+  "resume_case": "abyss-route-seed-17",
+  "resume_result_sha256": "ad1dc59ec1a449b6fbca88edf598635f87afdc5a6c85ec8f7041c8098fc31990",
+  "resume_previous_products": {}
+}

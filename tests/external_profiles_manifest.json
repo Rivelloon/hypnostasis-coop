@@ -1,4 +1,37 @@
 {
+  "tutorial-26923420:host": {
+    "role": "host",
+    "identity": "migration-host",
+    "files": {
+      "HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5",
+      "HypnostasisCoop/item-registry.json": "fd4e3ec25b5d4b8a0b8e2e3d8e9de6e310f5097481883e2868b8a33ad293152f",
+      "HypnostasisCoop/mp_save0.save": "a91c528a10acd0804eb461ef5b88ea4d23fa003224cc1db1a089dd0fbbc4fb94",
+      "HypnostasisCoop/mp_save__checkpoint.save": "b81b7b3c693f49b075f62b7d78b51bda6863d39d3cf7f242fcef6a1aed82f66f"
+    }
+  },
+  "tutorial-26923420:guest": {
+    "role": "guest",
+    "identity": "migration-guest",
+    "files": {
+      "HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5"
+    }
+  },
+  "early-retail-parking-health:host": {
+    "role": "host",
+    "identity": "migration-host",
+    "files": {
+      "HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5",
+      "HypnostasisCoop/mp_save2.save": "78cb9a31c2720bf952f5de429f1893bb464a2ba1b1153b91fd3b38b0a5792206",
+      "HypnostasisCoop/mp_save4.save": "f57d6b541df8b8e89419cfb8b7871fbb60b7a34be79efb82afd1a6c5d117579e"
+    }
+  },
+  "early-retail-parking-health:guest": {
+    "role": "guest",
+    "identity": "migration-guest",
+    "files": {
+      "HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5"
+    }
+  },
   "camera-idle-26898169-a:host": {
     "not_bundled": true,
     "role": "host",
@@ -1254,5 +1287,40 @@
     },
     "checkpoint_checks": [],
     "requirement": "Supply the original complete per-peer Roaming profile with these exact hashes; no copying flags or creating replacement progress."
+  },
+  "sulfur-full-health-26923420:host": {
+    "not_bundled": true,
+    "role": "host",
+    "case": "sulfur-full-health-26923420",
+    "identity": "room-key-two-e-host",
+    "files": {
+      "HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5",
+      "HypnostasisCoop/mp_save2.save": "f3607c7d991fc5020adfe6163245e77b227848088147781221cd64843737af16",
+      "HypnostasisCoop/mp_save3.save": "e86b67768502191e78c988dc5bd0518f330416d79462eceeace15ce2d7a958ef"
+    }
+  },
+  "sulfur-full-health-26923420:guest": {
+    "not_bundled": true,
+    "role": "guest",
+    "case": "sulfur-full-health-26923420",
+    "identity": "room-key-two-e-guest",
+    "files": {
+      "HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5"
+    }
+  },
+  "abyss-route-seed-14:host": {
+    "identity": "p0-offering-26923420-host",
+    "files": {
+      "HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5",
+      "HypnostasisCoop/mp_save4.save": "5f351316d6ff06f6bdc750614566b7065c6d1947a729fd77488175204fddc0eb"
+    },
+    "requirement": "Exact verified retail copy of the independent 3/3 P0 fixture. Original archive remains separately available."
+  },
+  "abyss-route-seed-14:guest": {
+    "identity": "p0-offering-26923420-guest",
+    "files": {
+      "HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5"
+    },
+    "requirement": "Exact verified retail copy of the independent 3/3 P0 fixture. Original archive remains separately available."
   }
 }

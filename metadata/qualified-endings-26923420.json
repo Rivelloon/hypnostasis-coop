@@ -1,0 +1,601 @@
+{
+  "game_build": "26923420",
+  "party": "Retail local host and guest, original sulfur cave gate slot 4. Both identities, wallet campaign and original world seed match the ending 1 party. Separate branch from the same earlier sewer C checkpoint. No item grants or merged snapshots.",
+  "start_sha256": "c80e4f33aab499f74645d34bac43922cb45da8b0fa0275c1f2aee0314960c42e",
+  "method": "Authored doors, room interactions and real pickups using legal floor placements at interaction sites. Ordinary corridor traversal and combat balance excluded.",
+  "checkpoints": [
+    {
+      "节点": "结局资格01 洞穴三区胚胎像",
+      "压缩包": "主线/结局资格01-03 洞穴原供物与暗室.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "同队从硫区旧洞门进入洞穴，队友已拾取胚胎像。",
+      "状态": "双角色整档已校验",
+      "场景": "res://scenes/cave/cave3.scn",
+      "SHA256": "0f3b314173b02429675a4ce265caa81da5b374d17f999257702940439d8fb6ae"
+    },
+    {
+      "节点": "结局资格02 洞穴四区三供物",
+      "压缩包": "主线/结局资格01-03 洞穴原供物与暗室.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "原场景拾取三种供物，房主持第二件，队友持第一和第三件。",
+      "状态": "双角色整档已校验",
+      "场景": "res://scenes/cave/cave4.scn",
+      "SHA256": "00c8b6f17ace9d1616677289572eafab61dbd420f32173696775a80cd6d49674"
+    },
+    {
+      "节点": "结局资格03 暗室交像前",
+      "压缩包": "主线/结局资格01-03 洞穴原供物与暗室.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "三份原供物与胚胎像到达暗室，雕像尚未安装。",
+      "状态": "用于重启复测",
+      "场景": "res://scenes/abyss/dark_room.scn",
+      "SHA256": "2af3a2072ec7ef93d6efb5995dfd957f86733570a6a73117ad26c2995b37e1bc"
+    },
+    {
+      "节点": "结局资格04 同队献祭前",
+      "压缩包": "主线/结局资格04-06 献祭原供物与种子.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "暗坛接收队友的胚胎像，同队带原供物抵达献祭场。",
+      "状态": "原供物完整",
+      "场景": "res://scenes/cave/arena_descension.tscn",
+      "SHA256": "26e35b5dba1543a91c759d821d6117d65f4f38c3f54c2b380db12e43320e6eaa"
+    },
+    {
+      "节点": "结局资格05 三供物献祭后",
+      "压缩包": "主线/结局资格04-06 献祭原供物与种子.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "三件自然拾取的供物已放好，种子可拿。",
+      "状态": "种子在坛前",
+      "场景": "res://scenes/cave/arena_descension.tscn",
+      "SHA256": "0ffaa65d3b79aca43cca5190c6fd7430b57e38bccba67c8c56ef55d5e37a9a08"
+    },
+    {
+      "节点": "结局资格06 同队取得种子",
+      "压缩包": "主线/结局资格04-06 献祭原供物与种子.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "队友拿种子，双方经过原过场回暗室，各有一颗种子。",
+      "状态": "原队伍持种子",
+      "场景": "res://scenes/abyss/dark_room.scn",
+      "SHA256": "e5c2b6e8d3bce8a46c35ec6642c016cf25cd1c8bd338ddee448a81ebba0f9254"
+    },
+    {
+      "节点": "结局资格07 手术场战前",
+      "压缩包": "主线/结局资格07-08 手术场战前与双人花胸针.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "暗坛残肢像已经放好，进入原手术场前。",
+      "状态": "原队伍双人",
+      "场景": "res://scenes/abyss/dark_room.scn",
+      "SHA256": "e803da7ef64a493250e2f1b7df7547fa1cb78b729320d3fddff603e2d84c38ae"
+    },
+    {
+      "节点": "结局资格08 已有花胸针和种子",
+      "压缩包": "主线/结局资格07-08 手术场战前与双人花胸针.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "双人进场后触发手术师，测试伤害击败，队友确认搜尸后过场返回；两人均有花胸针和种子。",
+      "状态": "暗室双人存档",
+      "场景": "res://scenes/abyss/dark_room.scn",
+      "SHA256": "9ffc0b4713ae8ae7a4093298164d63cd757477162b49718732f4eab26290c190"
+    },
+    {
+      "节点": "结局资格09 屠宰场二区护送前原档",
+      "压缩包": "主线/结局资格09 屠宰场二区护送前原档.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "自然取得花胸针和种子的同一队伍，需协助屠夫找回两个孩子，再用二级门卡开血池门。",
+      "状态": "原血量房主90、队友100，未提供门卡或密码",
+      "场景": "res://scenes/slaughterhouse/slaughterhouse2.scn",
+      "SHA256": "9d66dddf06e089b5b8f04e28a866ca8d82850007bdc297df775ce85fc866c085"
+    },
+    {
+      "节点": "结局资格09A 屠宰场二区护送前满血副本",
+      "压缩包": "主线/结局资格09A 屠宰场二区护送前满血副本.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "和09原档同进度，全员回到角色血量上限；仅在此分支对已验证可受击的追兵使用测试伤害。",
+      "状态": "两端均100血，未动任务状态",
+      "场景": "res://scenes/slaughterhouse/slaughterhouse2.scn",
+      "SHA256": "4751be5c1f1692fef573a890c111c90475e89be34164f8e66d64b4ba79dba831"
+    },
+    {
+      "节点": "结局资格10 第一个孩子已回家",
+      "压缩包": "主线/结局资格10 屠宰场第一个孩子已回家.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "满血测试副本。仅对正在追击、被原武器射线命中且掉血的敌人触发测试击杀；孩子由原AI跟到父亲身边，交谈完成。",
+      "状态": "原队伍双方均存活，任务计数1",
+      "场景": "res://scenes/slaughterhouse/slaughterhouse2.scn",
+      "SHA256": "6e8d2a969e881afc5a75a085780b0e5997738c87b8116a45e5fd596888e896f9"
+    },
+    {
+      "节点": "结局资格11 两个孩子团聚",
+      "压缩包": "主线/结局资格11-12 两个孩子归家到双人刷卡进入回忆室.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "同队原护送，两名孩子自行归家，父亲给密码前。",
+      "状态": "双端实测",
+      "场景": "res://scenes/slaughterhouse/slaughterhouse2.scn",
+      "SHA256": "9cf381c1bb5509f403d142de5b0066f98bf87a27f3e7f24b0a905045acbdf205"
+    },
+    {
+      "节点": "结局资格12 屠宰场回忆室入口",
+      "压缩包": "主线/结局资格11-12 两个孩子归家到双人刷卡进入回忆室.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "父亲给出密码，房主升级二级卡，队友刷卡，全队进入回忆室。",
+      "状态": "双端实测",
+      "场景": "res://scenes/slaughterhouse/slaughterhouse3.scn",
+      "SHA256": "24dfceb4b22bb0070743cd4eed08d7888cac366bba8b54fb1e6130ed66782f50"
+    },
+    {
+      "节点": "结局资格13 回忆室完成取得玩偶像",
+      "压缩包": "主线/结局资格13 回忆室三段完成取得玩偶像.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "两人分别同意关门与三次剧情动作并各自读完。队友在噩梦中取得玩偶像，两人返回屠宰场。",
+      "状态": "原队伍双人",
+      "场景": "res://scenes/slaughterhouse/slaughterhouse3.scn",
+      "SHA256": "f5c5d27722dec0063ba88a4feb47c929c765e5fcf4a9ce4b2f81e0081d19554f"
+    },
+    {
+      "节点": "结局资格14 猫头鹰已发邀请",
+      "压缩包": "主线/结局资格14-15 猫头鹰邀请与三人组战前.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "持玩偶像访问会场，返回听完猫头鹰的对白，房主和队友均持有邀请。",
+      "状态": "双端实测",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "db5978b11becc590dbd3a87dcb371c6731da0749162b0a84eefa0ac14de9f80b"
+    },
+    {
+      "节点": "结局资格15 三人组战前",
+      "压缩包": "主线/结局资格14-15 猫头鹰邀请与三人组战前.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "回到暗室，玩偶像尚未放下，两人都已取得邀请。",
+      "状态": "同队双端",
+      "场景": "res://scenes/abyss/dark_room.scn",
+      "SHA256": "31aa37190d37c5ea98e27f819d4fe83b89ba62b6d8afe70db87c823aeff9afc2"
+    },
+    {
+      "节点": "结局资格16 花胸针唱片种子齐全",
+      "压缩包": "主线/结局资格16 同队三件齐全均未交付.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "队友从已开闸门拾取原唱片。经原过场返回暗室，双方包内均有花胸针、唱片、种子，三件均未放回。",
+      "状态": "原队三件齐全",
+      "场景": "res://scenes/abyss/dark_room.scn",
+      "SHA256": "10b0a5ac76bb8a430c2954fc48bdeafef14e8d4aad1f6e77b1ecf12250b0d102"
+    },
+    {
+      "节点": "结局资格17 花胸针已放回",
+      "压缩包": "主线/结局资格17 屠宰场归还花胸针.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "队友在屠宰场墓前选择放花，房主和队友均确认墓上花已显示，种子和唱片仍携带。",
+      "状态": "双端实测",
+      "场景": "res://scenes/slaughterhouse/slaughterhouse3.scn",
+      "SHA256": "4e2d651ced4b90c6d308c74e74aeb1a986f06746cfdf4b7fe01030bf0077dbc6"
+    },
+    {
+      "节点": "结局资格18 灯塔点火前",
+      "压缩包": "主线/结局资格18 灯塔点火前.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "已归还花胸针，房主实取燃烧瓶，携同一队伍的种子和唱片进入灯塔。",
+      "状态": "双端实测",
+      "场景": "res://scenes/lighthouse/lighthouse1.tscn",
+      "SHA256": "8aa72a23e86703fd798293907d17ed7d0baae7739cdc8c3a4a570de769002772"
+    },
+    {
+      "节点": "结局资格19 灯塔点火开门",
+      "压缩包": "主线/结局资格19-20 灯塔点火与种植完成.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "房主投掷下水道实取的燃烧瓶，原火坑着火，两端上层门解锁。",
+      "状态": "双端实测",
+      "场景": "res://scenes/lighthouse/lighthouse1.tscn",
+      "SHA256": "b24d659716047dbd07902b6d1dc0879940dfc58a5b5f8018a71786f1653c20d6"
+    },
+    {
+      "节点": "结局资格20 两件放回仅余唱片",
+      "压缩包": "主线/结局资格19-20 灯塔点火与种植完成.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "队友在灯塔种下原种子。两端显示种植完成且队伍钥匙串中种子为零，屠宰场已放花。",
+      "状态": "原队双端",
+      "场景": "res://scenes/lighthouse/lighthouse1.tscn",
+      "SHA256": "ec384185385abd183ec02628aa6cbed71ee19e98c24569bc102b7b91760d8f4a"
+    },
+    {
+      "节点": "结局资格21 双结局共同分支",
+      "压缩包": "主线/结局资格21 共同分支 旅馆放唱片之前.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "同一支队伍，屠宰场已放花，灯塔已种植。两人持有唱片，旅馆留声机尚未插入。槽位4供两条路线分别冷启动。",
+      "状态": "双端检查点，另存备份",
+      "场景": "res://scenes/venue/venue1_hotel2.scn",
+      "SHA256": "6adeb709851df4926d3cd9004fd8a9578eb9b53b1a180fde123ecedb744933bb"
+    },
+    {
+      "节点": "结局资格22 结局3已放下唱片",
+      "压缩包": "主线/结局资格22-24 结局3插盘后审判前与梯子前.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "从共同档读起，队友把唱片放入留声机，两端唱片已扣除，三件均已放回。",
+      "状态": "同队分支3",
+      "场景": "res://scenes/venue/venue1_hotel2.scn",
+      "SHA256": "b4ef4d0b18581e836ce4981eede157bda7caaa97d9c26662b2ecbe98f7e14a1d"
+    },
+    {
+      "节点": "结局资格23 结局3审判前",
+      "压缩包": "主线/结局资格22-24 结局3插盘后审判前与梯子前.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "原 Wrath 和变身后的 Archangel 均已受测试伤害死亡，两端看到审判门打开。",
+      "状态": "同队分支3",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "SHA256": "63ecf5be25bc80644b57cddc79a8938b46950d147d81468e227be2b92f5760d8"
+    },
+    {
+      "节点": "结局资格24 结局3下梯前",
+      "压缩包": "主线/结局资格22-24 结局3插盘后审判前与梯子前.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "两端审判结果 ladder_drop，梯子已放下，登梯之前。",
+      "状态": "同队分支3",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "SHA256": "8c3e2153536bc3017bdc83f323e4b6270b017a45c01bb78c0d70aeb9edcce25f"
+    },
+    {
+      "节点": "结局资格25 结局2审判前",
+      "压缩包": "主线/结局资格25-26 结局2审判前与第二出口前.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "从共同档保留唱片。Wrath 与 Archangel 原两阶段完成，审判门已开。",
+      "状态": "同队分支2",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "SHA256": "08305d4293ae2544a5e17ab26d52de3fbd43d211c4af4165dd47b9cbddcf4fc6"
+    },
+    {
+      "节点": "结局资格26 结局2第二出口前",
+      "压缩包": "主线/结局资格25-26 结局2审判前与第二出口前.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "两端审判结果 enter_heaven，第二出口可进。",
+      "状态": "同队分支2",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "SHA256": "a36702bfa0c30fcf024c83ffa9d4fc65cbdcb44ac732ede7049cc450942a047c"
+    }
+  ],
+  "runs": {
+    "02": {
+      "case": "qualified-endings-02",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "341686203ddccabc2a6cc3646fe9cdec74adc8b99d699b99740bcb5f30afcf85",
+        "guest": "93737b67f123203de0e4f2edfdc9c2dc01f589f00645c8913323bc6fdab7a616"
+      },
+      "result_sha256": "4829c57bbb2e33511917c5eca60f8901cc45131e0d3cb579b531f63547e18a1c"
+    },
+    "05": {
+      "case": "qualified-endings-05",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "c96adbcf605fc823462c5f2b7ed1701978cc692cfd33b9d1ea271e8e435d68d7",
+        "guest": "693996be5c194a4274b318e23cc51bd83bdd488dba2034dc505869e07e4e1385"
+      },
+      "result_sha256": "f21d92b457130de09af6e3f14b5a00af92f872b41311410d4abb32e3f6c79b97"
+    },
+    "06": {
+      "case": "qualified-endings-06",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "e4f71a2bf62dd398fb3c0af9647aaaff9072268425cfafa6d82b1aeea628bdbe",
+        "guest": "881152cfae9bd00cafa8c71c9c91912d390f3aeea55c6d405f51fd13427267f2"
+      },
+      "result_sha256": "1b887eeff6955b8e2e5ceaefb888d5f8ec79444a2a5458928a7fc2af8179a5b8"
+    },
+    "07": {
+      "case": "qualified-endings-07",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "918a8d808778b46cb8c65a9200b4ce83949a0a596553cfa205464c91e3053124",
+        "guest": "00cdbfdfd4e0d4ff84f74da7cbcdc9524dc7e0b4d9eb856a341f6c9fdef6ae4f"
+      },
+      "result_sha256": "6767c418dbfaa6cdfe329211fcb7e1695a09c3a991a4db3059bd63242d3d000e"
+    },
+    "08": {
+      "case": "qualified-endings-08",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "2828756fb86cd2f747c3f7814d3c21df520b7ba361028bcbf7a365c110363b09",
+        "guest": "9cfb5ba4962bb25ae85d0cd4b6fb871fe0cd17d6a6cfd03ac427f047cb6dbbb8"
+      },
+      "result_sha256": "2b360505386215f055638fe0f504a5f6bf8dfa51cca934f8539a605ebbcb3904"
+    },
+    "09": {
+      "case": "qualified-endings-09",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "0e0175db308aea2d2ca8f4a0e6dd20fa00a74425ff4b36f3dfb7e6e2c7a3b8ab",
+        "guest": "035f8a1ce6383fe9f9f2f94c0cfb76967eca505d66398bb3bd14ff48290985fd"
+      },
+      "result_sha256": "97f6ae15bfa40f68dedcf3e6bb721f6b485bbd0963847bf150c78859ca041d0a"
+    },
+    "18": {
+      "case": "qualified-endings-18",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "2b9cc4e79c3650b66d7456522ac1869c6f13c2c3f591cf0b018620f035442390",
+        "guest": "4ecc13081c033b6a10fcc65d3de0a9f38fd54c2a97d9d905c3fd3d9cc493f1a1"
+      },
+      "result_sha256": "7079b80bf9f3492cfa63f88385b84ae2bafcadab2f085ca835231642eea2b461"
+    },
+    "20": {
+      "case": "qualified-endings-20",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "afee39179a57346878b4ed9cc0ccb9d12002ebf5dcf7357c97030a8cd81cde6b",
+        "guest": "2b2428fda664807e7617bfe8420d96d929f69fc1b8a8225edb548dbdcb57c7b2"
+      },
+      "result_sha256": "63ddd9fcf96c9b9a6123b9e6666689f23516576e941347a880471e2662b8e8a9"
+    },
+    "21": {
+      "case": "qualified-endings-21",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "6a568f23b67b1e1f7713d6fef2b176482d39c007b0d5abffdcfa68718600e3f2",
+        "guest": "0f209138d549555671196a066c5f01c7982a3245a7b9897371c823e2d9f45e60"
+      },
+      "result_sha256": "12cca615adb24aa9f925fa5f88d25d65ac59c50921b8d7ea1a3b8bc5b4d81d0e"
+    },
+    "22": {
+      "case": "qualified-endings-22",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "61dc8399f090aa3859e716aca297ba74a42be2a56823cd53ec4ebc185c8c1aa6",
+        "guest": "c8ecd06d3acb251c3be0b84afb18c3d159b39acaa5aaf5cabbb526a53d8217b0"
+      },
+      "result_sha256": "0ceb5e81a1fa632ea86cca7e135a8f644fcac9fa969acbc62ce9528168bee864"
+    },
+    "23": {
+      "case": "qualified-endings-23",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "aad601aa5b03ba40a60cd1ac83ab1ee68bbe3c1b5fa2e62d5d2114665d623033",
+        "guest": "97fd332d3dea652c6cfcbce3a40393dc65cfe474eccf29c3e34c96b68c7d3de0"
+      },
+      "result_sha256": "2d5327dbc36f59317b2b48654e19661a885f8686bcf706067aafbea480828bb9"
+    },
+    "24": {
+      "case": "qualified-endings-24",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "47b0768e9ccb0c1b9d83836969cbbd4109116f5f9b3cf82db43a610417d38b16",
+        "guest": "25a069c4a28c834315b912cf0505654ee16e911b9541d18a9d11e1120fecfbc4"
+      },
+      "result_sha256": "a39e034418a8628f37c4d292da6d46c211db548e6e33172714546084f3b5a231"
+    },
+    "25": {
+      "case": "qualified-endings-25",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "f31eba931b89d40795071d9c76e065123e460f74cfc8c3929ca295a55956e3bf",
+        "guest": "7dcee3ed2c6305a6439381257bae0661a26e248cc97c4c517a3e0454039d0573"
+      },
+      "result_sha256": "3f492e0614f120a91004aa419c3e083104837e26319f0dbadd6d9b410f16814b"
+    },
+    "26": {
+      "case": "qualified-endings-26",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "f199c926003980eecef30631f1cfe2e458f11c737fa2fc3cfbfd5dea8697ccef",
+        "guest": "ffd696ff5dd7b1b119dfb3ae4f510792e59067ec57830d5d8479006bb3fddbbd"
+      },
+      "result_sha256": "2869b2339176db8ff1d7c3698d9c197d44c5759ea29b23687d258f625832d033"
+    },
+    "27": {
+      "case": "qualified-endings-27",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "70321175deea0e76cf93fcbf3847a66cb579be737c2750df47c69c1052a516d9",
+        "guest": "8630d31935a2fe06b954d17e0d2fb6c43febcb56dd7e8c7645121e99b042bc9d"
+      },
+      "result_sha256": "d21afc15c08d1bb62904836e9924a195ff0b7c4c195bffdbfa281f9aa16d30ab"
+    },
+    "28": {
+      "case": "qualified-endings-28",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "ed2ccb032d58b24853edab0ee2e08aee13295500810d0348ba30939e44083f0a",
+        "guest": "effea9b5b4a94896887c8e12824df70f7313225e8c7dd297b39c50a447a17175"
+      },
+      "result_sha256": "6288ba470cfd3c154d21777396a8f73f2aaf17e6253805d4d11e0e1e69fea6c8"
+    },
+    "29": {
+      "case": "qualified-endings-29",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "f32cadb9c24b08b9fef42aa8761a68e995d87102324fc7cbdf28bb4fbfd2b58f",
+        "guest": "99db08f1ab9ed31f88370193d9d658407c605d03413f60806a7b6db86a7d2b8e"
+      },
+      "result_sha256": "6b6da36ffdfc2b4bb8e2a9cb2ccb78ce8b5c231326a014f5d8acda7c00083f9c"
+    },
+    "30": {
+      "case": "qualified-endings-30",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "a765eb28b3bd1648056b868f992371aa4835eb93bfa04248c009a7b92fd608d3",
+        "guest": "28fc8759a7ae11e542aa414bcf545c80679cfb7ec026f12d4052b373bf2f7ce9"
+      },
+      "result_sha256": "07216f5a1c2865db85571331378eeb19e262e807d473f52b4d4f5548c2c9bd6e"
+    },
+    "31": {
+      "case": "qualified-endings-31",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "3b68bc77b5526077f084e89bc7bd824e2b9fedc0978cb39b21134166bb3c3b1a",
+        "guest": "3feb00b55b44d8b2adec24d56335e3e897931d9d8589680398a46bca6cad67e3"
+      },
+      "result_sha256": "1ee70af52e0d8a4245032fcf785403e48e79c2761b4e0ec58547e0eaae07d19c"
+    },
+    "32": {
+      "case": "qualified-endings-32",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "9841a922ff49588ef2bb85dd751677785c5f8ec7941006c8513f3bfaa4410cd9",
+        "guest": "e7221cd19aa963684264c99ce7302af0eff4ccdcc6a891be03548e56e76e5c84"
+      },
+      "result_sha256": "9c070176907cf8128513d9fd5a68c2bc95805d3aa2b5c06ae9e550a3d7538659"
+    },
+    "33": {
+      "case": "qualified-endings-33",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "23278af0faee0a5379b54bad5c95ee8d738a14c4ec851b5a8760dc903773ba03",
+        "guest": "a197ecec1217f3daeb4001bcabfdacc42bef370b93f5b8faf4afc35daaff3744"
+      },
+      "result_sha256": "d1d3290de5950b444e3b3932394b086b73bb6b72fd750743f0f9d741bdbad2d8"
+    },
+    "34": {
+      "case": "qualified-endings-34",
+      "overall_pass": true,
+      "log_sha256": {
+        "host": "e445decb66b5cefbfcb427600c8f046bcb5e77231fc8503f2fad5ab84316a64e",
+        "guest": "8e2a2cf18a43718e2db7eecb849dc8517b82b2abe9f330dd0f80280b941a0c64"
+      },
+      "result_sha256": "4d2f0a28519ca70e74c4870d2972cf9cc870c34fa0babf6467fc04fdc97a36ae"
+    },
+    "35": {
+      "case": "qualified-endings-35",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "ecb2a14ba7889edb4ea27ece53248ec1233a1dfada2ea50036f9dda50ce2b982",
+        "guest": "7db05ce1359730a2fd6508e1a2e8045833b3a627ec55230a5a97eb115aaa441c"
+      },
+      "result_sha256": "7bbb4c55fbce401f4ca57957f5634e023d0464a7944c10c6b2da97e1d7a24ae1"
+    },
+    "36": {
+      "case": "qualified-endings-36",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "a90a275aca5ce22a2c19d87cfd235b4feb19b95936134994fbf8cf5bf78b7a2a",
+        "guest": "ec384ca46f9eceb06ebbfb1ba7a1fd2fbb7084bb123487c1f5fb6b014e2b74b4"
+      },
+      "result_sha256": "2f29053fc635cba2869282a435467ab62ab0f934b532253ea47a9695db19a962"
+    },
+    "37": {
+      "case": "qualified-endings-37",
+      "overall_pass": true,
+      "log_sha256": {
+        "host": "a4e8b83c467afec0f53ce52fe7fef060252fdb79c3325a947a3e3bc2a77b519b",
+        "guest": "b755922eb580c1cdb2f23a4ad8db59cf34b3aa9914652e72660176754fc5a4b8"
+      },
+      "result_sha256": "8aeb85d4254b5d8dbf2cf6c44a3c422beb15efac3228615f85adc673f7f24122"
+    },
+    "38": {
+      "case": "qualified-endings-38",
+      "overall_pass": false,
+      "log_sha256": {
+        "host": "e5eb348f0ea5d8055ada0552ea12f217f8d76a7de5c4598aa0e242811d797b34",
+        "guest": "c876c15d9c254ea638b47115187a5854e75233e6619555d8b7396852ee19c77d"
+      },
+      "result_sha256": "2d1e2d9be90aba7747b8ac2ec23fd8e598473e110f2d92931d68b17718578d11"
+    },
+    "39": {
+      "case": "qualified-endings-39",
+      "overall_pass": true,
+      "log_sha256": {
+        "host": "0ce79fe3397012d5cefb72b9b304994ca21904b90db6d689e375142984b2cfe2",
+        "guest": "c362f95108a110dbce357cb0f83373f44502dacec18544603bcfb33fd4125516"
+      },
+      "result_sha256": "f47d517e682f31d6be4ea3ea6c019e36a0d8a6f6157fa9da220c52e29980d20c"
+    }
+  },
+  "observations": [
+    "First cave visit uses transition4 before cave1. Guest picks up the embryo in cave3. Cave4: guest picks homunculi 1 and 3, host picks 2. Real room transitions return to cave2, then the dark room.",
+    "Altar approach triggers an eight-second author camera cut. With ordinary control restored the unmodified game accepted both the embryo and later the limbs effigy.",
+    "All three tangible offerings committed from these two inventories; real seed picked up by guest, both have one after Madness interlude.",
+    "Surgeon arena entrant guest: both see wake-up, both doors lock; host boss can_process=false vs guest true while both living, awake and vulnerable. Checkpoint before surgery preserved.",
+    "Arena-only Surgeon adapter restores original scene start on a peer awakened while the actor is disabled. After the guest triggered first, the host could apply test damage only after vulnerability, guest used the original loot confirmation, both changed scenes and owned the flower brooch and seed in the resulting dark-room checkpoint.",
+    "Escort test copy restores both members to normal maximum health before the escort. Real pursuers were dispatched only after a stock hitscan increased shots_hit and lowered NPC health. Both children followed original navigation and fear rules and reunited with their father. Original father dialogue, keypad digits and guest card reader opened the BloodRoom. Both had clearance level 2.",
+    "Both participants consented to close the memory room and completed three separate actions with their own original messages. After nightmare entrance the guest collected the toy effigy and both returned. The owl gave the invitation while the effigy was held; both owned the invitation before entering the guilt arena.",
+    "Guilt arena: both saw the three original deaths and disc gate finish opening. Guest reached the disc with the original interaction ray, picked it up, both had all three key items after the authored return. Guest returned the flower at the slaughterhouse grave and the flower appeared on both endpoints.",
+    "The ending 2 letter is revealed by the original owlman event chain after 9 + 1.5 + 1 seconds. Both participants entered by the earned second exit. The host interacted only once the note was visible and active and the author ray hit it; both completed the protected original Chinese presentation and credits. Ending 3 used the original ladder from the all-installed state, at NORMAL difficulty."
+  ],
+  "ending2": {
+    "status": "passed",
+    "common_slot_sha256": "6adeb709851df4926d3cd9004fd8a9578eb9b53b1a180fde123ecedb744933bb",
+    "judgement_run": "35",
+    "judgement": "enter_heaven",
+    "final_run": "37",
+    "final_cold_start_sha256": "a36702bfa0c30fcf024c83ffa9d4fc65cbdcb44ac732ede7049cc450942a047c",
+    "endpoints": [
+      {
+        "role": "host",
+        "scene": "res://scenes/ending/ending2.tscn",
+        "scroll_tail": true,
+        "returned_to_menu": true,
+        "exit_code": 0
+      },
+      {
+        "role": "guest",
+        "scene": "res://scenes/ending/ending2.tscn",
+        "scroll_tail": true,
+        "returned_to_menu": true,
+        "exit_code": 0
+      }
+    ]
+  },
+  "ending3": {
+    "status": "passed",
+    "common_slot_sha256": "6adeb709851df4926d3cd9004fd8a9578eb9b53b1a180fde123ecedb744933bb",
+    "judgement_run": "34",
+    "judgement": "ladder_drop",
+    "final_run": "34",
+    "final_cold_start_sha256": "6adeb709851df4926d3cd9004fd8a9578eb9b53b1a180fde123ecedb744933bb",
+    "endpoints": [
+      {
+        "role": "host",
+        "scene": "res://scenes/ending/ending3.tscn",
+        "scroll_tail": true,
+        "returned_to_menu": true,
+        "exit_code": 0
+      },
+      {
+        "role": "guest",
+        "scene": "res://scenes/ending/ending3.tscn",
+        "scroll_tail": true,
+        "returned_to_menu": true,
+        "exit_code": 0
+      }
+    ]
+  },
+  "common_fork": {
+    "slot": 4,
+    "sha256": "6adeb709851df4926d3cd9004fd8a9578eb9b53b1a180fde123ecedb744933bb",
+    "scene": "res://scenes/venue/venue1_hotel2.scn",
+    "flower_placed": true,
+    "seed_planted": true,
+    "disc_held_by_both": true,
+    "disc_inserted": false,
+    "source": "qualified-endings-32",
+    "shutdown": "Both verified and wrote the fork. Headless host returned 0xC0000005 during shutdown after PASS. Guest returned 0. Overall run remains failed.",
+    "graphical_quit_retest": {
+      "run": "qualified-endings-39",
+      "original_quit_button": true,
+      "separate_save_slot": 0,
+      "common_slot_preserved": true,
+      "host_exit": 0,
+      "guest_exit": 0
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-26",
+  "build": "26923420",
+  "scope": "本机双人；仅客机在原门前定位，未实走走廊。",
+  "verified": [
+    "客机开门，房主拒绝，双方留在 B",
+    "再次发起，全员同意后两人在 C 南门附近解除冻结",
+    "C 槽位 0 的双方库存、身份和钱包与 B 档对应",
+    "两个新进程恢复 C 档，各自位置、血量、背包、装备、仓库、剧情及余额均与存档吻合"
+  ],
+  "door": {
+    "case": "sewer-release-guest-door-26923420",
+    "pass": true,
+    "result_sha256": "2522346b7f5d0918e5667b27745b47279f15c68af98127e0c78077a47c7ff89d",
+    "pck_sha256": "c7b44a930367236e08e83408b4175fbfbdfe42cb9758a022679d5efcf19989fc",
+    "members": [
+      {
+        "role": "host",
+        "exit_code": 0,
+        "errors": [],
+        "engine_errors_for_review": [
+          "ERROR: Failed to read the root certificate store.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+          "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+          "ERROR: 7 resources still in use at exit (run with --verbose for details)."
+        ],
+        "log_sha256": "2b25905fa416079db975800723857ea04467c14a88166e88d204b8d3eb8ca57b"
+      },
+      {
+        "role": "guest",
+        "exit_code": 0,
+        "errors": [],
+        "engine_errors_for_review": [
+          "ERROR: Failed to read the root certificate store.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+          "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+          "ERROR: 7 resources still in use at exit (run with --verbose for details)."
+        ],
+        "log_sha256": "f6494270791e2be03ea79345a866971107436125f9a9076073beee1d5a9e251d"
+      }
+    ]
+  },
+  "cold": {
+    "case": "sewer-release-cold-26923420",
+    "pass": true,
+    "result_sha256": "6310b4da98561177401c50ffdd84d08e91a2e91725da25cf46dcd7b27f41ff68",
+    "pck_sha256": "c7b44a930367236e08e83408b4175fbfbdfe42cb9758a022679d5efcf19989fc",
+    "members": [
+      {
+        "role": "host",
+        "exit_code": 0,
+        "errors": [],
+        "engine_errors_for_review": [
+          "ERROR: Failed to read the root certificate store.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+          "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+          "ERROR: 8 resources still in use at exit (run with --verbose for details)."
+        ],
+        "log_sha256": "e2261a353d0c8e97351066d2ad98c7ca33601819de27d067805edadd3faf8047"
+      },
+      {
+        "role": "guest",
+        "exit_code": 0,
+        "errors": [],
+        "engine_errors_for_review": [
+          "ERROR: Failed to read the root certificate store.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+          "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+          "ERROR: 8 resources still in use at exit (run with --verbose for details)."
+        ],
+        "log_sha256": "bffefc1e2d092679db4c3c25c802a3103c05a16b36cc200ebbd1054c0bed1b02"
+      }
+    ]
+  },
+  "slot_0_sha256": "1412b67c12c0a041da673850258184e9cd43dbf6b31ff898860f23f57dd5ce15",
+  "slot_3_sha256": "43c15018bebb3a18c6c95562e4e648c27de916bcbe350f0fe35888b1fe15fe8e",
+  "private_archive": ".local/checkpoints/sewer-C-south-26923420.zip",
+  "archive_sha256": "111f896b00ab52f12d47e3df551a2cd321123f4d2e2ba274afb274288b8617ab"
+}

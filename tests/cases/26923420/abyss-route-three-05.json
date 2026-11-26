@@ -1,0 +1,46 @@
+{
+  "label": "abyss-route-three-05",
+  "scope": "Two original C-branch identities, pinned whole-party checkpoint, real switches and entrances, floor placement at interactions. Explicit post-engagement boss-death fixture only when --test-wrath-death is enabled.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save2.save",
+          "sha256": "0ee1754baa315b598ab79b529383bfefdcc7eb09fef6c3568913dc4029af93c8"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/abyss_campaign_case.gd"
+  ],
+  "args": [
+    "--abyss-campaign",
+    "--abyss-from=three"
+  ],
+  "port": 27549,
+  "timeout": 520,
+  "resume_case": "abyss-route-entry-01",
+  "resume_result_sha256": "cdf1a1752ddc1045106de406b734b966128c0e2a1dbc8e5bcb47a920fd560709",
+  "resume_previous_products": {
+    "scripts/coop/abyss_truth_sequence.gd": "b9451081d5d28b3b5f2cc51bc64da43da531b43d6776df31dfb0f964d2fd69b3"
+  }
+}

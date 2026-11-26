@@ -2,13 +2,14 @@
 
 把原版 Hypnostasis 适配为 **2–4 人合作一周目**的开发工程。使用原游戏场景、剧情、敌人和物品系统，房主裁决共享世界；个人装备、阅读、物品消耗和队伍存档有各自的协议。以中文端体验为当前目标。
 
-**当前是开发候选，不是已经完整通关验收的朋友开玩版。** 主线连续证据停在下水道 `sewer2a lowerB`；后期有大量独立机制验证，不能相加称为全流程完成。最新七项实机测试 **3 项范围内通过、4 项受阻**。红药转场崩溃、献祭合法存档恢复等已知问题仍未修。当前只整理协作工程，产品修复和新实机测试等待维护者明确恢复。
+**当前双机测试候选面向游戏 build 26923420。** 两端先使用 `playtest/26923420-two-pc` 的同一提交构建，按安装文档测试 Steam 好友房间。此次本机双人从正式版新档推进到社区心锁后，双方读完预言并共同存档。下水道 B  C 和后期结局另有双人验收记录。两台独立电脑间的首次实连仍待验证。[双机步骤](docs/INSTALL.md#两台电脑首次联机)  [逐阶段进度](docs/联机进度.md)
 
 ## 新成员从这里开始
 
 | 要了解什么 | 阅读入口 |
 | --- | --- |
-| 已完成、失败、未测、下一步和验收条件 | [状态与路线图](docs/status-roadmap.md) |
+| 从开局到结局，每个阶段测到哪了？ | [联机主线分阶段进度](docs/联机进度.md) |
+| 要接着开发，具体哪一步失败、怎样算修好？ | [技术路线图与验收记录](docs/status-roadmap.md) |
 | 全项目技术选择、多人体验原则及长期推进顺序 | [设计与技术路线](docs/design-principles.md) |
 | 联机架构、权威、事务、AI、存档、屏障和源码入口 | [架构](docs/architecture.md) |
 | 原游戏区域、真实路线、关键物品和适配边界 | [游戏与地图手册](docs/game/README.md) |
@@ -21,12 +22,12 @@
 
 ## 快速开始
 
-Windows x64、Python 3.11+、自己合法安装的游戏 **build 26898169**。Steam 若已经更新到其他字节版本，先做适配审查，不要删除哈希检查。
+Windows x64、Python 3.11+、自己合法安装的游戏 **build 26923420**。Steam 若已经更新到其他字节版本，先做适配审查，不要删除哈希检查。
 
 ```powershell
-git clone https://github.com/Rivelloon/hypnostasis-coop.git
+git clone --branch playtest/26923420-two-pc https://github.com/Rivelloon/hypnostasis-coop.git
 cd hypnostasis-coop
-python tools/check_repo.py
+python tools/check_repo.py --allow-product-changes
 python -m unittest discover -s tests/tools -p test_tooling.py
 ```
 
@@ -34,7 +35,7 @@ python -m unittest discover -s tests/tools -p test_tooling.py
 
 ## 仓库内容与版本
 
-- `patch/`：143 项产品覆盖源码，`res://` 布局；它不是原游戏完整 Godot 工程。
+- `patch/`：本候选的 144 项产品覆盖文件，`res://` 布局；它不是原游戏完整 Godot 工程。
 - `tools/`、`installer/windows/`：Python 开发构建和 Windows 本地安装器源码。
 - `tests/`：私有驱动、79 个历史案例模板、源码审查模板、历史结果及 7 项最新结果。历史数量不是已通过数量。
 - `docs/`：设计决策、原游戏结构、协作路线、验收边界；`metadata/`：原资源位置/校验值和源码指纹。

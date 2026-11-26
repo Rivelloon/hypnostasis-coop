@@ -1,19 +1,38 @@
 # 构建、安装和回退
 
-这是开发候选，存在已知推进/存档问题，不是已完成通关验收的朋友开玩版。每台电脑须有自己的正版游戏和正常 Steam 环境。当前只接受 `metadata/game-version.json` 记录的 build **26898169**，不是“兼容任何最新版”；Steam 更新后哈希不符必须先审更新，不能删校验继续装。
+这是开发候选，存在已知推进/存档问题，不是已完成通关验收的朋友开玩版。每台电脑须有自己的正版游戏和正常 Steam 环境。当前只接受 `metadata/game-version.json` 记录的 build **26923420**，不是“兼容任何最新版”；Steam 更新后哈希不符必须先审更新，不能删校验继续装。
 
 仓库包含完整 Mod 覆盖源码和装配工具，**不包含原游戏 EXE、PCK、DLL、贴图、声音、原个人存档或解包密钥**。本机工具从自己的游戏只读复制资源，在另一个新目录生成运行版。未修改的原代码和资产由这份游戏提供，因此不能直接把 `patch/` 当完整 Godot 项目运行，也不能用普通下载的 Godot 替代作者自定义引擎。
+
+## 两台电脑首次联机
+
+两人各自登录自己的 Steam 账号并互加好友，准备 Windows x64、Python 3.11+ 和正式版 Hypnostasis build **26923420**。两台电脑都执行下面的命令。把 `--game` 后的路径换成本机游戏 EXE。已有仓库且有本地开发改动时，可在另一目录克隆这份候选。
+
+~~~powershell
+git clone --branch playtest/26923420-two-pc https://github.com/Rivelloon/hypnostasis-coop.git hypnostasis-two-pc
+cd hypnostasis-two-pc
+git rev-parse --short HEAD
+python tools/build_local.py --game "D:\SteamLibrary\steamapps\common\Hypnostasis\hypnostasis\hypnostasis.exe" --runtime .local/two-pc
+(Get-Content .local/two-pc/build.json -Raw | ConvertFrom-Json).patch_sha256
+python tools/run_local.py --runtime .local/two-pc --profile steam-playtest
+~~~
+
+两端的提交号应相同。本候选从 `patch/` 构建的补丁 SHA-256 为 `f7ee299bbbe8e630e4881cdcec3bfc28e5ff968fcb66f8f8f289c441d8ac3f2a`。每台电脑的 `steam-playtest` 都是本机独立的存档目录。再次测试同一提交可直接执行最后一行。
+
+1. 两人都停在主菜单的合作面板，选择「Steam 好友房间」。房主点 **Host**，然后点 **Invite friends**。队友接受邀请，或在好友房间列表点 **Join**。
+2. 等双方的房间名单都出现两人。房主点 **Start** 开普通难度新档。两端进入可操作场景后，各自走几步，确认对方能看到自己的移动。
+3. 记录停在哪一步：能否看见房间、能否入队、能否一起进图并互见移动。若失败，两人各保留本机这次的 `.local/profiles/steam-playtest/logs/process.log` 和 `godot.log`，并附两端提交号、失败时间及所在步骤，便于对照。
 
 ## A. 开发者：Python 3.11+ 构建
 
 在仓库根目录执行，替换自己的游戏路径：
 
 ```powershell
-python tools/check_repo.py
+python tools/check_repo.py --allow-product-changes
 python tools/build_local.py --game "D:\SteamLibrary\steamapps\common\Hypnostasis\hypnostasis\hypnostasis.exe" --runtime ".local\runtime-dev"
 ```
 
-`--index` 默认 `metadata/game-index-26898169.json`，`--patch` 默认 `patch/`。测试工具可以传入自己的私有 overlay patch。运行目录必须是新的、与源码和游戏目录分开的路径；工具不覆盖已有运行版。输出的 `build.json` 和 PCK 内 `coop_build_manifest.json` 记录原游戏、引擎、原生库和补丁指纹。两端必须由同一源码/游戏组合构建；版本相同但补丁字节不同也会拒绝入队。
+`--index` 默认 `metadata/game-index-26923420.json`，`--patch` 默认 `patch/`。测试工具可以传入自己的私有 overlay patch。运行目录必须是新的、与源码和游戏目录分开的路径；工具不覆盖已有运行版。输出的 `build.json` 和 PCK 内 `coop_build_manifest.json` 记录原游戏、引擎、原生库和补丁指纹。两端必须由同一源码/游戏组合构建；版本相同但补丁字节不同也会拒绝入队。
 
 启动使用独立存档：
 
@@ -31,13 +50,13 @@ Python 启动器等待游戏退出，日志和存档位于 `.local/profiles/<pro
 使用 **Windows PowerShell 5.1**（`powershell.exe`，不是 `pwsh`），系统 .NET Framework 即可。首先在开发者电脑从仓库打包：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/Build-SourceBundle.ps1 -Patch patch -Index metadata/game-index-26898169.json -Destination .local/source-bundle
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/Build-SourceBundle.ps1 -Patch patch -Index metadata/game-index-26923420.json -Destination .local/source-bundle
 ```
 
 如需中文图形安装/启动/卸载入口：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/ui/Build-UiBundle.ps1 -Patch patch -CoreTools installer/windows -Index metadata/game-index-26898169.json -Destination .local/source-bundle-ui
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/ui/Build-UiBundle.ps1 -Patch patch -CoreTools installer/windows -Index metadata/game-index-26923420.json -Destination .local/source-bundle-ui
 ```
 
 这会在新包本地编译管理工具，并生成 `安装合作版.cmd` / `启动合作版.cmd` / `卸载合作版.cmd`。打包结果在忽略目录里，GitHub 不提交编译 EXE；开发者可以在确认版本之后分发**源码安装包**，不把本机已装配的原游戏资源包上传。
@@ -69,7 +88,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Coop-Local.ps1 -Ac
 
 ## 查看原资源
 
-`metadata/game-index-26898169.json` 只含原资源路径、偏移、大小和校验值（19,085 项），不含资源正文。需要检查某个原资源时：
+`metadata/game-index-26923420.json` 只含原资源路径、偏移、大小和校验值（19,091 项），不含资源正文。需要检查某个原资源时：
 
 ```powershell
 python tools/extract_resource.py --game "D:\...\hypnostasis.exe" --resource "res://scripts/example.gdc" --output ".local/reference/example.gdc"

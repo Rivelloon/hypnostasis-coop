@@ -1,0 +1,48 @@
+{
+  "label": "qualified-endings-09",
+  "scope": "Same retail campaign and two identities. Authored pickups, inventory, installed world state and actual exits. Local floor placement. No donated quest items or edits to campaign snapshots.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "e803da7ef64a493250e2f1b7df7547fa1cb78b729320d3fddff603e2d84c38ae"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/qualified_endings_case.gd"
+  ],
+  "args": [
+    "--qualified-endings",
+    "--qual-start=surgeon_gate",
+    "--qual-slot=4"
+  ],
+  "port": 27607,
+  "timeout": 1000,
+  "resume_case": "qualified-endings-08",
+  "resume_result_sha256": "2b360505386215f055638fe0f504a5f6bf8dfa51cca934f8539a605ebbcb3904",
+  "resume_previous_products": {
+    "scripts/mp/npc/surgeon_arena_mp.gd": null,
+    "scripts/mp/session/level_injector.gd": "fcbb4721c67580745a3a443ab20420f66fbf5299458a594361bf21d5a2648773"
+  }
+}

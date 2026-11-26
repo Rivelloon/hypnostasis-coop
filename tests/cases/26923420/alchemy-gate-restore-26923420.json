@@ -1,0 +1,43 @@
+{
+  "label": "alchemy-gate-restore-26923420",
+  "scope": "Fresh two-process restore of the independent real brewed handover branch; verify both inventories, invitation and unlocked cave gate.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "alchemy-chain-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "3c8ba1d8a9261d0b33da7fe3b889f58f8602ee1ade3fd4cfa11bb8c6077e3bb7"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "alchemy-chain-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SULFUR_CHAIN PASS"
+  ],
+  "failure_markers": [
+    "SULFUR_CHAIN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/sulfur_campaign_case.gd"
+  ],
+  "args": [
+    "--sulfur-campaign",
+    "--sulfur-start=red_invitation"
+  ],
+  "port": 27528,
+  "timeout": 330,
+  "resume_case": "alchemy-invitation-26923420",
+  "resume_result_sha256": "b0029f0e3dee000706e9bd6aae7889ecced1d9d465e1e8c577af722967a7dcfa"
+}

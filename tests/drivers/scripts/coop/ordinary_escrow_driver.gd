@@ -87,6 +87,20 @@ func _state() -> Dictionary:
 func _run_case() -> void:
 	print("ESCROW_SCOPE ISOLATED_PROTOCOL_ITEM_AND_POSITION_FIXTURE no_natural_campaign_claim=true original_resources_only=true no_HP_AI_terminal_mutation=true")
 	if not _check(_case in ["green","offering"],"recognized ordinary escrow case"): _finish.rpc(false); return
+	if "--offering-cold-load" in OS.get_cmdline_user_args():
+		_guest = multiplayer.get_peers()[0]
+		for slot in [1, 2, 4]:
+			if not await _reload(slot,"cold_offering_"+str(slot)):
+				_finish.rpc(false)
+				return
+			var placed: Array = {1:[1,-1,-1],2:[1,0,-1],4:[1,0,2]}[slot]
+			for row in _rows.values():
+				var state: Dictionary = row.world_state
+				_check(state.placed == placed and state.done == (slot == 4) and state.seed_visible == (slot == 4) and not row.failed and not row.busy and row.presentation_start == 0, "disk checkpoint restores slots and seed without replay peer="+str(row.peer))
+			for i in range(3):
+				_check(_party_count(GOODS[i+1]) == (0 if i in placed else 1),"disk checkpoint matches spent item "+str(i))
+		_finish.rpc(not _failed)
+		return
 	if not _check(get_node("/root/CoopBootstrap").start_campaign(TUTORIAL),"normal original tutorial bootstrap accepted"): _finish.rpc(false); return
 	if not _check(await _await_scene_ready(TUTORIAL),"actual tutorial loaded"): _finish.rpc(false); return
 	if not _check(await _until(func():return not get_node("/root/CoopBootstrap")._need_initial_checkpoint and not _saves().saving(),80),"real tutorial initial whole checkpoint completed"): _finish.rpc(false); return
@@ -165,6 +179,19 @@ func _offering() -> void:
 	if _failed: return
 	_check(_party_count("homunculus1")==1 and _party_count("homunculus3")==1,"filled slot repeat cannot consume another resource")
 	if _failed or not await _offer(1,1): return
+	if "--escrow-validate-two-slots" in OS.get_cmdline_user_args():
+		if not await _save_whole(2,"two occupied slots and one remaining item"): return
+		if not await _reload(2,"offering_two_slots_reload"): return
+		for row in _rows.values():
+			if not _check(row.world_state.placed == [1,0,-1] and not row.world_state.done and not row.busy,"two exact offering slots restored peer="+str(row.peer)): return
+		if not _check(_party_count("homunculus1")==0 and _party_count("homunculus2")==0 and _party_count("homunculus3")==1,"two-slot restore keeps exact inventory budget"): return
+		var probe = load("res://scripts/mp/world/prop_offering_altar_mp.gd").new()
+		for invalid in [[0.5,-1,-1],[3,-1,-1],[-2,-1,-1],["0",-1,-1],[true,-1,-1],[0,0.0,-1]]:
+			probe._failed = false
+			probe.load_vars({"_coop_offering_placed":invalid})
+			_check(probe.requires_checkpoint() and probe._placed == [-1,-1,-1],"invalid slot values rejected atomically "+str(invalid))
+		probe.free()
+		if _failed: return
 	if not await _command(1,"approach_use",ALTAR+"/"+SLOTS[2]): return
 	if not _check(await _until(func():return Util.World().get_node(ALTAR)._sequence != "",12),"third real commit begins author's defeat sequence"): return
 	if not await _reject_partial_save(3,"offering original final callback pending"): return

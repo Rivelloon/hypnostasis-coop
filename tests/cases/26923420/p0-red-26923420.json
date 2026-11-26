@@ -1,0 +1,53 @@
+{
+  "required_markers": [
+    "MATERIAL_FINAL "
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/full_campaign_material_fixture.gd"
+  ],
+  "label": "p0-red-26923420",
+  "scope": "Isolated original item/scene interactions and full party checkpoint restore, with supplied quest items.",
+  "launch_enabled": true,
+  "port": 27404,
+  "timeout": 360,
+  "args": [
+    "--material-case=red",
+    "--material-players=4",
+    "--material-check-cave-gate"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "p0-red-26923420-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "p0-red-26923420-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    },
+    {
+      "role": "third",
+      "identity": "p0-red-26923420-third",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    },
+    {
+      "role": "fourth",
+      "identity": "p0-red-26923420-fourth",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ]
+}

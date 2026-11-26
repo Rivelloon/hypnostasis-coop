@@ -1,0 +1,254 @@
+{
+  "game_build": "26923420",
+  "route": "C 南门双人档  会场拱门  B 下层猫头鹰  获邀入场  图书馆  休息室  礼拜堂  深渊一区",
+  "passed": true,
+  "initial_checkpoint_sha256": "1412b67c12c0a041da673850258184e9cd43dbf6b31ff898860f23f57dd5ce15",
+  "scope": [
+    "同机两进程、固定房主和队友身份，沿同一队伍的独立存档接续。",
+    "长距离移动采用地面及交互距离定位。三环向原版按住按钮的处理函数提供前一帧鼠标样本；实测两端角度与操作权交接。",
+    "通过原 NPC 对话、储物柜、房间门、点香交互和庭审投票推进；无注入邀请函、资格或击杀。三环验收目标为换手，测试结束保持未解谜。"
+  ],
+  "fixes": [
+    "门卫询问记录随本人存档，猫头鹰能够识别已访问会场。",
+    "队伍存档保留猫头鹰入口场景和门，双方在提交读档时恢复。未记录来路的历史档沿用原版回程规则。",
+    "房主对远端角色按其实际所在场景、存活与触区位置校验图书馆请求。队友实际二次进入触区，无第二次生成。"
+  ],
+  "chapel": {
+    "cold_eligible": {
+      "1": {
+        "incense": 8,
+        "eligible": true
+      },
+      "919557997": {
+        "incense": 8,
+        "eligible": true
+      }
+    },
+    "refusal": true,
+    "wait_for_reader": true,
+    "descent_ms": {
+      "1": 10032,
+      "919557997": 10031
+    },
+    "platform_reload_replay": false,
+    "cold_abyss_both_alive_and_unfrozen": true
+  },
+  "attempts": [
+    {
+      "case": "venue-route-C-01",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP request_invitation interaction stopped: request_invite ",
+      "result_sha256": "830e0ab1722ecb5fc59d3c86f24941725083e7af067f0722c139152f359391cf"
+    },
+    {
+      "case": "venue-route-front-02",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP owl ",
+      "result_sha256": "506e9f4f2996c2746fa7b12a7ef38727d840b1ef2cfb092b2c5e72c75b9f36a4"
+    },
+    {
+      "case": "venue-route-owl-06",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP return_from_owl ",
+      "result_sha256": "91ec2ec5f1d3b0ec02d60351ddb14df067f2e13e9114ba28cb6ba56b96ba0469"
+    },
+    {
+      "case": "venue-route-front-07",
+      "overall_pass": true,
+      "last_campaign_marker": "VENUE_CAMPAIGN PASS invited ",
+      "result_sha256": "01f8f59d11f8c95d66514791cf790fc7bd3e24223809d660e263bf7207d81a5e"
+    },
+    {
+      "case": "venue-route-invited-08",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP return_from_owl interaction stopped: door ViewportContainer/Viewport/NavigationRegion3D/Door",
+      "result_sha256": "550dae8984835b3d3cf2e18c5ebbdb51379d31049849c7a3c313517c5e5fa5a8"
+    },
+    {
+      "case": "venue-route-invited-09",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP wrath_trigger ",
+      "result_sha256": "0880047e638d82394e925f62e2af10770b0d929f793cdb9c696fc350ea7af33c"
+    },
+    {
+      "case": "venue-route-library-10",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP ring_handover ",
+      "result_sha256": "7abb166edd46cf7758a3a54194e82339a7afb87adba0f413623f8af969b0bf85"
+    },
+    {
+      "case": "venue-route-wrath-11",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP ring_handover ",
+      "result_sha256": "65d253e2927a0df91b686c2ac287ae6bf7e23ced82124e2602f180a058abe988"
+    },
+    {
+      "case": "venue-route-wrath-12",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP ring_handover ",
+      "result_sha256": "4dfc4336fea78b73d13d6d2d647c17170004b7b97074e6d4cc3836073090218b"
+    },
+    {
+      "case": "venue-route-wrath-13",
+      "overall_pass": true,
+      "last_campaign_marker": "VENUE_CAMPAIGN PASS eligible ",
+      "result_sha256": "398effa686bd9604ea762dcda37c32345fc53c532a28dd8d3568c5d7f568689c"
+    },
+    {
+      "case": "venue-route-eligible-14",
+      "overall_pass": false,
+      "last_campaign_marker": "VENUE_CAMPAIGN STOP trial_and_descent ",
+      "result_sha256": "1b81462d85604b41f36fbd3e7000613a01461343436f47005c28d789c4cf0017"
+    },
+    {
+      "case": "venue-route-eligible-15",
+      "overall_pass": true,
+      "last_campaign_marker": "VENUE_CAMPAIGN PASS abyss ",
+      "result_sha256": "f50907ebd71bfda8b3d5814a63a17b2b31fca27fdd042be9b6a69007b8e63cb3"
+    },
+    {
+      "case": "venue-route-abyss-16",
+      "overall_pass": true,
+      "last_campaign_marker": "VENUE_CAMPAIGN PASS restore_abyss ",
+      "result_sha256": "fd55cbfc1d55e414fc59fb826d2bc99c98252f066f725b73ee2cc5b9acb7c3f5"
+    }
+  ],
+  "external_checkpoints": [
+    {
+      "节点": "2B 01 会场前厅",
+      "压缩包": "主线/2B-01–02 会场前厅与猫头鹰战役档.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "从原 C 南门档走 C 拱门进入会场前厅，两人尚未领邀请函。",
+      "状态": "抵达后另存，两端可读回",
+      "场景": "res://scenes/venue/venue1.scn",
+      "SHA256": "969be2d98ca5250af0332e116b1f99b6a8a3f7ebfc9860d29144be2a3af235b6"
+    },
+    {
+      "节点": "2B 02 猫头鹰房间",
+      "压缩包": "主线/2B-01–02 会场前厅与猫头鹰战役档.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "双方均已询问前厅门卫，经下水道原门到达猫头鹰房间。队友持残肢之像。",
+      "状态": "双端重启读回，询问记录保留；此旧档没有保存来路。原路返回请用 2B-0203 包。",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "c170b743d5e1c21dbeaa1de4b4179a4008372fd4df8c4f95d0cdc564921114ee"
+    },
+    {
+      "节点": "02 猫头鹰门前对话",
+      "压缩包": "主线/2B-02–03 猫头鹰与邀请函（含原路返回坐标）.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "已从 B 下层进猫头鹰房间，尚未领取邀请函",
+      "状态": "新版双人存档记录入口场景和具体门",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "2a88554309c374d9f0f1f449587bccaaeb473b7f354c895b187cef431dd8a4b2"
+    },
+    {
+      "节点": "03 双人持邀请函",
+      "压缩包": "主线/2B-02–03 猫头鹰与邀请函（含原路返回坐标）.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "队友通过猫头鹰原版选项领取邀请函，双方持有",
+      "状态": "B 下层回程门已写入队伍档",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "c703b8af334578f29ea588df6dd4336a39ba1321906fcfdf02f0ba4abb858603"
+    },
+    {
+      "节点": "04 会场验函入场",
+      "压缩包": "主线/2B-04–05 会场入场与图书馆触发前.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "队友与房主均已寄存禁物，由门卫放行",
+      "状态": "两端见证拒绝和放行，邀请函由猫头鹰发放",
+      "场景": "res://scenes/venue/venue1.scn",
+      "SHA256": "7e2d90d5f0182f9b670fc44fd2d1aed7b9777699c4ece7c760daefd1436bad3d"
+    },
+    {
+      "节点": "05 图书馆触发前",
+      "压缩包": "主线/2B-04–05 会场入场与图书馆触发前.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "从会场进入图书馆，两人都在触区外",
+      "状态": "适合复测队友先入与三环换手",
+      "场景": "res://scenes/venue/venue1_library.scn",
+      "SHA256": "08b48528e1e5bdb0769df722271953614e55398055370b6600837d02abfad150"
+    },
+    {
+      "节点": "2B 06 图书馆触区已触发",
+      "压缩包": "主线/2B-06–08 图书馆触发、三环换手与问答完成.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "队友先入，房主留在外，两端均见到 Wrath",
+      "状态": "再次出入没有重复生成",
+      "场景": "res://scenes/venue/venue1_library.scn",
+      "SHA256": "9661473d1e6e1016b5c02bd5bccf46979a602559c05e257ff50e9e95eed1f901"
+    },
+    {
+      "节点": "2B 07 三环换手已验",
+      "压缩包": "主线/2B-06–08 图书馆触发、三环换手与问答完成.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "房主转内环，队友接手转中环，未解谜",
+      "状态": "已读回未解谜存档并验证原游戏的角度重置",
+      "场景": "res://scenes/venue/venue1_library.scn",
+      "SHA256": "2bd1c08cd1e19fd47a48208ceadc585675b066d268e9ebcef27bd2f5f610a23d"
+    },
+    {
+      "节点": "2B 08 Sorrow 问答完成",
+      "压缩包": "主线/2B-06–08 图书馆触发、三环换手与问答完成.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "队友完成五问，读完独立对话，全队返回会场",
+      "状态": "问答后已在休息室共同存读，双方认可完成状态",
+      "场景": "res://scenes/venue/venue1.scn",
+      "SHA256": "8d3a926d57d97b2471bd598fdef43d0716f1b97c9fc3134b2c32de26897d5b91"
+    },
+    {
+      "节点": "2B 09 礼拜堂开庭前",
+      "压缩包": "主线/2B-09 礼拜堂双人资格开庭前.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "Sorrow 五问与八次点香已完成，两人均可向 Joy 申请开庭",
+      "状态": "整队存档成功，保留原始资格档用于冷重启",
+      "场景": "res://scenes/venue/venue1_chapel.scn",
+      "SHA256": "e2a5c2542003b86260c47710a4436207e36cdcf273dfa5cf54aa43eced074e31"
+    },
+    {
+      "节点": "2B 10 开庭后",
+      "压缩包": "主线/2B-10–12 开庭、平台落地与深渊一区入口.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "Joy 开庭演出结束，仍在宣判之前",
+      "状态": "双端共同读档后庭审状态保留",
+      "场景": "res://scenes/venue/venue1_chapel.scn",
+      "SHA256": "031884f545944f4fbf36fa809360912bf1643c3c59c9648ad53e2faf652a4d3d"
+    },
+    {
+      "节点": "2B 11 平台已落地",
+      "压缩包": "主线/2B-10–12 开庭、平台落地与深渊一区入口.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "双方同意宣判并完成原版下沉演出，保留出口前进度",
+      "状态": "共同读回后平台保持终态，没有重播",
+      "场景": "res://scenes/venue/venue1_chapel.scn",
+      "SHA256": "5233d0f1b5a79ef1732d6867416993b03b9b6d1c53d77c9d5b303ce3460ebc99"
+    },
+    {
+      "节点": "2B 12 深渊一区入口",
+      "压缩包": "主线/2B-10–12 开庭、平台落地与深渊一区入口.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "从礼拜堂原出口进入深渊一区，可以由此接阶段 3",
+      "状态": "房主和队友均存活、解除冻结，双端冷重启通过",
+      "场景": "res://scenes/abyss/abyss1.tscn",
+      "SHA256": "476fc02af965a7b1ff36c119e28029d6ed593ad1596d870816f8762bad871f10"
+    }
+  ],
+  "final_pack_check": {
+    "case": "venue-route-abyss-17",
+    "pass": true,
+    "result_sha256": "4df59267d79930d7bd1cb3f0aaf539b1123347da8768a170a523b0eeec128729",
+    "verify": "tools/check_repo.py --allow-product-changes, 9 tooling unit tests, git diff --check (cr-at-eol)"
+  }
+}

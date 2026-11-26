@@ -1,14 +1,14 @@
 HypnostasisCoop Windows local assembly tools — development candidate
 
 Purpose
-Build a separate co-op runtime from each friend's own installed Hypnostasis build 26898169.
+Build a separate co-op runtime from each friend's own installed Hypnostasis build 26923420.
 This is an installation/launch validation result, not a claim that the entire mod is ready for a complete campaign.
 No publication, Steam launch-option edit, system installation, or original save migration is performed.
 
 Requirements
 - Windows PowerShell 5.1 and Windows .NET Framework (tested with built-in 5.1.26100.9818 / Framework64 v4.0.30319).
 - The audited original hypnostasis.exe SHA256:
-  9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b
+  3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a
 - An installed/licensed original game, Steam running and the normal original Steam authentication succeeding.
 - A NEW runtime directory outside the Steam game directory and original saves. Its parent directory must exist.
 - Space for a locally assembled engine, PCK and native libraries (about the size of the original game).

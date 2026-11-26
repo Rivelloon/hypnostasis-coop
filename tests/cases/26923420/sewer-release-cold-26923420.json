@@ -1,0 +1,35 @@
+{
+  "label": "sewer-release-cold-26923420",
+  "scope": "Start two fresh processes from the guest-door run and compare both original identities against its C checkpoint.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "args": [
+    "--slot3-case=cold"
+  ],
+  "port": 27523,
+  "timeout": 280,
+  "resume_case": "sewer-release-guest-door-26923420"
+}

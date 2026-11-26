@@ -1,0 +1,54 @@
+{
+  "label": "qualified-endings-01",
+  "scope": "Same retail campaign and two identities. Authored pickups, inventory, installed world state and actual exits. Local floor placement. No donated quest items or edits to campaign snapshots.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "c80e4f33aab499f74645d34bac43922cb45da8b0fa0275c1f2aee0314960c42e"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/qualified_endings_case.gd"
+  ],
+  "args": [
+    "--qualified-endings",
+    "--qual-start=cave_gate",
+    "--qual-slot=4"
+  ],
+  "port": 27607,
+  "timeout": 1000,
+  "resume_case": "sulfur-after-skip-cold-26923420",
+  "resume_result_sha256": "f8ec562f4496a8745c847f923ca0050eedce158a4113923d30b124a216b2fbca",
+  "resume_previous_products": {
+    "scripts/util.gd": "b0fad95a7cc277b80ce1e7d3582c0bb668dd18e2ee9ec5354eda9b23883704fb",
+    "scripts/coop/abyss_truth_sequence.gd": "b9451081d5d28b3b5f2cc51bc64da43da531b43d6776df31dfb0f964d2fd69b3",
+    "scripts/coop/transition_gate.gd": "b8e0fe8c131f537136bb5206e0224cbc442a0d5042220fea96d09610bede16ad",
+    "scripts/coop/travel_coordinator.gd": "b68dd6a881f0ef2ea9e2a362d7b971f0138fc8960993dd36302da73476e77306",
+    "scripts/player/player.gd": "b05fd48a856b515454adbd4fc26f5593092f4719c79dd033fe5375132cf94753",
+    "scripts/mp/session/mp_saves.gd": "b3287d896acf8844c11177b77b2d7c07e81aec875fb2826a8daf993bf4cadd8f",
+    "scripts/mp/world/masked_servant_mp.gd": "8f899f05ec0bd251de4c46259b50c8d9e5e6cb5f90b230587e3488a9e0cb551f",
+    "scripts/mp/world/venue_wrath_mp.gd": "a7644c7b938951f8c6f8d0b27f1255130d5c8b29aa9582a7e3d4457cc72c9f71"
+  }
+}

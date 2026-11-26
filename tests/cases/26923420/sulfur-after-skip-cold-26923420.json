@@ -1,0 +1,43 @@
+{
+  "label": "sulfur-after-skip-cold-26923420",
+  "scope": "Cold load of the actual final cave-gate checkpoint of the host-triggered Vicar death branch. Confirm both gate states and potion consumption.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "c80e4f33aab499f74645d34bac43922cb45da8b0fa0275c1f2aee0314960c42e"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SULFUR_CHAIN PASS"
+  ],
+  "failure_markers": [
+    "SULFUR_CHAIN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/sulfur_campaign_case.gd"
+  ],
+  "args": [
+    "--sulfur-campaign",
+    "--sulfur-start=red_invitation"
+  ],
+  "port": 27528,
+  "timeout": 330,
+  "resume_case": "sulfur-vicar-test-death-26923420",
+  "resume_result_sha256": "5fa979ea05c0ab7693cb7b64fd5b6bfaeb30917074c8fde5eb49d11f818aaf38"
+}

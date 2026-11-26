@@ -15,6 +15,7 @@ var _spawn_door_path: String
 var _sound_pickup_generic: AudioStream = load("res://sounds/items/pickup_generic.wav")
 var _debug_cube = preload("res://entities/debug/debug_cube.tscn")
 var _difficulty: G.Difficulty
+var chaos_tiered_swaps: bool = true
 var prev_scene_name: String
 var next_scene_path: String
 
@@ -285,7 +286,15 @@ func _coop_is_verified_release_build() -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 	var manifest = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return manifest is Dictionary and str(manifest.get("game_build", "")) == "26898169" and str(manifest.get("original_sha256", "")) == "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b"
+	if not manifest is Dictionary:
+		return false
+	var original_sha := str(manifest.get("original_sha256", ""))
+	match str(manifest.get("game_build", "")):
+		"26898169":
+			return original_sha == "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b"
+		"26923420":
+			return original_sha == "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a"
+	return false
 
 func _ready():
 
@@ -2480,7 +2489,8 @@ func get_status_effect_name(ailment: G.StatusEffect) -> String:
 
 func has_visited_venue():
 	var servant_data = FS.get_global_node_cache_data("venue1", G.venue_entrance_servant_path)
-	return servant_data and servant_data["_talked_to_times"] > 0
+	var player = Player()
+	return (is_instance_valid(player) and player.coop_asked_venue_doorman) or (servant_data is Dictionary and (int(servant_data.get("_talked_to_times", 0)) > 0 or bool(servant_data.get("_has_properly_talked_to_player", false))))
 
 func has_visited_apartment_basement():
 	return FS.world_state.has("apartment1_basement")

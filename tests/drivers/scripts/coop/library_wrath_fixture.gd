@@ -190,35 +190,38 @@ func run() -> void:
 	if not check(await until(func():return ready(TUTORIAL),80),"complete real tutorial party checkpoint"): finish.rpc(false); return
 	entry.rpc()
 	if not check(await until(func():return ready(LIBRARY) and area()!=null and wrath()!=null,80),"actual library plus full readiness"): finish.rpc(false); return
-	if not await collect("initial"): finish.rpc(false); return
+	finish.rpc(await check_original_trigger())
+
+func check_original_trigger() -> bool:
+	if not await collect("initial"): return false
 	for row in reports.values():
 		if not check(row.oneshot and row.emit=="spawn" and not row.disabled and not row.inside and row.body_entries==0 and not row.wrath.spawned and row.wrath.script=="res://scripts/mp/world/venue_wrath_mp.gd","fresh authored trigger and actual adapter "+str(row.peer)):
-			finish.rpc(false); return
-	if not await command("approach"): finish.rpc(false); return
-	if not await collect("outside_before_entry"): finish.rpc(false); return
+			return false
+	if not await command("approach"): return false
+	if not await collect("outside_before_entry"): return false
 	var request_nonce=str(reports[guest].wrath.nonce)
 	var receipt=str(guest)+"|"+request_nonce
-	if not await command("enter"): finish.rpc(false); return
-	if not check(await until(func():return wrath()._venue_spawned and wrath()._venue_seen.has(receipt),8),"host accepted exact guest request and spawn once"): finish.rpc(false); return
+	if not await command("enter"): return false
+	if not check(await until(func():return wrath()._venue_spawned and wrath()._venue_seen.has(receipt),8),"host accepted exact guest request and spawn once"): return false
 	# Give original NpcNet flags and NWS one-shot commits one bounded interval.
 	await delay(0.6)
-	if not await collect("first_entry_committed"): finish.rpc(false); return
+	if not await collect("first_entry_committed"): return false
 	for peer in reports:
 		var row=reports[peer]
 		if not check(row.disabled and row.wrath.visible and row.wrath.enabled and not row.wrath.failed and not row.wrath.pending,"both original oneshot and live NPC flags "+str(peer)):
-			finish.rpc(false); return
+			return false
 	if not check(not reports[1].inside and reports[1].body_entries==0 and reports[1].spawn_edges==1 and reports[guest].body_entries==1 and str(reports[guest].wrath.nonce)!=request_nonce,"host never touched trigger; guest body and changed receipt nonce"):
-		finish.rpc(false); return
+		return false
 	var stamp=int(reports[1].wrath.next_spawn)
 	var receipts=reports[1].wrath.seen.duplicate(true)
-	if not await command("exit") or not await command("enter"): finish.rpc(false); return
+	if not await command("exit") or not await command("enter"): return false
 	await delay(0.6)
-	if not await collect("repeat_original_entry"): finish.rpc(false); return
+	if not await collect("repeat_original_entry"): return false
 	if not check(reports[guest].body_entries>=2 and reports[guest].body_exits>=1 and reports[1].body_entries==0 and not reports[1].inside,"actual guest exit/re-entry while host remains outside"):
-		finish.rpc(false); return
+		return false
 	if not check(reports[1].spawn_edges==1 and reports[1].wrath.seen==receipts and int(reports[1].wrath.next_spawn)==stamp,"repeat body entry did not submit or spawn again"):
-		finish.rpc(false); return
+		return false
 	for row in reports.values():
 		if not check(row.disabled and not row.wrath.pending and not row.wrath.failed and row.wrath.visible and row.wrath.enabled,"settled shared original trigger/NPC after repeat"):
-			finish.rpc(false); return
-	finish.rpc(not failed)
+			return false
+	return not failed

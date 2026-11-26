@@ -5,8 +5,8 @@ extends RefCounted
 const MANIFEST_PATH := "res://coop_build_manifest.json"
 const NETWORK_PROTOCOL := 1
 const MOD_VERSION := "0.1.0-dev"
-const GAME_BUILD := "26898169"
-const ORIGINAL_SHA256 := "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b"
+const GAME_BUILD := "26923420"
+const ORIGINAL_SHA256 := "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a"
 const FIELDS := ["protocol", "mod", "game_version", "game_build", "engine", "original_sha256", "engine_sha256", "patch_sha256", "native_sha256"]
 
 static func read_manifest() -> Dictionary:

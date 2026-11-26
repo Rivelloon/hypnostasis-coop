@@ -145,13 +145,21 @@ func _completed_pose() -> void:
 	for model in homunculus:
 		if is_instance_valid(model): model.hide()
 
+# Godot JSON represents saved integers as floats. Check the original value
+# before converting, including for single-slot snapshots received on rejoin.
+func _slot_index(value: Variant) -> int:
+	if (value is int or value is float) and value >= -1 and value < ITEMS.size() and value == int(value):
+		return int(value)
+	return -2
+
 func apply_slot_snapshot(slot: int, data: Dictionary) -> void:
 	# A reconnect cannot replace an unfinished live defeat with its final pose.
 	if str(data.get("sequence", "")) != "":
 		_failed = true
 		return
-	var index := int(data.get("placed", -1))
-	if index < -1 or index > 2:
+	var index := _slot_index(data.get("placed", -1))
+	var receipts = data.get("receipts", {})
+	if slot < 0 or slot >= _placed.size() or index < -1 or not receipts is Dictionary:
 		_failed = true
 		return
 	for other in range(3):
@@ -159,8 +167,7 @@ func apply_slot_snapshot(slot: int, data: Dictionary) -> void:
 			_failed = true
 			return
 	_placed[slot] = index
-	var receipts = data.get("receipts", {})
-	_receipts[slot] = receipts.duplicate(true) if receipts is Dictionary else {}
+	_receipts[slot] = receipts.duplicate(true)
 	_apply_placed_pose()
 	if has_offering.all(func(placed): return placed):
 		_done = true
@@ -176,22 +183,23 @@ func load_vars(data: Dictionary) -> void:
 	if not placed is Array or placed.size() != 3 or not receipts is Array or receipts.size() != 3:
 		_failed = true
 		return
-	var seen: Array = []
-	for index in placed:
-		if not index is int or index < -1 or index > 2 or (index >= 0 and index in seen):
+	var normalized: Array = []
+	for value in placed:
+		var index := _slot_index(value)
+		if index < -1 or (index >= 0 and index in normalized):
 			_failed = true
 			return
-		if index >= 0: seen.append(index)
+		normalized.append(index)
 	for row in receipts:
 		if not row is Dictionary:
 			_failed = true
 			return
-	_placed = placed.duplicate()
+	_placed = normalized
 	_receipts = receipts.duplicate(true)
 	_sequence = ""
 	_sequence_waiting.clear()
 	_failed = false
-	_done = seen.size() == 3
+	_done = -1 not in normalized
 	_apply_placed_pose()
 	if _done: _completed_pose()
 

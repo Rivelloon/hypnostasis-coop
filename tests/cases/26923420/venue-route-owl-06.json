@@ -1,0 +1,44 @@
+{
+  "label": "venue-route-owl-06",
+  "scope": "Two original player identities, verified whole checkpoint. Original admission and quest interfaces, disclosed floor positioning at interactions. Cold process boundary at earned chapel qualification.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save2.save",
+          "sha256": "c170b743d5e1c21dbeaa1de4b4179a4008372fd4df8c4f95d0cdc564921114ee"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "VENUE_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "VENUE_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/venue_campaign_case.gd"
+  ],
+  "args": [
+    "--venue-campaign",
+    "--venue-from=owl"
+  ],
+  "port": 27542,
+  "timeout": 410,
+  "resume_case": "venue-route-front-02",
+  "resume_result_sha256": "506e9f4f2996c2746fa7b12a7ef38727d840b1ef2cfb092b2c5e72c75b9f36a4",
+  "resume_previous_products": {}
+}

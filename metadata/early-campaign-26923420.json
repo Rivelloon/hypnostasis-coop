@@ -1,0 +1,715 @@
+{
+  "build": "26923420",
+  "date": "2026-11-26",
+  "mode": "正式版普通难度、两个独立的本机 ENet 客户端、静音",
+  "same_campaign": {
+    "players": [
+      "migration-host",
+      "migration-guest"
+    ],
+    "campaign_id": "8547593-6a57c34e",
+    "origin": "原 01 教程存档的 FS 标记为试玩版 asdbqp1023njk。正式版拒绝加载，原档保留。early-campaign-03 用原玩家身份新开正式版，标记 1sidfbisuhiasd。此后沿用同一条时间线。"
+  },
+  "scope": "互动附近使用局部落地定位，沿途跨图和任务通过游戏交互；停车场入口的原血量档及双方满血副本均独立保存。战斗辅助仅对已主动追击、射线命中且实际扣血的敌人生效。",
+  "battery_disconnect": {
+    "host": {
+      "before_loss": {
+        "canonical": "migration-host",
+        "batteries": 0,
+        "count": 0,
+        "receipts": {},
+        "held": 0,
+        "recovery": false,
+        "inventory": {
+          "utility_flashlight": 1,
+          "weapon_g17": 1
+        }
+      },
+      "after_loss_rejoin": {
+        "canonical": "migration-host",
+        "batteries": 0,
+        "count": 0,
+        "receipts": {},
+        "held": 0,
+        "recovery": false,
+        "inventory": {
+          "utility_flashlight": 1,
+          "weapon_g17": 1
+        }
+      },
+      "natural_install_1": {
+        "canonical": "migration-host",
+        "batteries": 0,
+        "count": 1,
+        "receipts": {
+          "50295231-1a9948dd/2": {
+            "count": 1,
+            "donor": "migration-guest"
+          }
+        },
+        "held": 0,
+        "recovery": false,
+        "inventory": {
+          "utility_flashlight": 1,
+          "weapon_g17": 1
+        }
+      }
+    },
+    "guest": {
+      "before_loss": {
+        "canonical": "migration-guest",
+        "batteries": 1,
+        "count": 0,
+        "receipts": {},
+        "held": 0,
+        "recovery": false,
+        "inventory": {
+          "ammo_9mm": 16,
+          "generator_battery": 1,
+          "utility_flashlight": 1,
+          "weapon_g17": 1
+        }
+      },
+      "after_loss_rejoin": {
+        "canonical": "migration-guest",
+        "batteries": 1,
+        "count": 0,
+        "receipts": {},
+        "held": 0,
+        "recovery": false,
+        "inventory": {
+          "ammo_9mm": 16,
+          "generator_battery": 1,
+          "utility_flashlight": 1,
+          "weapon_g17": 1
+        }
+      },
+      "natural_install_1": {
+        "canonical": "migration-guest",
+        "batteries": 0,
+        "count": 1,
+        "receipts": {
+          "50295231-1a9948dd/2": {
+            "count": 1,
+            "donor": "migration-guest"
+          }
+        },
+        "held": 0,
+        "recovery": false,
+        "inventory": {
+          "ammo_9mm": 16,
+          "utility_flashlight": 1,
+          "weapon_g17": 1
+        }
+      }
+    },
+    "disconnected_donor": {
+      "canonical": "migration-guest",
+      "peer": 946586854,
+      "batteries": 0,
+      "count": 0,
+      "held": 1,
+      "held_ids": [
+        "-9223371457856268485"
+      ],
+      "receipts": {}
+    }
+  },
+  "checkpoints": [
+    {
+      "节点": "01.01 正式版教程",
+      "压缩包": "主线/01.01-04 正式版教程至公寓地下室.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "两人实际拾取手电和刀，普通难度。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/transition/tutorial.tscn",
+      "SHA256": "47f259f853e016d668a822e53611c0b1b0822ed1992814975c28c1a3002d9d11"
+    },
+    {
+      "节点": "01.02 房间",
+      "压缩包": "主线/01.01-04 正式版教程至公寓地下室.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "离开教程，双方教学装备均已收回。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/room.scn",
+      "SHA256": "2632bdb17aaedd52838b307eb800611983188f913e701036728bff5efb953c23"
+    },
+    {
+      "节点": "01.03 公寓",
+      "压缩包": "主线/01.01-04 正式版教程至公寓地下室.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "两人离开房间，首次进入公寓。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/apartment/apartment1.scn",
+      "SHA256": "8a6047d401d79c513b139f1e5a3d93dae01d5f7d69873b689682a0b3d13e6706"
+    },
+    {
+      "节点": "01.04 公寓地下室",
+      "压缩包": "主线/01.01-04 正式版教程至公寓地下室.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "原密码已解，尚未使用洗衣机。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/apartment/apartment1_basement.tscn",
+      "SHA256": "8a4136c24579d97eb4c638b4cffc5b76934850f48227dd2e695d6bd6d1a62406"
+    },
+    {
+      "节点": "01.05 拿到花园钥匙",
+      "压缩包": "主线/01.05-08 花园钥匙至停车场入口.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "地下室洗衣机取钥匙，两人回公寓。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/apartment/apartment1.scn",
+      "SHA256": "89264999296f388589acbff01951b2e2988d81feda09b248b59e063bd8fe1e13"
+    },
+    {
+      "节点": "01.06 初入花园",
+      "压缩包": "主线/01.05-08 花园钥匙至停车场入口.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "用地下室所得钥匙开门。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/garden/garden1.scn",
+      "SHA256": "80843edb67209783e28e7fa7e0e53c47df7c23d34369953b3b4efc1be2c5bf1e"
+    },
+    {
+      "节点": "01.07 喷泉已解",
+      "压缩包": "主线/01.05-08 花园钥匙至停车场入口.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "四座喷泉转向正确，两人已持停车场钥匙。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/garden/garden1.scn",
+      "SHA256": "b962aa74b69da895452ebf772ff1fee2db202769a89f9ee2cedd0579e6e0f895"
+    },
+    {
+      "节点": "01.08 停车场入口",
+      "压缩包": "主线/01.05-08 花园钥匙至停车场入口.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "即将首次经过停车场字幕前往 B1。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/parking_lot/parking_lot0_normal.tscn",
+      "SHA256": "78cb9a31c2720bf952f5de429f1893bb464a2ba1b1153b91fd3b38b0a5792206"
+    },
+    {
+      "节点": "01.08A 停车场入口原血量",
+      "压缩包": "主线/01.08A 停车场入口满血对照.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "与 01.08 相同，房主 3、队友 91。",
+      "状态": "保留原档",
+      "场景": "res://scenes/parking_lot/parking_lot0_normal.tscn",
+      "SHA256": "78cb9a31c2720bf952f5de429f1893bb464a2ba1b1153b91fd3b38b0a5792206"
+    },
+    {
+      "节点": "01.08B 停车场入口满血副本",
+      "压缩包": "主线/01.08A 停车场入口满血对照.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "同一队伍，只补满双方生命。停车场字幕之前。",
+      "状态": "流程验证分支",
+      "场景": "res://scenes/parking_lot/parking_lot0_normal.tscn",
+      "SHA256": "f57d6b541df8b8e89419cfb8b7871fbb60b7a34be79efb82afd1a6c5d117579e"
+    },
+    {
+      "节点": "01.09 停车场 B1",
+      "压缩包": "主线/01.09 停车场B1首次抵达.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "通过原字幕和楼梯，尚未拾取第一块电池。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/parking_lot/parking_lot1.scn",
+      "SHA256": "f9e724784e282fada535868c7b774d6fbba726ac820968889354c07bea7b0e96"
+    },
+    {
+      "节点": "01.10 首次交电池前",
+      "压缩包": "主线/01.10 首次交电池前-掉线分支起点.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "队友背包有一块原版电池，房主零块，发电机零块。",
+      "状态": "退款测试与主线共用的独立起点",
+      "场景": "res://scenes/parking_lot/parking_lot1.scn",
+      "SHA256": "a2dc4614e9c24f7a0076f8cb45a58763d8da154a7e763a3a0f9544ce43834ed8"
+    },
+    {
+      "节点": "01.11 第一块电池已交",
+      "压缩包": "主线/01.11-13 三块电池与电梯供电.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "发电机一级，仓库供电。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/parking_lot/parking_lot1.scn",
+      "SHA256": "68640d73fde5e9566747a2e4009a23513cded4fae502de9210b61183ea7819c6"
+    },
+    {
+      "节点": "01.12 B2 取得第三块电池",
+      "压缩包": "主线/01.11-13 三块电池与电梯供电.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "前两块已安装，第三块在队友背包。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/parking_lot/parking_lot2.scn",
+      "SHA256": "7bc8d58ba848aa5c4bb506704b2743b93d56b37a7579444fde311ac5f7cea847"
+    },
+    {
+      "节点": "01.13 电梯供电",
+      "压缩包": "主线/01.11-13 三块电池与电梯供电.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "三块电池已安装，双方均有一级门卡。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/parking_lot/parking_lot1.scn",
+      "SHA256": "5d0d65abec9b4fa4725f79a911687e8e7aae486de6af6a0329537989511432d8"
+    },
+    {
+      "节点": "01.14 社区电梯抵达",
+      "压缩包": "主线/01.14-16 社区电梯梦魇与返场.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "原电梯到地面，社区尚处于梦魇前。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/community_center/community_center1.tscn",
+      "SHA256": "c4c91d3852716e71235c567dbd7ee16c86a72d0598b6a9ca9b5d8a55557b93ff"
+    },
+    {
+      "节点": "01.15 社区梦魇",
+      "压缩包": "主线/01.14-16 社区电梯梦魇与返场.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "通过遗骸交互进入梦魇，尚未领取残肢之像。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/community_center/community_center1_alt.scn",
+      "SHA256": "15de512039dd55e469d3fd7a006cffbe31424b3ac98d75c825dcdd1224d17fe9"
+    },
+    {
+      "节点": "01.16 社区梦魇后",
+      "压缩包": "主线/01.14-16 社区电梯梦魇与返场.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "队友拾取残肢之像，双方回到梦魇后社区。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/community_center/community_center1.tscn",
+      "SHA256": "63e059208d3732679a13ed00e77fa6548158f0262ca3418b76dcd513a50f31c2"
+    },
+    {
+      "节点": "01.17 B3 畸变体战前",
+      "压缩包": "主线/01.17 停车场B3畸变体战前.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "从社区原电梯到 B3，车祸现场尚未触发。",
+      "状态": "原战前共同档",
+      "场景": "res://scenes/parking_lot/parking_lot3.scn",
+      "SHA256": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc"
+    },
+    {
+      "节点": "01.18 B3 搜尸取得充电器",
+      "压缩包": "主线/01.18 B3搜尸取得充电器.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "Boss 3000 血进入原咆哮阶段后测试击杀，房主原交互搜尸取得充电器。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/parking_lot/parking_lot3.scn",
+      "SHA256": "73dc1c6a51536b37836a5d6342fba4b716c8bed6afe0f6dfd878b1b18bf65261"
+    },
+    {
+      "节点": "01.19 公寓镜像笔记本前",
+      "压缩包": "主线/01.19 公寓镜像笔记本前.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "充电器随持有人回到 409 房间，尚未接入。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/room.scn",
+      "SHA256": "59886df1e876a811b0bb2b2da0f99984682fb452a27be0c9b29209b85e7ae31d"
+    },
+    {
+      "节点": "01.20 镜像房间完成",
+      "压缩包": "主线/01.20 镜像归来持螺旋钥匙.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "实耗充电器、共同确认四页、取得螺旋钥匙、开房内心锁，原触区启用左轮后拾取并返回。",
+      "状态": "同队共同档",
+      "场景": "res://scenes/room.scn",
+      "SHA256": "e96145e6f89fd2b56c70233afa3874043b77b06e9c971bef9e24ddcb3a142d7f"
+    },
+    {
+      "节点": "01.21 社区心锁前",
+      "压缩包": "主线/01.21-22 社区心锁与双人预言.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "同队已取得螺旋钥匙和左轮，回到社区，尚未开此锁。",
+      "状态": "实测起点",
+      "场景": "res://scenes/community_center/community_center1.tscn",
+      "SHA256": "d8211e84f5d8717b49ddf5ee18bc4b062981d3bfe852710cc67f8e6e3f3fed45"
+    },
+    {
+      "节点": "01.22 社区心锁后",
+      "压缩包": "主线/01.21-22 社区心锁与双人预言.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "两人各自读完预言，镜头归位、解除冻结。",
+      "状态": "本轮暂停点，双方共同存档通过",
+      "场景": "res://scenes/community_center/community_center1.tscn",
+      "SHA256": "657c520e4d7a4c99558dd9922cfeec9d267684f7ad137ae84b4615314227abdd"
+    }
+  ],
+  "runs": {
+    "early-campaign-01": {
+      "step": "tutorial",
+      "result": false,
+      "result_sha256": "499c18565f6d0460595168e4c6b0cf1c22e453d55c127beb564e1f824a47b816",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "5ec49c75f3f5961ccde2bbcaa19987696962d04a8be9690dc6438155cc45d063"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "d2c3cec66b084864d8582ec228b41cb1528d4dab3d474855ff95762b4debaa05"
+        }
+      ]
+    },
+    "early-campaign-02": {
+      "step": "tutorial",
+      "result": false,
+      "result_sha256": "9bc619cb6a1e8b9772f0d6ef7392b0da4a4a421bba1cd47da270262bd7c6badb",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "b1b0e662577e7bb6e6151eb79b7ef6706529b322d92ca39d201f3199df6b0a64"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "91fe36895b61cee3a0adf489d3a70d1ecb2a0f818e2f5d772dc829effdf952ce"
+        }
+      ]
+    },
+    "early-campaign-03": {
+      "step": "fresh",
+      "result": false,
+      "result_sha256": "a09ad73021370fcf178dc54a88eb4e202ca70afbdef3881af5064d882be7f2d3",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 4294967295,
+          "errors": [],
+          "log_sha256": "9587f262c6034cdeb55a260f4636d69805806fe5e5a1289768c41433af05e5f6"
+        },
+        {
+          "role": "guest",
+          "exit_code": 4294967295,
+          "errors": [],
+          "log_sha256": "80fe4ab56715e6c8d26ff8c9641967e73b9a121d4bc20dde16d4936e2354715d"
+        }
+      ]
+    },
+    "early-campaign-04": {
+      "step": "entrance",
+      "result": false,
+      "result_sha256": "285d1edc595cdef8ab5de4c57940ebbf00d26906c67a9debf3a562eacedf7e0b",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "e9dfbac13768a626df87f13e3edeb12a5c56f3f9d583e245c546bd8b52ed4284"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "341d4471b02dd60ef905f693c6f7e33197a2a1b3cc57f0f113b5704a2d6e138d"
+        }
+      ]
+    },
+    "early-campaign-05": {
+      "step": "entrance",
+      "result": true,
+      "result_sha256": "ee79c5014da944af9f5268caf5c46999187f586d0281f1e2b1dd63a52cc9fc24",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "errors": [],
+          "log_sha256": "f710bde8e5dd42be46777c8bdd7f1756f8855ba18b16b69b8d9069f43156bf81"
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "errors": [],
+          "log_sha256": "f99b4d7d8f88e668ce9e0187178d29735d2710c77f11edbf652df88ea54f2b04"
+        }
+      ]
+    },
+    "early-campaign-06": {
+      "step": "refund",
+      "result": false,
+      "result_sha256": "d23a24c668e92b0ca742546f8c5d9f0a02e0959e2966fe46951ebeddc288851e",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "fd04a5ab59012ed4fffa463f9657456a6c41d36f8be88ea555cd74bd5db1c71f"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "d32480f9e04ce5a324ac82a803529995606985051c788aa907fad63cd46de90c"
+        }
+      ]
+    },
+    "early-campaign-07": {
+      "step": "refund",
+      "result": true,
+      "result_sha256": "00673b846efe4af7a0a2fbf62b169ecbe5217da9443096826f5193c563d13257",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "errors": [],
+          "log_sha256": "13c2bbc9a3d640d773b08d412ecf685fd4ffca5465bb79c48d0ac14f5b003a55"
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "errors": [],
+          "log_sha256": "27d686cf887e21fc981db298fbf6411b112c196f51cc8e2d28d9b64403d6010b"
+        }
+      ]
+    },
+    "early-campaign-08": {
+      "step": "power",
+      "result": false,
+      "result_sha256": "7585fec28d8514e0924f75503eb868f0a823c56708a9fbd5fa036f1274f714f1",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "27a66fc98aca9a7f9c22fb7bfeecae09ba1e45536e5ce652b204f3e472b23436"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "652ecafda0d9d8712f1a80a090e4f311096f8dea3bdcd080dd84b07980108309"
+        }
+      ]
+    },
+    "early-campaign-09": {
+      "step": "lift",
+      "result": false,
+      "result_sha256": "3dca0858240a19985b50d4ffa16da83c61fe06d23e31bb1e0c60487c411b492f",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "ce90948ee74c54593e70b23470107ba62550268f0e0987c3bc378915e0f7d042"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "aa840cd402eab4090779cbd791462b9abd6a7e068596b3585b9fcfa1cbcd0a57"
+        }
+      ]
+    },
+    "early-campaign-10": {
+      "step": "post",
+      "result": false,
+      "result_sha256": "bf54b3db842853681b444bd564d83f4cc12b26f5acd779d2a82e149d6d51c25d",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "b8f587f868865fdb81344cb9a984a884ef2045287b4f3d8749b2ffa0749b0a8c"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "d79c1a9b53ddbafc725b2e4571d862756319d5fe3dde7d8a5bd535d83ef08d86"
+        }
+      ]
+    },
+    "early-campaign-11": {
+      "step": "boss",
+      "result": false,
+      "result_sha256": "40f0ad6d648bf0f0b4609b034b759d86dd8f13be7cdcd202b3dfda290df9f0e0",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "009ac0b3ab0b18212d2e4a088adce311013d303e1f5955958d8175652a9a2b11"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "2001668a7b0f4b4f26467fa017e1aabecb2eaea59eb48643991623e51271668a"
+        }
+      ]
+    },
+    "early-campaign-12": {
+      "step": "computer",
+      "result": false,
+      "result_sha256": "e5606979addb11f053d2bcb3c4ef71fe7c0bc41dad138f433e41dbb53c21f7cc",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "b2ad7db9c19d5ce8c26c4f641704599df7ced224f4d5d6fbd99f36221254a546"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "306e62459a66bf1170e9362d3d86ef7ca5d79c1184c66f91794a3b276a3a0742"
+        }
+      ]
+    },
+    "early-campaign-13": {
+      "step": "computer",
+      "result": false,
+      "result_sha256": "26d8968c4ceab2ee729e9bd451028f19ae472dad28fe0d40f85b6af92f7dcfe1",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "5b57639a3009fba40ac88cff98d386144f3edb7bcb98e46634fec8cb8205e063"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "49b4bc9e34021c94b056e2a6d73a8207c8cb85c0ce3f7fc25032bd523a03dc09"
+        }
+      ]
+    },
+    "early-campaign-14": {
+      "step": "computer",
+      "result": false,
+      "result_sha256": "3fa364f42590b1025a9524baaa61d124f1ccf3e4ce958a17fa9960326339589e",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "4d28363443b90ba4c2e6a323511e6c02bb0c0269b045d839abc7fff462568838"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "1d640d889149f526f8868e9d8559eedc0a688a879a74d743850ce899bf302890"
+        }
+      ]
+    },
+    "early-campaign-15": {
+      "step": "key",
+      "result": false,
+      "result_sha256": "ccbaa190b40e11ae395242c86c030cb21cbc78510332d51613fa959b0d6a10be",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "41b46b3c03d9d3eea3b627d9397204da57ade7005ffe93ddb31bbc85c6a16519"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "errors": [],
+          "log_sha256": "a55464fea734829ea09dadbbe7f2a09b2fd0ac3ef66703c42edc2f7c6c008cf0"
+        }
+      ]
+    },
+    "early-campaign-16": {
+      "step": "key",
+      "result": true,
+      "result_sha256": "51da368310530d913adb5ea49a9e99aeb52b9b8d4d48cf8aeb00f2a2bc8806d1",
+      "both_audio_dummy": true,
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "errors": [],
+          "log_sha256": "64cc55ef0d2e47760410b5ca2ea7c611d1b4266d63b6decb1a286f1db69e8189"
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "errors": [],
+          "log_sha256": "df7ac8cd10d4df4957e3066c7e6421a50bbd8648c468f84c0d335302fbe3c600"
+        }
+      ]
+    }
+  },
+  "pause": {
+    "node": "01.22 社区心锁后",
+    "slot": 3,
+    "scene": "res://scenes/community_center/community_center1.tscn",
+    "lock_and_prophecy_result": "双方通过原 UI 读完预言，各自镜头归位，解除冻结后共同存档成功。按要求停止，尚未从这个档接到下水道 B。",
+    "members": {
+      "migration-guest": {
+        "hp": 100.0,
+        "prophecy_shown": true
+      },
+      "migration-host": {
+        "hp": 35.0,
+        "prophecy_shown": true
+      }
+    },
+    "cold_restart_after_this_save": "本轮未执行"
+  },
+  "retail_product": {
+    "game_build": "26923420",
+    "original_sha256": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
+    "engine_sha256": "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884",
+    "patch_sha256": "f7ee299bbbe8e630e4881cdcec3bfc28e5ff968fcb66f8f8f289c441d8ac3f2a",
+    "native_sha256": "bfd9d6e31b3fc2b7e4d2b66c6418db301b950ce88d85d87aeb6ffea63d4d4518"
+  },
+  "case_notes": {
+    "0102": "保留旧教程档拒载证据，确认试玩与正式版标记不同。",
+    "0305": "正式版从头到停车场。原血量遭普通敌人击倒，同队满血副本在旧档之外建立。",
+    "0607": "修正测试工具的人数前置后，验证真实扣款中断、重连读档及一次重交。",
+    "0809": "三块实物安装，原电梯、梦魇和返场。等待装备握手再保存。",
+    "1011": "B3 原咆哮后击杀、原搜尸获充电器，返回房间。",
+    "1214": "原镜像触区会启用左轮。同队完成电脑剧情、取得钥匙与武器。",
+    "1516": "等两端分别读完预言再存档，锁后档成功。"
+  }
+}

@@ -15,6 +15,7 @@ var _spawn_door_path: String
 var _sound_pickup_generic: AudioStream = load("res://sounds/items/pickup_generic.wav")
 var _debug_cube = preload("res://entities/debug/debug_cube.tscn")
 var _difficulty: G.Difficulty
+var chaos_tiered_swaps: bool = true
 var prev_scene_name: String
 var next_scene_path: String
 

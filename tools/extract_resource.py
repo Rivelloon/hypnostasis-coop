@@ -8,7 +8,7 @@ def main():
     p.add_argument('--resource',required=True,help='Exact res:// path from the audited index')
     p.add_argument('--output',type=Path,required=True,help='Local-only output, usually under .local/reference')
     a=p.parse_args();version=json.loads((ROOT/'metadata/game-version.json').read_text(encoding='utf-8'))
-    index_path=ROOT/'metadata/game-index-26898169.json'
+    index_path=ROOT/'metadata/game-index-26923420.json'
     assert hashlib.sha256(index_path.read_bytes()).hexdigest()==version['index_sha256']
     with a.game.open('rb') as game:
         if hashlib.file_digest(game,'sha256').hexdigest()!=version['original_sha256']:p.error('Game version differs; stop and audit the update.')

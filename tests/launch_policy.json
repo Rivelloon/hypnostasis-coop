@@ -1,6 +1,6 @@
 {
   "launch_allowed": false,
-  "reason": "User paused testing and product fixes. Repository preparation is not authorization to launch game/parser tests. Update only after explicit test authorization.",
+  "reason": "Historical test batches remain paused. The authorized 26923420 two-player case is recorded in checkpoint_migration.",
   "product_fixes_authorized": false,
   "allowed_production_sources": {
     "project.godot": "a7fd75e317461af68ade9d7e68f09bd55534855ccfaf18804390d6ddb1c34764",
@@ -10,7 +10,7 @@
     "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
     "scripts/steamworks.gd": "dd846ce02dd3a289cfe4da1bae3d228bbbce06aa766040a842030bb46042b285",
     "scripts/transformation_circle.gd": "2675f8998ddd2344501fe5a4463f73a51f39dd39b1746dc3cb2226a08d02dd3f",
-    "scripts/util.gd": "3513e9f97d431f025532c0fb234f8bfc1d3abe8af7ab87e26569fafbb0d34536",
+    "scripts/util.gd": "41d4f53d5674a14891a7106bb423c0c6209a09d11acb5ef4ab2ce0171ccbc34e",
     "scripts/coop/abyss_truth_sequence.gd": "b9451081d5d28b3b5f2cc51bc64da43da531b43d6776df31dfb0f964d2fd69b3",
     "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
     "scripts/coop/acolyte_red_elixir_transactions.gd": "db738599f0b5275d6eac6d353f75736a45508695a9693d5fea8510fc5f2c9253",
@@ -20,7 +20,7 @@
     "scripts/coop/bootstrap.gd": "a843977908423f2dc352ce007b6bbcdd70c8f6a890f1625da1c2ef07b9f2cd0e",
     "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
     "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
-    "scripts/coop/campaign_test_driver.gd": "228ede917cc94c3c3892f6c2aff1459d16f44c5cd7bd2d7600f05b11374bc3c2",
+    "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
     "scripts/coop/checkpoint_store.gd": "c1355988db1c191c34e1ee0923d46530cc9952626dfe293071349eee603595fa",
     "scripts/coop/community_party_phase.gd": "2f5161ef18c99dc52a3b0a6ccf73f4a1f01d368470af3a588345ad1f3514c244",
     "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
@@ -29,7 +29,7 @@
     "scripts/coop/judgement_sequence.gd": "46d4b1ccf9387c0903cf6b0ef1a1c4d856f8f163587c26dc92d28137dbb264a7",
     "scripts/coop/lan_auth.gd": "7ffec82816b676d52dd4a49c14eae302249d0453e2f4c1462f6a793591b516d6",
     "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
-    "scripts/coop/mod_version.gd": "3a1908941f1e734b50d1acaac8b1cecb8db96b6a0cf1b8303b871815782de824",
+    "scripts/coop/mod_version.gd": "a85ae5ea3011c36da20607e7a031ccf0662a06d26f089934257c053b9f93cbab",
     "scripts/coop/narrative_journal.gd": "a80bf482cda3e54830badbb64f08ae1fdda6e9385714261be2e70dfec705bf4d",
     "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
     "scripts/coop/offering_transactions.gd": "d09196b6440302919bc3025f7ece88eede55dbd1f7fc8fb645ef93d8840ab036",
@@ -146,5 +146,11 @@
     "scripts/mp/world/venue_fear_trigger_mp.gd": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
     "scripts/mp/world/venue_wrath_mp.gd": "1d6d8c42d489a89907152d60d8b3389d01044665cb2ee056e9e7f22564536fce",
     "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4"
+  },
+  "checkpoint_migration": {
+    "authorized_on": "2026-11-26",
+    "build": "26923420",
+    "members": 2,
+    "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   }
 }

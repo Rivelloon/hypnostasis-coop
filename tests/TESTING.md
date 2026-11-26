@@ -1,5 +1,13 @@
 # 如何运行、解释和继续测试
 
+## 26923420 双人存读档
+
+使用独立构建的产品运行包，Steam 客户端保持登录。下列命令从空白配置启动两个无窗口进程，走原开场进入教程，保存并退出，再启动两端从房间读回同一存档。每次选择新的输出目录。
+
+~~~powershell
+python -B tests/tools/checkpoint_migration.py --runtime .local/runtime-26923420 --output .local/checkpoint-run
+~~~
+
 ## 分层验收
 
 | 层级 | 工具与通过条件 | 不能证明什么 |

@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-26",
+  "previous_commit": "2552af1531f6f5c88b9d15d6ffbbe32bc78a4610",
+  "scope": "26923420 普通难度，本机 ENet，独立 profile，两个无窗口进程从原开场进入教程。共同保存后两端退出，再次进入房间加载槽位 0。",
+  "build": {
+    "schema": 1,
+    "game_build": "26923420",
+    "original_sha256": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
+    "engine_sha256": "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884",
+    "patch_sha256": "cff77e2f0b08da060a1ed58ffa1dc7072be7feaa3a16441e681feb9a75d21491",
+    "native_sha256": "bfd9d6e31b3fc2b7e4d2b66c6418db301b950ce88d85d87aeb6ffea63d4d4518",
+    "engine_bytes": 64683520,
+    "resources": 19124,
+    "pck_sha256": "85fbc400949b48309e5d4548108f85bdf5779d338c5af2a06678c5edccc28650"
+  },
+  "changed_sources_from_26898169": {
+    "scripts/util.gd": "41d4f53d5674a14891a7106bb423c0c6209a09d11acb5ef4ab2ce0171ccbc34e",
+    "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
+    "scripts/coop/mod_version.gd": "a85ae5ea3011c36da20607e7a031ccf0662a06d26f089934257c053b9f93cbab"
+  },
+  "phases": {
+    "new": {
+      "host": {
+        "exit_code": 0,
+        "passed": true,
+        "checks": 24,
+        "script_errors": 0,
+        "log_sha256": "6cae36c55b1b7d93568b33de39d9c5f34fa084aef1558d19ec7bfe38147d6f27"
+      },
+      "guest": {
+        "exit_code": 0,
+        "passed": true,
+        "checks": 0,
+        "script_errors": 0,
+        "log_sha256": "dedfe1f3331bf81ea0afdd57255a22949f78877f25ff6b14f1ee05eeee7c4cf9"
+      }
+    },
+    "restore": {
+      "host": {
+        "exit_code": 0,
+        "passed": true,
+        "checks": 8,
+        "script_errors": 0,
+        "log_sha256": "e1ca2893176b08b3a3c5edf673bd5c1480d78414820f1266de452187f775da58"
+      },
+      "guest": {
+        "exit_code": 0,
+        "passed": true,
+        "checks": 0,
+        "script_errors": 0,
+        "log_sha256": "17352e6a496785ba9030a8c3544a499785704767be02641067563f65288c6eca"
+      }
+    }
+  },
+  "not_tested": [
+    "26898169 队伍档迁移",
+    "跨机器或 Steam 好友房间",
+    "后续关卡"
+  ],
+  "checkpoint": {
+    "scene": "res://scenes/transition/tutorial.tscn",
+    "slot": 0,
+    "members": 2,
+    "sha256": "a91c528a10acd0804eb461ef5b88ea4d23fa003224cc1db1a089dd0fbbc4fb94",
+    "payload_sha256": "9f51a70dbd0eb32f52e56b1e9a0a1f2ef102037052228c801ccc88b92293ab62"
+  },
+  "engine_errors_observed": [
+    "ERROR: 4 resources still in use at exit (run with --verbose for details).",
+    "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+    "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+    "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+    "ERROR: Failed to read the root certificate store."
+  ]
+}

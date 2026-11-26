@@ -1,6 +1,7 @@
 extends Node
 ## Opt-in integration checks against the original campaign, engine and inventory.
 ## Never instantiated by an ordinary launch.
+var _cold_resume := false
 var _started := false
 var _failed := false
 var _samples: Dictionary = {}
@@ -17,6 +18,7 @@ const VODKA := "refreshment_vodka"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_cold_resume = "--coop-test-cold-resume" in OS.get_cmdline_user_args()
 	get_parent().get_node("SceneBarrier").world_released.connect(func(scene):
 		if not _arrival_recorded and scene == "res://scenes/transition/tutorial.tscn" and Util.Player() != null:
 			_arrival_position = Util.Player().global_position
@@ -37,12 +39,42 @@ func _process(_delta: float) -> void:
 		print("COOP_TEST_PULSE: ", current.scene_file_path if current else "loading", " paused=", get_tree().paused, " online=", get_parent().is_online())
 	if _started or not multiplayer.is_server() or not get_parent().is_online():
 		return
+	if _cold_resume:
+		var saves = get_parent().get_node("MPSaves")
+		if Util.is_in_main_menu() and multiplayer.get_peers().size() == 1 and saves._peer_ids.size() == 1 and not get_parent().get_node("CampaignAdmission").connection_pending():
+			_started = true
+			_resume_checkpoint.call_deferred()
+		return
 	var w = Util.World()
 	var boot = get_node("/root/CoopBootstrap")
 	if w == null or w.scene_file_path != "res://scenes/transition/tutorial.tscn" or get_tree().paused or boot._need_initial_checkpoint:
 		return
 	_started = true
 	_run.call_deferred()
+
+func _resume_checkpoint() -> void:
+	var saves = get_parent().get_node("MPSaves")
+	var body: Dictionary = saves._read_body(0)
+	if not _check(body.get("players", {}).size() == 2 and saves.load_slot(0), "cold start accepted existing two-player slot"):
+		_finish.rpc(false)
+		return
+	var deadline := Time.get_ticks_msec() + 120000
+	while Time.get_ticks_msec() < deadline and (saves.loading() or Util.World() == null or get_tree().paused):
+		await _delay(0.1)
+	await _delay(1)
+	_roster.assign([1])
+	for peer in multiplayer.get_peers():
+		_roster.append(peer)
+	await _collect()
+	if _all_reported():
+		for peer in _roster:
+			var sample: Dictionary = _samples[peer]
+			var saved: Dictionary = body.players[saves.player_id_for_peer(peer)].player
+			var pos := Vector3(saved.pos_x, saved.pos_y, saved.pos_z)
+			_check(sample.get("ready", false) and sample.get("scene", "") == body.scene, "cold restore released original scene on peer %s" % peer)
+			_check(sample.flashlight == 1 and sample.knife == 1 and sample.vodka == 0, "cold restore retained checkpoint inventory on peer %s" % peer)
+			_check(sample.has("position") and sample.position.distance_to(pos) < 0.05, "cold restore retained personal position on peer %s" % peer)
+	_finish.rpc(not _failed)
 
 func _delay(seconds: float) -> void:
 	await get_tree().create_timer(seconds, true).timeout
@@ -198,6 +230,9 @@ func _sample(id: int) -> void:
 	var data := {"flashlight": -1, "knife": -1, "vodka": -1}
 	if p:
 		data = {"flashlight": p.get_item_count(FLASHLIGHT), "knife": p.get_item_count(KNIFE), "vodka": p.get_item_count(VODKA), "position": p.global_position, "arrival_position": _arrival_position, "arrival_recorded": _arrival_recorded}
+	if _cold_resume:
+		data["ready"] = not get_parent().get_node("MPSaves").loading() and not get_tree().paused
+		data["scene"] = Util.World().scene_file_path if Util.World() != null else ""
 	print("COOP_CAMPAIGN_INVENTORY: ", data)
 	if multiplayer.is_server():
 		_samples[1] = data

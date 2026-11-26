@@ -1,0 +1,45 @@
+{
+  "label": "qualified-endings-10",
+  "scope": "Same retail campaign and two identities. Authored pickups, inventory, installed world state and actual exits. Local floor placement. No donated quest items or edits to campaign snapshots.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "9ffc0b4713ae8ae7a4093298164d63cd757477162b49718732f4eab26290c190"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/qualified_endings_case.gd"
+  ],
+  "args": [
+    "--qualified-endings",
+    "--qual-start=flower_and_seed",
+    "--qual-slot=4"
+  ],
+  "port": 27607,
+  "timeout": 1000,
+  "resume_case": "qualified-endings-09",
+  "resume_result_sha256": "97f6ae15bfa40f68dedcf3e6bb721f6b485bbd0963847bf150c78859ca041d0a",
+  "resume_previous_products": {}
+}

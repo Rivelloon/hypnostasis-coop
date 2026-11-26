@@ -1,0 +1,60 @@
+{
+  "label": "abyss-route-seed-11",
+  "scope": "Independent P0 altar 3/3 checkpoint, formerly supplied offerings. Real seed pickup by guest and party ownership. Separate from ending campaign.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "p0-offering-26923420-host",
+      "gpu": false,
+      "args": [],
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "c682ed6a6050d0362dbcac8b0c054282fb12fb483a33da66034b3ddcc486dc13"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "p0-offering-26923420-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/abyss_campaign_case.gd"
+  ],
+  "args": [
+    "--abyss-campaign",
+    "--abyss-from=seed"
+  ],
+  "port": 27551,
+  "timeout": 520,
+  "resume_case": "p0-offering-cold-26923420",
+  "resume_result_sha256": "f739a5270e45463fe7ab9740e874d7b11745f59faa5cdb65959b07677daafa01",
+  "resume_previous_products": {
+    "scripts/door_teleport.gd": "c2fdf3e11e91edefb1a05b93d5fb963970641e1b6ac399e8ea8e0b5a5512380e",
+    "scripts/util.gd": "41d4f53d5674a14891a7106bb423c0c6209a09d11acb5ef4ab2ce0171ccbc34e",
+    "scripts/coop/abyss_truth_sequence.gd": "b9451081d5d28b3b5f2cc51bc64da43da531b43d6776df31dfb0f964d2fd69b3",
+    "scripts/coop/scene_barrier.gd": "8ae2e851412f9bdaddae4ea23e6f48cb443a54f9c186ca2d00f63dcb74f268f8",
+    "scripts/coop/transition_gate.gd": "592f10a2e89585504b0ad120e1255937db8082c25818ed09c30eff6ab9951652",
+    "scripts/coop/travel_coordinator.gd": "b68dd6a881f0ef2ea9e2a362d7b971f0138fc8960993dd36302da73476e77306",
+    "scripts/player/player.gd": "b05fd48a856b515454adbd4fc26f5593092f4719c79dd033fe5375132cf94753",
+    "scripts/mp/session/mp_saves.gd": "b3287d896acf8844c11177b77b2d7c07e81aec875fb2826a8daf993bf4cadd8f",
+    "scripts/mp/session/mp_session.gd": "73f1be188f1e39923669136364d439690b532ac260435fab3f0040b0cd4e59c4",
+    "scripts/mp/world/masked_servant_mp.gd": "8f899f05ec0bd251de4c46259b50c8d9e5e6cb5f90b230587e3488a9e0cb551f",
+    "scripts/mp/world/prop_alchemy_altar_mp.gd": "d106e0a749d0a2444ead5c8397b810006debea91f1cbc23f9c791fc07229e176",
+    "scripts/mp/world/prop_contraption_occult_spin_mp.gd": "26e246b9bceb13db16642a58a2b5d8eb40edbb83c78db36abbd9129f5257e034",
+    "scripts/mp/world/venue_wrath_mp.gd": "1d6d8c42d489a89907152d60d8b3389d01044665cb2ee056e9e7f22564536fce",
+    "project.godot": "fde9e08c17f8179ab840c5c898e9d3b81616aa0276d63a5054714c09b9b99e7a"
+  }
+}

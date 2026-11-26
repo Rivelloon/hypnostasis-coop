@@ -1,0 +1,46 @@
+{
+  "label": "qualified-endings-17",
+  "scope": "Same retail campaign and two identities. Authored pickups, inventory, installed world state and actual exits. Local floor placement. No donated quest items or edits to campaign snapshots.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "4751be5c1f1692fef573a890c111c90475e89be34164f8e66d64b4ba79dba831"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/qualified_endings_case.gd"
+  ],
+  "args": [
+    "--qualified-endings",
+    "--qual-start=slaughter2",
+    "--qual-slot=0",
+    "--qual-combat-assist"
+  ],
+  "port": 27624,
+  "timeout": 1000,
+  "resume_case": "qualified-endings-12",
+  "resume_result_sha256": "8167b927987bbf4b5b0d777395e22f98017d94ef6de3d01b99ad7b64a9fdf1b2",
+  "resume_previous_products": {}
+}

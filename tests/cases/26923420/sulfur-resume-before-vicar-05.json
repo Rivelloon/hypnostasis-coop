@@ -1,0 +1,46 @@
+{
+  "label": "sulfur-resume-before-vicar-05",
+  "scope": "Actual two-player C checkpoint, original doors and stock encounter, pickaxe, personal alchemy and handoffs. Bounded floor placements; no item or boss-state injection.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save2.save",
+          "sha256": "f3607c7d991fc5020adfe6163245e77b227848088147781221cd64843737af16"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SULFUR_CHAIN PASS"
+  ],
+  "failure_markers": [
+    "SULFUR_CHAIN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/sulfur_campaign_case.gd"
+  ],
+  "args": [
+    "--sulfur-campaign",
+    "--sulfur-start=before_vicar"
+  ],
+  "port": 27526,
+  "timeout": 330,
+  "resume_case": "sulfur-campaign-26923420",
+  "resume_result_sha256": "3c06c9da9360415a27218bcb334a86da562d2af78111c01ba891434efc9d2a1f",
+  "resume_previous_products": {
+    "scripts/door_teleport.gd": "c2fdf3e11e91edefb1a05b93d5fb963970641e1b6ac399e8ea8e0b5a5512380e"
+  }
+}

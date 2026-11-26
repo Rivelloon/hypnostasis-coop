@@ -116,6 +116,9 @@ func interact():
 			Util.play_sound(locked_sound)
 		return
 	if is_locked:
+		if angle > 0 and _vicar_party_entry():
+			handle_teleport(angle)
+			return
 		if key and Util.Player().has_item(key.unique_name):
 			Util.simple_message(L10n.tr_prop("prop_door_unlocked_with") % key.get_display_name())
 			is_locked = false
@@ -246,10 +249,22 @@ func handle_teleport(angle: float):
 	Util.timer(self, transition_time + 0.25, func(): Util.Player().unfreeze())
 	if open_sound:
 		Util.play_sound(open_sound)
-	if event_enter and angle > 0:
+	if event_enter and angle > 0 and not (is_locked and _vicar_party_entry()):
 		event_enter.activate()
 	if event_exit and angle < 0:
 		event_exit.activate()
+
+# DoorBoss locks on first entry. Teammates outside can follow into the active
+# arena; the exit stays locked and the opening encounter runs only once.
+func _vicar_party_entry() -> bool:
+	var world = Util.World()
+	if world == null or world.scene_file_path != "res://scenes/sulfur_pit/sulfur_pit2.tscn":
+		return false
+	if self != world.get_node_or_null("ViewportContainer/Viewport/NavigationRegion3D/Doors/DoorBoss"):
+		return false
+	var session = get_node_or_null("/root/MPSession")
+	var boss = world.get_node_or_null("NPCs/bosssquad/vicar")
+	return session != null and session.is_online() and boss != null and boss.alive()
 
 # The online gate calls this on every peer after host acceptance. Keeping it
 # separate prevents an eventual host rejection from clearing local equipment.

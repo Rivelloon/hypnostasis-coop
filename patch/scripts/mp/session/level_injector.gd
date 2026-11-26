@@ -168,6 +168,8 @@ func _mp_script_for(n: Node) -> Script:
 				return load("res://scripts/mp/world/cave1_intro_dolores_mp.gd")
 	if s == null:
 		return null
+	if _level.scene_file_path == "res://scenes/garden/arena_surgery_room.tscn" and s.resource_path == "res://scripts/npc/surgeon.gd" and str(_level.get_path_to(n)) == "surgeon":
+		return load("res://scripts/mp/npc/surgeon_arena_mp.gd")
 	if _level.scene_file_path == "res://scenes/garden/garden1.scn" and s.resource_path == "res://scripts/triggers/trigger_interact.gd":
 		if String(_level.get_path_to(n)) in ["NPCs/corpse_interact1", "NPCs/corpse_interact9", "NPCs/corpse_interact10"]:
 			return load("res://scripts/mp/world/garden_corpse_interact_mp.gd")

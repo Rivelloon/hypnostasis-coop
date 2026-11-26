@@ -20,6 +20,17 @@ extends Node
 signal peer_entered_scene(id: int)
 signal host_entered_my_scene
 
+# Personal recipe buttons and rewards belong to the mixing player. All other
+# focus targets keep the stock lock table, notifications and disconnect logic.
+class CampaignFocusLocks:
+	extends "res://scripts/mp/session/focus_locks.gd"
+
+	func _grant(key: String, peer: int) -> bool:
+		for target in get_tree().get_nodes_in_group("CoopPersonalRecipeFocus"):
+			if str(target.get_path()) == key:
+				return true
+		return super._grant(key, peer)
+
 const PORT: = 7777
 
 
@@ -157,7 +168,7 @@ func _ready() -> void :
 	var talk_locks: Node = (load("res://scripts/mp/session/talk_locks.gd") as GDScript).new()
 	talk_locks.name = "TalkLocks"
 	add_child(talk_locks)
-	var focus_locks: Node = (load("res://scripts/mp/session/focus_locks.gd") as GDScript).new()
+	var focus_locks: Node = CampaignFocusLocks.new()
 	focus_locks.name = "FocusLocks"
 	add_child(focus_locks)
 	var scoreboard: Node = (load("res://scripts/mp/session/scoreboard.gd") as GDScript).new()
@@ -209,6 +220,9 @@ func _ready() -> void :
 		var t: Node = (load("res://scripts/mp/test/session_test_driver.gd") as GDScript).new()
 		t.name = "SessionTest"
 		add_child(t)
+	# Publish fixed RPC paths before host()/join() can establish a peer.
+	load("res://scripts/coop/valve_transactions.gd").install(self)
+	load("res://scripts/coop/dark_altar_transactions.gd").install(self)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)

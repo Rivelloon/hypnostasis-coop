@@ -1,0 +1,45 @@
+{
+  "label": "early-campaign-01",
+  "scope": "Retail ordinary, one pair from the SHA-pinned tutorial. Real pickups, original puzzle controls, powered lift, party travel, whole saves. Local floor placement skips walking. The isolated refund fork loses the donor transport after a verified debit before the host commit.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--early-campaign",
+    "--early-start=tutorial",
+    "--early-slot=0"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "profile_input": "tutorial-26923420:host",
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "a91c528a10acd0804eb461ef5b88ea4d23fa003224cc1db1a089dd0fbbc4fb94"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "profile_input": "tutorial-26923420:guest",
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "EARLY_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "EARLY_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/early_campaign_case.gd"
+  ],
+  "port": 28251,
+  "timeout": 650
+}

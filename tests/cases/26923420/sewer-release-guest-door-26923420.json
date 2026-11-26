@@ -1,0 +1,43 @@
+{
+  "label": "sewer-release-guest-door-26923420",
+  "scope": "Both peers restore the original B checkpoint. Place only the guest at the authored door, decline then approve, check both C arrivals and save slot 0 in the disposable copy.",
+  "launch_enabled": true,
+  "external_profile_required": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "43c15018bebb3a18c6c95562e4e648c27de916bcbe350f0fe35888b1fe15fe8e"
+        }
+      ],
+      "profile_input": "camera-idle-26898169-a:host"
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "profile_input": "camera-idle-26898169-a:guest",
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "args": [
+    "--slot3-case=guest-door"
+  ],
+  "port": 27522,
+  "timeout": 280
+}

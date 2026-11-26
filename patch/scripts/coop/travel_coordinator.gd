@@ -50,6 +50,22 @@ func _ready() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	_build_ui()
 
+func owl_return_checkpoint() -> Dictionary:
+	if _owl_return_door.is_empty() or _owl_return_scene.is_empty():
+		return {}
+	return {"scene": _owl_return_scene, "door": _owl_return_door}
+
+func restore_owl_return(anchor: Dictionary) -> void:
+	var scene: String = str(anchor.get("scene", ""))
+	var door: String = str(anchor.get("door", ""))
+	if not scene.begins_with("res://scenes/") or ".." in scene or not scene.get_extension() in ["tscn", "scn"] or not ResourceLoader.exists(scene) or not door.begins_with("/root/World/") or ".." in door or ":" in door:
+		scene = ""
+		door = ""
+	_owl_return_scene = scene
+	_owl_return_door = door
+	Util.door_owl_return_scene_path = scene
+	Util.door_owl_return_door_path = door
+
 func _session() -> Node:
 	return get_parent()
 
@@ -475,8 +491,7 @@ func _process(_delta: float) -> void:
 		if _observed_role != 0:
 			_reset()
 			_departure_intent.clear()
-			_owl_return_scene = ""
-			_owl_return_door = ""
+			restore_owl_return({})
 		_observed_role = role
 	if role == 0:
 		if is_busy():

@@ -58,12 +58,15 @@ func world_ready(world: Node) -> void:
 	_released = false
 	_started_ms = Time.get_ticks_msec()
 	var saves = _session().get_node_or_null("MPSaves")
-	_local_preserve = saves != null and saves.loading()
+	var loading_checkpoint: bool = saves != null and saves.loading()
+	var gate: Node = _session()._coop_transition_gate()
+	_local_preserve = gate != null and gate.take_personal_return(_scene)
+	_local_preserve = _local_preserve or loading_checkpoint
 	_late_ticket.clear()
 	_late_world = weakref(world)
 	# A re-created session starts its local epoch at zero. The checkpoint ID
 	# keeps the previous world's same-scene ready reply from releasing a new load.
-	_context = str(saves.get("_load_id")) if _local_preserve else ""
+	_context = str(saves.get("_load_id")) if loading_checkpoint else ""
 	get_tree().paused = true
 	_label.text = "正在等待队友载入…" if TranslationServer.get_locale().begins_with("zh") else "Waiting for teammates to load…"
 	_label.show()

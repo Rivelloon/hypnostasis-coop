@@ -9,6 +9,8 @@ func is_busy() -> bool: return _crossing
 func has_active_transactions() -> bool: return _crossing
 func can_restore_checkpoint() -> bool: return not _crossing
 func emit(command: String) -> void:
+	if command == "talk" and str(get_path()) == G.venue_entrance_servant_path and Util.World().scene_file_path == "res://scenes/venue/venue1.scn":
+		Util.Player().coop_asked_venue_doorman = true
 	if command != "enter_main_gate":
 		super(command)
 		return

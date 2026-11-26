@@ -7,6 +7,7 @@ func _ready()->void:
 	super()
 	var session=get_node_or_null("/root/MPSession")
 	if session!=null and session.is_online():
+		focus_point.add_to_group("CoopPersonalRecipeFocus")
 		_coop_service=Transactions.install(session)
 		_coop_service.bind_source.call_deferred(self)
 

@@ -1,0 +1,35 @@
+{
+  "label": "sewer-release-b-cold-26923420",
+  "scope": "Cold restore the new B save and compare both members.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "args": [
+    "--slot3-case=b-cold"
+  ],
+  "port": 27525,
+  "timeout": 280,
+  "resume_case": "sewer-release-b-save-26923420"
+}

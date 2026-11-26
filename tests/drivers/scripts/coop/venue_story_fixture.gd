@@ -146,11 +146,16 @@ func open_original(peer: int,path: String,platform: bool=false) -> bool:
 	if not await one(peer,"press"): return false
 	await delay(0.25); return true
 func reject_save(label: String) -> bool:
+	var chapel_busy=puzzle()!=null and puzzle().has_active_transactions() and ready(CHAPEL)
+	var path="user://mp_save3.save"
+	var before=FileAccess.get_sha256(path) if FileAccess.file_exists(path) else ""
 	var answer: Array=[]
 	session().get_node("MPSaves").save(3,func(header,error):answer.assign([header,error]))
 	if not check(await until(func():return not answer.is_empty(),25),"busy save callback "+label): return false
 	print("VENUE_STORY_EXPECTED_SAVE_REJECTION ",label," ",answer)
-	return check(str(answer[1]) in ["busy","inventory_busy","freeze_refused"],"original transaction blocks save "+label)
+	var after=FileAccess.get_sha256(path) if FileAccess.file_exists(path) else ""
+	var rejected=str(answer[1]) in ["busy","inventory_busy","freeze_refused"] or (str(answer[1])=="arriving" and chapel_busy)
+	return check(rejected and str(answer[0]).is_empty() and before==after,"original transaction blocks save "+label)
 func original_door(path: String,destination: String) -> bool:
 	var node=Util.World().get_node_or_null(path)
 	if not check(node is DoorTeleport and not node.is_locked and not node.is_blocked and node.destination_scene==destination,"actual unlocked original door destination "+path): return false
@@ -219,6 +224,9 @@ func request_trial() -> bool:
 	return check(await until(func():return puzzle()._phase=="vote",8),"original Joy yes opened team offer")
 func chapel_run() -> bool:
 	if not await earn_eight(): return false
+	return await play_chapel()
+
+func play_chapel() -> bool:
 	if not await request_trial() or not await one(roster[1],"vote","no"): return false
 	if not check(await until(func():return puzzle()._phase=="",8) and not puzzle()._in_trial,"original F7 cancels trial without advancing"): return false
 	await delay(0.6)

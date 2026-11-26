@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-26",
+  "build": "26923420",
+  "product_revision": "84dd282",
+  "case": "sewer-slot3-restore-26923420",
+  "members": 2,
+  "transport": "Local ENet",
+  "release_tag": "checkpoint-sewer2a-lower-entry-20261125",
+  "input_sha256": "43c15018bebb3a18c6c95562e4e648c27de916bcbe350f0fe35888b1fe15fe8e",
+  "input_scene": "res://scenes/sewer/sewer2a.tscn",
+  "source_build": "26871657",
+  "test_pck_sha256": "c185f1ad7af5e2471d21a0b4da8c17d390a88f1d04404221e9a61cc52d593683",
+  "input_versions": {
+    "schema": 3,
+    "envelope_payload_version": "1sidfbisuhiasd",
+    "native_world_header_version": "1sidfbisuhiasd"
+  },
+  "input_profiles_verified": {
+    "host": 161,
+    "guest": 122
+  },
+  "first_failure": "SEWER_BOUNDARY_RESULT FAIL_CHECKPOINT_REJECTED",
+  "reason": "The audited release fingerprint list omitted build 26923420. The private runtime selected the native demo save tag. The historical slot already has the correct release tag.",
+  "guest_terminated_after_host_exit": true,
+  "pre_fix_result": "BLOCKED_BEFORE_SCENE_LOAD",
+  "pre_fix_result_sha256": "5530cbf05e60db01db9162011a716981feb1777cb479a9e0aec2d3a9d8c97d2b",
+  "pre_fix_not_reached": [
+    "live player state comparison",
+    "B to C door",
+    "C save and cold restore"
+  ],
+  "changed_sources_from_p0": {
+    "scripts/util.gd": "b0fad95a7cc277b80ce1e7d3582c0bb668dd18e2ee9ec5354eda9b23883704fb"
+  },
+  "fixed_product_patch_sha256": "3e42df19e4eff38b0a8998d4947dc02e717f8504bfd068bcb14f97538e75ac3a",
+  "fixed_product_pck_sha256": "e0ac2c49dc933990ad528ab7b663ff3e1f8e535b28643808e67613c7b6caead0",
+  "restore": {
+    "passed": true,
+    "test_pck_sha256": "ad384b8e27bee6c77df4b14c4dfb848a5536fa5d20f1c566266e4c0851dab896",
+    "result_sha256": "e366e872b2b24e8a6b20e2d7bd38eac68904de3b8d5c9e5e3fe0dbf01ccfbb3d",
+    "input_sha256_after": "43c15018bebb3a18c6c95562e4e648c27de916bcbe350f0fe35888b1fe15fe8e",
+    "hp": {
+      "host": 48,
+      "guest": 3
+    },
+    "fields": [
+      "stable identity",
+      "scene",
+      "position (0.55 game units tolerance)",
+      "health",
+      "inventory, equipment and storage contents excluding regenerated item instance IDs",
+      "personal and campaign journal",
+      "story flags",
+      "team balance and personal receipts"
+    ],
+    "members": [
+      {
+        "role": "host",
+        "exit_code": 0,
+        "script_errors": 0,
+        "log_sha256": "1c1043bc1691dda4dd58d039bda25ec527db7a3f8273d8228e852dd9782881b0"
+      },
+      {
+        "role": "guest",
+        "exit_code": 0,
+        "script_errors": 0,
+        "log_sha256": "400cea2f327f2df037e363e60c9b0d00aeb5da5c489be06c856f6857e10e1c01"
+      }
+    ]
+  },
+  "pre_fix_current_runtime_save_versions": {
+    "schema": 3,
+    "envelope_payload_version": "asdbqp1023njk",
+    "native_world_header_version": "asdbqp1023njk"
+  },
+  "new_b_save": {
+    "pass": true,
+    "scene": "res://scenes/sewer/sewer2a.tscn",
+    "slot": 0,
+    "members": 2,
+    "save_sha256": "7e51ff6463dd354165a4fa731e84f75180fe2c2c49062a7d7541c2e64d891519",
+    "result_sha256": "53389cbb9aff9927596ee0fb94cc3bd6679f2638a1c4c849bf6a3689f0665ccf"
+  },
+  "cold_b_restore": {
+    "pass": true,
+    "scene": "res://scenes/sewer/sewer2a.tscn",
+    "slot": 0,
+    "members": 2,
+    "save_sha256": "7e51ff6463dd354165a4fa731e84f75180fe2c2c49062a7d7541c2e64d891519",
+    "result_sha256": "f5e840e0ef6beafa3d7f0982cd2ddb59cd053cef22716ec0354c35929d00d0ac"
+  },
+  "remaining": [
+    "B to C door and both arrival points",
+    "C save and cold restore"
+  ]
+}

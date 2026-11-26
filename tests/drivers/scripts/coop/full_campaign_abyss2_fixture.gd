@@ -211,55 +211,58 @@ func run() -> void:
 	if not check(await until(func():return ready(TUTORIAL),80),"real initial whole checkpoint"): finish(false); return
 	fixture_scene.rpc()
 	if not check(await until(func():return ready(MAP),80),"all real abyss2 worlds ready"): finish(false); return
-	if not check(await until(func():return area("left")._nonces.size()==players-1 and area("right")._nonces.size()==players-1,15),"both area nonces bound"): finish(false); return
+	finish(await play_ambushes())
+
+func play_ambushes() -> bool:
+	if not check(await until(func():return area("left")._nonces.size()==players-1 and area("right")._nonces.size()==players-1,15),"both area nonces bound"): return false
 	observe.rpc(); await delay(.2)
-	if not await collect("initial"): finish(false); return
+	if not await collect("initial"): return false
 	for row in reports.values():
-		if not check(not row.left.disabled and not row.right.disabled,"fresh original one-shot state"): finish(false); return
+		if not check(not row.left.disabled and not row.right.disabled,"fresh original one-shot state"): return false
 	# Real overlapping player bodies enter the same left Area. Its author event
 	# must execute once on host, while NWS replays consequences on other peers.
 	at_area.rpc("left")
-	if not check(await until(func():return int(observations.left.enter)==1,10),"one authoritative original entry chain"): finish(false); return
+	if not check(await until(func():return int(observations.left.enter)==1,10),"one authoritative original entry chain"): return false
 	at_button.rpc("left"); await delay(.1)
-	if not await collect("left_button_placement"): finish(false); return
+	if not await collect("left_button_placement"): return false
 	for row in reports.values():
-		if not check(row.placement.get("ok",false) and row.placement.get("kind","")=="button" and row.placement.get("side","")=="left" and float(row.placement.get("distance",999))<=4.2,"fixture left button placement ACK before original interaction"): finish(false); return
+		if not check(row.placement.get("ok",false) and row.placement.get("kind","")=="button" and row.placement.get("side","")=="left" and float(row.placement.get("distance",999))<=4.2,"fixture left button placement ACK before original interaction"): return false
 	press.rpc("left")
-	if not check(await until(func():return button("left").get_node("EventEmit/EventGatesDown")._disabled and not area("left").get_node("AnimtionPlayer").is_playing(),12),"original reverse animation finishes"): finish(false); return
+	if not check(await until(func():return button("left").get_node("EventEmit/EventGatesDown")._disabled and not area("left").get_node("AnimtionPlayer").is_playing(),12),"original reverse animation finishes"): return false
 	await delay(.4)
-	if not await collect("left_enter_then_release") or not check_released("left"): finish(false); return
-	if not check(reports[1].left.observed.enter==1 and reports[1].left.observed.release==1,"one host entry and one one-shot release despite simultaneous requests"): finish(false); return
+	if not await collect("left_enter_then_release") or not check_released("left"): return false
+	if not check(reports[1].left.observed.enter==1 and reports[1].left.observed.release==1,"one host entry and one one-shot release despite simultaneous requests"): return false
 	# Put host beside right release button first, then race the already prepared
 	# original button interaction against guest real body entry. Order may differ
 	# by network delivery; final released state cannot be re-raised afterwards.
 	at_button("right")
-	if not check(operation_error=="" and placement.get("ok",false),"fixture host right button placement before race"): finish(false); return
+	if not check(operation_error=="" and placement.get("ok",false),"fixture host right button placement before race"): return false
 	await delay(.1)
 	for peer in multiplayer.get_peers(): at_area.rpc_id(peer,"right")
 	press("right")
-	if not check(await until(func():return button("right").get_node("EventEmit/EventGatesDown")._disabled and not area("right").get_node("AnimtionPlayer").is_playing(),12),"right competing original release completes"): finish(false); return
+	if not check(await until(func():return button("right").get_node("EventEmit/EventGatesDown")._disabled and not area("right").get_node("AnimtionPlayer").is_playing(),12),"right competing original release completes"): return false
 	# Move out and physically re-enter after release, including host, to detect
 	# stale entered requests. This cannot write the original trigger flag.
 	at_button.rpc("right"); await delay(.1)
-	if not await collect("right_reentry_start_placement"): finish(false); return
+	if not await collect("right_reentry_start_placement"): return false
 	at_area.rpc("right"); await delay(1.0)
-	if not await collect("right_release_vs_enter") or not check_released("right"): finish(false); return
-	if not check(int(reports[1].right.observed.enter)<=1 and reports[1].right.observed.release==1,"race has at most one entry and exactly one authoritative release"): finish(false); return
+	if not await collect("right_release_vs_enter") or not check_released("right"): return false
+	if not check(int(reports[1].right.observed.enter)<=1 and reports[1].right.observed.release==1,"race has at most one entry and exactly one authoritative release"): return false
 	for row in reports.values():
-		if not check(row.right.observed.bodies>0,"actual body-entered signal observed after release on "+row.role): finish(false); return
+		if not check(row.right.observed.bodies>0,"actual body-entered signal observed after release on "+row.role): return false
 	var before=reports.duplicate(true)
 	var result: Array=[]
 	saves().save(1,func(header,error):result.assign([header,error]))
-	if not check(await until(func():return not result.is_empty(),30) and str(result[1])=="","whole checkpoint saved after both author chains"): finish(false); return
+	if not check(await until(func():return not result.is_empty(),30) and str(result[1])=="","whole checkpoint saved after both author chains"): return false
 	var old=weakref(Util.World())
-	if not check(saves().load_slot(1),"whole checkpoint load accepted"): finish(false); return
-	if not check(await until(func():return ready(MAP) and Util.World()!=old.get_ref(),75),"fresh original World whole restoration"): finish(false); return
+	if not check(saves().load_slot(1),"whole checkpoint load accepted"): return false
+	if not check(await until(func():return ready(MAP) and Util.World()!=old.get_ref(),75),"fresh original World whole restoration"): return false
 	await delay(.8)
-	if not await collect("restored") or not check_released("left") or not check_released("right"): finish(false); return
+	if not await collect("restored") or not check_released("left") or not check_released("right"): return false
 	for peer in roster:
 		for side in ["left","right"]:
-			if not check(reports[peer][side].gates==before[peer][side].gates,"original released gate poses survive full checkpoint"): finish(false); return
-	finish(not failed)
+			if not check(reports[peer][side].gates==before[peer][side].gates,"original released gate poses survive full checkpoint"): return false
+	return not failed
 
 func finish(ok: bool) -> void:
 	if finished: return

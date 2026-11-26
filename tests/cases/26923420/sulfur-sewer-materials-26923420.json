@@ -1,0 +1,52 @@
+{
+  "label": "sulfur-sewer-materials-26923420",
+  "scope": "Two-player inventory and original gold, blood, mercury sources from the original B lower checkpoint, separate from Vicar.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "7e51ff6463dd354165a4fa731e84f75180fe2c2c49062a7d7541c2e64d891519"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SULFUR_CHAIN PASS"
+  ],
+  "failure_markers": [
+    "SULFUR_CHAIN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/sulfur_campaign_case.gd"
+  ],
+  "args": [
+    "--sulfur-campaign",
+    "--sulfur-start=sewer_materials"
+  ],
+  "port": 27529,
+  "timeout": 330,
+  "resume_case": "sewer-release-b-save-26923420",
+  "resume_result_sha256": "53389cbb9aff9927596ee0fb94cc3bd6679f2638a1c4c849bf6a3689f0665ccf",
+  "resume_previous_products": {
+    "scripts/door_teleport.gd": "c2fdf3e11e91edefb1a05b93d5fb963970641e1b6ac399e8ea8e0b5a5512380e",
+    "scripts/coop/scene_barrier.gd": "8ae2e851412f9bdaddae4ea23e6f48cb443a54f9c186ca2d00f63dcb74f268f8",
+    "scripts/coop/transition_gate.gd": "592f10a2e89585504b0ad120e1255937db8082c25818ed09c30eff6ab9951652",
+    "scripts/mp/session/mp_session.gd": "73f1be188f1e39923669136364d439690b532ac260435fab3f0040b0cd4e59c4",
+    "scripts/mp/world/prop_alchemy_altar_mp.gd": "d106e0a749d0a2444ead5c8397b810006debea91f1cbc23f9c791fc07229e176",
+    "scripts/mp/world/prop_contraption_occult_spin_mp.gd": "26e246b9bceb13db16642a58a2b5d8eb40edbb83c78db36abbd9129f5257e034",
+    "scripts/mp/world/venue_wrath_mp.gd": "1d6d8c42d489a89907152d60d8b3389d01044665cb2ee056e9e7f22564536fce"
+  }
+}

@@ -404,6 +404,7 @@ var _last_used_door: DoorTeleport
 var _under_despair_influence: bool = false
 
 
+var coop_asked_venue_doorman := false
 var _has_talked_to_owl: bool = false
 
 
@@ -4121,6 +4122,7 @@ func save_vars(node_data):
 
 	node_data["_weapon_slot"] = weapon_slot
 
+	node_data["coop_asked_venue_doorman"] = coop_asked_venue_doorman
 	node_data["_has_talked_to_owl"] = _has_talked_to_owl
 	node_data["_owl_abnormal_state"] = _owl_abnormal_state
 	node_data["_altar_effigy"] = _altar_effigy
@@ -4248,6 +4250,7 @@ func load_vars(node_data):
 					equip_equipment(item_data)
 	_switch_weapon(active_weapon_slot)
 
+	coop_asked_venue_doorman = node_data.get("coop_asked_venue_doorman", false)
 	_has_talked_to_owl = node_data.get("_has_talked_to_owl", false)
 	_owl_abnormal_state = node_data.get("_owl_abnormal_state", 0)
 	_altar_effigy = node_data.get("_altar_effigy", "")

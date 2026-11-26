@@ -1,0 +1,273 @@
+{
+  "game_build": "26923420",
+  "date": "2026-11-26",
+  "party": "Same two local Steam retail client identities and checkpoint lineage as the 2B venue route, resumed in segments.",
+  "starting_checkpoint": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "476fc02af965a7b1ff36c119e28029d6ed593ad1596d870816f8762bad871f10"
+  },
+  "procedure": [
+    "Floor placements at interaction points; original votes, triggers, transitions and checkpoint serialization. Walking endurance and ordinary combat difficulty are outside coverage.",
+    "Both left ambush entrants, right switch concurrent with guest entry; one release per side. Save/load retains both releases.",
+    "Original Truth trigger and door chain; both reach phase six via the apartment, hospital, blackout and blood presentation.",
+    "Both enter arena before two test damage calls, one per vulnerable form. Original Wrath transformation, Archangel death and opening of the judgement gate execute. No judgement flags or branch items supplied.",
+    "Actual enter_hell, exit1, ending1; protected temporary inventory, unanimous readiness and final individual confirmation. Original Chinese playback, end of credits and normal return to menu on both clients."
+  ],
+  "runs": [
+    {
+      "case": "abyss-route-entry-01",
+      "coverage": "Both ambushes and restoration passed before the fixture stopped positioning at the first Truth door.",
+      "overall_pass": false,
+      "pck_sha256": "35f822ffc11080f89b05cb39e4dbfec59a9c1f19ce1fac2ae66549fdabdadb1f",
+      "result_sha256": "cdf1a1752ddc1045106de406b734b966128c0e2a1dbc8e5bcb47a920fd560709",
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "log_sha256": "55be14b5e6bd98f00f35d1385ffb8ae83e8faa94ad04b8042367f75c4a6ffb9a"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "log_sha256": "44d01ae16cc112edda30a9ddda248aecd443af70d4e4c9ce0b33e6f3e97a03ab"
+        }
+      ]
+    },
+    {
+      "case": "abyss-route-three-06",
+      "coverage": "Resumed zone 3 checkpoint, completed all Truth stages and saved in zone 4.",
+      "overall_pass": true,
+      "pck_sha256": "da46ed093f898df1655bed6c330c6bc0e8c27d6bb693a2920bf967192f6d5042",
+      "result_sha256": "5dcfe3b343917ea78f2951fd44b4464230a081b8974429b96bfcd3d4ffc2aed1",
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "log_sha256": "536f96553b31e26d88d196a1fe6db6e481dd8a7924837a793a115549e625967d"
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "log_sha256": "31024a6542aa3f51f381ab77a14a4a1888f73dfdfde8d79f1fb367934aa258f1"
+        }
+      ]
+    },
+    {
+      "case": "abyss-route-four-09",
+      "coverage": "Cold zone 4 through real hell branch and credits. Guest access violation when the driver quit mid-credits.",
+      "overall_pass": false,
+      "pck_sha256": "04782cd2deaaebf8d9b32e2a61750fae958cef7daead0f7d363a0d06ad97376a",
+      "result_sha256": "caba5aff6468723a6ff27ff27a4ee8a902f9e8788a41fa4e1207511b7817bb1c",
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "log_sha256": "a5856fbc36e622cf7f69fce50e60d1a28e9e7ec5f8dbe23b7f121ed15e4fa307"
+        },
+        {
+          "role": "guest",
+          "exit_code": 3221225477,
+          "log_sha256": "18ffbc530d6fe043f2e4123855caf4bc313ca995e36d921b97de3f7d75ceadd5"
+        }
+      ]
+    },
+    {
+      "case": "abyss-route-branch-10",
+      "coverage": "Verified branch checkpoint reload. Headless credit roll exceeded original fixture deadline; host access violation on premature shutdown.",
+      "overall_pass": false,
+      "pck_sha256": "c1e92eda07f0a71d02232a48c154e8619e49a29a44b74b9dda4112ddc59789bc",
+      "result_sha256": "026b37862336439d30c9ec3a28147bc4b90560d9a0c68cd049c50d4735b3d4bb",
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 3221225477,
+          "log_sha256": "1e3b5d022b8c8c757630643bbb9a82ebe44831313eb22e59a4143612d5b90f8c"
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "log_sha256": "d9d76af05677ea84cb0162934dffea47e515051f2e03eea3dd20f864120011f9"
+        }
+      ]
+    },
+    {
+      "case": "abyss-route-branch-13",
+      "coverage": "Cold branch checkpoint, real exit and complete natural credit scroll in two graphical clients; both returned to menu and exited zero.",
+      "overall_pass": true,
+      "pck_sha256": "a47ab5ab4ca58948e555340cc8e6fa1528e3e2782840a80c1953ee9478a13c90",
+      "result_sha256": "0d1b139c033bcebc91a96df61f3ab6368cae3f456cf601ce67882f5aa4926d95",
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "log_sha256": "88345c38ce48307da1bd7a4deb6f265a6e18be26813b9c965d5e30d2c7e1b82d"
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "log_sha256": "0446f851014b4fe677980c7c5d9e17b59156673c77f2aad623f1a78651053337"
+        }
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "节点": "3-01 深渊二区入口",
+      "压缩包": "主线/3-01–03 深渊二区伏击与三区入口.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "从一区原门进入，左右伏击尚未触发",
+      "状态": "双方存活",
+      "场景": "res://scenes/abyss/abyss2.tscn",
+      "SHA256": "47f32842d1b7b1823c22c053f6a4ee727319ac2d368811f08574328af09d8c8a"
+    },
+    {
+      "节点": "3-02 左右伏击已解除",
+      "压缩包": "主线/3-01–03 深渊二区伏击与三区入口.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "队友启动原开关，左右门已降、敌人完成原释放流程",
+      "状态": "整档读回后两端的门姿态一致",
+      "场景": "res://scenes/abyss/abyss2.tscn",
+      "SHA256": "f8009ff789d120618566036a778171594cfd9e41fd14865c536aa904d86e65a5"
+    },
+    {
+      "节点": "3-03 深渊三区入口",
+      "压缩包": "主线/3-01–03 深渊二区伏击与三区入口.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "通过二区原出口，Truth 尚未开始",
+      "状态": "保留供循环前复测",
+      "场景": "res://scenes/abyss/abyss3.tscn",
+      "SHA256": "0ee1754baa315b598ab79b529383bfefdcc7eb09fef6c3568913dc4029af93c8"
+    },
+    {
+      "节点": "3-04 Truth 首次循环完成",
+      "压缩包": "主线/3-04–06 Truth 循环与四区战前.zip",
+      "槽位": 3,
+      "人数": 2,
+      "进度": "原血池演出结束，双人进入阶段 3",
+      "状态": "实际双端确认稳定阶段",
+      "场景": "res://scenes/abyss/abyss3.tscn",
+      "SHA256": "bce8e9ddddf56b1b2897c44672a4727b97d6ae277b2d4e23a7f0b97f72d16205"
+    },
+    {
+      "节点": "3-05 Truth 循环出口",
+      "压缩包": "主线/3-04–06 Truth 循环与四区战前.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "两端同步至阶段 6，已抵达通往四区的门前",
+      "状态": "各段由原门和触区推进",
+      "场景": "res://scenes/abyss/abyss3.tscn",
+      "SHA256": "72bc8925ba77b477a2b18eaad4751fa189ff88a365be361acbfcb13ea6e3c72e"
+    },
+    {
+      "节点": "3-06 四区战前原档",
+      "压缩包": "主线/3-04–06 Truth 循环与四区战前.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "队伍从三区原出口进入四区，尚未触发 Boss 测试击杀",
+      "状态": "可从本档接正常 Boss 战或分支测试",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "SHA256": "edf5948486f012eeba5c3a86191add89bee1a6ae921614c4c4a7dab1e1c28807"
+    },
+    {
+      "节点": "3-07 Boss 战后审判前",
+      "压缩包": "主线/3-07–08 Boss 门已开与结局一出口前.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "测试伤害触发 Wrath 变身及 Archangel 死亡，审判门双端打开",
+      "状态": "已保存判定前的原始任务条件",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "SHA256": "a10322bc279196059d74023b5575e622f4b1c842f3592ee189d50cdc86ead6c9"
+    },
+    {
+      "节点": "3-08 结局一出口前",
+      "压缩包": "主线/3-07–08 Boss 门已开与结局一出口前.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "队伍缺少三件物品，审判触发 enter_hell，尚未踏入出口",
+      "状态": "保留片尾前两端全局档；从此处可进入结局一",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "SHA256": "31e769409b615fffe8d04200b8c5e27a430871ce1db51883e6cb59f7f88dc587"
+    }
+  ],
+  "ending_coverage": {
+    "ending1": "actual earned branch, exit, playback and credits verified",
+    "ending2": "all three items held or installed, at least one uninstalled; earned branch not yet tested",
+    "ending3": "all three installed; earned branch not yet tested"
+  },
+  "limitations": [
+    "No joined new-game-to-ending single lineage yet; early area connection remains open.",
+    "Two processes on one computer. No cross-PC validation.",
+    "Premature credit-roll shutdown access violations remain open; graphical natural completion passed."
+  ],
+  "independent_seed": {
+    "source": "Separate historical 3/3 altar party with test-provided offerings. Source retail executable and AppID 3611760 verified. Corrected two stale demo tags in an isolated input only; original historical checkpoint retained.",
+    "original_sha256": "c682ed6a6050d0362dbcac8b0c054282fb12fb483a33da66034b3ddcc486dc13",
+    "corrected_pre_pickup_sha256": "5f351316d6ff06f6bdc750614566b7065c6d1947a729fd77488175204fddc0eb",
+    "coverage": "Original guest pickup gave each player one keychain seed and removed both floor copies. Original Madness subtitle scene sent the pair to the dark room. Saved there, exited and restored with both counts still exactly one.",
+    "runs": [
+      {
+        "case": "abyss-route-seed-17",
+        "coverage": "Guest pickup, both inventory counts, authored Madness interlude, dark room save.",
+        "overall_pass": true,
+        "pck_sha256": "0e7c58a45db2aefa035a84712f1a1d5646df22ace77883ce8f94ab4bfdffe36e",
+        "result_sha256": "ad1dc59ec1a449b6fbca88edf598635f87afdc5a6c85ec8f7041c8098fc31990",
+        "endpoints": [
+          {
+            "role": "host",
+            "exit_code": 0,
+            "log_sha256": "7460e64191719f0684c162fea1f8daacbe37a26c9f6294554a8d99e73ff301be"
+          },
+          {
+            "role": "guest",
+            "exit_code": 0,
+            "log_sha256": "94134898ce4e58c470f7c514505ff50b2618530f9623a88ae8f96da5a3d212a3"
+          }
+        ]
+      },
+      {
+        "case": "abyss-route-seed_cold-20",
+        "coverage": "Cold dark room restore, one seed for each original identity.",
+        "overall_pass": true,
+        "pck_sha256": "0e7c58a45db2aefa035a84712f1a1d5646df22ace77883ce8f94ab4bfdffe36e",
+        "result_sha256": "9bdbb7f83f6a718ae4e841f23b6e2ad299c671cae42cf18d16916771d81704c3",
+        "endpoints": [
+          {
+            "role": "host",
+            "exit_code": 0,
+            "log_sha256": "669fbe99878bf85b120ca18ec9ee4c52510b5fd1631e18fd34c37387f35516c8"
+          },
+          {
+            "role": "guest",
+            "exit_code": 0,
+            "log_sha256": "75f2dd9343678f8d183cf77896ffe5e736f0455270d7d1c2d5774eed1c1fe95a"
+          }
+        ]
+      }
+    ],
+    "archives": [
+      {
+        "节点": "阶段3旁支 献祭完成种子待拿",
+        "压缩包": "独立任务/阶段3资格补测-献祭后真实拾取种子.zip",
+        "槽位": 4,
+        "人数": 2,
+        "进度": "三件测试供物已献祭；正式版历史档的版本标记经核对后在副本上修正。",
+        "状态": "双端从此槽读回，原地种子可拾取",
+        "场景": "res://scenes/cave/arena_descension.tscn",
+        "SHA256": "5f351316d6ff06f6bdc750614566b7065c6d1947a729fd77488175204fddc0eb"
+      },
+      {
+        "节点": "阶段3旁支 双人持种子回到暗室",
+        "压缩包": "独立任务/阶段3资格补测-献祭后真实拾取种子.zip",
+        "槽位": 0,
+        "人数": 2,
+        "进度": "队友实拾种子，两人各得一颗。双方经历原过场后到暗室。",
+        "状态": "双端冷启动均保有一颗",
+        "场景": "res://scenes/abyss/dark_room.scn",
+        "SHA256": "e7a18186e203fad574e1a9aeebff639bd8430133970cbdd3c671f7a9801fed47"
+      }
+    ]
+  }
+}

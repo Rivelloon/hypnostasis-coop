@@ -15,8 +15,10 @@ class ToolingTests(unittest.TestCase):
  def test_real_manifest_current_project_overlay_integration(self):
   production=tree_hashes(REPO/'patch');drivers=tree_hashes(TESTS/'drivers')
   manifest=read(TESTS/'drivers_manifest.json')
-  self.assertEqual(len(production),143)
-  self.assertEqual(len(manifest['files']),23)
+  self.assertEqual(production,read(TESTS/'launch_policy.json')['allowed_production_sources'])
+  historical={name:entry['sha256'] for name,entry in manifest['unloaded_historical_artifacts'].items()}
+  self.assertTrue(manifest['files'].keys().isdisjoint(historical))
+  self.assertEqual({**manifest['files'],**historical},drivers)
   self.assertNotIn('FS',manifest['autoloads'])
   self.assertNotIn('scripts/filesystem/fs.gd',manifest['files'])
   with tempfile.TemporaryDirectory() as tmp:

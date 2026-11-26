@@ -43,6 +43,7 @@ var _load_waiting: Dictionary = {}
 var _local_load_ready: bool = false
 var _pending_receipts: Dictionary = {}
 var _pending_narrative: Dictionary = {}
+var _pending_owl_return: Dictionary = {}
 var _pending_campaign_narrative: Dictionary = {}
 var _pending_wallet_player: Dictionary = {}
 var _pending_wallet_campaign: Dictionary = {}
@@ -393,6 +394,7 @@ func _finish_save(gid: int) -> void:
 		"host_scene_key": Util.get_simple_filename(Util.World()),
 		"host_player_path": str(Util.Player().get_path()), "players": players,
 		"reward_ledger": _shared().serialize_ledger(),
+		"owl_return": _session.get_node("TravelCoordinator").owl_return_checkpoint(),
 		"team_wallet": _wallet().serialize_campaign(),
 		"narrative_campaign": _journal().serialize_campaign() if _journal() != null else {}}
 	if not _valid_body(body) or not CheckpointStore.write(mp_path(g.slot), body):
@@ -500,6 +502,7 @@ func _hand_part(peer: int, body: Dictionary = {}) -> void:
 	files["data"] = _data_with_player(body.host.data, body.host_scene_key, body.host_player_path, part, false)
 	_load_part.rpc_id(peer, _pack({"files": files, "receipts": part.receipts,
 		"wallet_receipts": part.wallet_receipts, "team_wallet": body.team_wallet,
+		"owl_return": body.get("owl_return", {}),
 		"narrative": part.get("narrative", {}), "narrative_campaign": body.get("narrative_campaign", {}),
 		"snapshot_id": _load_id, "scene": body.scene}), false)
 
@@ -545,6 +548,7 @@ func _load_part(packed: PackedByteArray, _near_host: bool) -> void:
 	_pending_receipts = payload.receipts
 	_pending_narrative = payload.get("narrative", {})
 	_pending_campaign_narrative = payload.get("narrative_campaign", {})
+	_pending_owl_return = payload.get("owl_return", {})
 	_pending_wallet_campaign = payload.team_wallet
 	_pending_wallet_player = payload.wallet_receipts
 	_has_pending_receipts = true
@@ -933,6 +937,7 @@ func _valid_body(body: Dictionary) -> bool:
 	if not body.reward_ledger.get("campaign_id") is String or str(body.reward_ledger.campaign_id).is_empty(): return false
 	if not body.reward_ledger.get("unlocks") is Dictionary or not body.reward_ledger.get("receipts") is Dictionary: return false
 	if not _valid_journal(body.get("narrative_campaign", {}), true): return false
+	if not body.get("owl_return", {}) is Dictionary: return false
 	if not TeamWallet.valid(body.get("team_wallet", {})): return false
 	var lines: PackedStringArray = body.host.data.split("\n")
 	if lines[2] != body.scene: return false
@@ -1005,6 +1010,9 @@ func _commit_load(snapshot_id: String) -> void:
 	_start_local_load()
 
 func _start_local_load() -> void:
+	var anchor: Dictionary = _restore_body.get("owl_return", {}) if _is_host() else _pending_owl_return
+	_session.get_node("TravelCoordinator").restore_owl_return(anchor)
+	_pending_owl_return = {}
 	if not _is_host():
 		if not _wallet().restore_campaign(_pending_wallet_campaign):
 			_load_error.rpc_id(1, _load_id, "Invalid shared wallet in checkpoint.")

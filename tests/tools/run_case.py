@@ -67,9 +67,16 @@ def main():
   previous=a.resume_from.resolve()
   if evidence.is_relative_to(previous):raise ValueError('Evidence must be outside the source run')
   source_spec=read(previous/'case_spec.json')
-  if source_spec['label']!=spec['resume_case'] or not read(previous/'result.json')['pass']:raise ValueError('Wrong or incomplete predecessor')
+  if source_spec['label']!=spec['resume_case']:raise ValueError('Wrong predecessor')
+  if not read(previous/'result.json')['pass']:
+   # A longer campaign may stop after a valid, committed milestone. The
+   # reviewed continuation pins both its result and its host slot bytes.
+   host=next(m for m in spec['members'] if m['role']=='host')
+   if scoped.get('spec_sha256')!=sha(a.spec) or not host.get('checkpoint_checks') or spec.get('resume_result_sha256')!=sha(previous/'result.json'):
+    raise ValueError('Incomplete predecessor without a reviewed checkpoint')
   past=read(previous/'run.json')
-  if past['build']['original_sha256']!=build['original_sha256'] or any(past['inputs'].get(k)!=inputs.get(k) for k in production):raise ValueError('Predecessor game/product differs')
+  permitted_previous=spec.get('resume_previous_products',{}) if scoped.get('spec_sha256')==sha(a.spec) else {}
+  if past['build']['original_sha256']!=build['original_sha256'] or any(past['inputs'].get(k)!=inputs.get(k) and past['inputs'].get(k)!=permitted_previous.get(k,'') for k in production):raise ValueError('Predecessor game/product differs')
   roster=lambda case:{m['role']:m['identity'] for m in case['members']}
   if roster(source_spec)!=roster(spec):raise ValueError('Checkpoint roster identity changed')
   for role in roster(spec):
@@ -106,6 +113,7 @@ def main():
     envelope=read(checkpoint)
     if hashlib.sha256(envelope['payload'].encode()).hexdigest()!=envelope['sha256']:raise ValueError('Checkpoint envelope checksum mismatch')
    command=[str(executable),'--main-pack',str(runtime/'hypnostasis_coop.pck'),'--max-fps','60','--language','zh_CN','--log-file',str(profile/'logs/godot.log')]
+   if spec.get('mute_audio',False):command+=['--audio-driver','Dummy']
    command+=['--windowed','--position','32,32','--resolution','1280x720'] if member.get('gpu') else ['--headless']
    command+=['--','--mp-port='+str(spec['port']),'--mp-player-id='+member['identity']]
    if member.get('connection',True):command+=['--host' if role=='host' else '--join=127.0.0.1']

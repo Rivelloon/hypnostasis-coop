@@ -35,7 +35,10 @@ func _ready() -> void:
 
 func _online() -> bool: return is_instance_valid(_session) and _session.is_online()
 func mp_syncs_itself() -> bool: return true
-func is_busy() -> bool: return _failed or _settling or _serial > _ack or (_online() and not _session.get_node("FocusLocks")._locks.get(str(get_path()), 0) == 0)
+func _focus_holder() -> int:
+	return int(_session.get_node("FocusLocks")._locks.get(str($EventFocus.target.get_path()), 0))
+
+func is_busy() -> bool: return _failed or _settling or _serial > _ack or (_online() and _focus_holder() != 0)
 func requires_checkpoint() -> bool: return _failed
 func has_active_transactions() -> bool: return is_busy() and not _failed
 func can_restore_checkpoint() -> bool: return _failed or not is_busy()
@@ -45,7 +48,7 @@ func _ready_world() -> bool:
 func coop_can_spin() -> bool:
 	if not _online(): return not _lost
 	var p = Util.Player()
-	return _ready_world() and not Readiness.blocked_by_other(_world, self) and not _session.is_travel_busy() and _epoch != "" and not _solved and _lease_confirmed and p != null and p._focus_object == self and _lease_holder == multiplayer.get_unique_id() and _session.get_node("FocusLocks")._locks.get(str(get_path()), 0) == multiplayer.get_unique_id()
+	return _ready_world() and not Readiness.blocked_by_other(_world, self) and not _session.is_travel_busy() and _epoch != "" and not _solved and _lease_confirmed and p != null and p._focus_object == $EventFocus.target and _lease_holder == multiplayer.get_unique_id() and _focus_holder() == multiplayer.get_unique_id()
 func _angles() -> Vector3: return Vector3(spin_inner.rotation.y, spin_middle.rotation.y, spin_outer.rotation.y)
 func _party_ready() -> bool:
 	for peer in _session.peers_in_scene():
@@ -77,7 +80,7 @@ func _host_pose(peer: int, nonce: String, epoch: String, generation: int, serial
 	if not _party_ready() or not _lease_confirmed: return
 	if generation != _lease_generation or peer != _lease_holder: return
 	if peer != 1 and _ready_peers.get(peer, "") != nonce: return
-	if _session.get_node("FocusLocks")._locks.get(str(get_path()), 0) != peer or serial <= int(_last.get(peer, 0)): return
+	if _focus_holder() != peer or serial <= int(_last.get(peer, 0)): return
 	_last[peer] = serial
 	_apply_angles(angles)
 	var solved = author_solution_matches()
@@ -99,7 +102,7 @@ func _state(epoch: String, revision: int, actor: int, serial: int, angles: Vecto
 		_settling = true
 		var p = Util.Player()
 		# A delayed result must not dismiss a newer personal interaction.
-		var personal = mine and p != null and not p._dead and p._focus_object == self
+		var personal = mine and p != null and not p._dead and p._focus_object == $EventFocus.target
 		author_finish_solution(personal, multiplayer.is_server())
 
 func author_solution_finished() -> void:
@@ -121,7 +124,7 @@ func _process(_delta: float) -> void:
 	if not _ready_world(): return
 	if multiplayer.is_server():
 		if _epoch == "": _epoch = _nonce
-		var holder = int(_session.get_node("FocusLocks")._locks.get(str(get_path()), 0))
+		var holder = _focus_holder()
 		if holder != _lease_holder and _party_ready() and (holder in [0, 1] or _ready_peers.has(holder)):
 			_publish("_lease", [_epoch, _lease_generation + 1, holder, _revision, _angles()])
 	if _epoch == "" and not multiplayer.is_server() and Time.get_ticks_msec() > _hello_at:

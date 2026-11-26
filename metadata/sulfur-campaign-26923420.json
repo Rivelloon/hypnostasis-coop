@@ -1,0 +1,299 @@
+{
+  "date": "2026-11-26",
+  "game_build": "26923420",
+  "source_slot": 0,
+  "source_sha256": "1412b67c12c0a041da673850258184e9cd43dbf6b31ff898860f23f57dd5ce15",
+  "scope": "本机双人，门前合法地面定位后客机发起原门，沿用原 C 档与双方身份。",
+  "confirmed": [
+    "C 东门进入硫区一区",
+    "两端各 12 把镐均未启用，矿道挡路物仍在，Vicar 击败记录为假",
+    "经原传送门进入硫区二区内殿并在战前保存"
+  ],
+  "milestones": {
+    "first_mine_entry": {
+      "slot": 1,
+      "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+      "players": 2,
+      "hp": [
+        3.0,
+        48.0
+      ],
+      "sha256": "9dcfae75bd52b5d93757bc6f0c7c73ba88f4167d885597ef38bef0875c4ecc74"
+    },
+    "before_vicar": {
+      "slot": 2,
+      "scene": "res://scenes/sulfur_pit/sulfur_pit2.tscn",
+      "players": 2,
+      "hp": [
+        3.0,
+        48.0
+      ],
+      "sha256": "f3607c7d991fc5020adfe6163245e77b227848088147781221cd64843737af16"
+    }
+  },
+  "remaining": [
+    "若要验证常规战斗通关，需另行用原版战斗击败 Vicar。"
+  ],
+  "first_attempt": "门前定位失败，未到投票。修正私有测试定位后从同一 C 档重试。",
+  "test_pack_sha256": "0586b4c6f7ee7eb5b569b0ca8315c4599c821748789ab034b8eb336db65f29d8",
+  "result_sha256": "3c06c9da9360415a27218bcb334a86da562d2af78111c01ba891434efc9d2a1f",
+  "private_archive": ".local/checkpoints/sulfur-entry-and-before-vicar-26923420.zip",
+  "archive_sha256": "117342d8a757b411b08011b890039d99df9f82f2bdfea72a340c782d4ff375a0",
+  "archive_cold_restore_tested": false,
+  "before_vicar_cold_restore_tested": true,
+  "arena_entry": {
+    "before_fix": {
+      "case": "sulfur-resume-before-vicar-04",
+      "scope": "房主从正面触发原事件并进场，后到的队友被门挡住。",
+      "case_pass": false,
+      "result_sha256": "536044371eb2d9179c752c49ecb93a07903ee8dd0b90ed0628e5cac63a320974",
+      "host_log_sha256": "1da872e0cae91eb93cbff6b1602aedfe87eab408e3a45c44b798f2b6052fe7d9",
+      "guest_log_sha256": "ae3148a611ad639ffbecd01fff4a8b4b58e3fb20e325deaef449cb878ecbb2da"
+    },
+    "after_fix": {
+      "case": "sulfur-resume-before-vicar-05",
+      "scope": "房主先开战，锁门后队友经同一扇门入场。两端均命中，Boss 血量同步由 1500 降至 1460.41，随后两人阵亡。",
+      "case_pass": false,
+      "result_sha256": "285f2c8ac71fbe799f781243810ffa8d4f6aa2447c4a1ecada31fc873c17e2a5",
+      "host_log_sha256": "a32d2e6af689b5fd52af9c86b801fc3e0cf8164317f946e12ef3e3cdf589b4a6",
+      "guest_log_sha256": "cd6161c9007136aeddc997c7dc0787fe470a510acaabbd862236b8bdc954ff7c"
+    },
+    "product_file": "scripts/door_teleport.gd",
+    "product_sha256": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9"
+  },
+  "independent_brewing": {
+    "case": "alchemy-personal-26923420",
+    "scope": "双人原祭坛供血，金、硫和水银由测试提供。双方共用安装材料，房主红药、队友绿药，各一份；重复配方无重复成品，整队读回通过。",
+    "case_pass": true,
+    "result_sha256": "ab03bc1bf224fdb830acd80cf918d06202b055ec48c39e17e7ee48276e16adc6",
+    "host_log_sha256": "6728a792bba375fabc98d0905576069570653dedb184db448ae7a60755d6fc5a",
+    "guest_log_sha256": "8ac48083544ae537b6db78361fa885d1de02eaa12ecbb8d92c9e125f463eff7b"
+  },
+  "independent_green": {
+    "case": "alchemy-handovers-26923420",
+    "scope": "从实际亲制成药的槽位 2 冷启动。队友与病人交互，原选择和阅读后，两端均确认药已扣和墙已开。绿药交付后保存槽位 2。",
+    "case_pass": false,
+    "result_sha256": "a27c6733904851d028c37baccd46e9c5295687db1d4ce8f8824f6f2e52ca274d",
+    "host_log_sha256": "cef6b8ce3abb4ad339901d9411151b5727674209810b3819322ca3d7a906227a",
+    "guest_log_sha256": "8d8124703aae25859b624f306780069be5b03a6a57b71b858f846f3f27b98e7c"
+  },
+  "historic_attempt": {
+    "stage": "Vicar 战前",
+    "boss_hp_before": 1500,
+    "boss_hp_after": 1500,
+    "host_hp_after": 48,
+    "status": "整段未通过；入口处的一次尝试没有造成有效伤害，无法归因为联机缺陷。"
+  },
+  "current_campaign_status": "2A 已在测试击杀分支完成至硫区三区开门，最终槽位 4 双人冷启动通过。原队常规战斗记录停在 Vicar 战前。",
+  "independent_red": {
+    "case": "alchemy-invitation-26923420",
+    "scope": "从绿药已交档冷启动，房主交亲制红药并选原邀请，两人抵达硫区三区，原开门事件完成，双端检查用药及门状态。",
+    "case_pass": true,
+    "result_sha256": "b0029f0e3dee000706e9bd6aae7889ecced1d9d465e1e8c577af722967a7dcfa",
+    "host_log_sha256": "3498e9d2c8adadac6877b5e75f646897f11fb79c9b47a0c1decf2ec021e8a0f1",
+    "guest_log_sha256": "fee9fabaa0a908e6f6b337eccc01a300d1f2f944682db5dbd484340ea5fc25ad"
+  },
+  "archive_restore_note": "源档槽位 2 与外部备份内对应槽位指纹一致，已由两个新进程从源档副本读回。槽位 1 只校验文件。",
+  "independent_gate_cold_restore": {
+    "case": "alchemy-gate-restore-26923420",
+    "scope": "从洞门已开的槽位 4 在两个新进程读回。双方均无红绿药，邀请保留，洞门仍解锁。",
+    "case_pass": true,
+    "result_sha256": "4f05da91ab2665f825fab98d715c0424f845f87dcfdb34fb49e7f819dae87a37",
+    "host_log_sha256": "adc5859d14de8d9f34188c267242411c6bac035f4979913c7a3f77b0aa5a9b66",
+    "guest_log_sha256": "e24c4479beb4bf6c8e7ae1577e5089b267fe21ffe97025e685f99d7d57923c2c"
+  },
+  "full_health_branch": {
+    "original_slot": 2,
+    "original_sha256": "f3607c7d991fc5020adfe6163245e77b227848088147781221cd64843737af16",
+    "test_slot": 3,
+    "test_sha256": "e86b67768502191e78c988dc5bd0518f330416d79462eceeace15ce2d7a958ef",
+    "archive": "主线/06A Vicar战前 原血量和满血对照.zip",
+    "changes": "玩家各 100 血，包含房主当前场景血量镜像。对比整档验证其余玩家、世界、背包、仓库和 Boss 状态一致。",
+    "result": {
+      "case": "sulfur-full-health-26923420",
+      "scope": "原身份读回各 100/100，使用档内武器进入原遭遇，Vicar 1500 → 1422.48，随后两人阵亡。",
+      "case_pass": false,
+      "result_sha256": "4c92435dc277775b54b7638d104fe2e60c6c8dbb09b6e315dd0335a3ba4c2f2b",
+      "host_log_sha256": "4bf4b397f0a3d95a89e8f90465674c60498ac02bf3d614b7a84e5d6a10bd7693",
+      "guest_log_sha256": "47c0a6f901b759c5e1d46fad59c22a11f68ae777e48c5a026f618288a94ee08f"
+    },
+    "archive_sha256": "cdb9c66c38e368c3365c613680f0d234e92b208b870a93c056bf96998c7c2a28"
+  },
+  "independent_archives": [
+    "独立任务/2A-00 原队下水道实取金血水银.zip",
+    "独立任务/2A-01 双人炼金台与成品.zip",
+    "独立任务/2A-02 绿药开墙至红药赴约开门.zip"
+  ],
+  "sewer_materials": {
+    "case": "sulfur-sewer-materials-26923420",
+    "scope": "原 B 下层档另起一支，房主在原金像和血坛取得金、血，队友从原水银泵取水银。回工作间核对两人的个人持有数量后保存。",
+    "case_pass": true,
+    "result_sha256": "dba4125912643e6326819455ee3c409fad2c7a4b73ccaeb390e7b063cc8c7448",
+    "host_log_sha256": "9baab5db2d350ba55fccf4636efdb90270686f33658285aab47c31755f911929",
+    "guest_log_sha256": "7a52614a8691d6399d2ed015504cdd01b893ac5955c601cf9ccac2a1b9983f6c"
+  },
+  "independent_milestones": [
+    {
+      "node": "2A 独立 00 原队取得三种材料",
+      "slot": 3,
+      "scene": "res://scenes/sewer/sewer2.tscn",
+      "sha256": "f3b1b1566b63ca02e509a29d28890b233e37e7a6449317fbb85f9eb4f7cb5dac",
+      "archive": "独立任务/2A-00 原队下水道实取金血水银.zip"
+    },
+    {
+      "node": "2A 独立 01 材料安装中",
+      "slot": 1,
+      "scene": "res://scenes/sewer/sewer2.tscn",
+      "sha256": "922cd757912c4bb0167f7502178b7f2326fea0b41b9d7bb2e77c233dd2cfcc4c",
+      "archive": "独立任务/2A-01 双人炼金台与成品.zip"
+    },
+    {
+      "node": "2A 独立 02 双人成药",
+      "slot": 2,
+      "scene": "res://scenes/sewer/sewer2.tscn",
+      "sha256": "4ec8de2bd631024002e684b3a7ca412fb87d7cfc97b4a53d0f51b49a1d397a38",
+      "archive": "独立任务/2A-01 双人炼金台与成品.zip"
+    },
+    {
+      "node": "2A 独立 03 绿药开墙",
+      "slot": 2,
+      "scene": "res://scenes/sewer/sewer1.tscn",
+      "sha256": "479d5de00ab812252aaf7f93d269240420fd0282ad0e768063b2d6ac4c700c8a",
+      "archive": "独立任务/2A-02 绿药开墙至红药赴约开门.zip"
+    },
+    {
+      "node": "2A 独立 04 红药赴约后",
+      "slot": 3,
+      "scene": "res://scenes/sulfur_pit/sulfur_pit3.tscn",
+      "sha256": "60dafbeac2a59262d035b29081763c166c6aea30277d516961c79104f176a1ad",
+      "archive": "独立任务/2A-02 绿药开墙至红药赴约开门.zip"
+    },
+    {
+      "node": "2A 独立 05 洞门已开",
+      "slot": 4,
+      "scene": "res://scenes/sulfur_pit/sulfur_pit3.tscn",
+      "sha256": "3c8ba1d8a9261d0b33da7fe3b889f58f8602ee1ade3fd4cfa11bb8c6077e3bb7",
+      "archive": "独立任务/2A-02 绿药开墙至红药赴约开门.zip"
+    }
+  ],
+  "test_kill_campaign": {
+    "scope": "由 06A 满血战前档双端冷启动，经原门开战。房主测试驱动在双方进入锁门内后仅调用一次 Vicar.die()。战后持续使用同一队伍。原交互点附近采用地面定位，实际取料、调配、交付、共同旅行及存读档。",
+    "source_sha256": "e86b67768502191e78c988dc5bd0518f330416d79462eceeace15ce2d7a958ef",
+    "run": {
+      "case": "sulfur-vicar-test-death-26923420",
+      "result_sha256": "5fa979ea05c0ab7693cb7b64fd5b6bfaeb30917074c8fde5eb49d11f818aaf38",
+      "pack_sha256": "a2627235ae8b90d4cbf2ff4bfefe8728baabe4594ecbf2a9086accee96fbdd1a",
+      "logs": {
+        "host": "7385a3da0c197cef09ac79cd098589c69acf104794542de1b98b5106075ecc91",
+        "guest": "ba5c2382272423584147d43d553de9d31ba141962034244165a2f4277abe5be9"
+      }
+    },
+    "cold_restore": {
+      "case": "sulfur-after-skip-cold-26923420",
+      "result_sha256": "f8ec562f4496a8745c847f923ca0050eedce158a4113923d30b124a216b2fbca",
+      "pack_sha256": "a2627235ae8b90d4cbf2ff4bfefe8728baabe4594ecbf2a9086accee96fbdd1a",
+      "logs": {
+        "host": "820be8c076ec152ecbbc1aaa56fd00135aea41e677fca0fd92dbe0212dcc37cc",
+        "guest": "857008e2817997144b49645d69cc54e2daab3c1c44b75b0f2f4295895ea22404"
+      }
+    },
+    "mine": {
+      "host": {
+        "enabled_pickaxes": 12,
+        "barrier_visible": false,
+        "vicar_defeated": true
+      },
+      "guest": {
+        "enabled_pickaxes": 12,
+        "barrier_visible": false,
+        "vicar_defeated": true
+      }
+    },
+    "milestones": {
+      "vicar_defeated": {
+        "scene": "res://scenes/sulfur_pit/sulfur_pit2.tscn",
+        "archive": "主线/07–09 Vicar测试死亡至集齐材料.zip",
+        "archive_slot": 0,
+        "sha256": "e2ce495de443035b23e8468110626f41f7df198fbe65eda60c8d20e8212a7e1b",
+        "quest_items": {
+          "guest": {},
+          "host": {}
+        }
+      },
+      "sulfur_mined": {
+        "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+        "archive": "主线/07–09 Vicar测试死亡至集齐材料.zip",
+        "archive_slot": 1,
+        "sha256": "66e567828fe7ce5c8d05fa7e7e5468952d94989ac7b38dbc9146e5b165368cbb",
+        "quest_items": {
+          "guest": {
+            "alchemy_ingredient_sulfur": 1
+          },
+          "host": {}
+        }
+      },
+      "materials_ready": {
+        "scene": "res://scenes/sewer/sewer2.tscn",
+        "archive": "主线/07–09 Vicar测试死亡至集齐材料.zip",
+        "archive_slot": 2,
+        "sha256": "78621f2b57df1f815a7b105747d79e6853d90f1f35106f156cef87eb8ac0f3ba",
+        "quest_items": {
+          "guest": {
+            "alchemy_ingredient_sulfur": 1,
+            "alchemy_ingredient_mercury": 1
+          },
+          "host": {
+            "alchemy_ingredient_gold": 1,
+            "alchemy_ingredient_blood": 1
+          }
+        }
+      },
+      "both_elixirs": {
+        "scene": "res://scenes/sewer/sewer2.tscn",
+        "archive": "主线/10–13 实采硫制药至洞门开启.zip",
+        "archive_slot": 1,
+        "sha256": "40d5a7163566e825c5539381e42546c3269d1145f6ac88b809a825be53cd239a",
+        "quest_items": {
+          "guest": {
+            "elixir_green": 1
+          },
+          "host": {
+            "elixir_red": 1
+          }
+        }
+      },
+      "green_wall": {
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "archive": "主线/10–13 实采硫制药至洞门开启.zip",
+        "archive_slot": 2,
+        "sha256": "76d57562111efeb9d43aca77ee94c3fe089321fab783650caaedf5899049589a",
+        "quest_items": {
+          "guest": {},
+          "host": {
+            "elixir_red": 1
+          }
+        }
+      },
+      "before_cave_gate": {
+        "scene": "res://scenes/sulfur_pit/sulfur_pit3.tscn",
+        "archive": "主线/10–13 实采硫制药至洞门开启.zip",
+        "archive_slot": 3,
+        "sha256": "ac653abf5467f680255536449792b610f19849369c745e21054bc85ef1740a87",
+        "quest_items": {
+          "guest": {},
+          "host": {}
+        }
+      },
+      "red_invitation": {
+        "scene": "res://scenes/sulfur_pit/sulfur_pit3.tscn",
+        "archive": "主线/10–13 实采硫制药至洞门开启.zip",
+        "archive_slot": 4,
+        "sha256": "c80e4f33aab499f74645d34bac43922cb45da8b0fa0275c1f2aee0314960c42e",
+        "quest_items": {
+          "guest": {},
+          "host": {}
+        }
+      }
+    }
+  }
+}

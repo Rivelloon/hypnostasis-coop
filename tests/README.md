@@ -6,7 +6,7 @@
 
 目录：
 
-- `drivers/`：G 冻结包的 23 项有效私有资源，原字节复制；`drivers_manifest.json` 记录 SHA、autoload。继承驱动也包含在内。`drivers/scripts/filesystem/fs.gd` 是保留原字节的未加载历史诊断副本，已从私有资源/autoload 清单排除，仅显式 `diagnostics/g` 覆盖才会生效。产品自带 `campaign_test_driver.gd` 由仓库 `patch/` 提供。
+- `drivers/`：源自 G 冻结包的 23 项有效私有资源；红药和献祭驱动在 26923420 增加了门、两槽和重启恢复的断言；`drivers_manifest.json` 记录 SHA、autoload。继承驱动也包含在内。`drivers/scripts/filesystem/fs.gd` 是保留原字节的未加载历史诊断副本，已从私有资源/autoload 清单排除，仅显式 `diagnostics/g` 覆盖才会生效。产品自带 `campaign_test_driver.gd` 由仓库 `patch/` 提供。
 - `cases/latest/`：最后获准进行的 7 项尝试；3 项范围内通过，4 项失败或阻断。
 - `cases/historical/`：其他历史尝试模板，包括撤销和未启动用例。不是待运行队列。
 - `cases/source-audit.json`：新源码加载模板；实际会启动引擎并编译，必须等测试授权。

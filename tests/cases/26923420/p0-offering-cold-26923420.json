@@ -1,0 +1,40 @@
+{
+  "required_markers": [
+    "OPENING_ROUTE_SEGMENT_PASS",
+    "ESCROW_TRACE"
+  ],
+  "failure_markers": [
+    "OPENING_CHECK FAIL",
+    "ESCROW_TEST_TIMEOUT",
+    "OPENING_ROUTE_SEGMENT_FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/ordinary_escrow_driver.gd"
+  ],
+  "label": "p0-offering-cold-26923420",
+  "scope": "Two fresh game processes read all three saved altar stages from copies of the preceding two-player run.",
+  "launch_enabled": true,
+  "port": 27402,
+  "timeout": 360,
+  "args": [
+    "--escrow-case=offering",
+    "--offering-cold-load"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "p0-offering-26923420-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "p0-offering-26923420-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "resume_case": "p0-offering-26923420"
+}

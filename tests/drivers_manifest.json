@@ -13,9 +13,9 @@
     "scripts/coop/full_campaign_ending_fixture.gd": "a54a1c26c3a37bb2d56e02fb1d7eba4e60a15b8788833bf36f417e1e0c403724",
     "scripts/coop/full_campaign_gehenna_fixture.gd": "3bfa9d821a2690c5eb845355bfa9ceb6da37e223fae1a9dcad0b7d792edcb493",
     "scripts/coop/full_campaign_lighthouse_fixture.gd": "34ed2d53fdfd3242b2f001cdf7253abb8b6f2740d7363f4f33e1ee91ae794eba",
-    "scripts/coop/full_campaign_material_fixture.gd": "ae30c2e0d0fb373d5d5ba71e70fc7279c5240b840c6a85a74706ecddef1a258d",
+    "scripts/coop/full_campaign_material_fixture.gd": "715a2c04efc08208a16727480b21e13d060d7a74da77c2f1b00d63f570ce05b4",
     "scripts/coop/library_wrath_fixture.gd": "c6a58908f7ff5d453d4967cbc9ae0f2780950481d2060f55065bccbff22cd413",
-    "scripts/coop/ordinary_escrow_driver.gd": "7b2b5f8dddbfd0061f3fc151858d7277fb40f98788b43aa04db247c8a5b45030",
+    "scripts/coop/ordinary_escrow_driver.gd": "4fe865e60ae03f8919b106a53b494cf33358198ebe602da3ce8dc374dc218319",
     "scripts/coop/owl_trip_fixture.gd": "44547cea9ff54cee026489f92bfc5d68b9b45025eb382db84d2895ecd7db9a2f",
     "scripts/coop/rope_escrow_driver.gd": "a2e0f532894253d4a9015f95268cf332e30ae30749064780c6a7f6e0b1e48ee4",
     "scripts/coop/sewer_boundary_probe.gd": "2f3e6667d7ba2ce9b7e568490ae5a02656662fb27bf49093b391fad5c42c20aa",
@@ -55,5 +55,5 @@
       "reason": "G logging-only original-derived FS was misclassified as private in first migration; retained byte-identical only for history. Actual use requires explicit diagnostics/g overlay."
     }
   },
-  "revision": "portable-private-resource-classification-r2"
+  "revision": "26923420-red-offering-regression"
 }

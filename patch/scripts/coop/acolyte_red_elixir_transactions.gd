@@ -38,14 +38,24 @@ func _apply_commit(token: String, _count: int, donor: String, requester: int, it
 	if item_name != "elixir_red": return
 	_generator().coop_red_commit(token, donor, requester)
 
+# A detached NPC can remain alive in the world cache during a scene change.
+func _current_acolyte() -> Node:
+	var npc := _generator()
+	if not is_instance_valid(npc) or not npc.is_inside_tree(): return null
+	var world: Node = npc._coop_world
+	if not is_instance_valid(world) or not world.is_inside_tree() or world != Util.World() or not world.is_ancestor_of(npc): return null
+	return npc
+
 @rpc("authority", "call_remote", "reliable")
 func _released(token: String) -> void:
 	super(token)
-	if is_instance_valid(_generator()): _generator().coop_red_released(token)
+	var npc := _current_acolyte()
+	if npc != null: npc.coop_red_released(token)
 
 func _process(delta: float) -> void:
 	super(delta)
-	if is_instance_valid(_generator()): _generator().coop_poll()
+	var npc := _current_acolyte()
+	if npc != null: npc.coop_poll()
 
 func _notice(reason: String) -> void:
 	if Util.Player() == null: return

@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-26",
+  "base_commit": "799b86e",
+  "game_build": "26923420",
+  "product_patch_sha256": "d44e742c997bc6a1bdea22361753d629ea0ac051b9791c4d679d5496e0c12dcd",
+  "product_pck_sha256": "7dc7c89a7162345e09a79be56044839381a1af9e128a9b40f639218967eb6997",
+  "changed_sources_from_checkpoint": {
+    "scripts/coop/acolyte_red_elixir_transactions.gd": "8814452f13f6e6c59a71094e8d3fdb26866767e1beb47fd85843482f2282bd08",
+    "scripts/mp/world/cultist_acolyte_mp.gd": "527bc5682f69499ed5b3fa160723c855d0e88c64de6afc4911cf6a4b57616c45",
+    "scripts/mp/world/prop_offering_altar_mp.gd": "b767dfe362e6cde900a9fe39b8b8470a195e5edff2e0bd389f05ad8981b4cb5c"
+  },
+  "earliest_intermediate_failure": "第一次四端到达 sulfur_pit3 后已赴约为真，但 NPC 的红药交付标志和回执为空。修正首次入图读取下水道 NPC 记录和网络快照的副作用后通过。",
+  "cases": {
+    "red": {
+      "spec": "p0-red-26923420",
+      "pass": true,
+      "members": 4,
+      "seconds": 37.05,
+      "test_pck_sha256": "16b6084c3c317aed52eb529ac849b6d2dd93d3e3747ee0a66abfa8885205ac04",
+      "result_sha256": "995ae35708afa7057387809aeb048f574c8f4195bc244f96bef5ccfbc1da9a6a",
+      "checks": [
+        93,
+        0,
+        0,
+        0
+      ],
+      "all_processes_exited_normally": true,
+      "script_errors": 0,
+      "engine_errors_for_review": [
+        "ERROR: 4 resources still in use at exit (run with --verbose for details).",
+        "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+        "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+        "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+        "ERROR: Failed to read the root certificate store."
+      ]
+    },
+    "offering": {
+      "spec": "p0-offering-26923420",
+      "pass": true,
+      "members": 2,
+      "seconds": 50.59,
+      "test_pck_sha256": "16b6084c3c317aed52eb529ac849b6d2dd93d3e3747ee0a66abfa8885205ac04",
+      "result_sha256": "1c529047a5c2bb02cf860738a75a6a53a47a8573061e48655569bb84745fd671",
+      "checks": [
+        106,
+        0
+      ],
+      "all_processes_exited_normally": true,
+      "script_errors": 0,
+      "engine_errors_for_review": [
+        "ERROR: 4 resources still in use at exit (run with --verbose for details).",
+        "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+        "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+        "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+        "ERROR: Failed to read the root certificate store."
+      ]
+    },
+    "offering-cold": {
+      "spec": "p0-offering-cold-26923420",
+      "pass": true,
+      "members": 2,
+      "seconds": 34.52,
+      "test_pck_sha256": "c185f1ad7af5e2471d21a0b4da8c17d390a88f1d04404221e9a61cc52d593683",
+      "result_sha256": "f739a5270e45463fe7ab9740e874d7b11745f59faa5cdb65959b07677daafa01",
+      "checks": [
+        34,
+        0
+      ],
+      "all_processes_exited_normally": true,
+      "script_errors": 0,
+      "engine_errors_for_review": [
+        "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+        "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+        "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+        "ERROR: Failed to read the root certificate store."
+      ]
+    }
+  },
+  "scope": "本机回环，无窗口原引擎；测试提供原游戏任务物品和地图起点，不涵盖自然取得红药、供物或异地 Steam 好友连接。"
+}

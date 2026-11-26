@@ -89,6 +89,8 @@ func sample(id: int, label: String) -> void:
 		row["npc_busy"] = n.is_busy()
 		row["quest_busy"] = n._coop_service.is_busy()
 		row["held"] = n._coop_service._held.size()
+		if is_instance_valid(n.cave_entrance_door):
+			row["gate_unlocked"] = n.cave_entrance_door.get("_door_unlocked")
 	var door = owl_door()
 	if door != null:
 		row["owl"] = {"locked":door.is_locked,"busy":door.is_busy(),"insertion":door.token_insert.visible,"decal":door.decal.visible,"token_count":int(session().get_node("SharedProgress")._read_keychain(p).get("token_owl",0))}
@@ -251,11 +253,20 @@ func run_red() -> void:
 	if not await collect("sulfur_arrival"): finish(false); return
 	for row in reports.values():
 		if not check(row.scene==SULFUR and row.npc._has_consumed_red_elixir and row.npc._has_gone_to_sulfur,"all endpoints actual sulfur3 and original cached NPC facts"): finish(false); return
+	if "--material-check-cave-gate" in OS.get_cmdline_user_args():
+		near_target.rpc()
+		await delay(0.8)
+		npc().emit("raise_gates")
+		if not check(await until(func():return npc().cave_entrance_door.get("_door_unlocked") == true and not npc().is_busy(),20),"original cave gate unlocked"): finish(false); return
+		if not await collect("cave_gate_open"): finish(false); return
+		for row in reports.values():
+			if not check(row.get("gate_unlocked") == true,"cave gate unlocked on "+str(row.role)): finish(false); return
 	if not await save_group(1): finish(false); return
 	if not await restore_group(1,SULFUR): finish(false); return
 	await delay(1.0)
 	if not await collect("sulfur_whole_restore"): finish(false); return
 	for row in reports.values():
+		if "--material-check-cave-gate" in OS.get_cmdline_user_args() and not check(row.get("gate_unlocked") == true,"cave gate retained across restore on "+str(row.role)): finish(false); return
 		if not check(row.red==(0 if row.pid==donor else 1) and row.npc._has_consumed_red_elixir and row.npc._has_gone_to_sulfur,"whole restore preserves exact donor inventory and shared quest"): finish(false); return
 	finish(not failed)
 

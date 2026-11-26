@@ -8,6 +8,10 @@
 python -B tests/tools/checkpoint_migration.py --runtime .local/runtime-26923420 --output .local/checkpoint-run
 ~~~
 
+## 26923420 红药与献祭回归
+
+先用 build_overlay.py 生成独立测试运行包。使用 run_case.py 对 tests/cases/26923420 里的红药及献祭用例分别执行。冷读档用例另传 --resume-from，指定通过的双人献祭用例输出目录；两端使用各自的 profile 副本。[本次三个用例的结果](../metadata/p0-26923420.json)记录了产品包和测试包身份。
+
 ## 分层验收
 
 | 层级 | 工具与通过条件 | 不能证明什么 |

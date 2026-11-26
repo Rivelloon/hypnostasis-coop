@@ -13,7 +13,7 @@
     "scripts/util.gd": "41d4f53d5674a14891a7106bb423c0c6209a09d11acb5ef4ab2ce0171ccbc34e",
     "scripts/coop/abyss_truth_sequence.gd": "b9451081d5d28b3b5f2cc51bc64da43da531b43d6776df31dfb0f964d2fd69b3",
     "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
-    "scripts/coop/acolyte_red_elixir_transactions.gd": "db738599f0b5275d6eac6d353f75736a45508695a9693d5fea8510fc5f2c9253",
+    "scripts/coop/acolyte_red_elixir_transactions.gd": "8814452f13f6e6c59a71094e8d3fdb26866767e1beb47fd85843482f2282bd08",
     "scripts/coop/afflicted_elixir_transactions.gd": "2a6a69387d12165b322ba952deb35fc1c6e9f4375eecb0944b477d8409e2bee2",
     "scripts/coop/alchemy_install_transactions.gd": "aa6ea7c2c6847881ab4d0873da6e15e420be69d58514e8dc68bd6e49d0341632",
     "scripts/coop/apartment_party_phase.gd": "e993eaea19e7e2900b3c2bf9215c5ab866715fdf2aa5d3c098f35151daf718af",
@@ -108,7 +108,7 @@
     "scripts/mp/world/cave1_intro_spatial_mp.gd": "c60c5dfa08e456a200fbfff0aa01437fa81019d087cf87a1dd84514cc0fb427f",
     "scripts/mp/world/cave1_intro_trigger_mp.gd": "9fc634ef5e240932e088e6aa859c207c6a0d391f835edd749e08c7bd20a5b2f9",
     "scripts/mp/world/clock_mp.gd": "72eb9fec42c766c1bde8c27c95de5c9a789073dfd52af2e6e75decefe1d08c47",
-    "scripts/mp/world/cultist_acolyte_mp.gd": "fd419bfe1d6bad486a54dee7be41d1ae00d2fa5b4145c6cf6b94f576456dac16",
+    "scripts/mp/world/cultist_acolyte_mp.gd": "527bc5682f69499ed5b3fa160723c855d0e88c64de6afc4911cf6a4b57616c45",
     "scripts/mp/world/door_teleport_void_mp.gd": "ea513f38ae9d004e8c2c8f23647d7b2de83e088d5dc06167470b9f11d036ee9f",
     "scripts/mp/world/elevator_mp.gd": "fe98664b8f622d70b1b756069b95e93ad61ec15ed113cbae29314d3bb76575ea",
     "scripts/mp/world/garden_corpse_interact_mp.gd": "e746932aa62dd82ae47164a27945b9eba08847efc75a11aac5fe82d21ba6d6dc",
@@ -125,7 +125,7 @@
     "scripts/mp/world/prop_incense_mp.gd": "ee8a44c0288061ecd87a3a1099d7a24527d7bae46b0eea4b4cfbbc053df31e61",
     "scripts/mp/world/prop_laptop_mp.gd": "084665ee5a8752f6f78eaa980d0ac8f31f2a78c7f52407b8947acb683c9980f5",
     "scripts/mp/world/prop_lighthouse_seed_mp.gd": "3f7c49b7d0d29c2b02f445630516d5b9923ea6b6688ae64ea9a4a0025ac3eb57",
-    "scripts/mp/world/prop_offering_altar_mp.gd": "b10f883413b4a04ef3966f912958ff528658db2c07f8a6237c7de0a31dfc5c99",
+    "scripts/mp/world/prop_offering_altar_mp.gd": "b767dfe362e6cde900a9fe39b8b8470a195e5edff2e0bd389f05ad8981b4cb5c",
     "scripts/mp/world/prop_parking_generator_mp.gd": "9430d0f421d9f357e52f2707f1823d75a21bf52f4ef26b42cd563b765eb31c87",
     "scripts/mp/world/prop_pressure_plate_platform_mp.gd": "a5e2e51d12f5a8d350e2b7a5c6c484ed52c3a42382c5af9898b5de296166f3bf",
     "scripts/mp/world/prop_puzzle_psyche_mp.gd": "b5a11d2764d61783ffbb1a858967533cb40a11662826bcb6de1dbd7a9ac1c21d",
@@ -152,5 +152,19 @@
     "build": "26923420",
     "members": 2,
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
+  },
+  "reviewed_cases": {
+    "p0-red-26923420": {
+      "game_build": "26923420",
+      "spec_sha256": "3759f4d5e35a3556ef7be2ad1a74c4dd93977e5d84f6ec4a944ea2eac4fd52b7"
+    },
+    "p0-offering-26923420": {
+      "game_build": "26923420",
+      "spec_sha256": "c8b5a082e1789f3c6b617790b8ed6e6eafa1b3a3c3f46658796926bc720f747d"
+    },
+    "p0-offering-cold-26923420": {
+      "game_build": "26923420",
+      "spec_sha256": "69e081ee0b556528f9e5a0e0d78e163fba42b6fbc62fe2f9d79934bea995fe32"
+    }
   }
 }

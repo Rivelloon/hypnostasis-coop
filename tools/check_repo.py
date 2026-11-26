@@ -14,7 +14,8 @@ def main():
     lock=json.loads((ROOT/'metadata/production-lock.json').read_text(encoding='utf-8'))
     current={p.relative_to(ROOT/'patch').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'patch').rglob('*') if p.is_file()}
     migration=json.loads((ROOT/'metadata/checkpoint-26923420.json').read_text(encoding='utf-8'))
-    accepted={**lock['files'],**migration['changed_sources_from_26898169']}
+    p0=json.loads((ROOT/'metadata/p0-26923420.json').read_text(encoding='utf-8'))
+    accepted={**lock['files'],**migration['changed_sources_from_26898169'],**p0['changed_sources_from_checkpoint']}
     changed=sorted(k for k in current.keys()|accepted.keys() if current.get(k)!=accepted.get(k))
     if changed and not a.allow_product_changes:errors.append('Product differs from frozen evidence: '+', '.join(changed))
     if lock['source_count']!=len(lock['files']):errors.append('Invalid frozen source count')

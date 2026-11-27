@@ -1,0 +1,6339 @@
+{
+  "monster-gap-01-guest": {
+    "group": "deep_forest1-hard",
+    "case": "tests/cases/26923420/monster-gap-01-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "99c8439694dca83e776f93226de70f3d8c031b8e4f0201c269fabdca0469d57f",
+      "guest": "b5722e2d9f3c74ab364e96d3b36ab814bd56f88ce768a4c376b33770fcd368d8"
+    },
+    "trials": {
+      "negative2:arms:attack2:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "arms",
+        "endpoints": {
+          "host": {
+            "samples": 50,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "attack2",
+              "walk_weapon",
+              "attack1",
+              "walk_weapon",
+              "attack3",
+              "walk_weapon",
+              "attack1"
+            ],
+            "tracked_seconds": 7.68,
+            "tracking_samples": 3,
+            "arm_overlap_per_arm": [
+              3,
+              2
+            ],
+            "arm_enabled_per_arm": [
+              50,
+              50
+            ],
+            "tracking_forward_dot": [
+              1.0,
+              1.0,
+              0.3
+            ],
+            "spawned": []
+          },
+          "guest": {
+            "samples": 51,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              1.0,
+              1.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk_weapon",
+              "attack2",
+              "walk_weapon",
+              "attack3",
+              "walk_weapon",
+              "attack3",
+              "walk_weapon",
+              "attack3"
+            ],
+            "tracked_seconds": 7.86,
+            "tracking_samples": 3,
+            "arm_overlap_per_arm": [
+              7,
+              1
+            ],
+            "arm_enabled_per_arm": [
+              51,
+              51
+            ],
+            "tracking_forward_dot": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "negative:cast:blast:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 59,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "pray",
+              "blast",
+              "walk",
+              "blast"
+            ],
+            "tracked_seconds": 7.78,
+            "spawned": [
+              "res://entities/npc/projectile/negative_spear.tscn",
+              "res://entities/npc/projectile/projectile_negative_poison_sphere.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 54,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "pray",
+              "walk",
+              "blast",
+              "walk",
+              "blast"
+            ],
+            "tracked_seconds": 7.72,
+            "spawned": [
+              "res://entities/npc/projectile/negative_spear.tscn",
+              "res://entities/npc/projectile/projectile_negative_poison_sphere.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "negative:cast:pray:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 52,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "pray",
+              "walk",
+              "blast",
+              "walk"
+            ],
+            "tracked_seconds": 7.64,
+            "spawned": [
+              "res://entities/npc/projectile/negative_spear.tscn",
+              "res://entities/npc/projectile/projectile_negative_poison_sphere.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 51,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              27.0,
+              27.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "pray",
+              "walk",
+              "pray",
+              "walk",
+              "blast"
+            ],
+            "tracked_seconds": 7.63,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_negative_poison_sphere.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-01-host": {
+    "group": "deep_forest1-hard",
+    "case": "tests/cases/26923420/monster-gap-01-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "77157eae714f35445a258c5f8663e7c2d916e11feffe07d8e76a61133e406d54",
+      "guest": "1523b776e0376e0f10e7f0125022449560ed1bd600068fd7cb51139a97609d18"
+    },
+    "trials": {
+      "negative2:arms:attack2:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "arms",
+        "endpoints": {
+          "host": {
+            "samples": 49,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              1.0,
+              1.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk_weapon",
+              "attack2",
+              "walk_weapon",
+              "attack3",
+              "walk_weapon",
+              "attack3",
+              "walk_weapon",
+              "attack3"
+            ],
+            "tracked_seconds": 7.78,
+            "tracking_samples": 3,
+            "arm_overlap_per_arm": [
+              8,
+              1
+            ],
+            "arm_enabled_per_arm": [
+              49,
+              49
+            ],
+            "tracking_forward_dot": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "spawned": []
+          },
+          "guest": {
+            "samples": 50,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              1.0,
+              1.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk_weapon",
+              "attack2",
+              "walk_weapon",
+              "attack3",
+              "walk_weapon",
+              "attack3",
+              "walk_weapon",
+              "attack1"
+            ],
+            "tracked_seconds": 7.83,
+            "tracking_samples": 3,
+            "arm_overlap_per_arm": [
+              6,
+              2
+            ],
+            "arm_enabled_per_arm": [
+              50,
+              50
+            ],
+            "tracking_forward_dot": [
+              1.0,
+              1.0,
+              -0.86
+            ],
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "negative:cast:blast:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 50,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              2.0,
+              2.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "pray",
+              "blast",
+              "walk",
+              "blast"
+            ],
+            "tracked_seconds": 7.78,
+            "spawned": [
+              "res://entities/npc/projectile/negative_spear.tscn",
+              "res://entities/npc/projectile/projectile_negative_poison_sphere.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 52,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "pray",
+              "walk",
+              "blast",
+              "walk",
+              "blast"
+            ],
+            "tracked_seconds": 7.69,
+            "spawned": [
+              "res://entities/npc/projectile/negative_spear.tscn",
+              "res://entities/npc/projectile/projectile_negative_poison_sphere.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "negative:cast:pray:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 48,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "pray",
+              "walk",
+              "blast"
+            ],
+            "tracked_seconds": 7.65,
+            "spawned": [
+              "res://entities/npc/projectile/negative_spear.tscn",
+              "res://entities/npc/projectile/projectile_negative_poison_sphere.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 48,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              31.71,
+              31.71
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "pray",
+              "walk",
+              "pray",
+              "walk",
+              "blast"
+            ],
+            "tracked_seconds": 7.69,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_negative_poison_sphere.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-02-guest": {
+    "group": "parking_lot1",
+    "case": "tests/cases/26923420/monster-gap-02-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "f9e724784e282fada535868c7b774d6fbba726ac820968889354c07bea7b0e96"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "75248227d27896951b55fd6203615ff85674dd5cbfb1c138fa59277707419093",
+      "guest": "0ec888e5a86a1d3278f6254690a368009f34e106fca4584f25b7fb42d5191abd"
+    },
+    "trials": {
+      "folded:down:attack2:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 28,
+            "before_target": "客",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              95.0,
+              95.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.71,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 28,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.78,
+            "spawned": []
+          }
+        },
+        "observation": "已触发倒地，未取得一致的前后换目标证据"
+      },
+      "grinder:down:attack_grinder:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 41,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              4.0,
+              4.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_grinder",
+              "walk_grinder",
+              "attack_grinder",
+              "walk_grinder",
+              "attack_grinder"
+            ],
+            "tracked_seconds": 4.78,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_alcoholic_bottle.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 30,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_grinder",
+              "walk_grinder",
+              "attack_grinder",
+              "walk_grinder",
+              "attack_grinder"
+            ],
+            "tracked_seconds": 4.78,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_alcoholic_bottle.tscn"
+            ]
+          }
+        },
+        "observation": "已触发倒地，未取得一致的前后换目标证据"
+      },
+      "brute:cross:attack_weapon2:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 36,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_weapon",
+              "walk",
+              "attack_weapon2",
+              "walk",
+              "attack2",
+              "walk"
+            ],
+            "tracked_seconds": 4.87,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_alcoholic_bottle.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 29,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_weapon",
+              "walk",
+              "attack_weapon2",
+              "walk",
+              "attack2",
+              "walk"
+            ],
+            "tracked_seconds": 4.73,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_alcoholic_bottle.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-02-host": {
+    "group": "parking_lot1",
+    "case": "tests/cases/26923420/monster-gap-02-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "f9e724784e282fada535868c7b774d6fbba726ac820968889354c07bea7b0e96"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "2cdb8f055128053955a917087c1ac8f96e1a26704d77a870cdd6e0583759b642",
+      "guest": "ba402490e59102a80d24ceaebb0e1eb61b909ecbae22e41151ce6230272e696d"
+    },
+    "trials": {
+      "folded:down:attack2:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 29,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              95.0,
+              95.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.69,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 27,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.71,
+            "spawned": []
+          }
+        },
+        "observation": "原目标倒地后，两端均改选存活者"
+      },
+      "grinder:down:attack_grinder:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 34,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              75.0,
+              75.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_grinder",
+              "walk_grinder",
+              "attack_grinder",
+              "walk_grinder"
+            ],
+            "tracked_seconds": 4.71,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 31,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              59.0,
+              59.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_grinder",
+              "walk_grinder",
+              "attack_grinder",
+              "walk_grinder",
+              "attack_grinder",
+              "walk_grinder"
+            ],
+            "tracked_seconds": 4.66,
+            "spawned": []
+          }
+        },
+        "observation": "原目标倒地后，两端均改选存活者"
+      },
+      "brute:cross:attack_weapon2:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 33,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              54.0,
+              54.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_weapon",
+              "walk",
+              "attack_weapon2",
+              "attack_weapon1",
+              "attack3"
+            ],
+            "tracked_seconds": 4.7,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_alcoholic_bottle.tscn",
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 33,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_weapon",
+              "walk",
+              "attack_weapon2",
+              "walk_protect_body",
+              "attack_weapon1",
+              "walk",
+              "attack3"
+            ],
+            "tracked_seconds": 4.71,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_alcoholic_bottle.tscn",
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-03-guest": {
+    "group": "community_center1_alt",
+    "case": "tests/cases/26923420/monster-gap-03-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "15de512039dd55e469d3fd7a006cffbe31424b3ac98d75c825dcdd1224d17fe9"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "2411cea806fc040f3a2637e83cf7f36382d222341df7f534b0267f2ed8dd0b82",
+      "guest": "37c2198b7f09a9e443800379181da6f681993e6d49f3d84ef7c9aae5ff075bfd"
+    },
+    "trials": {
+      "creation:down:abnormal_attack2:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 36,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              58.0,
+              58.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "abnormal_idle",
+              "abnormal_walk",
+              "abnormal_attack2",
+              "abnormal_walk",
+              "abnormal_attack1",
+              "abnormal_walk",
+              "abnormal_attack2"
+            ],
+            "tracked_seconds": 4.73,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 32,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "abnormal_idle",
+              "abnormal_walk",
+              "abnormal_attack2",
+              "abnormal_walk",
+              "abnormal_attack1",
+              "abnormal_walk",
+              "abnormal_attack2"
+            ],
+            "tracked_seconds": 4.82,
+            "spawned": []
+          }
+        },
+        "observation": "已触发倒地，未取得一致的前后换目标证据"
+      }
+    }
+  },
+  "monster-gap-03-host": {
+    "group": "community_center1_alt",
+    "case": "tests/cases/26923420/monster-gap-03-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "15de512039dd55e469d3fd7a006cffbe31424b3ac98d75c825dcdd1224d17fe9"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "69b9a3cba36359ac4f24b6519f8533519823e90794b8f0f3db51b53c8072f5d1",
+      "guest": "a8da2de27ee26175e783a713362ffbccd373b4fb94c8b75852d7e303257e0f4f"
+    },
+    "trials": {
+      "creation:down:abnormal_attack2:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 33,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              83.0,
+              83.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "abnormal_idle",
+              "abnormal_walk",
+              "abnormal_attack1",
+              "abnormal_attack2",
+              "abnormal_walk"
+            ],
+            "tracked_seconds": 4.87,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 31,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "abnormal_idle",
+              "abnormal_walk",
+              "abnormal_attack1",
+              "abnormal_walk",
+              "abnormal_attack2",
+              "abnormal_walk"
+            ],
+            "tracked_seconds": 4.84,
+            "spawned": []
+          }
+        },
+        "observation": "原目标倒地后，两端均改选存活者"
+      }
+    }
+  },
+  "monster-gap-04-guest": {
+    "group": "cave3",
+    "case": "tests/cases/26923420/monster-gap-04-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "d3da0a917ccabefc8607c628a99363258cebda50c38c36ab5c3f1b4f35d09cfe",
+      "guest": "80e68a6bad21efa51547f049ef1b98bd0e20f6f8b3442e4c02a44235c04e779e"
+    },
+    "trials": {
+      "hatred:down:attack_wide:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 29,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_wide",
+              "walk",
+              "ritual1"
+            ],
+            "tracked_seconds": 4.83,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 31,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_wide",
+              "walk",
+              "ritual1"
+            ],
+            "tracked_seconds": 4.71,
+            "spawned": []
+          }
+        },
+        "observation": "已触发倒地，未取得一致的前后换目标证据"
+      },
+      "mishap:cross:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 39,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              85.0,
+              85.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_small",
+              "walk_small",
+              "attack_small2",
+              "walk_small",
+              "attack_small2",
+              "walk_small",
+              "attack_small1",
+              "walk_small",
+              "attack_small2"
+            ],
+            "tracked_seconds": 4.71,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 30,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_small",
+              "walk_small",
+              "attack_small2",
+              "walk_small",
+              "attack_small2",
+              "walk_small",
+              "attack_small2",
+              "walk_small",
+              "attack_small2"
+            ],
+            "tracked_seconds": 4.7,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "paranoia:head:attack3:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "head",
+        "endpoints": {
+          "host": {
+            "samples": 34,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              85.0,
+              85.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "run1",
+              "attack2",
+              "attack3",
+              "flinch2",
+              "run1",
+              "attack2"
+            ],
+            "tracked_seconds": 4.81,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 32,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "run1",
+              "attack2",
+              "flinch2",
+              "run1",
+              "attack2"
+            ],
+            "tracked_seconds": 4.82,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "cradle:cover:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cover",
+        "endpoints": {
+          "host": {
+            "samples": 54,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "burst",
+              "walk_bursted",
+              "idle_bursted"
+            ],
+            "tracked_seconds": 7.78,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 51,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "burst",
+              "walk_bursted"
+            ],
+            "tracked_seconds": 7.71,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-04-host": {
+    "group": "cave3",
+    "case": "tests/cases/26923420/monster-gap-04-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "685ed230a94fe2f19bbf76634df556b6d5322b74b490fc897a673f5906553c30",
+      "guest": "486ecd0fa1235ca827b4eb52491e5054279b582fa63c28010c9f9bdc0f562aaf"
+    },
+    "trials": {
+      "hatred:down:attack_wide:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 29,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_wide",
+              "walk",
+              "ritual1"
+            ],
+            "tracked_seconds": 4.81,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 30,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_wide",
+              "walk",
+              "ritual1"
+            ],
+            "tracked_seconds": 4.7,
+            "spawned": []
+          }
+        },
+        "observation": "原目标倒地后，两端均改选存活者"
+      },
+      "mishap:cross:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 40,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              90.0,
+              90.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_small",
+              "walk_small",
+              "attack_small1",
+              "walk_small",
+              "attack_small1",
+              "walk_small",
+              "attack_small1",
+              "walk_small",
+              "attack_small1"
+            ],
+            "tracked_seconds": 4.79,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 33,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              85.0,
+              85.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_small",
+              "walk_small",
+              "attack_small1",
+              "walk_small",
+              "attack_small1",
+              "walk_small",
+              "attack_small1",
+              "walk_small",
+              "attack_small1"
+            ],
+            "tracked_seconds": 4.7,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "paranoia:head:attack3:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "head",
+        "endpoints": {
+          "host": {
+            "samples": 32,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空",
+              "客"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "run1",
+              "attack1",
+              "attack3",
+              "flinch2",
+              "run1",
+              "attack2"
+            ],
+            "tracked_seconds": 4.76,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 32,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              85.0,
+              85.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "run1",
+              "attack1",
+              "flinch2",
+              "run1",
+              "attack2"
+            ],
+            "tracked_seconds": 4.83,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "cradle:cover:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cover",
+        "endpoints": {
+          "host": {
+            "samples": 45,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "burst",
+              "walk_bursted",
+              "idle_bursted"
+            ],
+            "tracked_seconds": 7.7,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 50,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "burst",
+              "walk_bursted",
+              "idle_bursted"
+            ],
+            "tracked_seconds": 7.61,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-05-guest": {
+    "group": "abyss2",
+    "case": "tests/cases/26923420/monster-gap-05-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save1.save",
+      "sha256": "24074730474745954a63cf07e51cd7bd964d79fab676befc14a3e56a8458b45d"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "a2316947c2a1b12b41a2958146ba4f564c8bdcbd5c3587533597f76b599b0e55",
+      "guest": "a313e017c1a5c05e898d005adf1385f56db592d2b31fb0eb5c4d11e340b3fa49"
+    },
+    "trials": {
+      "torcher:interrupt:attack_weapon:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "interrupt",
+        "endpoints": {
+          "host": {
+            "samples": 112,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "客",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              75.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "attack_weapon",
+              "flinch1",
+              "walk_weapon",
+              "attack_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon"
+            ],
+            "tracked_seconds": 7.78,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_slug_mist.tscn",
+              "res://entities/npc/projectile/projectile_slug_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 76,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "客",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "attack_weapon",
+              "flinch1",
+              "walk_weapon",
+              "attack_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon"
+            ],
+            "tracked_seconds": 7.72,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_slug_mist.tscn",
+              "res://entities/npc/projectile/projectile_slug_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "infested:down:attack_twisted1:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      },
+      "cure:down:attack_multiple:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      },
+      "teddy:down:attack:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 37,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              75.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "idle"
+            ],
+            "tracked_seconds": 4.82,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_cultist_flame.tscn",
+              "res://entities/npc/projectile/projectile_cultist_ground_flame.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 31,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "idle"
+            ],
+            "tracked_seconds": 4.68,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_cultist_flame.tscn",
+              "res://entities/npc/projectile/projectile_cultist_ground_flame.tscn"
+            ]
+          }
+        },
+        "observation": "已触发倒地，未取得一致的前后换目标证据"
+      },
+      "alcoholic:cast:throw:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      },
+      "anemone:cross:attack:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      }
+    }
+  },
+  "monster-gap-05-host": {
+    "group": "abyss2",
+    "case": "tests/cases/26923420/monster-gap-05-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save1.save",
+      "sha256": "24074730474745954a63cf07e51cd7bd964d79fab676befc14a3e56a8458b45d"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "bb1509fd0633b41b5b59069984139777804c4ecfbeb2b0ecfc44f4cd29bee983",
+      "guest": "e2fdbfd9046856b2f9b2cf7cc4a1eff110f2667052cdd59037a871e9411abcc2"
+    },
+    "trials": {
+      "torcher:interrupt:attack_weapon:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "interrupt",
+        "endpoints": {
+          "host": {
+            "samples": 116,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客",
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              75.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_weapon",
+              "walk_weapon",
+              "attack_weapon",
+              "flinch1",
+              "walk_weapon",
+              "attack_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon"
+            ],
+            "tracked_seconds": 7.78,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_slug_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 68,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客",
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_weapon",
+              "walk_weapon",
+              "attack_weapon",
+              "flinch1",
+              "walk_weapon",
+              "attack_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon"
+            ],
+            "tracked_seconds": 7.75,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_slug_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "infested:down:attack_twisted1:host": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      },
+      "cure:down:attack_multiple:host": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      },
+      "teddy:down:attack:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 31,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              75.0,
+              67.0,
+              67.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack",
+              "walk"
+            ],
+            "tracked_seconds": 4.76,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 31,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              50.0,
+              50.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk"
+            ],
+            "tracked_seconds": 4.68,
+            "spawned": []
+          }
+        },
+        "observation": "原目标倒地后，两端均改选存活者"
+      },
+      "alcoholic:cast:throw:host": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      },
+      "anemone:cross:attack:host": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      }
+    }
+  },
+  "monster-gap-06-guest": {
+    "group": "arena_guilt",
+    "case": "tests/cases/26923420/monster-gap-06-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "2435659c085dc3b36021c9e2c8f3dce0f291c7e85184ab529636a114253aef2e",
+      "guest": "ba7937fa66d6afcd923dfae53d24a53a7ca95383547edf8033ebe4eb9f395193"
+    },
+    "trials": {
+      "butcher_bear:cross:attack_weapon2:guest": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      },
+      "butcher_frog:down:attack_spit:guest": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      },
+      "butcher_rabbit:down:attack_chainsaw1:guest": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      }
+    }
+  },
+  "monster-gap-06-host": {
+    "group": "arena_guilt",
+    "case": "tests/cases/26923420/monster-gap-06-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "77444d3c0d9329ac670f177452eeebf2cf81923eb198a306b5d49070bced8a93",
+      "guest": "2f9bbbc757e5d0d76e567d2d804ccc73a72c5333317417fbb258f8c2b730b97c"
+    },
+    "trials": {
+      "butcher_bear:cross:attack_weapon2:host": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      },
+      "butcher_frog:down:attack_spit:host": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      },
+      "butcher_rabbit:down:attack_chainsaw1:host": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      }
+    }
+  },
+  "monster-gap-07-guest": {
+    "group": "sewer2a",
+    "case": "tests/cases/26923420/monster-gap-07-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "8682752e3bb43dadd1cc4e8af9eab944968ad1fe40cd001a82a47a6c1ced1e6c",
+      "guest": "aa1383581e929721c0788ddbc0fd61ee94cfaad338a07d78e0559cb0288fc5ce"
+    },
+    "trials": {
+      "rotten:together:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "together",
+        "endpoints": {
+          "host": {
+            "samples": 26,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 4.69,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 25,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 4.61,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "leech:cross:attack:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 49,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              24.0,
+              24.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack"
+            ],
+            "tracked_seconds": 4.83,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn",
+              "res://entities/npc/projectile/projectile_slug_mist.tscn",
+              "res://entities/npc/projectile/projectile_slug_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 47,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              58.0,
+              58.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack"
+            ],
+            "tracked_seconds": 4.77,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn",
+              "res://entities/npc/projectile/projectile_slug_mist.tscn",
+              "res://entities/npc/projectile/projectile_slug_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "addiction:cross:attack2:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 34,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空",
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              36.0,
+              36.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "attack2",
+              "walk",
+              "attack1",
+              "walk",
+              "attack2",
+              "walk"
+            ],
+            "tracked_seconds": 4.84,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 32,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              72.0,
+              72.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack2",
+              "walk",
+              "attack1",
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.83,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "cultist:cast:attack_alchemy:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 55,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_alchemy",
+              "walk",
+              "attack_melee3",
+              "walk",
+              "idle"
+            ],
+            "tracked_seconds": 7.73,
+            "spawned": [
+              "res://entities/npc/leech.tscn",
+              "res://entities/npc/projectile/projectile_cultist_swarm.tscn",
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 51,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "attack_alchemy",
+              "walk",
+              "attack_alchemy",
+              "walk",
+              "idle"
+            ],
+            "tracked_seconds": 7.69,
+            "spawned": [
+              "res://entities/npc/leech.tscn",
+              "res://entities/npc/projectile/projectile_cultist_swarm.tscn",
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "despair:cross:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      }
+    }
+  },
+  "monster-gap-07-host": {
+    "group": "sewer2a",
+    "case": "tests/cases/26923420/monster-gap-07-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "e68bdfbe190f6668570215660d4d3fe87722e5154daf03466fbd4cd2e9bc10e0",
+      "guest": "d9d9c2bd915d9230a254b1d6ca13ac5111f42e0995e678c435deb9776cbba74f"
+    },
+    "trials": {
+      "rotten:together:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "together",
+        "endpoints": {
+          "host": {
+            "samples": 26,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 4.68,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 26,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 4.72,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "leech:cross:attack:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 42,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack"
+            ],
+            "tracked_seconds": 4.78,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn",
+              "res://entities/npc/projectile/projectile_slug_mist.tscn",
+              "res://entities/npc/projectile/projectile_slug_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 42,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              16.0,
+              16.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack",
+              "wiggle",
+              "attack"
+            ],
+            "tracked_seconds": 4.8,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn",
+              "res://entities/npc/projectile/projectile_slug_mist.tscn",
+              "res://entities/npc/projectile/projectile_slug_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "addiction:cross:attack2:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 34,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空",
+              "客",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              62.0,
+              62.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "attack2",
+              "walk",
+              "attack1",
+              "walk",
+              "attack2",
+              "walk"
+            ],
+            "tracked_seconds": 4.8,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 32,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              41.0,
+              41.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack2",
+              "walk",
+              "attack1",
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.72,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "cultist:cast:attack_alchemy:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 55,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "attack_alchemy",
+              "walk",
+              "attack_melee1",
+              "walk",
+              "idle"
+            ],
+            "tracked_seconds": 7.72,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_cultist_poison_throw.tscn",
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 50,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "attack_alchemy",
+              "walk",
+              "attack_alchemy",
+              "walk",
+              "attack_melee1"
+            ],
+            "tracked_seconds": 7.65,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_cultist_poison_throw.tscn",
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "despair:cross:host": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      }
+    }
+  },
+  "monster-gap-08-guest": {
+    "group": "slaughterhouse3a",
+    "case": "tests/cases/26923420/monster-gap-08-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "01dbcbf6aaff8901021ef6c79fbb2f2cbb1dda983961fa1ed4234c28a2488ce0",
+      "guest": "9d885d5e3ea6f0856a52ec92374a970e2f43ca6031f3dca3494f82735b21b03e"
+    },
+    "trials": {
+      "froggy:together:guest": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      },
+      "butcher:cross:attack_weapon3:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 39,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              13.0,
+              13.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_weapon",
+              "walk",
+              "idle_weapon",
+              "walk",
+              "attack_weapon3",
+              "walk",
+              "attack_weapon3",
+              "walk",
+              "attack_weapon"
+            ],
+            "tracked_seconds": 4.81,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 41,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              15.0,
+              15.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_weapon",
+              "walk",
+              "attack_weapon3",
+              "walk",
+              "attack_weapon3",
+              "walk"
+            ],
+            "tracked_seconds": 4.7,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "victim:cover:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cover",
+        "endpoints": {
+          "host": {
+            "samples": 57,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk"
+            ],
+            "tracked_seconds": 7.76,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 54,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              28.0,
+              28.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk"
+            ],
+            "tracked_seconds": 7.67,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-08-host": {
+    "group": "slaughterhouse3a",
+    "case": "tests/cases/26923420/monster-gap-08-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "0fcf071da611e94dbe45ff8ef5313a489094f78b750263c82be14abb551ab394",
+      "guest": "13a1d8f45526f8789702a25cf040d331c7f970fc1a980c1426f4f4a92e39c214"
+    },
+    "trials": {
+      "froggy:together:host": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      },
+      "butcher:cross:attack_weapon3:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 46,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              11.0,
+              11.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_weapon",
+              "walk",
+              "attack_weapon",
+              "attack_weapon3",
+              "walk",
+              "attack_weapon4",
+              "walk"
+            ],
+            "tracked_seconds": 4.83,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 33,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              60.0,
+              60.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_weapon",
+              "walk",
+              "attack_weapon",
+              "walk",
+              "attack_weapon3",
+              "walk",
+              "attack_weapon4"
+            ],
+            "tracked_seconds": 4.82,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "victim:cover:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cover",
+        "endpoints": {
+          "host": {
+            "samples": 62,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack"
+            ],
+            "tracked_seconds": 7.79,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 49,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              28.0,
+              28.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack",
+              "walk",
+              "attack"
+            ],
+            "tracked_seconds": 7.63,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-09-guest": {
+    "group": "community_center1",
+    "case": "tests/cases/26923420/monster-gap-09-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save1.save",
+      "sha256": "c4c91d3852716e71235c567dbd7ee16c86a72d0598b6a9ca9b5d8a55557b93ff"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "2397459a0b5c64d15d9cfb6794dd56697d7cec2f13af636a84d671065f9c6993",
+      "guest": "308851687827ace121dba7fb0485e19bbe8c90f6040e9ed1ab200492b6aabae4"
+    },
+    "trials": {
+      "bound:together:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "together",
+        "endpoints": {
+          "host": {
+            "samples": 33,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              71.0,
+              71.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_underground",
+              "wake",
+              "idle",
+              "attack1",
+              "idle",
+              "attack1",
+              "idle",
+              "attack1"
+            ],
+            "tracked_seconds": 4.74,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 31,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_underground",
+              "wake",
+              "hide",
+              "attack1",
+              "idle",
+              "attack1",
+              "idle",
+              "attack1"
+            ],
+            "tracked_seconds": 4.64,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "schizo:head:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "head",
+        "endpoints": {
+          "host": {
+            "samples": 52,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              15.0,
+              15.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "run",
+              "attack2",
+              "run",
+              "attack3",
+              "run",
+              "attack2",
+              "run",
+              "attack1",
+              "run",
+              "attack2",
+              "run",
+              "attack1",
+              "run",
+              "attack2"
+            ],
+            "tracked_seconds": 4.76,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 36,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "run",
+              "attack2",
+              "run",
+              "attack3",
+              "run",
+              "attack2",
+              "run",
+              "attack1",
+              "run",
+              "attack2",
+              "run",
+              "attack1",
+              "run",
+              "attack2"
+            ],
+            "tracked_seconds": 4.79,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "writhe:cross:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 34,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              55.0,
+              55.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack1",
+              "walk",
+              "attack3",
+              "walk",
+              "attack1"
+            ],
+            "tracked_seconds": 4.77,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 34,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              56.0,
+              56.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack1",
+              "walk",
+              "attack3",
+              "walk",
+              "attack1"
+            ],
+            "tracked_seconds": 4.79,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "surgeon:cast:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      }
+    }
+  },
+  "monster-gap-09-host": {
+    "group": "community_center1",
+    "case": "tests/cases/26923420/monster-gap-09-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save1.save",
+      "sha256": "c4c91d3852716e71235c567dbd7ee16c86a72d0598b6a9ca9b5d8a55557b93ff"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "7e124db61eb5f87eaf990b0e8ab067613e1195075203dbfc1b93fe56138fd2cb",
+      "guest": "06ce22e3c6bc7f4138ef0abfa14362bd7fb241c8616a49b7531e45fe4dafc62a"
+    },
+    "trials": {
+      "bound:together:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "together",
+        "endpoints": {
+          "host": {
+            "samples": 32,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              95.0,
+              95.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_underground",
+              "wake",
+              "idle",
+              "attack1",
+              "idle",
+              "attack1",
+              "idle",
+              "attack2"
+            ],
+            "tracked_seconds": 4.64,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 33,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_underground",
+              "wake",
+              "hide",
+              "attack1",
+              "idle",
+              "attack1",
+              "idle",
+              "attack1",
+              "attack2"
+            ],
+            "tracked_seconds": 4.67,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "schizo:head:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "head",
+        "endpoints": {
+          "host": {
+            "samples": 50,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              53.0,
+              53.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "run",
+              "attack2",
+              "run",
+              "attack1",
+              "run",
+              "attack1",
+              "run",
+              "attack3",
+              "run",
+              "attack1",
+              "run",
+              "attack2",
+              "run",
+              "attack2",
+              "run",
+              "attack1"
+            ],
+            "tracked_seconds": 4.79,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 44,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "run",
+              "attack2",
+              "run",
+              "attack1",
+              "run",
+              "attack1",
+              "run",
+              "attack3",
+              "run",
+              "attack1",
+              "run",
+              "attack2",
+              "run",
+              "attack2",
+              "run"
+            ],
+            "tracked_seconds": 4.63,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "writhe:cross:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 37,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空",
+              "客"
+            ],
+            "local_hp": [
+              100.0,
+              56.0,
+              56.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack2",
+              "walk",
+              "attack3",
+              "walk",
+              "attack1"
+            ],
+            "tracked_seconds": 4.73,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 31,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              31.0,
+              31.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack2",
+              "walk",
+              "attack3",
+              "walk",
+              "attack1"
+            ],
+            "tracked_seconds": 4.71,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "surgeon:cast:host": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      }
+    }
+  },
+  "monster-gap-10-guest": {
+    "group": "deep_forest1",
+    "case": "tests/cases/26923420/monster-gap-10-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "a16fee09f881f571729f36da9d623b08f37eb337c4ebbe2bdef5bb60091e0fac",
+      "guest": "a6631009632b3b8a715d54abe95bd2898884916479c58c76a2e520bfbb3beaf9"
+    },
+    "trials": {
+      "psilocybin:cross:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 27,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk"
+            ],
+            "tracked_seconds": 4.78,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 27,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "idle"
+            ],
+            "tracked_seconds": 4.77,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "duality:cast:attack_sorcery:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 53,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              60.0,
+              60.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_sorcery",
+              "walk",
+              "attack_weapon1",
+              "walk",
+              "attack_weapon1",
+              "walk",
+              "attack_weapon2"
+            ],
+            "tracked_seconds": 7.64,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_fear_ball.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 47,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_sorcery",
+              "walk",
+              "attack_sorcery",
+              "walk",
+              "attack_weapon1",
+              "walk",
+              "attack_weapon1"
+            ],
+            "tracked_seconds": 7.57,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_fear_ball.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-10-host": {
+    "group": "deep_forest1",
+    "case": "tests/cases/26923420/monster-gap-10-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "0df80723798796e22df9a1ffbd33441ac5480f78acdbf5408184dcd30566eb89",
+      "guest": "76624ec24be189f5e3a9fae5694e0b1061211e5b20b0eb94e9ea37b53e200f26"
+    },
+    "trials": {
+      "psilocybin:cross:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 27,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "idle"
+            ],
+            "tracked_seconds": 4.77,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 27,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "idle"
+            ],
+            "tracked_seconds": 4.67,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "duality:cast:attack_sorcery:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 53,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_sorcery",
+              "walk",
+              "attack_weapon2",
+              "walk",
+              "attack_weapon1",
+              "walk",
+              "attack_weapon1"
+            ],
+            "tracked_seconds": 7.7,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_fear_ball.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 49,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              40.0,
+              40.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_sorcery",
+              "walk",
+              "attack_sorcery",
+              "walk",
+              "attack_weapon2",
+              "walk",
+              "attack_weapon1"
+            ],
+            "tracked_seconds": 7.75,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_fear_ball.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-11-guest": {
+    "group": "garden1",
+    "case": "tests/cases/26923420/monster-gap-11-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "80843edb67209783e28e7fa7e0e53c47df7c23d34369953b3b4efc1be2c5bf1e"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "fbd2ff798d06edaba35d45b52e5674bdebc9ea0a3252e918252d417973dff182",
+      "guest": "5cf462dabb511cf5ec81bbb67c97c5999ef730f49be1ce0551fe7b4ace51bdf0"
+    },
+    "trials": {
+      "hanged:together:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      },
+      "surgeon:cast:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 42,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 7.76,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 42,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 7.76,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-11-host": {
+    "group": "garden1",
+    "case": "tests/cases/26923420/monster-gap-11-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "80843edb67209783e28e7fa7e0e53c47df7c23d34369953b3b4efc1be2c5bf1e"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "641e886c11599376e11b1c8c7d7b06df35e5d9e580d4b81f0601e442bfd2bfc4",
+      "guest": "57ec154a5d99a307f18507f343a3ff7ccde632dd99b6dfaec2847e6bd0b3dcc2"
+    },
+    "trials": {
+      "hanged:together:host": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      },
+      "surgeon:cast:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 42,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 7.75,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 41,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 7.63,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-12-guest": {
+    "group": "highway1",
+    "case": "tests/cases/26923420/monster-gap-12-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "5a2262551570fe6b65be9449f75de78e9bef567c9e2177ffbc4e5e5fb3717748",
+      "guest": "358d168cced2164c9f058383cd50a383bd008694039e4396d81e261198148af7"
+    },
+    "trials": {
+      "giant:cross:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 30,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              72.46,
+              72.46
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.77,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 29,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              88.0,
+              88.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.8,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "dark_beast:cross:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 26,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 4.72,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 26,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 4.75,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "hollow:down:attack:guest": {
+        "first_obstacle": "two distinct clear stations unavailable",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "未取得两个可站立点"
+      }
+    }
+  },
+  "monster-gap-12-host": {
+    "group": "highway1",
+    "case": "tests/cases/26923420/monster-gap-12-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "b4a054833314383686c5f1ba80d4f2d3c7c9b3be6ee40f8ebdd81d547695082b",
+      "guest": "0d1c072162a558a51bac0a23b8037698866ce353c28cfe2fee33270ee902d085"
+    },
+    "trials": {
+      "giant:cross:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 29,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_step1"
+            ],
+            "tracked_seconds": 4.62,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 28,
+            "before_target": "房",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_step1"
+            ],
+            "tracked_seconds": 4.65,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "dark_beast:cross:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 26,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 4.75,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 26,
+            "before_target": "空",
+            "after_target_sequence": [
+              "空"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle"
+            ],
+            "tracked_seconds": 4.75,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "hollow:down:attack:host": {
+        "first_obstacle": "two distinct clear stations unavailable",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "未取得两个可站立点"
+      }
+    }
+  },
+  "monster-gap-13-guest": {
+    "group": "abyss1",
+    "case": "tests/cases/26923420/monster-gap-13-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "82d0ad4954a6bafe8cdb203c8fb2585356a2bcc4337a4e3388aa1d019f075e82",
+      "guest": "559a2ea350f605a9e9fc387bae877129d8c9fa96a8308af7a4e75ebcaf92db32"
+    },
+    "trials": {
+      "slug:cross:spew_long:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 33,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              75.0,
+              73.0,
+              73.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_ambush",
+              "crawl",
+              "spew_quick",
+              "spew_long",
+              "crawl",
+              "spew_long"
+            ],
+            "tracked_seconds": 4.71,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_slug_mist.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 29,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_ambush",
+              "crawl",
+              "spew_quick",
+              "crawl",
+              "spew_long"
+            ],
+            "tracked_seconds": 4.81,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_slug_mist.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "trauma:down:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 29,
+            "before_target": "客",
+            "after_target_sequence": [
+              "空",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              75.0,
+              75.0,
+              75.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "idle",
+              "walk",
+              "explode",
+              "idle",
+              "walk"
+            ],
+            "tracked_seconds": 4.68,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 33,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "空",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "explode",
+              "walk",
+              "explode",
+              "idle",
+              "walk"
+            ],
+            "tracked_seconds": 4.75,
+            "spawned": []
+          }
+        },
+        "observation": "原目标倒地后，两端均改选存活者"
+      }
+    }
+  },
+  "monster-gap-13-host": {
+    "group": "abyss1",
+    "case": "tests/cases/26923420/monster-gap-13-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "035c15a6d4350729f3379a7fbfbb3e8f60ab7f78744ee16e22bad2e3fc2c74a4",
+      "guest": "d52a0668ae366be22655af95dd58e1425bc6985681839a1989792ef1cb92663a"
+    },
+    "trials": {
+      "slug:cross:spew_long:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 32,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              75.0,
+              75.0,
+              75.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_ambush",
+              "crawl",
+              "spew_long",
+              "crawl",
+              "spew_long"
+            ],
+            "tracked_seconds": 4.73,
+            "local_poison": [
+              false
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_slug_mist.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 50,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              22.0,
+              22.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_ambush",
+              "crawl",
+              "spew_long",
+              "crawl",
+              "spew_long"
+            ],
+            "tracked_seconds": 4.74,
+            "local_poison": [
+              false,
+              true
+            ],
+            "spawned": [
+              "res://entities/npc/projectile/projectile_slug_mist.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "trauma:down:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "down",
+        "endpoints": {
+          "host": {
+            "samples": 29,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              75.0,
+              75.0,
+              75.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "explode"
+            ],
+            "tracked_seconds": 4.74,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 30,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "explode"
+            ],
+            "tracked_seconds": 4.76,
+            "spawned": []
+          }
+        },
+        "observation": "原目标倒地后，两端均改选存活者"
+      }
+    }
+  },
+  "monster-gap-14-guest": {
+    "group": "parking_lot3",
+    "case": "tests/cases/26923420/monster-gap-14-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "332bc6f6315b2a33e2e9266a613ea44a84a17efa61ab41f5b481eb97be26d58e",
+      "guest": "af5c5b0b1267fb62fd0621073894583c74b778a780058e983edd4a800dfc6ff7"
+    },
+    "trials": {
+      "abomination:cross:attack_after_run:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 33,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              55.0,
+              55.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "walk",
+              "attack1",
+              "attack_after_run",
+              "walk",
+              "attack3"
+            ],
+            "tracked_seconds": 4.87,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 28,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              70.0,
+              70.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "roar",
+              "walk",
+              "attack3"
+            ],
+            "tracked_seconds": 4.74,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "abomination:cast:attack_tentacle1:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 51,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              10.0,
+              10.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "walk",
+              "attack2",
+              "attack_tentacle1",
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 7.71,
+            "spawned": [
+              "res://entities/props_static/organic/tentacle.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 44,
+            "before_target": "客",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              75.0,
+              75.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "roar",
+              "walk",
+              "attack_tentacle1"
+            ],
+            "tracked_seconds": 7.79,
+            "spawned": [
+              "res://entities/props_static/organic/tentacle.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "anima:retaliate:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "retaliate",
+        "endpoints": {
+          "host": {
+            "samples": 27,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              99.0,
+              99.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.78,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 26,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              99.0,
+              99.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.66,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-14-host": {
+    "group": "parking_lot3",
+    "case": "tests/cases/26923420/monster-gap-14-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "faa5dbe4274c91e12c8e5fab33e5418874b5d82c9fe85d1c73e43e565b79d80a",
+      "guest": "58913e4016215f8140891338b81d0735192bcd00b779c3217ae450e253fdfdb8"
+    },
+    "trials": {
+      "abomination:cross:attack_after_run:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cross",
+        "endpoints": {
+          "host": {
+            "samples": 32,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              95.0,
+              95.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "walk",
+              "attack1",
+              "attack_after_run",
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.75,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 28,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              45.0,
+              45.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "roar",
+              "walk",
+              "attack2"
+            ],
+            "tracked_seconds": 4.69,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "abomination:cast:attack_tentacle1:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 48,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              95.0,
+              95.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "walk",
+              "attack2",
+              "attack_tentacle1",
+              "walk",
+              "run",
+              "attack_after_run"
+            ],
+            "tracked_seconds": 7.71,
+            "spawned": [
+              "res://entities/props_static/organic/tentacle.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 48,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              55.0,
+              55.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "roar",
+              "walk",
+              "attack_tentacle1"
+            ],
+            "tracked_seconds": 7.89,
+            "spawned": [
+              "res://entities/props_static/organic/tentacle.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "anima:retaliate:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "retaliate",
+        "endpoints": {
+          "host": {
+            "samples": 26,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              99.0,
+              99.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.63,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 27,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              99.0,
+              99.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.79,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-15-guest": {
+    "group": "sulfur_pit2",
+    "case": "tests/cases/26923420/monster-gap-15-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "fc19b951356566a630f75c3ef733698b77b7ec530e3130f9b0fb3c63096ff56b",
+      "guest": "de46cd3c7a8b955c5b32fef35f26b651b50f9b49941243c4cbaa31a57c970947"
+    },
+    "trials": {
+      "vicar:cast:attack_alchemy:guest": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      }
+    }
+  },
+  "monster-gap-15-host": {
+    "group": "sulfur_pit2",
+    "case": "tests/cases/26923420/monster-gap-15-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "da9d99326ecad0b4c61c41f2e29599c938be839e100f6b97ab2647105fc766b2",
+      "guest": "656ce4ea77032eac6cf03ff96923b120d4a0ca7931500ba80ca18275738bbc64"
+    },
+    "trials": {
+      "vicar:cast:attack_alchemy:host": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      }
+    }
+  },
+  "monster-gap-16-guest": {
+    "group": "arena_surgery_room",
+    "case": "tests/cases/26923420/monster-gap-16-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "99668386355a0560894ca21030c40ddb8e39efaa7e827225878e5b9bf5b1959c",
+      "guest": "30a0e543af3a2a84dcf6180064fb5614c32fb708a3900d161fbd6490415aa3d4"
+    },
+    "trials": {
+      "surgeon:cast:attack_throw:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 52,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空",
+              "客",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "attack1",
+              "attack_throw",
+              "walk",
+              "attack_heavy1",
+              "walk",
+              "attack2",
+              "walk",
+              "attack_heavy1",
+              "walk"
+            ],
+            "tracked_seconds": 7.88,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_anesthesia_bottle.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 47,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "客"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              16.0,
+              16.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "attack1",
+              "walk",
+              "attack_throw",
+              "walk",
+              "attack_heavy1",
+              "walk",
+              "attack2",
+              "walk",
+              "attack_heavy1"
+            ],
+            "tracked_seconds": 7.71,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_anesthesia_bottle.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-16-host": {
+    "group": "arena_surgery_room",
+    "case": "tests/cases/26923420/monster-gap-16-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "a8d8b85a77481fada80992097644be07f773893efe0a0a95d10935dd90d60747",
+      "guest": "8797e97f5e62aeaced1f50a8af9b7d8a835203c708555f2416dd73c05a6afbb3"
+    },
+    "trials": {
+      "surgeon:cast:attack_throw:host": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "cast",
+        "endpoints": {
+          "host": {
+            "samples": 60,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "客",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房"
+            ],
+            "local_hp": [
+              100.0,
+              14.0,
+              14.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "attack_heavy1",
+              "walk",
+              "attack_heavy2",
+              "attack_throw",
+              "walk",
+              "attack_heavy2",
+              "walk",
+              "attack_throw",
+              "walk",
+              "attack1",
+              "walk",
+              "attack_heavy1"
+            ],
+            "tracked_seconds": 7.76,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_anesthesia_bottle.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 48,
+            "before_target": "客",
+            "after_target_sequence": [
+              "客",
+              "房"
+            ],
+            "after_attack_lock": [
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              85.0,
+              85.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "attack_heavy1",
+              "walk",
+              "attack_throw",
+              "walk",
+              "attack_heavy2",
+              "walk",
+              "attack_throw",
+              "walk",
+              "attack1"
+            ],
+            "tracked_seconds": 7.79,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_anesthesia_bottle.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-17-guest": {
+    "group": "measure-madness-cave",
+    "case": "tests/cases/26923420/monster-gap-17-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "af716b2e95823b9a85b93248f3972c2dd2597fdbe9e54d09cef46b3edce2cd4f",
+      "guest": "436b40e507e6a2803c715da4d0cf9ebea498b841821ba09bd41291afb6ee27d4"
+    },
+    "trials": {
+      "madness:light:guest": {
+        "first_obstacle": "two distinct clear stations unavailable",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "未取得两个可站立点"
+      }
+    }
+  },
+  "monster-gap-17-host": {
+    "group": "measure-madness-cave",
+    "case": "tests/cases/26923420/monster-gap-17-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "2eb7f92b2b9f9e00177f89ce8b07ad20bd71649299a3f033f797c4ca42b4fec0",
+      "guest": "bc3f0ff1ed42978fca06c6904b44f0d1b286c12cc8246acf3fa023c224d8d358"
+    },
+    "trials": {
+      "madness:light:host": {
+        "first_obstacle": "two distinct clear stations unavailable",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "未取得两个可站立点"
+      }
+    }
+  },
+  "monster-gap-18-guest": {
+    "group": "cave1",
+    "case": "tests/cases/26923420/monster-gap-18-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "42aa422d54ff2bf8330c64f3317d04c73cc5eec568eae114c3a1f274eac6d9dd",
+      "guest": "2ec37e80d2f2aa0d0d20644508a53f911cb5d39dd8f92b457d5296e49306da51"
+    },
+    "trials": {
+      "stasis_trap:fire:guest": {
+        "first_obstacle": "two distinct clear stations unavailable",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "未取得两个可站立点"
+      },
+      "corvian_male:hurt:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "hurt",
+        "endpoints": {
+          "host": {
+            "samples": 26,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.77,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 27,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.78,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-18-host": {
+    "group": "cave1",
+    "case": "tests/cases/26923420/monster-gap-18-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "d7cca1863882c8edafdb551e36c0379dc06c5e8b42e54d313789394d22da06a9",
+      "guest": "f9007dae2c70bf03690879144156600f203edfad1f11ad5b171b37ce45f67f44"
+    },
+    "trials": {
+      "stasis_trap:fire:host": {
+        "first_obstacle": "two distinct clear stations unavailable",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "未取得两个可站立点"
+      },
+      "corvian_male:hurt:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "hurt",
+        "endpoints": {
+          "host": {
+            "samples": 27,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.74,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 26,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.61,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-19-guest": {
+    "group": "measure-hotel-haunt",
+    "case": "tests/cases/26923420/monster-gap-19-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save2.save",
+      "sha256": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "7e9a322b6f28610236981cdd0d7c179c1af3dc256f5dc23fe43458fe9ec3eefd",
+      "guest": "f17b241e4116b3e876fe3163e4c2100ae766977ccbf05eba18a9d9847024a1b8"
+    },
+    "trials": {
+      "dolores_haunt:danger:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "danger",
+        "endpoints": {
+          "host": {
+            "samples": 42,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              75.0,
+              75.0,
+              75.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 7.8,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 42,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 7.72,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_reflection_vomit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      },
+      "reflection:cover:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cover",
+        "endpoints": {
+          "host": {
+            "samples": 43,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              70.0,
+              70.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 7.74,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_reflection_vomit.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 42,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 7.79,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-19-host": {
+    "group": "measure-hotel-haunt",
+    "case": "tests/cases/26923420/monster-gap-19-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save2.save",
+      "sha256": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "a82f677ed62be876a386025d1a5e0723515ae31a0899e2ec0adbcccfc4c026e3",
+      "guest": "8d03b8735edbdc1cfd8ac327df0412d889e0fae8956ae4034111b4b565c0a777"
+    },
+    "trials": {
+      "dolores_haunt:danger:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "danger",
+        "endpoints": {
+          "host": {
+            "samples": 43,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              75.0,
+              45.0,
+              45.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 7.62,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_reflection_vomit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 42,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              75.0,
+              75.0,
+              75.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 7.77,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      },
+      "reflection:cover:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "cover",
+        "endpoints": {
+          "host": {
+            "samples": 42,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 7.76,
+            "spawned": [
+              "res://entities/npc/prophet.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 42,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 7.65,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_reflection_vomit.tscn",
+              "res://entities/npc/prophet.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-20-guest": {
+    "group": "venue1_library",
+    "case": "tests/cases/26923420/monster-gap-20-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save2.save",
+      "sha256": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "6afa2e2afe36f43a7da7f3add73ac0615e8e3df874877abf6f3b719e1a6da460",
+      "guest": "aa7120631d4b5fbd7078e089c9b4636dbf6d6fd8cdf689c3027b8ce497ab1523"
+    },
+    "trials": {
+      "masked:gamble:guest": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "gamble",
+        "endpoints": {
+          "host": {
+            "samples": 26,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.7,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 26,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.71,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-20-host": {
+    "group": "venue1_library",
+    "case": "tests/cases/26923420/monster-gap-20-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save2.save",
+      "sha256": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "fdd280684215363bbdd7ec13371289d9f6131679360fe53ba3405edb967b66c7",
+      "guest": "28ba939a3cb0bd2bea32d6f605b57b9ea5969e8468536c2787cfddbf16897bbc"
+    },
+    "trials": {
+      "masked:gamble:host": {
+        "first_obstacle": null,
+        "animation_entered": false,
+        "intervention": "gamble",
+        "endpoints": {
+          "host": {
+            "samples": 26,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.74,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 27,
+            "before_target": "无组件",
+            "after_target_sequence": [
+              "无组件"
+            ],
+            "after_attack_lock": [
+              "无组件"
+            ],
+            "local_hp": [
+              100.0,
+              90.0,
+              90.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              ""
+            ],
+            "tracked_seconds": 4.72,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-21-guest": {
+    "group": "sulfur_pit3",
+    "case": "tests/cases/26923420/monster-gap-21-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "e3400c173677deb2056a13e6272845f15ed55da4ebb1828c316fdfff7cd70f15",
+      "guest": "48b1a3db374a511578baaf526c1975fce043a0bbfeadc2787938f1bc0930d202"
+    },
+    "trials": {
+      "visage:retaliate:guest": {
+        "first_obstacle": "two distinct clear stations unavailable",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "未取得两个可站立点"
+      }
+    }
+  },
+  "monster-gap-21-host": {
+    "group": "sulfur_pit3",
+    "case": "tests/cases/26923420/monster-gap-21-host.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "af98916944fbb30a5c49a558c066a2e4b85de732c25f96ec272956b870ff037b",
+      "guest": "1944ac83a715fa8ee17c3ea2f1e69c9a422e1a3c189272fbbaff97a67e738f77"
+    },
+    "trials": {
+      "visage:retaliate:host": {
+        "first_obstacle": "two distinct clear stations unavailable",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "未取得两个可站立点"
+      }
+    }
+  },
+  "monster-gap-22-guest": {
+    "group": "parking_lot1",
+    "case": "tests/cases/26923420/monster-gap-22-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "f9e724784e282fada535868c7b774d6fbba726ac820968889354c07bea7b0e96"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "4b293eae4e3bff7ff01db38f2ffa59439cb1068f1e9f7c4ebb932583d6c08484",
+      "guest": "35eb65595a1804aca1c74e34f647f94233f0cff92c1f79c2a97dbd4120bbbc75"
+    },
+    "trials": {
+      "ghoul_female:disconnect:attack_female1:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "disconnect",
+        "endpoints": {
+          "host": {
+            "samples": 49,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_female",
+              "run_female",
+              "attack_female1",
+              "run_female",
+              "attack_female1",
+              "run_female",
+              "attack_female2",
+              "run_female",
+              "attack_female2",
+              "run_female",
+              "attack_female2",
+              "idle_female"
+            ],
+            "tracked_seconds": 4.79,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 7,
+            "before_target": "房",
+            "after_target_sequence": [],
+            "after_attack_lock": [],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_female",
+              "run_female",
+              "attack_female1"
+            ],
+            "tracked_seconds": 0.78,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-23-guest": {
+    "group": "parking_lot1",
+    "case": "tests/cases/26923420/monster-gap-23-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "f9e724784e282fada535868c7b774d6fbba726ac820968889354c07bea7b0e96"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "cf2fbc9a01c2c955a301ae9e9f1421fa876126ed30af3eff608e14f555f53e98",
+      "guest": "74ba40ced69dece0ee1a9c80ed03788e3354b91eaca31013c13deb4e8480cd42"
+    },
+    "trials": {
+      "driller:disconnect:attack_weapon:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "disconnect",
+        "endpoints": {
+          "host": {
+            "samples": 42,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房",
+              "空"
+            ],
+            "after_attack_lock": [
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              0.0,
+              0.0
+            ],
+            "local_alive_end": false,
+            "observed_animations": [
+              "idle_weapon",
+              "walk_weapon",
+              "attack_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon",
+              "walk_weapon",
+              "idle_weapon"
+            ],
+            "tracked_seconds": 4.73,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_alcoholic_bottle.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 6,
+            "before_target": "客",
+            "after_target_sequence": [],
+            "after_attack_lock": [],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle_weapon",
+              "walk_weapon",
+              "attack_weapon"
+            ],
+            "tracked_seconds": 0.62,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-24-guest": {
+    "group": "sewer2a",
+    "case": "tests/cases/26923420/monster-gap-24-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "003c53d28015e447e5774c2bfd881944151d92687255f4a5a179c599fe876186",
+      "guest": "f664af4b76fd393beff2f5bad616cebe66ba9739d277cf5e56c05435d5d19667"
+    },
+    "trials": {
+      "dysmorphia:disconnect:attack:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "disconnect",
+        "endpoints": {
+          "host": {
+            "samples": 35,
+            "before_target": "房",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "房",
+              "空",
+              "房",
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              70.0,
+              70.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "attack",
+              "idle",
+              "attack",
+              "idle",
+              "attack"
+            ],
+            "tracked_seconds": 4.85,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          },
+          "guest": {
+            "samples": 7,
+            "before_target": "房",
+            "after_target_sequence": [],
+            "after_attack_lock": [],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "attack"
+            ],
+            "tracked_seconds": 0.83,
+            "spawned": [
+              "res://entities/npc/projectile/projectile_dysmorphia_spit.tscn"
+            ]
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-25-guest": {
+    "group": "cave3",
+    "case": "tests/cases/26923420/monster-gap-25-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "d3ff30e5d6b1c5024e7a8a4200002c73701531e6b74cf164358bd1521a9359ec",
+      "guest": "43298a309eb842d549f4a34c974c6a5d3456c0490022125225a411caf2364015"
+    },
+    "trials": {
+      "rupture:disconnect:attack_laser:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      }
+    }
+  },
+  "monster-gap-26-guest": {
+    "group": "sewer2a",
+    "case": "tests/cases/26923420/monster-gap-26-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "669928ea99ce3f0e1d82c94853ff47d35abf091717938694a948abb26bea0a65",
+      "guest": "98ca49fb58995b4e93d01a305577aedb99e8020c868b91493ae7c25b2c9089d0"
+    },
+    "trials": {
+      "despair:disconnect:attack1:guest": {
+        "first_obstacle": "active authored actor missing",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "原图未找到活跃实体"
+      }
+    }
+  },
+  "monster-gap-27-guest": {
+    "group": "deep_forest1",
+    "case": "tests/cases/26923420/monster-gap-27-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "a95b326f65bf84422d643c6b43f9a0ddae88a0c56d097e43000b442d1fb88925",
+      "guest": "bee0af7f571d3e637bbb0968686fb62493ba890f15fe73d048f4681b5c5696eb"
+    },
+    "trials": {
+      "duality:disconnect:attack_sorcery:guest": {
+        "first_obstacle": null,
+        "animation_entered": true,
+        "intervention": "disconnect",
+        "endpoints": {
+          "host": {
+            "samples": 34,
+            "before_target": "客",
+            "after_target_sequence": [
+              "房"
+            ],
+            "after_attack_lock": [
+              "空",
+              "房",
+              "空"
+            ],
+            "local_hp": [
+              100.0,
+              80.0,
+              80.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_sorcery",
+              "walk",
+              "attack_weapon2",
+              "walk"
+            ],
+            "tracked_seconds": 4.87,
+            "spawned": []
+          },
+          "guest": {
+            "samples": 7,
+            "before_target": "客",
+            "after_target_sequence": [],
+            "after_attack_lock": [],
+            "local_hp": [
+              100.0,
+              100.0,
+              100.0
+            ],
+            "local_alive_end": true,
+            "observed_animations": [
+              "idle",
+              "walk",
+              "attack_sorcery"
+            ],
+            "tracked_seconds": 0.67,
+            "spawned": []
+          }
+        },
+        "observation": "已采样"
+      }
+    }
+  },
+  "monster-gap-28-guest": {
+    "group": "arena_guilt",
+    "case": "tests/cases/26923420/monster-gap-28-guest.json",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "collection_ok": true,
+    "timed_out": false,
+    "logs": {
+      "host": "441f4cb73d57ec5a9efa38b7e5d41c24b9ae0ffcbb179ebc99e536b18b3d95ce",
+      "guest": "12788373515b6da4a9974b098ca2639f0af511aef8268241e9d0aee3b1bfe535"
+    },
+    "trials": {
+      "butcher_rabbit:disconnect:attack_chainsaw1:guest": {
+        "first_obstacle": "player input or damage protection",
+        "animation_entered": false,
+        "intervention": null,
+        "endpoints": {},
+        "observation": "至少一端仍冻结或受保护"
+      }
+    }
+  }
+}

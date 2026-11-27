@@ -1,0 +1,76 @@
+{
+  "label": "three-dolores-night-host",
+  "scope": "Mirrored native encounter observation: dolores_haunt / gaze",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/venue/venue1_hotel2.scn",
+    "--contact-slot=2",
+    "--contact-source=res://scenes/venue/venue1_chapel.scn",
+    "--three-encounters",
+    "--contact-jobs=dolores_haunt:gaze",
+    "--gap-host"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save2.save",
+          "sha256": "3e174e63bbf0d7187a66f91fc06f931078b80a0ff3543567b5ad421c50bddeaf"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR:"
+  ],
+  "driver_resources": [
+    "scripts/coop/three_encounter_checks.gd"
+  ],
+  "port": 34202,
+  "timeout": 135,
+  "resume_case": "same-team-venue-eligible-02",
+  "resume_result_sha256": "441faf851130f6cee8674a46697833b9117d1ffede2eff48847e447f61889421",
+  "resume_previous_products": {
+    "scripts/mp/npc/anemone_hand_coop.gd": null,
+    "scripts/mp/npc/hollow_orb_target_coop.gd": null,
+    "scripts/mp/npc/blood_eye_target_coop.gd": null,
+    "scripts/mp/npc/abomination_tentacles_coop.gd": null,
+    "scripts/mp/npc/hanged_ambush_coop.gd": null,
+    "scripts/mp/npc/direct_spit_coop.gd": null,
+    "scripts/mp/world/stasis_trap_coop.gd": null,
+    "scripts/mp/npc/torcher_coop.gd": null,
+    "scripts/mp/npc/negative2_coop.gd": null,
+    "scripts/mp/npc/frog_spit_coop.gd": null,
+    "scripts/coop/team_throwables.gd": null,
+    "scripts/coop/team_chat.gd": null,
+    "scripts/mp/npc/projectile_rupture_spit_coop.gd": null,
+    "scripts/mp/npc/froggy_coop.gd": null,
+    "scripts/mp/npc/holy_sword_coop.gd": null,
+    "scripts/mp/npc/giant_coop.gd": null,
+    "scripts/coop/spectator_camera.gd": "f4ea025f2dee57bc29dcff842539648f4c13a96ee76340066741c7f647f3f829",
+    "scripts/mp/npc/masked_jester_coop.gd": null,
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "bbf60b1effb65ef40d970ad42f268906503cb9bc3c5a78759ec0c1c1802c005e",
+    "scripts/mp/npc/npc_net.gd": "484128a54e10e9af225fc4e203e2d5ec9806485a65a982fc494dc19ec64c16d6",
+    "scripts/mp/session/level_injector.gd": "73b0bc1efaeb4f52409615bf9215092fe091b55c80707613d5e74d3b26ddc422",
+    "scripts/mp/session/mp_session.gd": "c2f22bb9c2d587f056b6da411820b549f169d3f748e988e3bfd612dd0c5eec40",
+    "scripts/mp/session/remote_player.gd": "be440a467c6556233d5a3bdce00439672d423b5a8ccc5d2bc486199cba0750f7",
+    "scripts/mp/ui/lobby_panel.gd": "e704cefa5dcf647e40fdcc779c22574cccde44ffc508c79660d172dade40ae20",
+    "scripts/mp/world/venue_wrath_mp.gd": "99df482458ef1ca581d94223e55903990594db88fcaafaf47716724c57232857"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "label": "monster-cast-6-h",
+  "scope": "Opposite standing stations, per-object launch motion and both candidate directions, arena_guilt butcher_frog:attack_spit",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/slaughterhouse/arena_guilt.tscn",
+    "--contact-slot=3",
+    "--contact-source=res://scenes/abyss/abyss1.tscn",
+    "--monster-cast",
+    "--contact-jobs=butcher_frog:attack_spit",
+    "--gap-host"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR:"
+  ],
+  "driver_resources": [
+    "scripts/coop/monster_cast_case.gd"
+  ],
+  "port": 31071,
+  "timeout": 145,
+  "resume_case": "attack-window-ghoul-01",
+  "resume_result_sha256": "e3d0029aa4e41ba93073ab7e1702c37333aa257824a1857354664dcd4fa73c07",
+  "resume_previous_products": {
+    "scripts/coop/team_throwables.gd": null,
+    "scripts/coop/team_chat.gd": null,
+    "scripts/mp/npc/projectile_rupture_spit_coop.gd": null,
+    "scripts/mp/npc/froggy_coop.gd": null,
+    "scripts/mp/npc/holy_sword_coop.gd": null,
+    "scripts/mp/npc/giant_coop.gd": null,
+    "scripts/coop/spectator_camera.gd": "f4ea025f2dee57bc29dcff842539648f4c13a96ee76340066741c7f647f3f829",
+    "scripts/mp/npc/masked_jester_coop.gd": null,
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "bbf60b1effb65ef40d970ad42f268906503cb9bc3c5a78759ec0c1c1802c005e",
+    "scripts/mp/npc/npc_net.gd": "d387f1d2b828aa3d0083d8986f02d41eaedc045a8181e7665dfe5aed00119ed8",
+    "scripts/mp/session/level_injector.gd": "73b0bc1efaeb4f52409615bf9215092fe091b55c80707613d5e74d3b26ddc422",
+    "scripts/mp/session/mp_session.gd": "c2f22bb9c2d587f056b6da411820b549f169d3f748e988e3bfd612dd0c5eec40",
+    "scripts/mp/session/remote_player.gd": "be440a467c6556233d5a3bdce00439672d423b5a8ccc5d2bc486199cba0750f7",
+    "scripts/mp/ui/lobby_panel.gd": "e704cefa5dcf647e40fdcc779c22574cccde44ffc508c79660d172dade40ae20",
+    "scripts/mp/world/venue_wrath_mp.gd": "99df482458ef1ca581d94223e55903990594db88fcaafaf47716724c57232857"
+  }
+}

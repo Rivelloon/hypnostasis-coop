@@ -720,7 +720,7 @@ func spawn_projectile(start_pos: Vector3, end_pos: Vector3, dir: Vector3, force:
 				projectile.look_at(end_pos)
 		NPCBase.RangeAttackAimMode.FORWARD:
 			projectile.look_at(projectile.global_position + Util.get_forward(npc) * 5)
-	if Util.is_hard_or_harder():
+	if Util.is_hard_or_harder() and "damage" in projectile:
 		projectile.damage = roundi(projectile.damage * G.HARD_DAMAGE_MULT)
 		if projectile.aoe_damage > 0:
 			projectile.aoe_damage = roundi(projectile.aoe_damage * G.HARD_DAMAGE_MULT)
@@ -736,6 +736,29 @@ func spawn_projectile(start_pos: Vector3, end_pos: Vector3, dir: Vector3, force:
 var _proj_seq: = 0
 var _local_proj_seq: = 0
 var _projectiles: = {}
+
+@rpc("authority", "call_remote", "reliable")
+func _net_frog_poison(at: Vector3, lifetime: float) -> void:
+	var world = Util.World()
+	if not is_instance_valid(world):
+		return
+	var patch = preload("res://entities/npc/projectile/projectile_frog_ground_poison.tscn").instantiate()
+	patch.position = world.to_local(at) if world is Node3D else at
+	world.add_child(patch)
+	if lifetime > 0:
+		FS.safe_free_timer(patch, lifetime)
+
+# Zero denotes scenery. Ignore unrelated bodies on the shared blocker layer.
+func projectile_contact_peer(body: Node) -> int:
+	if body == Util.Player():
+		return 1
+	if body is CollisionObject3D and body.collision_layer & preload("res://scripts/mp/session/remote_player.gd").NPC_BLOCKER_LAYER:
+		for peer in session().peers_in_scene():
+			var avatar = session().get_remote_players().get(peer)
+			if is_instance_valid(avatar) and avatar.get_node_or_null("NpcBlocker") == body:
+				return peer
+		return -1
+	return 0
 
 func register_projectile(p: Node) -> void :
 	if not p.has_meta("mp_id"):

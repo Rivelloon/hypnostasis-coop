@@ -1,0 +1,67 @@
+{
+  "label": "monster-party-wrath-4",
+  "scope": "party-wrath native original actors, 4 real ENet endpoints on local PC, copied team checkpoint.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-source=res://scenes/abyss/abyss4.tscn",
+    "--contact-slot=0",
+    "--contact-map=res://scenes/abyss/abyss4.tscn",
+    "--targeting",
+    "--target-fields",
+    "--contact-jobs=",
+    "--monster-party",
+    "--target-suite=party-wrath",
+    "--target-count=4"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+        }
+      ],
+      "profile_input": "field-wrath-26923420:host"
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "field-wrath-26923420:guest"
+    },
+    {
+      "role": "third",
+      "identity": "inventory-new-third",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=48"
+      ]
+    },
+    {
+      "role": "fourth",
+      "identity": "targeting-fourth",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=54"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR"
+  ],
+  "driver_resources": [
+    "scripts/coop/monster_party_case.gd"
+  ],
+  "port": 30704,
+  "timeout": 200
+}

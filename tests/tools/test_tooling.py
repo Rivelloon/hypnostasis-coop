@@ -12,6 +12,15 @@ import run_case
 import build_overlay
 
 class ToolingTests(unittest.TestCase):
+ def test_stable_executable_selection(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);config=root/'runner_config.json';runtime=root/'changing-runtime';stable=root/'stable'/'HypnostasisCoop.exe'
+   self.assertEqual(run_case.select_executable(runtime,config=config),runtime/'HypnostasisCoop.exe')
+   config.write_text(json.dumps({'stable_executable':str(stable)}),encoding='utf-8')
+   self.assertEqual(run_case.select_executable(runtime,config=config),stable)
+   self.assertEqual(run_case.select_executable(runtime,root/'explicit.exe',config),root/'explicit.exe')
+   config.write_text('{"stable_executable":null}',encoding='utf-8')
+   with self.assertRaisesRegex(ValueError,'Invalid stable_executable'):run_case.select_executable(runtime,config=config)
  def test_real_manifest_current_project_overlay_integration(self):
   production=tree_hashes(REPO/'patch');drivers=tree_hashes(TESTS/'drivers')
   manifest=read(TESTS/'drivers_manifest.json')

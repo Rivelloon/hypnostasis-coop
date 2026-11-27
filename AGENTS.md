@@ -1,5 +1,7 @@
 # 接手本工程
 
+测试网络固定入口：本机 `.local/runner_config.json` 的 `stable_executable` 指向已获 Windows 放行的固定 EXE。`run_case.py` 默认读取它，变更测试包时仅换 `--main-pack`。保留该入口及 DLL 的固定路径和 pin，不再逐轮启动新目录的 EXE；引擎/原生库指纹不匹配时先升级固定入口，不能跳过校验。该机器配置不提交仓库。
+
 2026-11-27 新死亡规则已接续第 5 项：60 秒倒地窗口，超时只能由存活队员在铜绿法阵存档时半血归队并集体保存；死亡房主由客机发起也支持。当前验收为 `metadata/altar-revival-26923420.json`（最终 D 同包的 8 组多端专项/回归与全脚本加载）。旧第 5 项“无倒计时/无法阵复活”仅是历史规则。仍未安装到 Steam 游戏目录。
 
 2026-11-27 第 5 项已完成功能收尾，验收增量为 `metadata/party-recovery-closure-26923420.json`，当前允许源见 `tests/launch_policy.json`。死亡/恢复与缺席队员规则见 [专题](docs/game/死亡救援与队伍恢复.md)。本轮未安装到用户 Steam 游戏目录；产品源码与私有测试包分开。

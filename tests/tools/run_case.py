@@ -22,6 +22,16 @@ def native_identity(runtime,executable,build):
  if not rows or fingerprint!=build['native_sha256']:raise ValueError('Native library fingerprint differs from build')
  return {'engine_sha256':sha(executable),'dependencies':dict(rows)}
 
+def select_executable(runtime,explicit=None,config=TESTS.parent/'.local/runner_config.json'):
+ # A machine-local stable entry keeps Windows' existing application permission.
+ # native_identity still rejects a different engine or native dependency build.
+ if explicit:return explicit.resolve()
+ if config.is_file():
+  value=read(config).get('stable_executable')
+  if not isinstance(value,str) or not value.strip():raise ValueError('Invalid stable_executable in local runner config')
+  return (TESTS.parent/Path(value)).resolve()
+ return (runtime/'HypnostasisCoop.exe').resolve()
+
 def main():
  ap=argparse.ArgumentParser(description=__doc__)
  ap.add_argument('--spec',type=Path,required=True)
@@ -59,7 +69,7 @@ def main():
   if not overlay.get('diagnostics_enabled') or item.get('ancestor_kind')!='production' or item.get('ancestor_sha256')!=digest or inputs.get(rel)!=item.get('sha256'):raise ValueError('Packed product differs without reviewed logging-only overlay: '+rel)
  if '--batch-native-diagnostics' in spec.get('args',[]) and not overlay.get('diagnostics_enabled'):raise ValueError('Diagnostic case requires explicit diagnostic overlay; a command flag alone is insufficient')
  if str(build['game_build'])!=scoped.get('game_build','26898169'):raise ValueError('Templates need review for another game build')
- executable=(a.executable or runtime/'HypnostasisCoop.exe').resolve();native=native_identity(runtime,executable,build)
+ executable=select_executable(runtime,a.executable);native=native_identity(runtime,executable,build)
  profiles=read(a.profile_map) if a.profile_map else {};external=read(TESTS/'external_profiles_manifest.json')
  seen=set();profile_sources={}
  if spec.get('resume_case') or a.resume_from:

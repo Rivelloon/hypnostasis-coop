@@ -1,13 +1,13 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-27 user authorized item 8 models, controls and Chinese UI; scoped headless muted local original-engine cases. Item 7 deferred; enemies/Boss reserved for collaborator. Historical pause remains for unreviewed launches.",
+  "reason": "2026-11-27 user authorized item 5 recovery closure: rescue, death, save/load failures and roster changes. Headless muted original-engine tests only; AI/Boss and cross-PC network excluded.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/player-experience-26923420.json",
+  "accepted_increment": "metadata/party-recovery-closure-26923420.json",
   "allowed_production_sources": {
     "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
     "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
 
-    "scripts/mp/ui/save_slot_mp.gd": "ede9f59449e84ad5e01df2e8d0c7b84ce0815ebf3c38ded87549f7d772d27506",
+    "scripts/mp/ui/save_slot_mp.gd": "760b0db5baea2fcee7c9ac274b342f87c5b21feb9ed8d70424c737cbf8b1c0e0",
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
     "scripts/coop/team_chat.gd": "5034c2d9e2df48489630bd69dae7cf4daa3a027d61742870c73794771a90f246",
@@ -52,8 +52,8 @@
     "scripts/coop/prototype_body.gd": "cd4a70922b967988420e85ea07d28e1c0949684f8a08e77d4f2f5dc14ce6480c",
     "scripts/coop/purchase_coordinator.gd": "236f6778be51a7f558ae8710832f4d8629a1e55cb879b6dde70c304e66afc558",
     "scripts/coop/quest_consumption.gd": "ac1dc8d5878e1d57d8bc5e66d4e72e53add247d8933eeaa12039b7e486be79a3",
-    "scripts/coop/recovery_panel.gd": "84204585c3434e63d4b6b98dc0aa13662205d34456c2af9116f096ce61e9d299",
-    "scripts/coop/rescue_coordinator.gd": "c389abc75b4fc47e835f6b7ae5c17d56ffaa9df9d755ad9c0f8b591cbb43c2fe",
+    "scripts/coop/recovery_panel.gd": "e27fa71ec60857dd0d46815934204cb914d23107757a8ae0d24f7fee97cc471f",
+    "scripts/coop/rescue_coordinator.gd": "7f4a8f7e2e222312f30007933d56348a1330a608be20175ce946cf7e06ed9b26",
     "scripts/coop/reward_ledger.gd": "6de367c9b7a8ae4b7afd3db1b7fb049a078b382c97e2354fcfcd207f0a693433",
     "scripts/coop/room_sequence.gd": "c29cd1f2e88d0828260c9ecabda160f91603bf7dce70cfac59f9653671190724",
     "scripts/coop/rope_consumption.gd": "623a3bb12b06b352f54bcb1d81e58807919af1903135fe31c01f92e35cbc5511",
@@ -103,8 +103,8 @@
     "scripts/mp/session/item_gifts.gd": "05de63be7f4445bb0563b49bdd6b4f7f6aaf695d023d087cefffd83c086569af",
     "scripts/mp/session/level_injector.gd": "610baeb372c0698f38bbe4c9bff26a9bebe240dfb0b77ec5795cccdada0a2c4b",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "bd2c2b9e49f043fdd1b3ea2c1af2763bf28ca84a7d204decce3d6a9011fb8ddf",
-    "scripts/mp/session/mp_session.gd": "15841edf10b1bbcd4af95020724f899836e4f49f55b9bfe8fbbb546ed87b7835",
+    "scripts/mp/session/mp_saves.gd": "d80d92da10abafe1d83ac80841973c86055fc4f7e73d81e2d84265f91c61293a",
+    "scripts/mp/session/mp_session.gd": "2fc4ed814a5907798f98d7cdc3941e5a1a86c63381462d81ce99b1903a1efb88",
     "scripts/mp/session/remote_player.gd": "83dc8581cff2a766b357a6352e09b2bb0b879b1e874b65d97f7a376ba69a3d14",
     "scripts/mp/session/revive_trigger.gd": "0038cb507005666f2675ce2c441095eb1aa99c8ea347a17f9417feb9ecc90d72",
     "scripts/mp/session/scoreboard.gd": "bb3bfc34065ff315defd295efeb873d102dd13ce0a5f1df384556fa596f6464c",
@@ -169,6 +169,56 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "recovery-opening-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "3dece23d337779eedf94d5046410fb8e0fff73209f11e3585fc78ad99a328da9"
+    },
+    "recovery-receipts-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "4b6291607b5aa1ef27700a7e42ed2216342025cd0d05daecb01864d15599954a"
+    },
+    "recovery-save-load-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "8f07e04667ca03ca892555fb137fdc9e016bd43a35c2e52d0fdaaaf031eccdea"
+    },
+    "recovery-corrupt-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "6b2cddadc53f775954ddf6464d6fe2c24e1a3d21fb8fe44f2b7cff60b424aaf1"
+    },
+    "recovery-membership-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "743f4750920754d03e8e48ab73a3b0e5ceafc177e42cc7b43e612ffa98119fa1"
+    },
+    "recovery-target-drop-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "c58b4f5d73aca4faea0c10063b715b44445e732dd3b68245157a9eab040a9fc8"
+    },
+    "recovery-actor-drop-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "caafef683de602f6804bf2666d9ddc09777a7edcb353c589508f9fcc111cfe17"
+    },
+    "recovery-host-loss-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "e078f43ef837800d7c054440c592132aa42b70398fe94051744b75a08dfa1677"
+    },
+    "recovery-source-audit-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "528d9445c5ebd4351832a3c2e5301950fe8dd6926f485789e6a22c13a1de67fd"
+    },
+    "recovery-whole-state-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "cc4e3a8bfeb87f527f26d71ff42fe1d25610a9698d8515da9df49af6bbab08bf"
+    },
     "experience-two-26923420-a": {"game_build": "26923420", "spec_sha256": "466a40f8a4c524e9a1aa8ad906537a6b141ba6ef47f5e548931dff03a7589192", "authorization": "Item 8 two-player no-eligible-spectator boundary and UI regression, explicitly authorized 2026-11-27."},
     "experience-four-26923420-a": {"game_build": "26923420", "spec_sha256": "510ebfc1c277796f6623947c1ff7df8d2f9fcbfefcd14389236253d44a0eb6dd", "authorization": "User explicitly requested finishing item 8, 2026-11-27. Headless silent scoped UI/pose verification."},
     "experience-source-audit-26923420-a": {"game_build": "26923420", "spec_sha256": "ee4de325739d54ea8b82d4ea422223908385152a7efbf1e56e988afaa2809ba4", "authorization": "User explicitly requested finishing item 8, 2026-11-27. Headless silent scoped UI/pose verification."},

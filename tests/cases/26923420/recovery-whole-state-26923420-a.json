@@ -1,0 +1,40 @@
+{
+  "label": "recovery-whole-state-26923420-a",
+  "scope": "Declared original owl map, production scripted reward and wallet credit fixture, actual storage insertion and original NPC dialogue; verify nonempty world/inventory/storage/reward/wallet/narrative rollback and subsequent reward reclaim. Not earned story or economic balance.",
+  "port": 26030,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--recovery-case=whole_state",
+    "--recovery-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "recovery-whole-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "recovery-whole-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd"
+  ]
+}

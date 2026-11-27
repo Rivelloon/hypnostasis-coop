@@ -1,0 +1,48 @@
+{
+  "label": "recovery-actor-drop-26923420-a",
+  "scope": "Item 5 actor_drop; new original tutorial party, declared dark-room/item/death stimuli, private message-loss shims. Local ENet headless/muted; not human/Steam/balance acceptance.",
+  "port": 26026,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--recovery-case=actor_drop",
+    "--recovery-players=3"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "recovery-actor_drop-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "recovery-actor_drop-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "recovery-actor_drop-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd"
+  ]
+}

@@ -33,6 +33,7 @@ func save_data():
 
 static func save_error_message(error: String) -> String:
 	var zh := {
+		"member_absent":"有本战役队员缺席，暂不能覆盖完整队伍存档。请等原队员重连并由房主整队回档；未保存的新队员退出后，可先回读其加入前的检查点。",
 		"down":"有队员倒地，救起所有队友后才能存档。", "arriving":"队友正在加载，请等全员到达后再存档。",
 		"unsupported_scene":"此区域原版暂不支持存档。请返回完整区域后再保存；上一份队伍存档未改动。",
 		"busy":"正在保存或读取队伍存档，请稍候。", "inventory_busy":"物品交互尚未结束，请完成交付或交易后再存档。",
@@ -40,5 +41,5 @@ static func save_error_message(error: String) -> String:
 		"disconnected":"保存期间有队友掉线，本次保存取消，上一份有效队伍档保留。",
 		"timeout":"队友响应超时，本次保存取消，请确认大家仍在线后重试。"
 	}
-	var en := {"down":"Revive all teammates before saving.", "arriving":"Wait for all teammates to finish loading.", "unsupported_scene":"This original area does not support saves. Return to a supported area; the previous party checkpoint is unchanged.", "busy":"A party save or load is in progress.", "inventory_busy":"Finish the current item interaction before saving.", "equipment_pending":"Wait for equipment delivery to finish.", "unidentified_player":"Wait for teammate identities to be confirmed.", "disconnected":"A teammate disconnected. This save was cancelled; the previous valid checkpoint is retained.", "timeout":"A teammate timed out. Check everyone is online and retry."}
+	var en := {"member_absent":"A campaign member is absent. Keep the complete checkpoint: reconnect and restore the party, or restore a checkpoint from before an unsaved newcomer joined.", "down":"Revive all teammates before saving.", "arriving":"Wait for all teammates to finish loading.", "unsupported_scene":"This original area does not support saves. Return to a supported area; the previous party checkpoint is unchanged.", "busy":"A party save or load is in progress.", "inventory_busy":"Finish the current item interaction before saving.", "equipment_pending":"Wait for equipment delivery to finish.", "unidentified_player":"Wait for teammate identities to be confirmed.", "disconnected":"A teammate disconnected. This save was cancelled; the previous valid checkpoint is retained.", "timeout":"A teammate timed out. Check everyone is online and retry."}
 	return str((zh if CoopUI.chinese() else en).get(error, CoopUI.text("本次保存未完成，请确认队伍状态后重试。", "Saving did not complete. Check the party state and retry.")))

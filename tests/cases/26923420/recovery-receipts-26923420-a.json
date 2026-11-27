@@ -1,0 +1,56 @@
+{
+  "label": "recovery-receipts-26923420-a",
+  "scope": "Item 5 receipts; new original tutorial party, declared dark-room/item/death stimuli, private message-loss shims. Local ENet headless/muted; not human/Steam/balance acceptance.",
+  "port": 26021,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--recovery-case=receipts",
+    "--recovery-players=4"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "recovery-receipts-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "recovery-receipts-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "recovery-receipts-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "recovery-receipts-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd"
+  ]
+}

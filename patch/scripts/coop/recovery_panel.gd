@@ -32,13 +32,23 @@ func _requires_recovery() -> bool:
 			return true
 	return false
 
+func _party_down() -> bool:
+	if not get_parent().is_online() or Util.World() == null: return false
+	var player = Util.Player()
+	if player != null and player._dead: return true
+	for peer in get_parent().peers_in_scene():
+		var remote = get_parent().get_remote_players().get(peer)
+		if remote != null and remote.is_dead(): return true
+	return false
+
 func is_waiting() -> bool:
 	return _requires_recovery()
 
 func _process(_delta: float) -> void:
 	var player = Util.Player()
 	_menu_was_visible = player != null and player.hud.esc_menu.visible
-	_needed = _requires_recovery()
+	var forced := _requires_recovery()
+	_needed = forced or _party_down()
 	var saves = get_parent().get_node_or_null("MPSaves")
 	if not _needed:
 		_armed = false
@@ -50,7 +60,8 @@ func _process(_delta: float) -> void:
 				get_tree().paused = false
 				_paused_here = false
 		return
-	if not get_tree().paused:
+	# A downed teammate alone must not pause combat for the surviving team.
+	if forced and not get_tree().paused:
 		get_tree().paused = true
 		_paused_here = true
 	var zh := TranslationServer.get_locale().begins_with("zh")
@@ -61,6 +72,8 @@ func _process(_delta: float) -> void:
 		_label.text = "正在恢复全队存档……" if zh else "Restoring the party checkpoint..."
 	elif _armed:
 		_label.text = "回到最近合作存档会撤销之后的全队进度。F6 确认；F7 取消。" if zh else "Restore the latest co-op checkpoint and discard later party progress? F6 confirms; F7 cancels."
+	elif not forced:
+		_label.text = ("有队员倒地。靠近并用 1 份纱布救援。\n无法施救时，房主可按 F10 确认全队回到最近存档。" if multiplayer.is_server() else "有队员倒地。可用 1 份纱布救援，或请房主让全队回到最近存档。") if zh else "A teammate is down. Rescue with 1 gauze.\nOr ask the host to press F10 to restore the party checkpoint."
 	elif multiplayer.is_server():
 		_label.text = "一项操作的结果未能确认，游戏已暂停。F10：让全队回到最近合作存档。" if zh else "An action could not be confirmed. Game paused. F10: restore the latest party checkpoint."
 	else:

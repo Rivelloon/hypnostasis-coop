@@ -9,6 +9,8 @@ extends Event
 @export var event_message_end: Event
 
 func custom_activate():
+	var presenter = get_node_or_null("/root/MPSession/TutorialPresenter")
+	if presenter != null and presenter.share_event(self): return
 	if simple_message:
 		var key := ("msg_" + message_code) if not message_code.is_empty() else messages[0]
 		Util.simple_message(L10n.tr_msg(key))

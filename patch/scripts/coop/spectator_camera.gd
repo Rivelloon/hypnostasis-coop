@@ -45,7 +45,10 @@ func _physics_process(_delta: float) -> void:
 		_caption.hide()
 		return
 	if not current and not player.cam.current:
-		release_view()
+		# Authored cinematic owns the viewport, including for dead spectators.
+		_caption.hide()
+		_hid_death_screen = true
+		player.hud.screen_die.hide()
 		return
 	var ids := _eligible()
 	if ids.is_empty():

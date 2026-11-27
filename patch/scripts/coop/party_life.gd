@@ -8,6 +8,7 @@ var states: Dictionary = {}
 var _identities: Dictionary = {}
 var _sync_after := 0.0
 var _online_before := false
+var _travel_downed := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -21,6 +22,7 @@ func pid(peer: int) -> String:
 func is_busy() -> bool: return false
 func requires_checkpoint() -> bool: return false
 func on_checkpoint_restored() -> void:
+	_travel_downed = false
 	states.clear()
 	_identities.clear()
 	_sync_after = 0.0
@@ -104,8 +106,12 @@ func _refresh_remotes() -> void:
 			remote._refresh_label()
 			remote._update_collision()
 
+func capture_travel_death() -> void:
+	var p = Util.Player()
+	_travel_downed = is_instance_valid(p) and p._dead
+
 func restore_travel_death() -> void:
-	if saves().loading() or not is_dead(multiplayer.get_unique_id()): return
+	if saves().loading() or (not _travel_downed and not is_dead(multiplayer.get_unique_id())): return
 	var p = Util.Player()
 	if not is_instance_valid(p) or not p.is_node_ready(): return
 	p.set_health(0)

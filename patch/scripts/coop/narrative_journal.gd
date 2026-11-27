@@ -353,20 +353,24 @@ func _render() -> void:
 	_text.text = "\n".join(lines)
 	_text.scroll_to_line(0)
 
+func _tutorials() -> Node:
+	return get_node_or_null("/root/MPSession/TutorialPresenter")
+
 func serialize_campaign() -> Dictionary:
 	var entries: Array = []
 	for id in _timeline:
 		if _shared.has(id):
 			entries.append(_shared[id].duplicate(true))
-	return {"version": 1, "campaign_id": _campaign_id, "sequence": _sequence, "entries": entries}
+	return {"version": 1, "campaign_id": _campaign_id, "sequence": _sequence, "entries": entries, "tutorials": _tutorials().catalog.duplicate(true) if _tutorials() != null else {}}
 
 func serialize_player() -> Dictionary:
-	return {"version": 1, "read": _read.duplicate(), "private": _private.values().duplicate(true)}
+	return {"version": 1, "read": _read.duplicate(), "private": _private.values().duplicate(true), "tutorials": _tutorials().serialize_player() if _tutorials() != null else {}}
 
 func serialize() -> Dictionary:
 	return {"campaign": serialize_campaign(), "player": serialize_player()}
 
 func restore_campaign(data: Dictionary) -> void:
+	if _tutorials() != null: _tutorials().restore_campaign(data.get("tutorials", {}))
 	_open = false
 	if is_instance_valid(_panel):
 		_panel.hide()
@@ -382,6 +386,7 @@ func restore_campaign(data: Dictionary) -> void:
 		_render()
 
 func restore_player(data: Dictionary) -> void:
+	if _tutorials() != null: _tutorials().restore_player(data.get("tutorials", {}))
 	_private.clear()
 	_timeline = _timeline.filter(func(id): return _shared.has(id))
 	_observed.clear()
@@ -396,6 +401,9 @@ func restore(data: Dictionary) -> void:
 	restore_player(data.get("player", {}))
 
 func reset_campaign(campaign_id: String = "") -> void:
+	if _tutorials() != null:
+		_tutorials().restore_campaign({})
+		_tutorials().restore_player({})
 	_shared.clear()
 	_private.clear()
 	_read.clear()

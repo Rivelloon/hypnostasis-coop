@@ -89,7 +89,7 @@ func is_busy() -> bool:
 ## Recheck this immediately before an approved door commits its scene change.
 func transition_block_reason(check_all_players: bool = false, narrative_transition: bool = false) -> String:
 	var player: Node = Util.Player()
-	if (not is_instance_valid(player) and not narrative_transition) or (is_instance_valid(player) and bool(player.get("_dead")) and not _session().get_node("PartyLife").is_dead(multiplayer.get_unique_id())):
+	if not is_instance_valid(player) and not narrative_transition:
 		return "down"
 	var saves: Node = _session().get_node_or_null("MPSaves")
 	if saves != null and saves.has_method("saving") and saves.saving():
@@ -121,8 +121,7 @@ func transition_block_reason(check_all_players: bool = false, narrative_transiti
 			var remote: Node = remotes.get(peer)
 			if not is_instance_valid(remote):
 				return "loading"
-			if remote.is_dead() and not _session().get_node("PartyLife").is_dead(peer):
-				return "down"
+			# Downed participants can explicitly vote and travel without revival.
 	return ""
 
 func inventory_transaction_block_reason() -> String:
@@ -582,7 +581,9 @@ func _on_peer_connected(_peer: int) -> void:
 func _input(event: InputEvent) -> void:
 	if _phase != "voting" or not event is InputEventKey or not event.pressed or event.echo:
 		return
-	if CoopUI.gameplay_shortcuts_blocked(get_tree()): return
+	if CoopUI.gameplay_shortcuts_blocked(get_tree()):
+		var p = Util.Player()
+		if get_tree().paused or CoopUI.text_entry_active(get_tree()) or p == null or not p._dead or p.hud.esc_menu.visible or not _session()._is_downed_message(p.hud): return
 	if event.keycode == KEY_F6:
 		get_viewport().set_input_as_handled()
 		vote(true)
@@ -637,8 +638,8 @@ func _update_ui() -> void:
 		_label.text += "\n" + CoopUI.text("等待：", "Waiting: ") + ", ".join(_waiting_names)
 
 func _notice(reason: String) -> void:
-	var english: Dictionary = {"down_transition": "A player went down during departure. Restore the party checkpoint.", "transaction": "Finish the current item interaction before travelling.", "checkpoint": "An item transaction is unresolved. Restore the party checkpoint before travelling.", "narrative": "Wait until everyone finishes the sequence.", "busy": "Another travel request is already active.", "down": "Revive every teammate before travelling.", "saving": "Saving in progress. Try travelling after it finishes.", "rescuing": "Finish the rescue before travelling.", "loading": "Wait for every teammate to finish loading.", "invalid": "This travel request is no longer available.", "declined": "Travel cancelled: a teammate declined.", "changed": "Travel cancelled: the party or scene changed.", "timeout": "Travel cancelled: the request timed out."}
-	var chinese: Dictionary = {"down_transition": "换场时有玩家倒地，请全队恢复检查点。", "transaction": "请先完成当前物品交互，再一起换场。", "checkpoint": "物品交易尚未确认，请全队恢复检查点后再换场。", "narrative": "请等待所有队友读完当前剧情。", "busy": "已有换场请求，请先处理。", "down": "请先救起所有倒地队友，再一起换场。", "saving": "正在存档，请稍后换场。", "rescuing": "请先完成救援，再一起换场。", "loading": "请等待所有队友加载完成。", "invalid": "此换场请求已失效。", "declined": "队友拒绝，已取消换场。", "changed": "队伍或场景状态变化，已取消换场。", "timeout": "等待超时，已取消换场。"}
+	var english: Dictionary = {"down_transition": "A player went down during departure. Restore the party checkpoint.", "transaction": "Finish the current item interaction before travelling.", "checkpoint": "An item transaction is unresolved. Restore the party checkpoint before travelling.", "narrative": "Wait until everyone finishes the sequence.", "busy": "Another travel request is already active.", "down": "A living teammate must initiate travel; downed teammates can vote and follow.", "saving": "Saving in progress. Try travelling after it finishes.", "rescuing": "Finish the rescue before travelling.", "loading": "Wait for every teammate to finish loading.", "invalid": "This travel request is no longer available.", "declined": "Travel cancelled: a teammate declined.", "changed": "Travel cancelled: the party or scene changed.", "timeout": "Travel cancelled: the request timed out."}
+	var chinese: Dictionary = {"down_transition": "换场时有玩家倒地，请全队恢复检查点。", "transaction": "请先完成当前物品交互，再一起换场。", "checkpoint": "物品交易尚未确认，请全队恢复检查点后再换场。", "narrative": "请等待所有队友读完当前剧情。", "busy": "已有换场请求，请先处理。", "down": "请由存活队友发起换场；倒地队友可参与投票并随队移动。", "saving": "正在存档，请稍后换场。", "rescuing": "请先完成救援，再一起换场。", "loading": "请等待所有队友加载完成。", "invalid": "此换场请求已失效。", "declined": "队友拒绝，已取消换场。", "changed": "队伍或场景状态变化，已取消换场。", "timeout": "等待超时，已取消换场。"}
 	if not is_instance_valid(_label):
 		return
 	_label.text = str((chinese if _chinese() else english).get(reason, reason))

@@ -1,0 +1,31 @@
+{
+  "label": "feedback-source-audit-1-26923420-a",
+  "scope": "Original engine feedback regression; declared placement/death/inventory and event/symbol fixtures, not natural playthrough or cross-PC. Item 3 excluded.",
+  "port": 26500,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--coop-source-audit"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "feedback-source-audit-1-26923420-a-0",
+      "gpu": false,
+      "args": [],
+      "connection": false
+    }
+  ],
+  "required_markers": [
+    "COOP_SOURCE_AUDIT RESULT"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/batch_source_audit.gd"
+  ]
+}

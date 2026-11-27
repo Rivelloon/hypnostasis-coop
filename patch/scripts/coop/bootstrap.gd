@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		return
 	if not _modules_added:
 		_modules_added = true
-		for spec in [["SceneBarrier", "scene_barrier"], ["TravelCoordinator", "travel_coordinator"], ["PartyLife", "party_life"], ["RescueCoordinator", "rescue_coordinator"], ["RecoveryPanel", "recovery_panel"]]:
+		for spec in [["TutorialPresenter", "tutorial_presenter"], ["SceneBarrier", "scene_barrier"], ["TravelCoordinator", "travel_coordinator"], ["PartyLife", "party_life"], ["RescueCoordinator", "rescue_coordinator"], ["RecoveryPanel", "recovery_panel"]]:
 			var n: Node = load("res://scripts/coop/" + spec[1] + ".gd").new()
 			n.name = spec[0]
 			session.add_child(n)
@@ -68,6 +68,12 @@ func _add_menu_button(scene: Node) -> void:
 	if not is_instance_valid(scene):
 		return
 	var container = scene.get_node_or_null("Control/MarginContainer/VBoxContainer")
+	var control = scene.get_node_or_null("Control")
+	if control != null:
+		var ui_scale: float = clampf(float(FS.game_options.get("ui_scale", 1.0)), 0.5, 3.0)
+		control.scale = Vector2.ONE * ui_scale
+		control.size = get_viewport().get_visible_rect().size / ui_scale
+		L10n.apply_ui_font(control)
 	if container == null or container.has_node("CoopButton"):
 		return
 	var b := Button.new()

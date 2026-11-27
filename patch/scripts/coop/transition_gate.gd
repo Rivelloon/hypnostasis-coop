@@ -309,14 +309,7 @@ func _execute(packet: Dictionary) -> void:
 		return
 	var destination: String = str(packet.destination)
 	var player: Node = Util.Player()
-	if is_instance_valid(player) and bool(player.get("_dead")) and not _session().get_node("PartyLife").is_dead(multiplayer.get_unique_id()):
-		# Never use tutorial inventory reset or a scene spawn as a revival.
-		_inflight.clear()
-		_departing.clear()
-		_coordinator()._reset()
-		_coordinator()._notice("down_transition")
-		_restore_local_control()
-		return
+	_session().get_node("PartyLife").capture_travel_death()
 	if destination == StoryPolicy.GEHENNA:
 		if not packet.has("gehenna"): return
 		_gehenna_return = _scene()
@@ -352,8 +345,7 @@ func follow_host(destination: String, door: String) -> bool:
 	if multiplayer.is_server() or destination == "" or str(_session().get("_peer_scene").get(1, "")) != destination or not ResourceLoader.exists(destination):
 		return false
 	var player: Node = Util.Player()
-	if is_instance_valid(player) and bool(player.get("_dead")) and not _session().get_node("PartyLife").is_dead(multiplayer.get_unique_id()):
-		return false
+	_session().get_node("PartyLife").capture_travel_death()
 	_pending.clear()
 	_personal_return_destination = ""
 	_applying = {"destination": destination, "door": door}

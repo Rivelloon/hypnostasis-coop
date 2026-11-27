@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/remote_walk_case.gd": "33a5906d3cee85f2bdd035d024b6366f20c8f1296dc716aa76335f6ccd95f465",
     "scripts/coop/room_capacity_case.gd": "6bdae60016de6a76b23e2ea0497e584215ff3f70ee197c80a246b6ef817cb2d2",
     "scripts/coop/personal_abilities_case.gd": "0a55aa94bf1bf5162862ff38cc7096ac234a97c6cba5a84c2660df04f295add7",
     "scripts/coop/altar_revival_case.gd": "4bb5bea6b6b2453bd03c3994b73aac9821decfac1393a123c239a8ff04749d2b",
@@ -8,7 +9,6 @@
     "scripts/coop/recovery_fault_rescue.gd": "787a49cfc2f102e93feac8dea803404dc52b1b8e51a34c9ae46115a3a0d459f6",
     "scripts/coop/recovery_fault_saves.gd": "a9739c19224deee2f2c89232705760e9091aa72f198ce2f2ea1d4b0390e15569",
     "scripts/coop/player_experience_case.gd": "3f6038d748e09cf4d2a1dcaa6b437d851358336d5aa988548238ffb6f792c658",
-
     "scripts/coop/campaign_checkpoint_cold.gd": "41e30ab0b2a4610448f10b71d20388f9ec6e36021e64ee7ac1771bceea6c38c6",
     "scripts/coop/campaign_route_closure.gd": "ad4336b3838b902e7360fcee3d576f0208adcde35acb7576dbb9a036e8f59579",
     "scripts/coop/team_rules_case.gd": "e3306d1cd2c53cd3bc72705b65ee39b0f52c6f0749e715f7d1132c6e416cf2b4",
@@ -52,15 +52,16 @@
     "scripts/coop/sulfur_campaign_case.gd": "4de758dc3fdf9add2a920145c2dc82d5f5443dad6be5e46b9d96c9434a0eeb57",
     "scripts/coop/qualified_endings_case.gd": "fa0b7e4c9bf346af5af459cfdc5a43cf85331e8dc6194368a555d8d9833f39bd",
     "scripts/coop/early_campaign_case.gd": "fade1f420c716a8ea6fdcd74daeedfd590b9f427730206908cae4a5194cefd61",
-    "scripts/coop/sewer_slot3_case.gd": "372e6f6cd0961b2c3aa1cb63deae0816387a49d61f95445d9d8cc7c80e71c2fa"
+    "scripts/coop/sewer_slot3_case.gd": "372e6f6cd0961b2c3aa1cb63deae0816387a49d61f95445d9d8cc7c80e71c2fa",
+    "scripts/coop/party_feedback_case.gd": "74036ab95c65496a4dc0b1341e6a6b6be4dbbc3dfb2710c6ae18d0f0dedbe1bb"
   },
   "autoloads": {
+    "RemoteWalkCase": "res://scripts/coop/remote_walk_case.gd",
     "RoomCapacityCase": "res://scripts/coop/room_capacity_case.gd",
     "PersonalAbilitiesCase": "res://scripts/coop/personal_abilities_case.gd",
     "AltarRevivalCase": "res://scripts/coop/altar_revival_case.gd",
     "PartyRecoveryClosure": "res://scripts/coop/party_recovery_closure.gd",
     "PlayerExperienceCase": "res://scripts/coop/player_experience_case.gd",
-
     "CampaignCheckpointCold": "res://scripts/coop/campaign_checkpoint_cold.gd",
     "CampaignRouteClosure": "res://scripts/coop/campaign_route_closure.gd",
     "VenueStoryFixture": "res://scripts/coop/venue_story_fixture.gd",
@@ -83,7 +84,8 @@
     "SewerBoundaryProbe": "res://scripts/coop/sewer_boundary_probe.gd",
     "LibraryWrathFixture": "res://scripts/coop/library_wrath_fixture.gd",
     "CoopBatchSourceAudit": "res://scripts/coop/batch_source_audit.gd",
-    "SewerSlot3Case": "res://scripts/coop/sewer_slot3_case.gd"
+    "SewerSlot3Case": "res://scripts/coop/sewer_slot3_case.gd",
+    "PartyFeedbackCase": "res://scripts/coop/party_feedback_case.gd"
   },
   "compiled_or_run_after_port": false,
   "unloaded_historical_artifacts": {

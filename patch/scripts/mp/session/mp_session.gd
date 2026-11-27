@@ -583,7 +583,14 @@ func _track_local_death() -> void :
 		if _local_died_at < 0.0:
 			_local_died_at = now
 			print("MPSession: I died; waiting for a revive")
-		_replace_death_prompt(p)
+		var view = p.get_viewport().get_camera_3d()
+		var cinematic: bool = view != null and view != p.cam and view != p.get_node_or_null("CoopSpectator")
+		var tutorials = get_node_or_null("TutorialPresenter")
+		if cinematic or (tutorials != null and tutorials.is_presenting()):
+			p.hud.screen_die.hide()
+			if _is_downed_message(p.hud): p.hud.end_multiple_messages()
+		else:
+			_replace_death_prompt(p)
 		if is_online() and not _group_reloading and now - _local_died_at > 3.0 and not p.has_node("CoopSpectator"):
 			var camera = preload("res://scripts/coop/spectator_camera.gd").new()
 			camera.name = "CoopSpectator"
@@ -608,6 +615,7 @@ func _revive_local(p: Node) -> void :
 		spectator.queue_free()
 	var screen_was_up: bool = p.hud.screen_die.visible
 	p._dead = false
+	get_node("PartyLife")._travel_downed = false
 	p._trauma = 0
 	p.velocity = Vector3.ZERO
 	p.animation.stop()
@@ -620,6 +628,12 @@ func _revive_local(p: Node) -> void :
 	var yaw: float = p.eye.rotation.y
 	p.eye.position = Vector3(0, p.STANDING_EYE_HEIGHT, 0)
 	p.eye.rotation = Vector3(0, yaw, 0)
+	p.rotation.x = 0.0
+	p.rotation.z = 0.0
+	p.screen_shake_layer.rotation_degrees = p._screen_shake_start_rotation
+	p.cam.rotation = Vector3.ZERO
+	p._cam_rotation_before_focus = p.cam.global_rotation
+	p._mouse_input = Vector2.ZERO
 	if screen_was_up:
 		p.hud.animation.play_backwards("die_fade_in")
 

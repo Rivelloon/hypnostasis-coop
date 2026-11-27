@@ -1,0 +1,41 @@
+{
+  "label": "feedback-camera-2-26923420-a",
+  "scope": "Original engine feedback regression; declared placement/death/inventory and event/symbol fixtures, not natural playthrough or cross-PC. Item 3 excluded.",
+  "port": 26501,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--feedback-case=camera",
+    "--feedback-players=2",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "feedback-camera-2-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "feedback-camera-2-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_feedback_case.gd",
+    "scripts/coop/full_campaign_material_fixture.gd"
+  ]
+}

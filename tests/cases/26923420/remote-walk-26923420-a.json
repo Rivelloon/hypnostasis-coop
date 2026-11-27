@@ -1,0 +1,39 @@
+{
+  "label": "remote-walk-26923420-a",
+  "scope": "GPU rendered real two-process original Player movement and remote rig. Declared raised floor, light and tracking camera, not natural campaign. User explicitly authorized visible game inspection.",
+  "port": 26410,
+  "timeout": 230,
+  "mute_audio": true,
+  "args": [
+    "--remote-walk-case",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "walk-check-host",
+      "gpu": true,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "walk-check-guest",
+      "gpu": true,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/remote_walk_case.gd",
+    "scripts/coop/full_campaign_material_fixture.gd"
+  ]
+}

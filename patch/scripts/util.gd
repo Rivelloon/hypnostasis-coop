@@ -1163,9 +1163,9 @@ func change_to_scene(destination_scene: String, destination_scene_door_path: Str
 					if not coop_player._dead:
 						coop_player.unfreeze()
 			return
-		# Only the accepted group-transition envelope can carry final-dead spectators.
+		# Only an accepted group-transition envelope can carry downed/dead followers.
 		var life = coop_session.get_node_or_null("PartyLife")
-		dead_party_follower = life != null and life.is_dead(multiplayer.get_unique_id())
+		dead_party_follower = life != null and Util.Player() != null and Util.Player()._dead
 
 	if not skip_scene_save and not dead_party_follower and destination_scene != "res://scenes/root.tscn" and Util.Player() and Util.Player()._dead:
 		if Util.Player().hud:

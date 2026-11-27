@@ -1,0 +1,56 @@
+{
+  "label": "closure-gehenna-near-4-26923420-a",
+  "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent.",
+  "port": 25953,
+  "timeout": 390,
+  "args": [
+    "--late-case=gehenna",
+    "--late-players=4",
+    "--gehenna-visits=2",
+    "--gehenna-source-spacing=0.9"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "closure-gehenna-near-4-26923420-a-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "closure-gehenna-near-4-26923420-a-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "closure-gehenna-near-4-26923420-a-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "closure-gehenna-near-4-26923420-a-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "GEHENNA_FINAL"
+  ],
+  "failure_markers": [
+    "GEHENNA_CHECK FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/full_campaign_gehenna_fixture.gd"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "mute_audio": true
+}

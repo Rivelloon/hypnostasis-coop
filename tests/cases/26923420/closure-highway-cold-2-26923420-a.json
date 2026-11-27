@@ -1,0 +1,48 @@
+{
+  "label": "closure-highway-cold-2-26923420-a",
+  "scope": "New processes restore exact prior isolated party slot 1; verify identity, scene, position, health, inventory/storage, story, wallet and receipts against the stored body. No state injection.",
+  "port": 25956,
+  "timeout": 150,
+  "args": [
+    "--closure-cold=highway"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "closure-highway-2-26923420-a-host",
+      "gpu": false,
+      "mute_audio": true,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "closure-highway-2-26923420-a-guest",
+      "gpu": false,
+      "mute_audio": true,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL",
+    "SEWER_BOUNDARY_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/campaign_checkpoint_cold.gd"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "mute_audio": true,
+  "resume_case": "closure-highway-2-26923420-a",
+  "resume_previous_products": {
+    "addons/proton_scatter/src/common/scatter_util.gd": null,
+    "project.godot": "dbfa29a2c9c0626aa4fcc6997aa7b3b1a39eba04e643717d7ce01d199315cf15",
+    "scripts/mp/session/mp_saves.gd": "1f23a3211d01d09506a3dfc94995667db26c93d4ee44ae15a22006951e1af70a",
+    "scripts/mp/ui/save_slot_mp.gd": null
+  },
+  "resume_input_review": "Pins exact previous packed inputs, including project.godot private autoload additions. Production delta: scatter temporary copy cleanup, early unsupported-scene save guard and message. No save schema or gameplay-state rewrites."
+}

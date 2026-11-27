@@ -65,8 +65,8 @@ func trigger_trip() -> void:
 	Util.send_player_to_gehenna()
 
 @rpc("authority","call_local","reliable")
-func ground_source(index: int) -> void:
-	var point: Vector3=Util.Player().global_position
+func ground_source(index: int, anchor: Vector3) -> void:
+	var point: Vector3=anchor
 	if Util.World().scene_file_path==CLOCK:
 		var positions=Util.World().respawn_positions
 		if positions!=null and positions.get_child_count()>0: point=positions.get_child(index%positions.get_child_count()).global_position
@@ -193,8 +193,9 @@ func run() -> void:
 		var source=DARK if visit==0 else CLOCK
 		fixture_scene.rpc(source)
 		if not check(await until(func():return ready(source),70),"all actual source Worlds ready"): finish(false); return
-		ground_source(0)
-		for index in range(1,roster.size()): ground_source.rpc_id(int(roster[index]),index)
+		var anchor: Vector3=Util.Player().global_position
+		ground_source(0,anchor)
+		for index in range(1,roster.size()): ground_source.rpc_id(int(roster[index]),index,anchor)
 		await delay(.8)
 		if not await collect("source_"+str(visit)): finish(false); return
 		var before=reports.duplicate(true)

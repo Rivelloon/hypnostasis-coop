@@ -250,6 +250,11 @@ func _host_save(slot: int, done: Callable) -> void:
 	if _anyone_down() or Util.World() == null:
 		done.call("", "down")
 		return
+	# The author intentionally omits scene state for unfinished areas.
+	# Reject before temp snapshots can mix the old world with new inventory.
+	if Util.World().in_development:
+		done.call("", "unsupported_scene")
+		return
 	if _inventory_busy():
 		done.call("", "inventory_busy")
 		return

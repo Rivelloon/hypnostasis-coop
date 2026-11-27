@@ -19,7 +19,7 @@ func _audit() -> void:
 	var accepted := 0
 	var rejected: Array = []
 	for path in paths:
-		if not path is String or not path.begins_with("res://scripts/") or not path.ends_with(".gd"):
+		if not path is String or not path.ends_with(".gd") or not (path.begins_with("res://scripts/") or path == "res://addons/proton_scatter/src/common/scatter_util.gd"):
 			rejected.append(str(path))
 			continue
 		# Loading compiles each override and its referenced scripts, without

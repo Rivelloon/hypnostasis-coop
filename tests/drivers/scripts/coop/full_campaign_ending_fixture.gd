@@ -126,4 +126,7 @@ func _finish(ok: bool) -> void:
 	finished=true
 	print("ENDING_FINAL ",role," ",ok and not failed)
 	await delay(.5)
+	if "--credits-orphan-audit" in OS.get_cmdline_user_args():
+		print("ENDING_ORPHAN_AUDIT begin")
+		Node.print_orphan_nodes()
 	get_tree().quit(0 if ok and not failed else 2)

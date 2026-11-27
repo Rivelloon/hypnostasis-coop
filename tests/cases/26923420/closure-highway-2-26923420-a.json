@@ -1,0 +1,40 @@
+{
+  "label": "closure-highway-2-26923420-a",
+  "scope": "Independent original-map roundtrips, initial scene/ordinary inventory/local floor placement fixtures. Original door/circle/telephone callbacks, consent, arrivals, exact inventory and whole saves. Not continuous earned campaign.",
+  "port": 25944,
+  "timeout": 660,
+  "args": [
+    "--route-case=highway",
+    "--route-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "closure-highway-2-26923420-a-host",
+      "gpu": false,
+      "mute_audio": true,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "closure-highway-2-26923420-a-guest",
+      "gpu": false,
+      "mute_audio": true,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ROUTE_FINAL"
+  ],
+  "failure_markers": [
+    "ROUTE_CHECK FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/campaign_route_closure.gd"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "mute_audio": true
+}

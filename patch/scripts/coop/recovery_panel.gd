@@ -72,6 +72,8 @@ func _process(_delta: float) -> void:
 		_label.text = "正在恢复全队存档……" if zh else "Restoring the party checkpoint..."
 	elif _armed:
 		_label.text = "回到最近合作存档会撤销之后的全队进度。F6 确认；F7 取消。" if zh else "Restore the latest co-op checkpoint and discard later party progress? F6 confirms; F7 cancels."
+	elif not forced and get_parent().has_node("PartyLife"):
+		_label.text = get_parent().get_node("PartyLife").status_text()
 	elif not forced:
 		_label.text = ("有队员倒地。靠近并用 1 份纱布救援。\n无法施救时，房主可按 F10 确认全队回到最近存档。" if multiplayer.is_server() else "有队员倒地。可用 1 份纱布救援，或请房主让全队回到最近存档。") if zh else "A teammate is down. Rescue with 1 gauze.\nOr ask the host to press F10 to restore the party checkpoint."
 	elif multiplayer.is_server():

@@ -124,3 +124,17 @@ python -B tests/tools/run_case.py --spec tests/cases/26923420/experience-four-26
 ```
 
 各端均无窗口静音，独立 profile。教程后地图切换、直接给测试枪/弹药、少一发弹匣、1 点伤害及最后的原复活回调均为声明夹具；不是自然取得装备、救援耗材或战斗平衡验收。Windows IME、肉眼字形、穿插及真人手感另见[体验复看清单](../docs/game/玩家操作与界面验收.md)。[本轮证据](../metadata/player-experience-26923420.json)保留初次聊天失败的驱动时序原因及后续通过范围；完整原日志与 profile 留本机 `.local`。
+
+## 26923420 倒地与铜绿法阵复活
+
+使用 `altar_revival_case.gd` 和 `altar-*-26923420-a.json`；参数 `--altar-case=timer|altar|failure|travel`，`--altar-players=2|3|4`。保留原游戏 `PartyRecoveryClosure` 工具，但不传 `--recovery-case`，防止另一个自动驱动启动。`timer` 真实等待 60 秒；其余用例仅在声明的测试刺激中缩短当次倒地剩余时间，不修改产品常量。
+
+一份 `.local/altar-runtime-d` 与 `.local/altar-overlay-d` 共用全部用例。例如：
+
+```powershell
+python -B tests/tools/run_case.py --spec tests/cases/26923420/altar-travel-26923420-a.json --runtime .local/altar-runtime-d --inputs .local/altar-overlay-d --output .local/altar-travel-next --execute
+```
+
+`travel` 用真实原门令牌解锁和第二次交互，死亡房主与死亡队员随存活客机往返，再由客机打开原铜绿存档菜单；站位使用门附近实际地面和角色胶囊，不要求射线穿过门框。`altar` 包含原生命升级回调，把一人的上限变成 110，验收 55 生命，原背包与回执不变。`failure` 使用真实临时文件打开失败，以及私有保存/读取确认丢失，分别核对未提交与已提交后的恢复责任。
+
+死者仍属于全队加载与保存成员，不能为了让用例通过从名单删除。存活端与死亡端都需要样本；只见房主复活不能判定全队通过。相关证据、驱动字节与失败迭代见[法阵复活增量](../metadata/altar-revival-26923420.json)。旧救援丢回执、复杂存读及开场团灭用例在同包做定向回归；不重刷平地和常规战斗。

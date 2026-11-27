@@ -1,0 +1,57 @@
+{
+  "label": "altar-altar-26923420-a",
+  "scope": "Timed death and Verdigris revival: altar. Original engine headless muted, real scene/circle/save UI with declared item/death/position stimuli and private fault shims. Not earned campaign or human/Steam acceptance.",
+  "port": 26101,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--altar-case=altar",
+    "--altar-players=4"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "altar-altar-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "altar-altar-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "altar-altar-26923420-a-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "altar-altar-26923420-a-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/altar_revival_case.gd"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "label": "altar-failure-26923420-a",
+  "scope": "Timed death and Verdigris revival: failure. Original engine headless muted, real scene/circle/save UI with declared item/death/position stimuli and private fault shims. Not earned campaign or human/Steam acceptance.",
+  "port": 26102,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--altar-case=failure",
+    "--altar-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "altar-failure-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "altar-failure-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/altar_revival_case.gd"
+  ]
+}

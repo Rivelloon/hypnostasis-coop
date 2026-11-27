@@ -668,7 +668,7 @@ func join_host_keeping_state() -> void :
 const DOWNED_TEXT: = "You are down. Wait for a teammate to revive you."
 
 func _downed_text() -> String:
-	return "你已倒地。等待队友用纱布救援；无法施救时，可由房主确认整队回档。" if TranslationServer.get_locale().begins_with("zh") else DOWNED_TEXT
+	return "你已倒地。请留意救援倒计时；超时后需等待队友在铜绿法阵存档归队。" if TranslationServer.get_locale().begins_with("zh") else DOWNED_TEXT
 
 func _is_death_prompt(choice_names: Array) -> bool:
 	return choice_names.has(tr("Main Menu")) and choice_names.has(tr("Load Game"))

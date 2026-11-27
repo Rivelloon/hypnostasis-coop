@@ -42,7 +42,7 @@ RPC 的临时 peer ID 与存档里的稳定玩家身份不是同一概念。发�
 | 队友表示 | [RemotePlayer](../patch/scripts/mp/session/remote_player.gd) 接收队友状态并驱动第三人称身体、姿态和标记；角色外观与战斗判定必须分别核对。 |
 | 敌人 | [NpcNet](../patch/scripts/mp/npc/npc_net.gd) 在房主侧协调原敌人行为和多人目标，向客户端同步表现、生命与关键状态；远程目标代理让原感知/攻击能指向真实队友。 |
 | 通用世界状态 | [NetWorldState](../patch/scripts/mp/world/net_world_state.gd) 处理适用的持久状态与事件；专用协议拥有的节点通过自身同步边界避免重复执行。 |
-| 倒地与救援 | [RescueCoordinator](../patch/scripts/coop/rescue_coordinator.gd) 管理队伍救援相关状态；不能用换图或恢复相机顺便复活倒地玩家。 |
+| 倒地与救援 | [PartyLife](../patch/scripts/coop/party_life.gd) 维护限时倒地/最终死亡与随队状态；铜绿法阵提交完整复活档后统一加载。[RescueCoordinator](../patch/scripts/coop/rescue_coordinator.gd) 管理队伍救援相关状态；不能用换图或恢复相机顺便复活倒地玩家。 |
 
 房主权威不意味着所有内容都应全队化。例如 Gehenna 的特定 mannequin 保留原个人幻象威胁，没有宣称它已成为共享 `NpcNet` 敌人。普通敌人与 Boss 的多人目标适配也不意味着可以改掉原弱点、资格条件或阶段顺序。
 

@@ -115,7 +115,9 @@ func _display_name() -> String:
 
 func _refresh_label() -> void :
 	if _label:
-		var down := "倒地" if TranslationServer.get_locale().begins_with("zh") else "Down"
+		var life = get_parent().get_node_or_null("PartyLife")
+		var final_dead: bool = life != null and life.is_dead(peer_id)
+		var down := ("死亡" if final_dead else "倒地") if TranslationServer.get_locale().begins_with("zh") else ("Dead" if final_dead else "Down")
 		_label.text = "%s · %s" % [_short_name(), down] if _dead else _short_name()
 
 func _short_name() -> String:
@@ -227,7 +229,9 @@ func _update_collision() -> void :
 	if b:
 		b.collision_layer = NPC_BLOCKER_LAYER if visible and not _dead else 0
 	if _revive_body:
-		_revive_body.collision_layer = INTERACT_LAYER if visible and _dead else 0
+		var life = get_parent().get_node_or_null("PartyLife")
+		var rescuable: bool = life == null or not life.is_dead(peer_id)
+		_revive_body.collision_layer = INTERACT_LAYER if visible and _dead and rescuable else 0
 
 
 const LIGHT_ROOT: = "Eyes/ScreenShakeLayer/Camera3D"

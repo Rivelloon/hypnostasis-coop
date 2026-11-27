@@ -1,0 +1,259 @@
+extends "res://scripts/coop/party_recovery_closure.gd"
+## PRIVATE: real map/circle/UI/save/load; declared item, position and death stimuli.
+var circle_path := ""
+var metrics: Dictionary = {}
+
+func _ready() -> void:
+	process_mode=Node.PROCESS_MODE_ALWAYS
+	started=Time.get_ticks_msec()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--altar-case="): case_name=arg.get_slice("=",1)
+		elif arg.begins_with("--altar-players="): players=int(arg.get_slice("=",1))
+	if case_name.is_empty(): set_process(false);return
+	TranslationServer.set_locale("zh_CN")
+	print("ALTAR_SCOPE original tutorial then declared dark-room; original circle draw/save UI and door callbacks; inventory/death/position stimuli; timeout case waits real 60s, other cases accelerate private down clock; no natural playthrough or visual/Steam claim")
+
+func _process(delta: float) -> void:
+	super(delta)
+	if auto_vote and session()!=null and session().is_online() and Util.Player()!=null and not Util.Player()._dead:
+		var travel=session().get_node("TravelCoordinator")
+		if travel._phase=="voting" and not travel._local_voted: travel.vote(true)
+
+func floor_near(source: Node3D) -> bool:
+	# Door origins can lie inside their opaque frame. This fixture exercises
+	# the semantic callback, not aiming: require floor + a clear real capsule,
+	# without mistaking the door's own geometry for an inaccessible NPC.
+	var p = Util.Player()
+	var collider = p.get_node("CollisionShape3D") as CollisionShape3D
+	var space = p.get_world_3d().direct_space_state
+	var local_shape = p.global_transform.affine_inverse() * collider.global_transform
+	for radius in [.55,.85,1.2,1.8,2.4,3.0]:
+		for step in range(24):
+			var angle = TAU * float(step)/24.0
+			var point = source.global_position + Vector3(cos(angle)*radius,0,sin(angle)*radius)
+			var ray = PhysicsRayQueryParameters3D.create(point+Vector3.UP*2,point-Vector3.UP*4,32769)
+			ray.exclude = [p.get_rid()]
+			var hit = space.intersect_ray(ray)
+			if hit.is_empty() or hit.normal.y < .7: continue
+			var foot: Vector3 = hit.position + Vector3.UP*.06
+			if foot.distance_to(source.global_position) > 4.0: continue
+			var shape = PhysicsShapeQueryParameters3D.new()
+			shape.shape = collider.shape
+			shape.transform = Transform3D(p.global_basis,foot) * local_shape
+			shape.collision_mask = p.collision_mask
+			shape.exclude = [p.get_rid()]
+			shape.margin = .01
+			if not space.intersect_shape(shape,8).is_empty(): continue
+			p.global_position = foot; p.velocity = Vector3.ZERO
+			p._peak_fall_velocity_y = 0.0; p._airborne_velocity_y = 0.0; p._is_airborne = false
+			print("ROUTE_FLOOR_FIXTURE ",role," ",foot," collider=",hit.collider.get_path())
+			return true
+	operation_error = "no original floor and clear standing capsule near "+str(source.get_path())
+	return false
+
+func life() -> Node: return session().get_node("PartyLife")
+func circle() -> Node: return Util.World().get_node_or_null(circle_path)
+
+@rpc("authority","call_local","reliable")
+func control(action: String,data: Variant=null) -> void:
+	var p=Util.Player()
+	match action:
+		"circle": circle_path=str(data)
+		"near": check(floor_near(Util.World().get_node(str(data))),"actual floor/capsule near "+str(data))
+		"hp": p.set_health(float(data))
+		"upgrade":
+			print("ALTAR_FIXTURE original health upgrades with declared Verdigris attunement")
+			p.last_drawn_symbol=TransformationCircle.Symbol.VERDIGRIS
+			p.apply_orb_upgrade("health");p.apply_orb_upgrade("health")
+		"vote": auto_vote=true
+		"door": Util.World().get_node(str(data)).interact()
+		"confirm": clear_dialogue();Util.World().get_node(str(data)).emit("enter_confirmed")
+		"ui_save":
+			clear_dialogue()
+			circle().emit("save_game")
+			check(p.hud.save_screen.visible and saves().altar_source_path()==circle_path,"real Verdigris UI retains source")
+			p.hud.save_screen.save_buttons[int(data)].save_data()
+		"sample":
+			for peer in session().get_remote_players():
+				var remote=session().get_remote_players()[peer]
+				if life().is_dead(peer):check(remote._label.text.ends_with("死亡") and remote._revive_body.collision_layer==0,"final death teammate label and no rescue hotspot")
+			var row={"hp":p.get_health(),"cap":p.MAX_HEALTH,"dead":p._dead,"final":life().is_dead(multiplayer.get_unique_id()),"pos":p.global_position,"scene":Util.World().scene_file_path,"collision":p.collision_mask,"processing":p.is_processing(),"paused":get_tree().paused,"recovery":saves().requires_checkpoint()}
+			print("ALTAR_LIFE_SAMPLE ",JSON.stringify(row))
+			if multiplayer.is_server(): metrics[1]=row
+			else: life_reply.rpc_id(1,row)
+
+func ctrl(peer: int,action: String,data: Variant=null) -> void:
+	if peer==1: control(action,data)
+	else: control.rpc_id(peer,action,data)
+
+@rpc("any_peer","call_remote","reliable")
+func life_reply(row: Dictionary) -> void:
+	if multiplayer.is_server():metrics[multiplayer.get_remote_sender_id()]=row
+
+func measure() -> Dictionary:
+	metrics.clear();control.rpc("sample")
+	check(await until(func():return metrics.size()==players,7),"all life samples")
+	return metrics.duplicate(true)
+
+func expire(peers: Array) -> bool:
+	for peer in peers: send(peer,"die")
+	if not check(await until(func():
+		for peer in peers:
+			if not life().states.has(life().pid(peer)):return false
+		return true,5),"host observed downed identities"):return false
+	print("ALTAR_FIXTURE accelerate down clocks only; production is 60 seconds")
+	for peer in peers:life().states[life().pid(peer)].left=0.01
+	if not check(await until(func():
+		for peer in peers:
+			if not life().is_dead(peer):return false
+		return true,5),"expired identities final dead"):return false
+	await delay(.7)
+	return true
+
+func setup_circle() -> bool:
+	var target: Node
+	for n in get_tree().get_nodes_in_group("TransformationCircle"):
+		if n.drawn_symbol==TransformationCircle.Symbol.VERDIGRIS:target=n;break
+		if n.drawn_symbol==TransformationCircle.Symbol.NONE:target=n
+	if not check(target!=null,"original dark-room circle exists"):return false
+	circle_path=str(Util.World().get_path_to(target));control.rpc("circle",circle_path)
+	control.rpc("near",circle_path);await delay(.5)
+	if target.drawn_symbol==TransformationCircle.Symbol.NONE:
+		Util.Player().give_item("powder_crimson")
+		target.draw_symbol(TransformationCircle.Symbol.VERDIGRIS)
+		await delay(2.2)
+	clear_dialogue.rpc();await delay(.3)
+	if Util.HUD().save_screen.visible:Util.HUD().save_screen._on_button_pressed()
+	await delay(.3)
+	return check(target.drawn_symbol==TransformationCircle.Symbol.VERDIGRIS and not life().altar_context(1,circle_path).is_empty(),"real drawn Verdigris validated")
+
+func run() -> void:
+	roster=[1]
+	for peer in multiplayer.get_peers():roster.append(peer)
+	guest=roster[1]
+	if not check(get_node("/root/CoopBootstrap").start_campaign(TUTORIAL),"new tutorial party"):finish(false);return
+	if not check(await until(func():return ready(TUTORIAL),70),"opening checkpoint ready"):finish(false);return
+	current_scene=DARK;_fixture_entry.rpc(DARK)
+	if not check(await until(settled,60),"declared dark-room ready"):finish(false);return
+	command.rpc("setup");await delay(.5)
+	if not await setup_circle():finish(false);return
+	if case_name=="altar":ctrl(roster.back(),"upgrade");await delay(.4)
+	control.rpc("hp",73);await delay(.4)
+	if not await save_now(1):finish(false);return
+	baseline=await snap("altar_baseline")
+	match case_name:
+		"timer":await timer_case()
+		"altar":await altar_case()
+		"failure":await failure_case()
+		"travel":await travel_case()
+	finish(not failed)
+
+func timer_case() -> void:
+	await place_rescuers();send(guest,"die");await delay(.6)
+	check(life().can_rescue(guest) and not life().is_dead(guest),"initial death remains rescuable")
+	rescue().request(guest)
+	if not check(await until(func():return not rescue()._dead(rescue()._player(guest)) and not rescue().is_busy(),12),"gauze rescue inside window"):return
+	check(item_count("gauze")==2,"field rescue costs one gauze")
+	send(guest,"die")
+	if not check(await until(func():return life().states.has(life().pid(guest)),5),"second downed window starts"):return
+	var began_at=Time.get_ticks_msec()
+	await delay(4)
+	check(not life().is_dead(guest) and float(life().states[life().pid(guest)].left)>50,"not prematurely final dead")
+	if not check(await until(func():return life().is_dead(guest),65),"real 60 second bleedout"):return
+	var elapsed=(Time.get_ticks_msec()-began_at)/1000.0
+	check(elapsed>=58 and elapsed<68,"real timer elapsed "+str(elapsed))
+	var count=item_count("gauze");rescue().request(guest);await delay(4)
+	check(life().is_dead(guest) and item_count("gauze")==count and not rescue().is_busy(),"expired death rejects gauze without charge")
+	var rows=await measure();check(rows[guest].dead and rows[guest].hp==0,"client final death remains zero HP")
+
+func verify_revived(before: Dictionary,dead_peers: Array,old_life: Dictionary) -> void:
+	var after=await snap("revived")
+	var now=await measure()
+	for peer in roster:
+		var id=saves().player_id_for_peer(peer)
+		var expected=float(old_life[peer].cap)*.5 if peer in dead_peers else float(old_life[peer].hp)
+		check(not now[peer].dead and not now[peer].final and is_equal_approx(float(now[peer].hp),expected),"identity "+str(peer)+" expected HP "+str(expected))
+		check(int(now[peer].collision)!=0 and now[peer].processing,"revived body processes and collides "+str(peer))
+		check(canonical_files(before[id].files)==canonical_files(after[id].files) and before[id].inv==after[id].inv and before[id].receipts==after[id].receipts and before[id].wallet_receipts==after[id].wallet_receipts,"inventory and receipts unchanged "+str(peer))
+		if peer in dead_peers:check(now[peer].pos.distance_to(now[1 if 1 not in dead_peers else guest].pos)<6,"revived near survivor")
+
+func ui_revive(actor: int,slot: int=2) -> bool:
+	var old=Util.World().get_instance_id()
+	ctrl(actor,"ui_save",slot)
+	return check(await until(func():return Util.World()!=null and Util.World().get_instance_id()!=old and settled(),70),"real circle SaveSlot committed and whole party restored")
+
+func altar_case() -> void:
+	var original=await measure()
+	var dead_peers=roster.slice(1)
+	if not await expire(dead_peers):return
+	var reply: Array=[];saves().save(2,func(h,e):reply.assign([h,e]))
+	check(not reply.is_empty() and reply[1]=="down","ordinary save does not revive")
+	reply.clear();saves().save(2,func(h,e):reply.assign([h,e]),"not_a_circle")
+	check(not reply.is_empty() and reply[1]=="altar_unavailable","invalid circle cannot grant revival")
+	if not await ui_revive(1):return
+	await verify_revived(baseline,dead_peers,original)
+	var restored=await snap("repeat_baseline")
+	control( "hp",31)
+	control("ui_save",3)
+	check(await until(func():return saves().last_slot==3 and settled(),15),"second circle save without final-dead is ordinary save")
+	check(Util.Player().get_health()==31,"living player receives no repeat free heal")
+	if await restore_now(2):same(restored,await snap("revival_checkpoint_repeat"))
+
+func failure_case() -> void:
+	var original=await measure()
+	if not await expire([guest]):return
+	var path=saves().mp_path(1);var digest=FileAccess.get_sha256(path)
+	DirAccess.make_dir_absolute(path+".tmp")
+	var reply: Array=[];saves().save(1,func(h,e):reply.assign([h,e]),circle_path)
+	check(await until(func():return not reply.is_empty(),12) and reply[1]=="write_failed" and FileAccess.get_sha256(path)==digest,"real write failure preserves previous checkpoint")
+	DirAccess.remove_absolute(path+".tmp")
+	check(life().is_dead(guest) and not saves().loading(),"failed write never revives anyone")
+	for fault in ["freeze","part"]:
+		send(guest,"save_fault",{fault:1});await delay(.1);reply.clear()
+		saves().save(1,func(h,e):reply.assign([h,e]),circle_path)
+		check(await until(func():return not reply.is_empty(),12) and not str(reply[1]).is_empty() and FileAccess.get_sha256(path)==digest and life().is_dead(guest),"lost "+fault+" leaves dead party and old checkpoint")
+	command.rpc("clear_faults");await delay(.1)
+	var before_world=Util.World()
+	saves().faults={"prepared":-1}
+	control("ui_save",2)
+	if not check(await until(func():return saves().requires_checkpoint() and not saves().loading() and saves().last_slot==2,15),"durable revival preparation failure retains recovery responsibility"):return
+	await delay(.3)
+	check(Util.World()==before_world and life().is_dead(guest),"failed preparation does not replace world or revive live actors")
+	var held=await measure()
+	for row in held.values():check(row.paused and row.recovery,"all peers held after revival preparation failure")
+	command.rpc("clear_faults");await delay(.1)
+	if not await recover_ui():return
+	await verify_revived(baseline,[guest],original)
+	if not await expire([guest]):return
+	saves().faults={"restored":-1}
+	control("ui_save",2)
+	if not check(await until(func():return saves()._local_load_ready and not saves()._load_preparing and not saves()._load_waiting.is_empty(),45),"revival committed but completion ACK withheld"):return
+	var committed=saves()._read_body(2)
+	check(float(committed.players[saves().player_id_for_peer(guest)].player._health)==50,"durable revival checkpoint contains 50 percent HP")
+	print("ALTAR_FIXTURE expire post-commit 180-second wait")
+	saves()._load_deadline=Time.get_ticks_msec()-1
+	check(await until(func():return saves().requires_checkpoint() and not saves().loading(),5) and get_tree().paused,"incomplete restore held for recovery")
+	command.rpc("clear_faults");await delay(.2)
+	if await recover_ui():await verify_revived(baseline,[guest],original)
+
+func travel_case() -> void:
+	var original=await measure()
+	var dead_peers=[1,roster.back()]
+	if not await expire(dead_peers):return
+	control.rpc("vote")
+	ctrl(guest,"near",OWL_DOOR);send(guest,"add","token_owl");await delay(.7)
+	ctrl(guest,"door",OWL_DOOR)
+	if not check(await until(func():return not owl_door().is_locked and not owl_door().is_busy(),20),"guest original token unlock while host dead"):return
+	clear_dialogue.rpc();await delay(.4);ctrl(guest,"door",OWL_DOOR)
+	current_scene=OWL
+	if not check(await until(settled,70),"living guest leads dead host and teammate through original owl door"):return
+	var rows=await measure()
+	for peer in dead_peers:check(rows[peer].dead and rows[peer].final and rows[peer].hp==0,"travel does not revive dead "+str(peer))
+	var back="ViewportContainer/Viewport/NavigationRegion3D/Door"
+	if not check(await until(func():return not saves()._travel_busy(),20),"original owl scene phase settled"):return
+	clear_dialogue.rpc();ctrl(guest,"near",back);await delay(.3);ctrl(guest,"door",back)
+	current_scene=DARK
+	if not check(await until(settled,70),"dead party returns to original dark room"):return
+	ctrl(guest,"near",circle_path);await delay(.5)
+	var before=await snap("pre_altar_after_travel")
+	if await ui_revive(guest):await verify_revived(before,dead_peers,original)

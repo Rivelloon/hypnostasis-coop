@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		return
 	if not _modules_added:
 		_modules_added = true
-		for spec in [["SceneBarrier", "scene_barrier"], ["TravelCoordinator", "travel_coordinator"], ["RescueCoordinator", "rescue_coordinator"], ["RecoveryPanel", "recovery_panel"]]:
+		for spec in [["SceneBarrier", "scene_barrier"], ["TravelCoordinator", "travel_coordinator"], ["PartyLife", "party_life"], ["RescueCoordinator", "rescue_coordinator"], ["RecoveryPanel", "recovery_panel"]]:
 			var n: Node = load("res://scripts/coop/" + spec[1] + ".gd").new()
 			n.name = spec[0]
 			session.add_child(n)
@@ -105,6 +105,7 @@ func _begin_campaign(entry: String, seed_value: int) -> void:
 	if water != null: water.reset_campaign()
 	var boss_loot: Node = get_tree().root.get_node_or_null("CoopBossLoot")
 	if boss_loot != null: boss_loot.reset_campaign()
+	session.get_node("PartyLife").on_checkpoint_restored()
 	session.get_node("SharedItems").reset_campaign()
 	session.get_node("ItemGifts").reset_campaign()
 	session.get_node("MPSaves").reset_campaign(str(session.get_node("SharedItems").serialize_ledger().get("campaign_id", "")))

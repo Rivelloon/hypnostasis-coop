@@ -1,5 +1,15 @@
 # 如何运行、解释和继续测试
 
+## 26923420 第 6 项个人能力
+
+用例 `abilities-two/four/offline/source-audit-26923420-a.json` 共用一份 `.local/abilities-runtime-d` 和 `.local/abilities-overlay-d`。新工具默认沿用固定网络 EXE，只替换本轮 PCK。私有参数为 `--abilities-case=all|cold|offline`、`--abilities-players=2|4`；不要同时传 `--recovery-case` 或 `--material-case`，防止启动另一套驱动。
+
+`abilities-cold-four-26923420-a.json` 用 `--resume-from` 指向通过的 `abilities-four` 输出目录；逐端复制自己的 profile，以自己的身份读槽 2，并读取自己保存的预期状态，不把房主预期值复制给客机。连续两次同进程读档与全新进程读档是不同证据。
+
+示例：`python -B tests/tools/run_case.py --spec tests/cases/26923420/abilities-four-26923420-a.json --runtime .local/abilities-runtime-d --inputs .local/abilities-overlay-d --output .local/abilities-four-next --execute`。
+
+测试使用原 Player、库存 UI、升级回调和整队存读协议；符文、装备、个人状态和较长的精神异常测试计时是声明的夹具，不代表自然取得或原版持续时长。离线用例实际等待原 5 秒时停结束。所有新用例无窗口静音，音画自然程度和网络延迟不在这些断言范围内。产品构建不含私有驱动。
+
 ## 26923420 第 5 项恢复收尾
 
 入口为 `tests/cases/26923420/recovery-*-26923420-a.json`，9 组多端专项加 1 组 source-audit。先以 `build_overlay.py` 建立同一套独立输入与运行包，再逐个 `run_case.py --spec <用例> --runtime <同一运行包> --inputs <同一 overlay> --output <新的证据目录> --execute`；不用每组重新打包。全部无窗口、静音、独立 profile。

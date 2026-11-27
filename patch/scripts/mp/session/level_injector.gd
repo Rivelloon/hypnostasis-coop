@@ -132,6 +132,7 @@ func _swap_running_level_ui() -> void :
 
 
 const ANYWHERE_SWAPS: = {
+	"res://scripts/vgui/inventory/inventory_player.gd": "res://scripts/mp/ui/inventory_player_mp.gd",
 	"res://scripts/vgui/inventory/inventory_item_menu.gd": "res://scripts/mp/ui/inventory_item_menu_mp.gd", 
 	"res://scripts/vgui/inventory/inventory_control.gd": "res://scripts/mp/ui/inventory_control_mp.gd", 
 }

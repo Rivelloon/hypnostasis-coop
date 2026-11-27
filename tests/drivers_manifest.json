@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/personal_abilities_case.gd": "0a55aa94bf1bf5162862ff38cc7096ac234a97c6cba5a84c2660df04f295add7",
     "scripts/coop/altar_revival_case.gd": "4bb5bea6b6b2453bd03c3994b73aac9821decfac1393a123c239a8ff04749d2b",
     "scripts/coop/party_recovery_closure.gd": "8891d8ceb0358dc83b5b1e23f441fd24b37d809d51af001cff38b8fd4ec271fc",
     "scripts/coop/recovery_fault_rescue.gd": "787a49cfc2f102e93feac8dea803404dc52b1b8e51a34c9ae46115a3a0d459f6",
@@ -53,6 +54,7 @@
     "scripts/coop/sewer_slot3_case.gd": "372e6f6cd0961b2c3aa1cb63deae0816387a49d61f95445d9d8cc7c80e71c2fa"
   },
   "autoloads": {
+    "PersonalAbilitiesCase": "res://scripts/coop/personal_abilities_case.gd",
     "AltarRevivalCase": "res://scripts/coop/altar_revival_case.gd",
     "PartyRecoveryClosure": "res://scripts/coop/party_recovery_closure.gd",
     "PlayerExperienceCase": "res://scripts/coop/player_experience_case.gd",
@@ -89,5 +91,5 @@
       "reason": "G logging-only original-derived FS was misclassified as private in first migration; retained byte-identical only for history. Actual use requires explicit diagnostics/g overlay."
     }
   },
-  "revision": "26923420-altar-revival"
+  "revision": "26923420-personal-abilities"
 }

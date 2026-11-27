@@ -2966,6 +2966,10 @@ func get_symbol_level(symbol: TransformationCircle.Symbol) -> int:
 	return _symbol_levels.get(symbol, 1)
 
 func _try_aether_time_stop() -> void :
+	# Co-op deliberately has no time stop: no flag, cooldown or global clock change.
+	var session = get_node_or_null("/root/MPSession")
+	if session != null and session.is_online():
+		return
 	if last_drawn_symbol != TransformationCircle.Symbol.AETHER:
 		return
 	if get_symbol_level(TransformationCircle.Symbol.AETHER) < AETHER_TIME_STOP_UPGRADE_LEVEL:
@@ -4090,6 +4094,8 @@ func coop_luna_return_target(hub: TransformationCircle) -> TransformationCircle:
 var stateless = false
 
 func save_vars(node_data):
+	var effects = load("res://scripts/coop/player_effect_state.gd")
+	if effects.online(self): node_data["coop_personal_effects"] = effects.capture(self)
 	node_data["coop_luna_returns"] = {"version": COOP_LUNA_RETURN_VERSION, "routes": _coop_luna_returns.duplicate(true)}
 
 	node_data["_health"] = _health
@@ -4262,3 +4268,5 @@ func load_vars(node_data):
 	_altar_effigy = node_data.get("_altar_effigy", "")
 	_heart_lock_unlocked = node_data.get("_heart_lock_unlocked", false)
 	_prophecy_vision_shown = node_data.get("_prophecy_vision_shown", false)
+	var effects = load("res://scripts/coop/player_effect_state.gd")
+	if effects.online(self): effects.restore(self, node_data.get("coop_personal_effects", {}))

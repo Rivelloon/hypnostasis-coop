@@ -750,9 +750,10 @@ func _keep_world_running() -> void :
 
 
 
-	if p != null and is_online() and p._aether_time_stopped and Engine.time_scale < 1.0:
-		print("MPSession: Aether time stop doesn't work online")
-		Engine.time_scale = 1.0
+	if p != null and is_online() and p._aether_time_stopped:
+		# Defensive cleanup if entering a session from an active offline effect.
+		p._end_aether_time_stop()
+		p._aether_time_stop_ready_at_msec = 0
 	if not is_instance_valid(_menu_held_player):
 		_menu_held_player = null
 	var menu_visible: bool = p != null and p.hud != null and p.hud.esc_menu.visible

@@ -1,0 +1,41 @@
+{
+  "label": "abilities-two-26923420-a",
+  "scope": "Item 6 original Player/UI/upgrade callbacks, declared status and equipment stimuli, personal checkpoints and target RPCs. No earned campaign, AI or human audiovisual claim.",
+  "port": 26200,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--abilities-case=all",
+    "--abilities-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "abilities-two-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "abilities-two-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/personal_abilities_case.gd",
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/recovery_fault_rescue.gd"
+  ]
+}

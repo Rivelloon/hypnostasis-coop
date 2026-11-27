@@ -676,6 +676,10 @@ const STATE_SYNCED_NPCS: = ["anima", "corvid_male", "afflicted", "cultist_acolyt
 
 
 func _local_only(ev: Event) -> bool:
+	# The original upgrade prompt owns a runtime Event callback. Replaying it
+	# would upgrade/freeze another player without their choice or qualification.
+	if ev.get_parent() is TriggerInteractSymbolUpgrade:
+		return true
 
 
 

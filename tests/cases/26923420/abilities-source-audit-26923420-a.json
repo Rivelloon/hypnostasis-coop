@@ -1,0 +1,30 @@
+{
+  "label": "abilities-source-audit-26923420-a",
+  "scope": "Item 6 original Player/UI/upgrade callbacks, declared status and equipment stimuli, personal checkpoints and target RPCs. No earned campaign, AI or human audiovisual claim.",
+  "port": 26203,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--coop-source-audit"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "abilities-source-audit-26923420-a-0",
+      "gpu": false,
+      "args": [],
+      "connection": false
+    }
+  ],
+  "required_markers": [
+    "COOP_SOURCE_AUDIT RESULT"
+  ],
+  "failure_markers": [
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/batch_source_audit.gd"
+  ]
+}

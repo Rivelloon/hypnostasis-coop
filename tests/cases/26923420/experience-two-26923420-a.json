@@ -1,0 +1,39 @@
+{
+  "label": "experience-two-26923420-a",
+  "scope": "Headless Chinese two-endpoint UI geometry, input focus, original visual assets, live pose replication and spectator camera restoration. Declared tutorial-to-dark-room fixture, inventory and health stimuli; not human visual/IME/cross-PC acceptance.",
+  "port": 26010,
+  "timeout": 280,
+  "mute_audio": true,
+  "args": [
+    "--experience-case=all",
+    "--experience-players=2",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "experience-two-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "experience-two-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "EXPERIENCE_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/player_experience_case.gd"
+  ]
+}

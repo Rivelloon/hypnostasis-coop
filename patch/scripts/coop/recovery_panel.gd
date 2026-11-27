@@ -67,6 +67,7 @@ func _process(_delta: float) -> void:
 		_label.text = "一项操作的结果未能确认，游戏已暂停。请等待房主恢复全队存档。" if zh else "An action could not be confirmed. Game paused. Waiting for the host to restore the party checkpoint."
 
 func _input(event: InputEvent) -> void:
+	if preload("res://scripts/coop/ui_input_guard.gd").text_entry_active(get_tree()): return
 	if not _needed or not event is InputEventKey or not event.pressed or event.echo:
 		return
 	# The original Player opens Esc from its physics tick, which is suspended

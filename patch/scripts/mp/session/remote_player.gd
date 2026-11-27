@@ -211,10 +211,11 @@ var _present: = true
 func set_present(present: bool) -> void :
 	_present = present
 	if not present:
-
-
 		_has_state = false
 		_actions = -1
+		_last_state_ms = -1
+		velocity = Vector3.ZERO
+		airborne = false
 	visible = present and _has_state
 	_update_collision()
 
@@ -452,6 +453,7 @@ func muzzle_position() -> Vector3:
 	return global_position + Vector3(0, STAND_EYE_HEIGHT, 0)
 
 func muzzle_flash() -> void :
+	if _model and _model.has_method("play_shot"): _model.play_shot()
 	if _flash == null:
 		return
 	_flash.visible = true
@@ -461,18 +463,25 @@ func muzzle_flash() -> void :
 const ARMS_AIM: = 1
 const ARMS_HOLD: = 2
 const ARMS_CROUCH: = 4
+const ARMS_RELOAD: = 8
+const ARMS_HURT: = 16
 const ARMS_ACTION_SHIFT: = 8
 const ARMS_ACTION_WRAP: = 256
 var _actions: = -1
 
 func set_arms(arms: int) -> void :
 	_set_collision_crouch((arms & ARMS_CROUCH) != 0)
+	_crouch_amount_target = 1.0 if _collision_crouched else 0.0
 	if _model == null:
 		return
 	if _model.has_method("set_aiming"):
 		_model.set_aiming( not _dead and (arms & ARMS_AIM) != 0)
 	if _model.has_method("set_throw_hold"):
 		_model.set_throw_hold( not _dead and (arms & ARMS_HOLD) != 0)
+	if _model.has_method("set_reloading"):
+		_model.set_reloading(not _dead and (arms & ARMS_RELOAD) != 0)
+	if _model.has_method("set_hurt"):
+		_model.set_hurt(not _dead and (arms & ARMS_HURT) != 0)
 	var actions: = arms >> ARMS_ACTION_SHIFT
 
 
@@ -493,9 +502,9 @@ func push_state(feet: Vector3, eye: Vector3, yaw: float, pitch: float, lights: P
 	_pitch_target = pitch
 	_head_height_target = eye.y - feet.y
 	_crouch_target = clampf((eye.y - feet.y) / STAND_EYE_HEIGHT, 0.45, 1.0)
-	_crouch_amount_target = clampf((STAND_EYE_HEIGHT - (eye.y - feet.y)) / CROUCH_EYE_DROP, 0.0, 1.0)
+	# The replicated crouch flag drives the body; camera bob is not crouching.
 	_apply_lights(lights)
-	if not _has_state:
+	if not _has_state or global_position.distance_squared_to(feet) > 36.0:
 		_has_state = true
 		global_position = feet
 		rotation.y = yaw

@@ -310,6 +310,7 @@ func _layout() -> void:
 	_notice.position = Vector2(maxf(12.0, size.x - 360.0), 18.0)
 
 func _input(event: InputEvent) -> void:
+	if preload("res://scripts/coop/ui_input_guard.gd").text_entry_active(get_tree()): return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	if event.keycode == KEY_F8:

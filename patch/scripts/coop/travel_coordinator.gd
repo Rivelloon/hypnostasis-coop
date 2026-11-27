@@ -1,4 +1,5 @@
 extends Node
+const CoopUI = preload("res://scripts/coop/ui_input_guard.gd")
 ## Host-coordinated, unanimous consent for voluntary cross-scene travel.
 ## Add this node as MPSession/TravelCoordinator on EVERY peer before gameplay.
 ## Forced narrative transitions are deliberately not intercepted here.
@@ -40,6 +41,7 @@ var _layer: CanvasLayer
 var _panel: PanelContainer
 var _label: Label
 var _notice_until: int = 0
+var _waiting_names: PackedStringArray = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -273,6 +275,7 @@ func _host_request(sender: int, token: int, scene: String, path: String, destina
 		"yes": {}, "deadline": Time.get_ticks_msec() + VOTE_TIMEOUT_MS}
 	_offer.rpc(_proposal_serial, scene)
 	_receive_offer(_proposal_serial, scene)
+	_publish_waiting()
 
 func _reject(peer: int, token: int, reason: String) -> void:
 	if peer == multiplayer.get_unique_id():
@@ -329,7 +332,24 @@ func _host_vote(peer: int, proposal_id: int, agree: bool) -> void:
 		_cancel("declined")
 		return
 	_proposal.yes[peer] = true
+	_publish_waiting()
 	_maybe_commit()
+
+func _publish_waiting() -> void:
+	if _proposal.is_empty() or not multiplayer.is_server(): return
+	var names := PackedStringArray()
+	var board = _session().get_node_or_null("Scoreboard")
+	for peer in _proposal.participants:
+		if _proposal.yes.has(peer): continue
+		var row: Dictionary = board.rows.get(peer, {}) if board != null else {}
+		var fallback := CoopUI.text("玩家 %d", "Player %d") % peer
+		names.append(str(row.get("name", fallback)).replace("\n", " ").replace("\r", " ").left(16))
+	_waiting_names = names
+	_vote_progress.rpc(int(_proposal.id), names)
+
+@rpc("authority", "call_remote", "reliable")
+func _vote_progress(proposal_id: int, names: PackedStringArray) -> void:
+	if _local_id == proposal_id and _phase == "voting": _waiting_names = names
 
 func _maybe_commit() -> void:
 	if _proposal.is_empty() or _phase != "voting":
@@ -473,6 +493,7 @@ func _clear_pending() -> void:
 	_pending_at = 0
 
 func _reset() -> void:
+	_waiting_names.clear()
 	_clear_pending()
 	_proposal.clear()
 	_local_id = 0
@@ -540,6 +561,7 @@ func _on_peer_disconnected(peer: int) -> void:
 		return
 	_proposal.participants.erase(peer)
 	_proposal.yes.erase(peer)
+	_publish_waiting()
 	# A disconnected player is removed, never counted as a yes vote.
 	_maybe_commit.call_deferred()
 
@@ -550,6 +572,7 @@ func _on_peer_connected(_peer: int) -> void:
 func _input(event: InputEvent) -> void:
 	if _phase != "voting" or not event is InputEventKey or not event.pressed or event.echo:
 		return
+	if CoopUI.gameplay_shortcuts_blocked(get_tree()): return
 	if event.keycode == KEY_F6:
 		get_viewport().set_input_as_handled()
 		vote(true)
@@ -600,6 +623,8 @@ func _update_ui() -> void:
 		_label.text = ("你已同意，等待其他队友。F7 撤回\n剩余 %d 秒；世界仍在运行。" if _chinese() else "You agreed. Waiting for teammates. F7: cancel\n%d seconds remaining; the world keeps running.") % seconds
 	else:
 		_label.text = ("队友请求全队前往下一区域。\nF6 同意 · F7 拒绝 · 剩余 %d 秒\n所有在场玩家均须同意；世界仍在运行。" if _chinese() else "A teammate requests travel to the next area.\nF6: agree · F7: decline · %d seconds remaining\nEveryone must agree; the world keeps running.") % seconds
+	if not _waiting_names.is_empty():
+		_label.text += "\n" + CoopUI.text("等待：", "Waiting: ") + ", ".join(_waiting_names)
 
 func _notice(reason: String) -> void:
 	var english: Dictionary = {"down_transition": "A player went down during departure. Restore the party checkpoint.", "transaction": "Finish the current item interaction before travelling.", "checkpoint": "An item transaction is unresolved. Restore the party checkpoint before travelling.", "narrative": "Wait until everyone finishes the sequence.", "busy": "Another travel request is already active.", "down": "Revive every teammate before travelling.", "saving": "Saving in progress. Try travelling after it finishes.", "rescuing": "Finish the rescue before travelling.", "loading": "Wait for every teammate to finish loading.", "invalid": "This travel request is no longer available.", "declined": "Travel cancelled: a teammate declined.", "changed": "Travel cancelled: the party or scene changed.", "timeout": "Travel cancelled: the request timed out."}

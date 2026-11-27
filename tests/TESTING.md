@@ -104,3 +104,15 @@ python tests/tools/build_overlay.py --production-patch patch --output .local/ove
 迁移收集了 87 份 result、79 个原 case_spec 模板，另加 1 个通用源码审查模板；包括多版本、诊断尝试、8 次源码审查及撤销/未执行。这是文件清单，不是 87 个独立玩法或 79 个通过用例。“67+7”是旧人工摘要，不能作为验收分母。G 之后没有新增运行。
 
 `history/case_index.json` 每条含历史实际源 SHA、与当前 G 私有资源的差异和结果 SHA。旧 A–F 中修过 readiness、有效槽、站位与射线条件，不能拿 G 驱动跑旧标签就宣称复现旧失败。接手时复制模板为新的本地 spec，给新 label、保留 `historical_case` 和输入差异，单独记录本次结果。
+
+## 26923420 第 8 项玩家体验
+
+`experience-source-audit-26923420-a.json` 加载原引擎脚本；`experience-two-26923420-a.json`、`experience-four-26923420-a.json` 覆盖中文 UI/输入、原骨架与武器持物、真实装填/蹲下/受伤状态及旁观恢复；`experience-interaction-four-26923420-a.json` 检查原 NPC 对话和商店的个人窗口。私有参数为 `--experience-case=all|interaction`，不要改成 `--material-case`，否则会误启另一套 autoload。
+
+一次构建后复用同一运行包，逐个执行，例如：
+
+```powershell
+python -B tests/tools/run_case.py --spec tests/cases/26923420/experience-four-26923420-a.json --runtime .local/experience-runtime-f --inputs .local/experience-overlay-f --output .local/experience-four-next --execute
+```
+
+各端均无窗口静音，独立 profile。教程后地图切换、直接给测试枪/弹药、少一发弹匣、1 点伤害及最后的原复活回调均为声明夹具；不是自然取得装备、救援耗材或战斗平衡验收。Windows IME、肉眼字形、穿插及真人手感另见[体验复看清单](../docs/game/玩家操作与界面验收.md)。[本轮证据](../metadata/player-experience-26923420.json)保留初次聊天失败的驱动时序原因及后续通过范围；完整原日志与 profile 留本机 `.local`。

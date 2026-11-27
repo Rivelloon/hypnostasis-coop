@@ -3,6 +3,14 @@ extends "res://scripts/mp/session/chat.gd"
 var _hint_shown := false
 var _font := SystemFont.new()
 
+func _add(kind: int, id: int, player_name: String, text: String, dead: bool) -> void:
+	if kind == Kind.SYSTEM and TranslationServer.get_locale().begins_with("zh"):
+		if text.ends_with(" joined the game"):
+			text = text.trim_suffix(" joined the game") + " 加入了队伍"
+		elif text.ends_with(" left the game"):
+			text = text.trim_suffix(" left the game") + " 离开了队伍"
+	super(kind, id, player_name, text, dead)
+
 func _ready() -> void:
 	super()
 	var panel = get_node("Panel")

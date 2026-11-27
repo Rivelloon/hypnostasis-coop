@@ -474,6 +474,7 @@ func _process(delta: float) -> void:
 	if multiplayer.is_server() and _mode == "voting" and not _members.is_empty() and _votes.size() == _members.size() and not _blocked(): _publish("_prepare", [_id])
 
 func _input(event: InputEvent) -> void:
+	if preload("res://scripts/coop/ui_input_guard.gd").text_entry_active(get_tree()): return
 	if get_tree().paused or not event is InputEventKey or not event.pressed or event.echo or _world() != Util.World(): return
 	if event.keycode == KEY_F7 and _mode not in ["", "departing"]: interrupt(); get_viewport().set_input_as_handled()
 	elif event.keycode == KEY_F6 and _mode == "voting" and _available(_kind):

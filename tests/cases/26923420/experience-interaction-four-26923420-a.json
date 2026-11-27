@@ -1,0 +1,55 @@
+{
+  "label": "experience-interaction-four-26923420-a",
+  "scope": "Four Chinese endpoints invoke original owl merchant conversation and EventShop; verify independent close, input recovery and repeated shop rows. Declared tutorial-to-owl fixture; no economy balance or human visual claim.",
+  "port": 26011,
+  "timeout": 280,
+  "mute_audio": true,
+  "args": [
+    "--experience-case=interaction",
+    "--experience-players=4",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "experience-interaction-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "experience-interaction-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "experience-interaction-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "experience-interaction-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "EXPERIENCE_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/player_experience_case.gd"
+  ]
+}

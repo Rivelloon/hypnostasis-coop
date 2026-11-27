@@ -455,6 +455,7 @@ func _on_peer_disconnected(peer: int) -> void:
 				_mark_uncertain(id)
 
 func _input(event: InputEvent) -> void:
+	if preload("res://scripts/coop/ui_input_guard.gd").text_entry_active(get_tree()): return
 	if not _local.is_empty() and _local.state == "channel" and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F7:
 		get_viewport().set_input_as_handled()
 		cancel_local()

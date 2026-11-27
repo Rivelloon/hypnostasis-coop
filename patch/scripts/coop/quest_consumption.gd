@@ -547,6 +547,7 @@ func _publish(method: String, args: Array) -> void:
 	callv(method, args)
 
 func _input(event: InputEvent) -> void:
+	if preload("res://scripts/coop/ui_input_guard.gd").text_entry_active(get_tree()): return
 	if _ticket != "" and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F7:
 		get_viewport().set_input_as_handled()
 		cancel_pending()

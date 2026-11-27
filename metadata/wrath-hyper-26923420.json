@@ -1,0 +1,127 @@
+{
+  "build": 26923420,
+  "encounter": "abyss4 / masked_wrath / Archangel",
+  "symbol": "hyper_attack",
+  "status": "NO_AUTHORED_ENTRY_IN_NORMAL_FIGHT",
+  "conclusion": "本构建有冲击回调，但常规二阶段选招、竞技场事件和动画方法轨道都没有调用入口。",
+  "source": {
+    "game_sha256": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
+    "resource_index_sha256": "d3f6b696bdbaee41c93a88558caa7cc4e6518424fd4ab00955b3e650c9ba0f07",
+    "entry_counts_verified_against_index_md5": {
+      ".scn": 2993,
+      ".gdextension": 2,
+      ".res": 703,
+      ".gdc": 678,
+      ".json": 2,
+      ".gd": 4,
+      ".remap": 2962,
+      ".cfg": 2,
+      ".binary": 1
+    },
+    "gd_stubs_empty": true,
+    "search_method": "Decompressed full Godot resources and compiled scripts, searched literal and encoded identifiers for hyper_attack and hyper, then decoded every matching script to classify declaration versus call.",
+    "only_matching_scripts": {
+      "scripts/mp/npc/masked_wrath_mp.gdc": {
+        "md5": "fd037fd2e83a4499d91810b7aacae47c",
+        "declaration_line": 233,
+        "calls_within_script": 0
+      },
+      "scripts/npc/masked_wrath.gdc": {
+        "md5": "3a40f8892d240101169d1f0dca86a3f7",
+        "declaration_line": 659,
+        "calls_within_script": 0
+      }
+    },
+    "matching_scene_or_resource_count": 0,
+    "positive_controls": {
+      "attack_weapon1": [
+        ".godot/exported/1028060487/export-d1b7f8a4e6d00790275e3ab24964e82c-masked_wrath.scn",
+        ".godot/imported/masked_wrath_stage2.glb-8af1772bd5032317fafbd5ffe525a652.scn"
+      ],
+      "spell_teleport": [
+        ".godot/exported/1028060487/export-d1b7f8a4e6d00790275e3ab24964e82c-masked_wrath.scn",
+        ".godot/imported/masked_wrath_stage2.glb-8af1772bd5032317fafbd5ffe525a652.scn"
+      ]
+    },
+    "native_exact_literal_probe": {
+      "executable_prefix_bytes_checked": 64683632,
+      "libraries_checked": [
+        "gdbc.windows.template_release.x86_64.dll",
+        "godotgif.windows.template_debug.x86_64.dll",
+        "godotgif.windows.template_release.x86_64.dll",
+        "libgodotsteam.windows.template_debug.x86_64.dll",
+        "libgodotsteam.windows.template_release.x86_64.dll",
+        "libsteam_api.so",
+        "steam_api.dll",
+        "steam_api64.dll"
+      ]
+    }
+  },
+  "combat_logic": {
+    "script": "scripts/npc/masked_wrath.gd",
+    "phase_two_pool_lines": [
+      731,
+      739
+    ],
+    "base_moves": [
+      "attack_weapon1",
+      "attack_weapon2",
+      "attack_weapon3",
+      "attack_excalibur",
+      "attack_summon"
+    ],
+    "conditional_move": {
+      "name": "attack_ground",
+      "requires": "_has_flame_pit_attack"
+    },
+    "ranged_selector_lines": [
+      684,
+      694
+    ],
+    "close_selector_lines": [
+      696,
+      706
+    ],
+    "separate_stage_two_teleport": "_do_spell_teleport",
+    "arena_script": "scripts/scenes/scene_abyss4.gd"
+  },
+  "previous_forced_test": {
+    "archive": "01.45 最终Boss圣剑扣血与大天使逐招验收.zip",
+    "save_entry": "存档/01.45 深渊四区 Wrath 战前/host/Roaming/HypnostasisCoop/mp_save0.save",
+    "save_sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8",
+    "endpoint_sha256": {
+      "host": "0cb0fa86d1af134cbed9753a85bb6a55d56003ed18526a534f8a8303ff9e2f3f",
+      "guest": "d65ce853a6ce89a45de70d4cc2ce54277ab3da2cfd8bef4fdddcc63e6ac7bbbd"
+    },
+    "injected_call": "boss.hyper_attack()",
+    "trials": [
+      {
+        "inside": "host",
+        "direct_debits": {
+          "host": [
+            {
+              "physics_frame": 6553,
+              "hp_before": 100.0,
+              "hp_after": 65.0
+            }
+          ],
+          "guest": []
+        }
+      },
+      {
+        "inside": "guest",
+        "direct_debits": {
+          "host": [],
+          "guest": [
+            {
+              "physics_frame": 7000,
+              "hp_before": 100.0,
+              "hp_after": 65.0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "new_game_runs": 0
+}

@@ -117,6 +117,8 @@ func _begin() -> void:
 		"computer": _finish.rpc(await _mirror())
 		"key": _finish.rpc(await _use_helix())
 		"vision": _finish.rpc(await _finish_vision())
+		"corridor": _finish.rpc(await _through_lower_b())
+		"north": _finish.rpc(await _north_corridor())
 		"connector": _finish.rpc(await _connector())
 		"heart": _finish.rpc(await _b2_heart())
 		"sewer": _finish.rpc(await _sewer_route())
@@ -345,11 +347,42 @@ func _b2_heart() -> bool:
 	return await _sewer_route()
 
 func _sewer_route() -> bool:
-	if not await _edge(NAV+"Map/Doors/manhole1","res://scenes/transition/transition3.tscn"):return false
+	if not await _guest_edge(NAV+"Map/Doors/manhole1","res://scenes/transition/transition3.tscn"):return false
 	if not await _await_scene_ready(SEWER+"sewer1.tscn",90) or not await _save(1,"sewer_a"):return false
 	if not await _edge(NAV+"Doors/DoorSewer2",SEWER+"sewer2.tscn"):return false
-	if not await _edge(NAV+"Doors/LadderUpper",SEWER+"sewer2a.tscn"):return false
+	if not await _guest_edge(NAV+"Doors/LadderUpper",SEWER+"sewer2a.tscn"):return false
 	return await _save(0,"sewer_b_lower")
+
+func _guest_edge(path: String, destination: String) -> bool:
+	_use_floor_door.rpc_id(_guest, path)
+	if not await _until(func(): return _travel()._phase == "voting", 24):
+		return _check(false, "guest proposed original floor door "+path)
+	if not _check(_travel()._proposal.sender == _guest and _travel()._proposal.destination == destination, "guest requested authored destination "+destination):
+		return false
+	return await _vote_arrive(destination)
+
+@rpc("authority","call_remote","reliable")
+func _use_floor_door(path: String) -> void:
+	var door = Util.World().get_node(path)
+	var player = Util.Player()
+	reach.expected_scene = _scene()
+	if door.is_locked or door.is_blocked or not door.can_process():
+		print("EARLY_DOOR_UNAVAILABLE ",path)
+		return
+	Input.action_press("crouch")
+	player._handle_crouch(.016)
+	await _delay(.4)
+	var positioned = await reach.place_near(door, 1)
+	if not positioned:
+		positioned = _floor_place(door, true)
+	await _delay(.3)
+	var in_reach = positioned and reach.original_reach(door, player.cam.global_position)
+	if in_reach:
+		door.interact()
+	print("EARLY_GUEST_DOOR ",path," positioned=",positioned," reached=",in_reach)
+	Input.action_release("crouch")
+	if in_reach and not door.confirm_enter_messages.is_empty():
+		await guard.original_choice(door._event_enter_confirmed)
 
 func _edge(path: String,destination: String) -> bool:
 	var door=Util.World().get_node(path)
@@ -536,3 +569,119 @@ func _finish_vision() -> bool:
 	if not await _until(func():return vision_reports.size()==2,60):return _check(false,"original prophecy reading finished")
 	return await _save(3,"community_heart")
 
+
+func _through_lower_b() -> bool:
+	# The lower map has a distinct paired ladder to the C corridor.
+	_restore_health.rpc()
+	await _delay(.5)
+	if not await _save(3,"corridor_full_health"):return false
+	return await _north_corridor()
+
+var corridor_arrivals := {}
+func _north_corridor() -> bool:
+	corridor_arrivals.clear()
+	_walk_lower.rpc()
+	if not await _until(func():return corridor_arrivals.size()==2,150) or false in corridor_arrivals.values():
+		return _check(false,"both players traversed lower corridor")
+	if not await _save(4,"lower_before_c"):
+		return false
+	var target=Util.World().get_node(NAV+"Doors/DoorSewerB3")
+	if Util.Player().global_position.distance_to(target.global_position)>3.2:
+		return false
+	_use_nearby_exit.rpc_id(_guest)
+	return await _vote_arrive(SEWER+"sewer3.tscn") and await _save(0,"sewer_c_south")
+
+@rpc("authority","call_remote","reliable")
+func _use_nearby_exit() -> void:
+	var door=Util.World().get_node(NAV+"Doors/DoorSewerB3")
+	var p=Util.Player()
+	if p.alive() and not p.is_frozen() and not door.is_locked and not door.is_blocked and reach.original_reach(door,p.cam.global_position):
+		door.interact()
+
+@rpc("authority","call_local","reliable")
+func _walk_lower() -> void:
+	var p=Util.Player()
+	var ladder=Util.World().get_node(NAV+"Doors/LadderLower2")
+	var landing=ladder.destination_door
+	reach.expected_scene=_scene()
+	Input.action_press("crouch")
+	p._handle_crouch(.016)
+	await _delay(.35)
+	var positioned=await reach.place_near(ladder,1)
+	if not positioned:positioned=_floor_place(ladder,true)
+	var ok=positioned and not ladder.is_locked and not ladder.is_blocked and reach.original_reach(ladder,p.cam.global_position)
+	if ok:
+		ladder.interact()
+	Input.action_release("crouch")
+	if ok:ok=await _until(func():return not p.is_frozen() and p.global_position.distance_to(landing.global_position)<4,9)
+	print("CORRIDOR_LADDER ",ok," feet=",p.global_position)
+	if ok:
+		var path=_walkway_path(p.global_position,Util.World().get_node(NAV+"Doors/DoorSewerB3").global_position - Vector3(0,0,1.45))
+		ok=not path.is_empty()
+		for point in path:
+			if not await _walk_to(point.x,point.z):
+				ok=false
+				break
+	print("CORRIDOR_WALK ",ok," feet=",p.global_position," hp=",p.get_health())
+	if multiplayer.is_server():corridor_arrivals[1]=ok
+	else:_walk_done.rpc_id(1,ok)
+
+@rpc("any_peer","call_remote","reliable")
+func _walk_done(ok: bool) -> void:
+	if multiplayer.is_server() and multiplayer.get_remote_sender_id()==_guest:
+		corridor_arrivals[_guest]=ok
+
+func _walk_to(x: float,z: float) -> bool:
+	var p=Util.Player()
+	var until_ms=Time.get_ticks_msec()+16000
+	var ok=false
+	while p.alive() and Time.get_ticks_msec()<until_ms:
+		var diff=Vector2(x-p.global_position.x,z-p.global_position.z)
+		if diff.length()<.4:
+			ok=true
+			break
+		if not p.is_frozen() and p.cam.current and not p.is_reading_messages():
+			p.eye.global_rotation.y=atan2(-diff.x,-diff.y)
+			Input.action_press("forward")
+		else:Input.action_release("forward")
+		await get_tree().physics_frame
+	Input.action_release("forward")
+	if not ok:print("CORRIDOR_WALK_STOP target=",Vector2(x,z)," feet=",p.global_position," frozen=",p.is_frozen()," camera=",p.cam.current," reading=",p.is_reading_messages())
+	return ok
+
+# Fit a route to the authored elevated walkway instead of a projected map image.
+func _walkway_path(start: Vector3,finish: Vector3) -> PackedVector3Array:
+	var graph=AStar3D.new()
+	var space=Util.Player().get_world_3d().direct_space_state
+	var ray=PhysicsRayQueryParameters3D.create(Vector3.ZERO,Vector3.DOWN,32769)
+	ray.exclude=[Util.Player().get_rid()]
+	var layers={}
+	for iz in range(-34,83):
+		for ix in range(-23,68):
+			var cell=Vector2i(ix,iz)
+			var top=-18.0
+			var column=[]
+			while top > -49.0:
+				ray.from=Vector3(ix*.5,top,iz*.5)
+				ray.to=Vector3(ix*.5,-49.0,iz*.5)
+				var hit=space.intersect_ray(ray)
+				if hit.is_empty():break
+				if hit.normal.y>.70:
+					var id=graph.get_point_count()
+					graph.add_point(id,hit.position)
+					column.append(id)
+				top=hit.position.y-1.85
+			if not column.is_empty():layers[cell]=column
+	for cell in layers:
+		for step in [Vector2i.RIGHT,Vector2i.DOWN,Vector2i(1,1),Vector2i(-1,1)]:
+			for other in layers.get(cell+step,[]):
+				for id in layers[cell]:
+					var at=graph.get_point_position(id)
+					var to=graph.get_point_position(other)
+					if absf(at.y-to.y)>.51:continue
+					ray.from=at+Vector3.UP;ray.to=to+Vector3.UP
+					if space.intersect_ray(ray).is_empty():graph.connect_points(id,other)
+	if graph.get_point_count()==0:return PackedVector3Array()
+	var path=graph.get_point_path(graph.get_closest_point(start),graph.get_closest_point(finish))
+	print("CORRIDOR_GEOMETRY nodes=",graph.get_point_count()," waypoints=",path.size()," start=",start," goal=",finish)
+	return path

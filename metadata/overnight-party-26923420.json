@@ -1,0 +1,852 @@
+{
+  "date": "2026-11-27",
+  "build": "26923420",
+  "base_commit": "7086a2b91c75625ce9fd791189a2d7f6248b1d64",
+  "scope": "本机静音双端 ENet。旁观切换另开三人教程。由正式版教程队伍的 B 下层满血副本，经 C 拱门与会场路线进入结局一。仅客机定位到 B 出口；其他交互也使用局部落地定位。Wrath 开战并可受伤后给予测试伤害，保留原阶段、审判与结局。",
+  "campaign_id": "8547593-6a57c34e",
+  "campaign": [
+    {
+      "case": "same-team-b-c-door",
+      "evidence_folder": "overnight-bc-door",
+      "result_sha256": "6f3f2ff62e834346a98aa9da1de25295e4686a41576ec89a8b23e96470fb371a",
+      "spec_sha256": "6be9183bc3a0ba62d12b9ab09d0da1b6657638d9da1bf6d923028a60ea78be4c",
+      "test_pack_sha256": "cc6d0493c59aac2e29d22746ed5f610ae2020e17f227f4c211795257a35e4b46",
+      "from": "same-team-b-c-03",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "897ca76c5268e5082ea8fab5ca91ccdb5b4f8ebddd946ded42581b2ce1eb8de1"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "edb89bcd2c8d9a0776cc0dc5e4da41696577250944266be12572533a99cf4fae"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "1bf26cbcb7960ade40c342d8b7378acd911ca5d8b4bf478d71f75ad2ae61f995"
+        }
+      }
+    },
+    {
+      "case": "same-team-cold-c-01",
+      "evidence_folder": "continuous-cold-c-01",
+      "result_sha256": "be7ee890f3bb39f5bb3b062614d0efbeec133ce5ea9544263af9dcfdfa60cf92",
+      "spec_sha256": "4248e0a02b843b8f1605e2a2e47a6b17bbb06d8029a087203fc669b122bb918c",
+      "test_pack_sha256": "cc6d0493c59aac2e29d22746ed5f610ae2020e17f227f4c211795257a35e4b46",
+      "from": "same-team-b-c-door",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "d4d020f3f08594154d3ab003f21546b42f8d5db1849c74e333fb5bbd7f72ef13"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "b68b002d5cbe10f4b5c87d3ad61dfc9bf1f5f747fd4605366a74a4b7926d5e5f"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "eb9e68cd1185bf515a77d15234f0953d62a21f6d5b324cad1040924ff96389aa"
+        }
+      }
+    },
+    {
+      "case": "same-team-venue-c-01",
+      "evidence_folder": "continuous-venue-c-01",
+      "result_sha256": "468bc0dff3afe5d80163f98828bc2a8c32403c77e5692c5ed08727d510fb8263",
+      "spec_sha256": "3b2119511449184a28dbecb906d07130d1a1edb3e623908fbbdc9776c9b75bb1",
+      "test_pack_sha256": "cc6d0493c59aac2e29d22746ed5f610ae2020e17f227f4c211795257a35e4b46",
+      "from": "same-team-cold-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "d4d020f3f08594154d3ab003f21546b42f8d5db1849c74e333fb5bbd7f72ef13"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "c47483e854b8a4119b38db7156a60997a4c013ef9db700b178c6e1779983f194"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "2dc4ae4d5705ea6bbc3afc72248bc0491d3438eed783d50c4de57fe130dde550"
+        }
+      }
+    },
+    {
+      "case": "same-team-venue-invited-02",
+      "evidence_folder": "continuous-venue-invited-02",
+      "result_sha256": "2060f27aae66117438dcff1544b7662150e670b22d92ad7f2cf7ccda852a93c7",
+      "spec_sha256": "8c3ea7141303a658f90a32612801846385885c795366f4480f4b0bab44c8dac9",
+      "test_pack_sha256": "5ac388946c09942dd879254ba1e23088ea8ed03e1639e931aa51453fba0e13f1",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "ff43e61c33f28255daa33138d7a417e911e8ac0614102389b1f157f60e674331"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "aeac6e3638baa260d8bbb53dacf894a5a58899626b849e1063207313b9e8917b"
+        }
+      }
+    },
+    {
+      "case": "same-team-venue-eligible-02",
+      "evidence_folder": "continuous-venue-eligible-02",
+      "result_sha256": "441faf851130f6cee8674a46697833b9117d1ffede2eff48847e447f61889421",
+      "spec_sha256": "8a417a64b472571096f3d31791af314f4fc3fb0fed6f7e883ce7c3652dce23ca",
+      "test_pack_sha256": "5ac388946c09942dd879254ba1e23088ea8ed03e1639e931aa51453fba0e13f1",
+      "from": "same-team-venue-invited-02",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save1.save",
+          "sha256": "31d894dbe2b6bb04360397a97425dcbeb92253c0f2fc6bc6e94f76aad6fc5a11"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "73b8eb880b886906e637867ea6154dc61e6cb621c95a3836ed0f828e9535396c"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "5d37f001348f636ed99f2f4946062a7b960a3c2c839b38531af139d053d9e00f"
+        }
+      }
+    },
+    {
+      "case": "same-team-abyss-entry-02",
+      "evidence_folder": "continuous-abyss-entry-02",
+      "result_sha256": "ca7f97fca00ad85ad6b3516936157b0a3347b8fa6de0e9e634dc9f3c13f45090",
+      "spec_sha256": "f1095b72590cbcccb5b85e809d0e14f6c2d2520f842b0dc14dfe7f83c093bf72",
+      "test_pack_sha256": "5ac388946c09942dd879254ba1e23088ea8ed03e1639e931aa51453fba0e13f1",
+      "from": "same-team-venue-eligible-02",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "58f9acbc6bdcce7d8cb5585450342df1314c46977f403ffc11db956ba795c79d"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "7be6b6e5a09bb328b2504c22630edacae82c96c56e12919e7514ddc08afbbfc9"
+        }
+      }
+    },
+    {
+      "case": "same-team-abyss-four-02",
+      "evidence_folder": "continuous-abyss-four-02",
+      "result_sha256": "edcd58a07ef89f244fa57fc4cae971d6e0030407d375181d562dfcbd0191814e",
+      "spec_sha256": "a82054b9bcb6e11fc554e59539ae363ee17975d89131ffbe17d518a447cdea60",
+      "test_pack_sha256": "5ac388946c09942dd879254ba1e23088ea8ed03e1639e931aa51453fba0e13f1",
+      "from": "same-team-abyss-entry-02",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "748145c3efc826da0daa8b8e4688d8eb620a6b3339db0c57ecbc7d74e191a655"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "518e42adc0ce4d98291470a0068489c804c356bd8c07ce78ca6007d073da13d4"
+        }
+      }
+    }
+  ],
+  "milestones": [
+    {
+      "节点": "01.27 B下层满血分支",
+      "场景": "res://scenes/sewer/sewer2a.tscn",
+      "槽位": 3,
+      "SHA256": "897ca76c5268e5082ea8fab5ca91ccdb5b4f8ebddd946ded42581b2ce1eb8de1"
+    },
+    {
+      "节点": "01.29 同队C南门（走廊采用门前定位）",
+      "场景": "res://scenes/sewer/sewer3.tscn",
+      "槽位": 0,
+      "SHA256": "d4d020f3f08594154d3ab003f21546b42f8d5db1849c74e333fb5bbd7f72ef13"
+    },
+    {
+      "节点": "01.30 会场门前",
+      "场景": "res://scenes/venue/venue1.scn",
+      "槽位": 1,
+      "SHA256": "36d5ef7165e1566c6e589b0b76e09cb0c7978f129e32372c5710c87f48b9a6b3"
+    },
+    {
+      "节点": "01.31 猫头鹰房间领函前",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "槽位": 2,
+      "SHA256": "32865fd3ae1f9b03fde079b35a7747f5ac430f2bc5443c95e8981f5bec6d2114"
+    },
+    {
+      "节点": "01.32 同队取得邀请函",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "槽位": 3,
+      "SHA256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+    },
+    {
+      "节点": "01.33 寄存武器进入会场",
+      "场景": "res://scenes/venue/venue1.scn",
+      "槽位": 4,
+      "SHA256": "96495a49dd9f80cdc3d904dbd5b804047a0d0c453174dd187ddbb05de2d6cda0"
+    },
+    {
+      "节点": "01.34 会场图书馆",
+      "场景": "res://scenes/venue/venue1_library.scn",
+      "槽位": 0,
+      "SHA256": "8cae469fe81083e030b739ee957cb8b4fa01b35db3193fbfcc52ee66834c0667"
+    },
+    {
+      "节点": "01.35 队友触发图书馆遭遇",
+      "场景": "res://scenes/venue/venue1_library.scn",
+      "槽位": 1,
+      "SHA256": "c03d11fcedce1a7640973b039647e4d2d55d6c919f13b56e76c9cbea407b6096"
+    },
+    {
+      "节点": "01.36 三环换手后",
+      "场景": "res://scenes/venue/venue1_library.scn",
+      "槽位": 2,
+      "SHA256": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b"
+    },
+    {
+      "节点": "01.37 完成会场问答",
+      "场景": "res://scenes/venue/venue1.scn",
+      "槽位": 3,
+      "SHA256": "0be9ad9e305bee2ebf71b07456901b7f1aae117bca594119a5e61963797b0ceb"
+    },
+    {
+      "节点": "01.38 礼拜堂资格",
+      "场景": "res://scenes/venue/venue1_chapel.scn",
+      "槽位": 1,
+      "SHA256": "31d894dbe2b6bb04360397a97425dcbeb92253c0f2fc6bc6e94f76aad6fc5a11"
+    },
+    {
+      "节点": "01.39 礼拜堂下沉进入深渊一区",
+      "场景": "res://scenes/abyss/abyss1.tscn",
+      "槽位": 3,
+      "SHA256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    {
+      "节点": "01.40 深渊二区",
+      "场景": "res://scenes/abyss/abyss2.tscn",
+      "槽位": 0,
+      "SHA256": "c266250936b873eb161bce9dc6d4d23ef857707c2f6068d7f51dd8eb15b29bab"
+    },
+    {
+      "节点": "01.41 二区解除伏击",
+      "场景": "res://scenes/abyss/abyss2.tscn",
+      "槽位": 1,
+      "SHA256": "24074730474745954a63cf07e51cd7bd964d79fab676befc14a3e56a8458b45d"
+    },
+    {
+      "节点": "01.42 深渊三区",
+      "场景": "res://scenes/abyss/abyss3.tscn",
+      "槽位": 2,
+      "SHA256": "ce9c404e6673d4f22aacbcf621927b438767b426301d91b433a2c737edf7822f"
+    },
+    {
+      "节点": "01.43 三区血池",
+      "场景": "res://scenes/abyss/abyss3.tscn",
+      "槽位": 3,
+      "SHA256": "8429584d14597b966b56fa3529e623c4939156b39bdd4f9370fb4245cf593e38"
+    },
+    {
+      "节点": "01.44 三区完成真相循环",
+      "场景": "res://scenes/abyss/abyss3.tscn",
+      "槽位": 4,
+      "SHA256": "8411edb09726c5234027d39f705b312764881dae1651d01293e2732de039f724"
+    },
+    {
+      "节点": "01.45 深渊四区战前",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "槽位": 0,
+      "SHA256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+    },
+    {
+      "节点": "01.46 四区审判前",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "槽位": 1,
+      "SHA256": "de7efed7075302d5d223c3dc2b711eefe57e17fa519641388a4eaf4905fe8c7c"
+    },
+    {
+      "节点": "01.47 结局一出口前",
+      "场景": "res://scenes/abyss/abyss4.tscn",
+      "槽位": 1,
+      "SHA256": "014248d7ae3ed299d6795e8809aeba5733777c7b5eed58e8703547003d8a6a39"
+    }
+  ],
+  "independent_checks": [
+    {
+      "case": "party-risk-purchase-02",
+      "evidence_folder": "night-purchase-02",
+      "result_sha256": "5baf1025f766cf4a9502cf22abec5faf1b8f02ee134668a359c4573f6b4a9f47",
+      "spec_sha256": "0a1ea6bc0258c2c62e93763d58fa6f388c9231b15c96bab10606877b79ee3bcb",
+      "test_pack_sha256": "5ac388946c09942dd879254ba1e23088ea8ed03e1639e931aa51453fba0e13f1",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "de3a3a9c3e47336f7a57a732a6151f3c0fe69a2324f027e19eb8374b4956faaa"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "e5ae2c6617d04c1ce797d2f27aa0e9c6181ac186ad2e5c5c18ed9eba4850c732"
+        }
+      },
+      "observed": "猫头鹰商店仅剩一件白粉，两端争购。团队银币 101→100，一人获得一份，货架两端归零；整队读档后保持。测试副本补入 100 银币并将库存设为 1。"
+    },
+    {
+      "case": "party-risk-gift-01",
+      "evidence_folder": "night-gift-01",
+      "result_sha256": "9972a5c2b02212bb7bb209b322868c438b34f0fe8967a430c2901df76566db6f",
+      "spec_sha256": "fbb733e1f7ef33d302e530e3d6d16cd4e427c164c658126c2ca50a317f450a55",
+      "test_pack_sha256": "e0f09075cd1d5da867a216be26234e31bc7665124941e562e9c814d46292dc86",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "6661e272c48b38f42419d703f519e74847a71a4cdd89827ac39a1d53e36f6ac9"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "e1bb0c2af2a3668b84f2336909797cdebef623aef54c53a0b828595ac15dbe40"
+        }
+      },
+      "observed": "正常赠送由双方一增一减。填满客机背包后赠送失败，房主保有 1 份纱布、客机仍为 19 份。读档后数量一致。"
+    },
+    {
+      "case": "party-risk-gift-drop-01",
+      "evidence_folder": "night-gift-drop-01",
+      "result_sha256": "f345644ba99069d756dea2d2b6f914b62041ae131839fa373c138be088ba4b25",
+      "spec_sha256": "e0b19c2ce413146d598e5432c9ec3e0b7575d69d0ec9df5a83fde12ae9db75ee",
+      "test_pack_sha256": "13e76164661e39f31d0ee3c1efdd15e6fa099866e7dd73a1687b54a8da54281e",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "39fd04da54ed8ceecc4f415c5863ab83465aa7e76fd833ead246a09689981983"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "5f7cfea8f11999eaa5a24ec306b8d8bae130e915747e7dde58589e51d689a372"
+        }
+      },
+      "observed": "房主赠送的一份纱布实际从背包扣除、回执尚未处理时断开客机。事务要求恢复，不能另存；原客机换连接号回房，整队恢复到扣除前。"
+    },
+    {
+      "case": "party-risk-rescue-01",
+      "evidence_folder": "night-rescue-01",
+      "result_sha256": "b6798626a5efd0c18e464393181316ef7600dd9a5258877240ca0316a8b5e643",
+      "spec_sha256": "949c8bbc79d984b7964ed78d2668cccd0d908dbc2bc84b9045b3a9dd086edae4",
+      "test_pack_sha256": "e0f09075cd1d5da867a216be26234e31bc7665124941e562e9c814d46292dc86",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "3c90fbf094711a7ce438a497019c2d6ffaa7d3686d1a21187160360a075e7361"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "6109cf478e09a3d9b42573764355a5548b1f0d4751603b6f7da3c809be822b4d"
+        }
+      },
+      "observed": "移动超出阈值和测试施加 1 点生命损失均会中断读条，目标仍倒地、纱布保留。第三次完成读条，消耗一份纱布，队友恢复自身镜头。"
+    },
+    {
+      "case": "party-risk-rescue-drop-02",
+      "evidence_folder": "night-rescue-drop-02",
+      "result_sha256": "159f4c7b92fbd1e73fdfef82a2ef2a959468d1be73807aecd8d006553f3309ff",
+      "spec_sha256": "a4318150ce576d927f764c88ae3b2659e1ae9f0c0afbb6572c816de52e485abc",
+      "test_pack_sha256": "f26b1ecbb9ee34d31eb62f713f293b3c8654455912abe5803c3662193ecfd31e",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "e34754c66a105b0b2353131f440a0ba0957da3df1ad9008730d9d4654007f7c8"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "1c3a53a8646956c8cad47f9f62448e00537a5f8be25569dab955ef374c238309"
+        }
+      },
+      "observed": "救援扣除一份纱布后暂缓房主接收网络确认，断开获救者。存档被拒，原客机重新加入后，双方读回扣物前的整档。"
+    },
+    {
+      "case": "party-risk-wipe-02",
+      "evidence_folder": "night-wipe-02",
+      "result_sha256": "b19fffb47f9364e1cf1b8d73796dd3926730c890d8fea8b6e1e7246add2673c9",
+      "spec_sha256": "1f9a2682879c38119de95b3e46368ac2a23695ab9ba04b65c86da6ce36731228",
+      "test_pack_sha256": "5ac388946c09942dd879254ba1e23088ea8ed03e1639e931aa51453fba0e13f1",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "cf0c0864c6ced5f1f2e90768398fce0e0add1283237549c86f2ea7b92b885b43"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "6061bfa09859aa2c3f65d4decc17398e65c686390eeac06bba0a93a29278458f"
+        }
+      },
+      "observed": "保存后额外放入一份纱布再让两人死亡，游戏自动载入原检查点；两人存活，背包、生命和团队银币与死亡前检查点一致，后放入的纱布消失。"
+    },
+    {
+      "case": "party-risk-corruption-02",
+      "evidence_folder": "night-corruption-02",
+      "result_sha256": "2205589085e1d7e541dd0d2f3c3941a869e96c0307ae44fa616c2ca12f28c805",
+      "spec_sha256": "1df9ab45419c044a7b0ebf6c7557770b39f3ebda0d5d86d26f5f555e9dce3929",
+      "test_pack_sha256": "5ac388946c09942dd879254ba1e23088ea8ed03e1639e931aa51453fba0e13f1",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "54052d9f8f0863e97860850419178cde11377fcb1e61a00acfad96df38589d0c"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "f1ab364ee99332fc54ad2f1cf6d7934a32b148a0f202885ee7abf41a5b80c034"
+        }
+      },
+      "observed": "两次合法保存生成主档与备档；部分临时文件和损坏主档存在时实际恢复前一代双方状态。主、备同时损坏时拒绝加载，当前世界保持可操作。"
+    },
+    {
+      "case": "party-risk-disconnect-02",
+      "evidence_folder": "night-disconnect-02",
+      "result_sha256": "a7771540fad0be1de91b607b9a69d9e49dba33e48a0b9bfce55147332aeb8977",
+      "spec_sha256": "c250e3df0413d807ddd03cb89bd2b1a7ae9db5abe4226d58f55a2b1c5f623113",
+      "test_pack_sha256": "5ac388946c09942dd879254ba1e23088ea8ed03e1639e931aa51453fba0e13f1",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "f4f5ee18d96041ffde8e78c97af45c28d3f5caf79b72cff7d20148a1dbfb0f7b"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "a469271293be35d6fd2b845516950aa41b5da44a92b3d7f216f130f85c476bc9"
+        }
+      },
+      "observed": "整队保存采集开始后断开客机。房主收到 disconnected，已有槽位指纹不变；原身份以新连接号回房，双方读回中断前状态。"
+    },
+    {
+      "case": "party-risk-spectator-three-01",
+      "evidence_folder": "night-spectator-three-01",
+      "result_sha256": "1828f9b6a8f0cd3b82c40cd615d925f4b6e6f24ad987f9f3d957545192d52e7e",
+      "spec_sha256": "fafab2bfb984ed78be8d4056fe81b5051ed58a826cae174d2eee6eb99b49bdab",
+      "test_pack_sha256": "3ee39fc34eb2e3722af5903713f86c3d4b3c838299523be6ca2dd0ede4b7df53",
+      "from": null,
+      "input_slot": [],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "d520da5fad8457d0780d3de9744408d8965f75e4b0e646ffbfd550dd10fa9f32"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "7cef6594b2703ee9f57b24c6254fba0d1a882bfb95355b00c5ae5931849fe8a0"
+        },
+        "third": {
+          "exit": 0,
+          "sha256": "374357c4cc26fa0a7297cb92b38d955491f3ad2f3fd201d80662fa0271418f94"
+        }
+      },
+      "observed": "三个空白配置新开教程。房主死亡后按右方括号切换到第二名队友；被观察者死亡后自动切回幸存者，尸体留在原地。"
+    },
+    {
+      "case": "party-risk-enemy-01",
+      "evidence_folder": "night-enemy-01",
+      "result_sha256": "189e3b3498027fa42bbfafc67ef385c535e44b8be91cd6bcb55b390667bbf434",
+      "spec_sha256": "fa5ff29f506183aec60944e63bc20e83a832f3acfeab8ab418a6f34a34f10b49",
+      "test_pack_sha256": "f26b1ecbb9ee34d31eb62f713f293b3c8654455912abe5803c3662193ecfd31e",
+      "from": "same-team-venue-eligible-02",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "bf53ecadf9f36e701a85e1d80ae130114d314685ee053ad7ad6fc7ed2c5c98c8"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "724cc51d940a256210d3f40ce2447e104fe5d59526f47ec423c55e331773c86c"
+        }
+      },
+      "observed": "深渊一区原场景 Trauma。用地面定位让队友进入视线，双端先指向队友；队友死亡后双端转向房主。覆盖该敌人的目标同步与排除死亡目标。"
+    }
+  ],
+  "earlier_stops": [
+    {
+      "case": "same-team-b-c-03",
+      "evidence_folder": "continuous-bc-03",
+      "result_sha256": "2df538bc1f9a4fb46d3024376327b29806ce0ea70c3dc6d8adb99a36e3521bec",
+      "spec_sha256": "b8ae8bb135ea9fa0affb2c548681c0c0fb775547d9aa039c0e3b751bd775e83d",
+      "test_pack_sha256": "d4422a6bf5446fc5f75be2dabae34a58e8b868d729c7b40a38f1a15391beaf16",
+      "from": null,
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 2,
+          "sha256": "553b0b4f4f9b6ce274f7f11c4c5b6386d8668b84a08f43a2f5eaafd7e7bf5321"
+        },
+        "guest": {
+          "exit": 2,
+          "sha256": "0a7ad5e27ce58ae80ee0aaa2c3c875c5c26af170a15365df07189dc544aa6173"
+        }
+      },
+      "observed": "自动步行停在 B 下层。原满血副本已保留。"
+    },
+    {
+      "case": "same-team-venue-invited-01",
+      "evidence_folder": "continuous-venue-invited-01",
+      "result_sha256": "a8e987da0170d3456cba47bd08d7ce90b9f656ed49ec8da44497e89ee2df99ef",
+      "spec_sha256": "79c70a8ef8d1f878a36ecafb263d368a8c33337b8a132e42919bbda849f62f7a",
+      "test_pack_sha256": "cc6d0493c59aac2e29d22746ed5f610ae2020e17f227f4c211795257a35e4b46",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 2,
+          "sha256": "b1607659db7062e3699d761915cd611e15278e278ce5edbe1910346a4c297184"
+        },
+        "guest": {
+          "exit": 2,
+          "sha256": "6ee62cf8159d8e46360ef6c6b23be578c7f080be745bf74690383cb83542d2a6"
+        }
+      },
+      "observed": "已寄存武器，客机最先在 enter_gate 停止。房主日志显示上一场对话占用门卫。对话锁释放后再发起的 02 用例通过。"
+    },
+    {
+      "case": "party-risk-purchase-01",
+      "evidence_folder": "night-purchase-01",
+      "result_sha256": "3aa9207182cc63a3cf808914fc21879c7cec1ffb8de69de9c46f3b564a44e0c8",
+      "spec_sha256": "25727fd187893a7b13bf50886d76f16810bdc0883fb7ee11976ac4bab0d72ae1",
+      "test_pack_sha256": "e0f09075cd1d5da867a216be26234e31bc7665124941e562e9c814d46292dc86",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 2,
+          "sha256": "8aefb6446451b45c407a5d621102e785e226e8e92279ad574f9bc5b62653b9ee"
+        },
+        "guest": {
+          "exit": 2,
+          "sha256": "aa63df5016e1973db96bbde716aa62c6be0d4e8c81cbb89458f5cf0de2f48b75"
+        }
+      },
+      "observed": "测试读数漏了钥匙串内的银币。已修正统计，商品与扣款在 02 复核。"
+    },
+    {
+      "case": "party-risk-wipe-01",
+      "evidence_folder": "night-wipe-01",
+      "result_sha256": "faac182fab630d453639336f637e1d7dbd4424c8aef8796213ad8381a9ce0451",
+      "spec_sha256": "6ac16deed94296b40d8a177e0e6755c74bf1476482152fe0e0df1b719ff6c2f1",
+      "test_pack_sha256": "e0f09075cd1d5da867a216be26234e31bc7665124941e562e9c814d46292dc86",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 2,
+          "sha256": "b31acf89293d95b9a92ebd62a04af69729c72fd7ad153322bcbb8fa043cc8df2"
+        },
+        "guest": {
+          "exit": 2,
+          "sha256": "a912dc67b480955f50e3a26884215a3d8289229e190c712d94cb35dcba5da629"
+        }
+      },
+      "observed": "恢复后装备收据尚未就绪，安全拒存 equipment_pending。"
+    },
+    {
+      "case": "party-risk-corruption-01",
+      "evidence_folder": "night-corruption-01",
+      "result_sha256": "878524d7ad32396cfa84a9c1a92f5e9c9f9aa78e7e431b81d1a8501b96bc76b9",
+      "spec_sha256": "562e289a80393c27d26465c5a095ba2f5111a63d2c19a354f0eed10a994e3cbd",
+      "test_pack_sha256": "e0f09075cd1d5da867a216be26234e31bc7665124941e562e9c814d46292dc86",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 2,
+          "sha256": "c9c9531d9928e2f26d55a46954742465eb79abb1d0d251f36ed82043f1c7c679"
+        },
+        "guest": {
+          "exit": 2,
+          "sha256": "a04bcb27ab063841b6c2ff8a09da2ade678dd7eb235a13291488d7590ccc6fd7"
+        }
+      },
+      "observed": "装备收据尚未就绪，未创建用于破坏的副本。"
+    },
+    {
+      "case": "party-risk-disconnect-01",
+      "evidence_folder": "night-disconnect-01",
+      "result_sha256": "0ee4acb0628571beb626d5f628d9a366bcff4ba81f7565c089a5d22965f536ee",
+      "spec_sha256": "a68d0692fa9afce747a79ece77da077282070772a43eb7943acf23ef475ee2de",
+      "test_pack_sha256": "e0f09075cd1d5da867a216be26234e31bc7665124941e562e9c814d46292dc86",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 2,
+          "sha256": "2f1be33267939e20c08585519b0c5a98132debbcd3ee7b1d8f09eb6d9d92e06f"
+        },
+        "guest": {
+          "exit": 2,
+          "sha256": "543d43e1640ae097f3bdbfc36f1e5a2eba2b77c642f82e2acc4f8cce452ec7a4"
+        }
+      },
+      "observed": "装备收据尚未就绪，未进入保存中的断线窗口。"
+    },
+    {
+      "case": "party-risk-rescue-drop-01",
+      "evidence_folder": "night-rescue-drop-01",
+      "result_sha256": "c2eefc9c5a3d543f9a67a92d5bae5c9d1c4476a7190a24de71a6fc6ee4bbb771",
+      "spec_sha256": "4f87ce0f4272baf3de9c034226b134542323c86699b15cc4f76b6f92b6a70f5c",
+      "test_pack_sha256": "13e76164661e39f31d0ee3c1efdd15e6fa099866e7dd73a1687b54a8da54281e",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 2,
+          "sha256": "79c764b8d65a7beb16090f183f8991c5ab495da83c29e18a48a44df0273967a6"
+        },
+        "guest": {
+          "exit": 2,
+          "sha256": "1422626d29142b471b3a1058466d18523c2a0f7f73852b8a5a3c8061f936506b"
+        }
+      },
+      "observed": "正常网络下确认已返回，未捕获扣物后窗口；02 用例在扣物时暂缓网络轮询。"
+    }
+  ],
+  "release_installation": {
+    "pass": true,
+    "stages": [
+      {
+        "bundle": "old",
+        "patch": "f7ee299bbbe8e630e4881cdcec3bfc28e5ff968fcb66f8f8f289c441d8ac3f2a",
+        "save": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      },
+      {
+        "bundle": "new",
+        "patch": "26192caaca9811e2ec3e586dda6e462d637ab9d53b27b656f581e3fa731a40a6",
+        "save": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      },
+      {
+        "bundle": "old",
+        "patch": "f7ee299bbbe8e630e4881cdcec3bfc28e5ff968fcb66f8f8f289c441d8ac3f2a",
+        "save": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      }
+    ],
+    "original": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
+    "scope": "install and uninstall with separate existing profile, no game process"
+  },
+  "release_in_engine": {
+    "pass": true,
+    "sequence": [
+      {
+        "version": "old",
+        "case": "party-risk-version-1-old",
+        "slot_sha256": "932f9381a1e471bd9389e4e0a9df927a5a7d1ba663ad41fbc1674ccb1eb424cd",
+        "result_sha256": "a58108f2ac87ff95aefa0be47af45485ee2978350a2684e8ee55e0909cdba96e"
+      },
+      {
+        "version": "new",
+        "case": "party-risk-version-2-new",
+        "slot_sha256": "cfd4d8144de9326cb5012eddf615e6c04e57c7f83ef15a3b8b9ced3fe7060772",
+        "result_sha256": "8774a7a24eea797cdd8edccd4b1c67d4f89eeed3698e32352f4d318725667a3a"
+      },
+      {
+        "version": "old",
+        "case": "party-risk-version-3-old",
+        "slot_sha256": "843cddc2e13412ce86aad5f9b9b4c8b1865a80abdd46860f61b7633ff32694fd",
+        "result_sha256": "adfdea746c426518be3a37ba8fb562562e48356565c05edf4c9b669f3e40f09d"
+      }
+    ],
+    "compared": "Both full inventories and all five storage files by item properties and slot, except runtime-generated uuid. Both personal records, narrative, campaign reward ledger, team wallet and scene."
+  },
+  "release_cases": [
+    {
+      "case": "party-risk-version-1-old",
+      "evidence_folder": "night-version-1-old",
+      "result_sha256": "a58108f2ac87ff95aefa0be47af45485ee2978350a2684e8ee55e0909cdba96e",
+      "spec_sha256": "8916502632e6c67b453728b2087f838a3d7aa6bb884a7eab5479e072c261769b",
+      "test_pack_sha256": "75d354c0499e2b6a504b0ae60a620f505668e17058961f07903fd74921a93fb8",
+      "from": "same-team-venue-c-01",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "f4ba5fe829725897c47ef01acb186a95f967bea8e663e086b94637975c0b5653"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "3a6c4da8c5ffdeb59a3282267dd33770f59d7ce47aa44d4dd780fb1e428775c1"
+        }
+      }
+    },
+    {
+      "case": "party-risk-version-2-new",
+      "evidence_folder": "night-version-2-new",
+      "result_sha256": "8774a7a24eea797cdd8edccd4b1c67d4f89eeed3698e32352f4d318725667a3a",
+      "spec_sha256": "ac4fce1728f6a982e74ceaa91f025a582f19b71b3b0115ef180c0d2d121ef600",
+      "test_pack_sha256": "c581a7fc0b61e4de48ee016d9c1cc5aa5669926f95654e8f914ac350e52afe6b",
+      "from": "party-risk-version-1-old",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "932f9381a1e471bd9389e4e0a9df927a5a7d1ba663ad41fbc1674ccb1eb424cd"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "c2e1e23f6348b7440c84506504f4af713323d396cb391175f7e23efd25922c96"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "c3f9f11e80cf174bed1d5635745d0142f55c9c400d651f6e9248337c1e4b61bc"
+        }
+      }
+    },
+    {
+      "case": "party-risk-version-3-old",
+      "evidence_folder": "night-version-3-old",
+      "result_sha256": "adfdea746c426518be3a37ba8fb562562e48356565c05edf4c9b669f3e40f09d",
+      "spec_sha256": "1b816f095c630b135f4b9932f73a7de0c7bae5ed8cd1654f4e96850926959406",
+      "test_pack_sha256": "75d354c0499e2b6a504b0ae60a620f505668e17058961f07903fd74921a93fb8",
+      "from": "party-risk-version-2-new",
+      "input_slot": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "cfd4d8144de9326cb5012eddf615e6c04e57c7f83ef15a3b8b9ced3fe7060772"
+        }
+      ],
+      "logs": {
+        "host": {
+          "exit": 0,
+          "sha256": "5301c3f9a0e4030c2cb8077bb4bf210e69c103dff84b6fb72d491f6595ba1256"
+        },
+        "guest": {
+          "exit": 0,
+          "sha256": "16e0d7b924f524946940056c187e82fae046108a83f2ecd33e3f83d599c611d2"
+        }
+      }
+    }
+  ],
+  "remaining": [
+    "B 下层原队伍自然步行至 C 门。常规战斗与难度另验。",
+    "本轮 C 走会场线。硫区和另外两个结局保留各自既有队伍证据。",
+    "多人混合延迟、异机三四人、不同敌种前摇与命中、主机离房及新成员加入另验。"
+  ]
+}

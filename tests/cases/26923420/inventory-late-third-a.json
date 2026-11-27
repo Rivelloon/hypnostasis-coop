@@ -1,0 +1,52 @@
+{
+  "label": "inventory-late-third-a",
+  "scope": "Second ENet guest with unused canonical identity joins a live two-person saved world. Check shared entitlements, finite ammo, original party and complete three-person save/restore.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--party-risks=late-third",
+    "--inventory-admission-case"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "profile_input": "inventory-invited-26923420:host"
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "inventory-invited-26923420:guest"
+    },
+    {
+      "role": "third",
+      "identity": "inventory-new-third",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=32"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "port": 28765,
+  "timeout": 150
+}

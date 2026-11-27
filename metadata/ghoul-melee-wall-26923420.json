@@ -1,0 +1,1006 @@
+{
+  "game_build": 26923420,
+  "base_commit": "7086a2b91c75625ce9fd791189a2d7f6248b1d64",
+  "scope": "Ghoul ordinary single-target melee, authority at the delayed damage callback. No change to NPCBase memory or the selection thresholds. Other actors statically audited only.",
+  "scene": "res://scenes/abyss/abyss1.tscn",
+  "slot": 3,
+  "input_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+  "product_sha256": "a13cdd45012acf3e7ce518a3cc2a9b229fe9a14a05adeb078aa4059189e95d19",
+  "test_driver_sha256": "21c82ac6adace9d7cb8eb12e3735d796c90875d3efa2e7f22490897345054202",
+  "ref_case_sha256": "fff63e14d72e63593faeddc8aaba77cac6c8c511a8d6bea27421c66548736a06",
+  "pack_sha256": "ea01de622e50ab30284877987d4e0817f58918358fc39036bd341c681d2a4c12",
+  "diagnostics": "Logging-only player overlay. Role 1 host, role 2 guest. Reload same checkpoint before swapping roles. Wall added after the native attack_weapon1 event, before impact. Both targets at 1.1 m.",
+  "before": [
+    [
+      false,
+      true,
+      true,
+      75.0,
+      72.0,
+      1.75
+    ],
+    [
+      true,
+      false,
+      true,
+      72.0,
+      69.0,
+      1.75
+    ]
+  ],
+  "after_columns": [
+    "locked_role",
+    "wall_at_impact",
+    "observing_role",
+    "hp_before",
+    "hp_after",
+    "line_clear",
+    "native_range_angle_ok",
+    "final_target_role"
+  ],
+  "after": [
+    [
+      1,
+      true,
+      1,
+      75.0,
+      75.0,
+      false,
+      true,
+      1
+    ],
+    [
+      1,
+      true,
+      2,
+      100.0,
+      100.0,
+      false,
+      true,
+      1
+    ],
+    [
+      1,
+      false,
+      1,
+      75.0,
+      66.0,
+      true,
+      true,
+      1
+    ],
+    [
+      1,
+      false,
+      2,
+      100.0,
+      100.0,
+      true,
+      true,
+      1
+    ],
+    [
+      2,
+      true,
+      1,
+      75.0,
+      75.0,
+      false,
+      true,
+      2
+    ],
+    [
+      2,
+      true,
+      2,
+      100.0,
+      100.0,
+      false,
+      true,
+      2
+    ],
+    [
+      2,
+      false,
+      1,
+      75.0,
+      75.0,
+      true,
+      true,
+      2
+    ],
+    [
+      2,
+      false,
+      2,
+      100.0,
+      91.0,
+      true,
+      true,
+      2
+    ]
+  ],
+  "evidence_sha256": {
+    "host": "8d41485a59171005de08a2bd8b1bfa9e4e816eaa86c7c6effd360a7741cb4eb1",
+    "guest": "353d38801d3c238a3aa7d005956fa0c5cc548764df9b960c315dd71d6e1409fd"
+  },
+  "previous_attempt": "First attempt had an extra 5 HP loss on the already-hit host during a later trial; no additional NPC hit was logged for that host. Excluded from acceptance.",
+  "audit_counts": {
+    "authored_attack_calls": 33,
+    "forwarder_only": 14
+  },
+  "resource_scan": {
+    "counts": {
+      "resource": 3696
+    },
+    "hits": {}
+  },
+  "static_scope": "Current overrides, native scripts and per-actor multiplayer adapters. Forwarders are separate from the attack call sites that invoke them. Shared routing does not establish wall penetration in an individual attack.",
+  "site_columns": [
+    "resource",
+    "source_line",
+    "calling_method",
+    "melee_entry"
+  ],
+  "actors": {
+    "abomination": {
+      "scene_names": [
+        "abomination"
+      ],
+      "adapter": "patch/scripts/mp/npc/abomination_mp.gd",
+      "call_sites": [
+        [
+          "scripts/npc/abomination.gdc",
+          223,
+          "_custom_melee_attack",
+          "melee_attack"
+        ]
+      ]
+    },
+    "addiction": {
+      "scene_names": [
+        "addiction"
+      ],
+      "adapter": "scripts/mp/npc/addiction_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/mp/npc/addiction_mp.gdc",
+          20,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/addiction_mp.gdc",
+          25,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/addiction_mp.gdc",
+          29,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "alcoholic": {
+      "scene_names": [
+        "alcoholic"
+      ],
+      "adapter": "scripts/mp/npc/alcoholic_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/alcoholic.gdc",
+          100,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/alcoholic.gdc",
+          102,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/alcoholic.gdc",
+          103,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "amalgam": {
+      "scene_names": [
+        "amalgam"
+      ],
+      "adapter": "scripts/mp/npc/amalgam_mp.gdc",
+      "call_sites": []
+    },
+    "anemone": {
+      "scene_names": [
+        "anemone"
+      ],
+      "adapter": "scripts/mp/npc/anemone_mp.gdc",
+      "call_sites": []
+    },
+    "bound": {
+      "scene_names": [
+        "bound"
+      ],
+      "adapter": "scripts/mp/npc/bound_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/bound.gdc",
+          86,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "brute": {
+      "scene_names": [
+        "brute"
+      ],
+      "adapter": "scripts/mp/npc/brute_mp.gdc",
+      "call_sites": []
+    },
+    "butcher_frog": {
+      "scene_names": [
+        "butcher_frog"
+      ],
+      "adapter": "scripts/mp/npc/butcher_frog_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/mp/npc/butcher_frog_mp.gdc",
+          115,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "butcher": {
+      "scene_names": [
+        "butcher",
+        "butcher_bear"
+      ],
+      "adapter": "scripts/mp/npc/butcher_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/butcher.gdc",
+          200,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/butcher.gdc",
+          202,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "butcher_rabbit": {
+      "scene_names": [
+        "butcher_rabbit"
+      ],
+      "adapter": "scripts/mp/npc/butcher_rabbit_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/butcher_rabbit.gdc",
+          126,
+          "_on_animation_start",
+          "melee_mutilation_attack"
+        ],
+        [
+          "scripts/npc/butcher_rabbit.gdc",
+          128,
+          "_on_animation_start",
+          "melee_mutilation_attack"
+        ]
+      ]
+    },
+    "cradle": {
+      "scene_names": [
+        "cradle"
+      ],
+      "adapter": "scripts/mp/npc/cradle_mp.gdc",
+      "call_sites": []
+    },
+    "creation": {
+      "scene_names": [
+        "creation"
+      ],
+      "adapter": "scripts/mp/npc/creation_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/creation.gdc",
+          60,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/creation.gdc",
+          62,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/creation.gdc",
+          63,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "cultist": {
+      "scene_names": [
+        "cultist"
+      ],
+      "adapter": "scripts/mp/npc/cultist_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/mp/npc/cultist_mp.gdc",
+          120,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/cultist_mp.gdc",
+          122,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/cultist_mp.gdc",
+          124,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/cultist_mp.gdc",
+          125,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "cure": {
+      "scene_names": [
+        "cure"
+      ],
+      "adapter": "scripts/mp/npc/cure_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/cure.gdc",
+          133,
+          "_on_animation_start",
+          "melee_mutilation_attack"
+        ],
+        [
+          "scripts/npc/cure.gdc",
+          136,
+          "_on_animation_start",
+          "melee_mutilation_attack"
+        ],
+        [
+          "scripts/npc/cure.gdc",
+          137,
+          "_on_animation_start",
+          "melee_mutilation_attack"
+        ],
+        [
+          "scripts/npc/cure.gdc",
+          138,
+          "_on_animation_start",
+          "melee_mutilation_attack"
+        ]
+      ]
+    },
+    "dark_beast": {
+      "scene_names": [
+        "dark_beast"
+      ],
+      "adapter": "scripts/mp/npc/dark_beast_mp.gdc",
+      "call_sites": []
+    },
+    "despair": {
+      "scene_names": [
+        "despair"
+      ],
+      "adapter": "scripts/mp/npc/despair_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/mp/npc/despair_mp.gdc",
+          116,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/despair_mp.gdc",
+          118,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/despair_mp.gdc",
+          120,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "despair_shadow": {
+      "scene_names": [
+        "despair_shadow"
+      ],
+      "adapter": "scripts/mp/npc/despair_shadow_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/mp/npc/despair_shadow_mp.gdc",
+          35,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/despair_shadow_mp.gdc",
+          37,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "driller": {
+      "scene_names": [
+        "driller"
+      ],
+      "adapter": "scripts/mp/npc/driller_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/driller.gdc",
+          72,
+          "_on_animation_start",
+          "multi_melee_attack"
+        ]
+      ]
+    },
+    "duality": {
+      "scene_names": [
+        "duality"
+      ],
+      "adapter": "scripts/mp/npc/duality_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/duality.gdc",
+          237,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/duality.gdc",
+          239,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "dysmorphia": {
+      "scene_names": [
+        "dysmorphia"
+      ],
+      "adapter": "scripts/mp/npc/dysmorphia_mp.gdc",
+      "call_sites": []
+    },
+    "folded": {
+      "scene_names": [
+        "folded"
+      ],
+      "adapter": "scripts/mp/npc/folded_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/folded.gdc",
+          71,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "ghoul_female": {
+      "scene_names": [
+        "ghoul_female"
+      ],
+      "adapter": "scripts/mp/npc/ghoul_female_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/ghoul_female.gdc",
+          155,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "ghoul": {
+      "scene_names": [
+        "ghoul"
+      ],
+      "adapter": "scripts/mp/npc/ghoul_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/ghoul.gdc",
+          284,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          285,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          287,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          288,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          290,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          292,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          293,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          295,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          296,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          297,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/ghoul.gdc",
+          299,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "giant": {
+      "scene_names": [
+        "giant"
+      ],
+      "adapter": "scripts/mp/npc/giant_mp.gdc",
+      "call_sites": []
+    },
+    "grinder": {
+      "scene_names": [
+        "grinder"
+      ],
+      "adapter": "scripts/mp/npc/grinder_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/grinder.gdc",
+          119,
+          "_on_animation_start",
+          "multi_melee_attack"
+        ]
+      ]
+    },
+    "hanged": {
+      "scene_names": [
+        "hanged"
+      ],
+      "adapter": "scripts/mp/npc/hanged_mp.gdc",
+      "call_sites": []
+    },
+    "hatred": {
+      "scene_names": [
+        "hatred"
+      ],
+      "adapter": "scripts/mp/npc/hatred_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/mp/npc/hatred_mp.gdc",
+          24,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/mp/npc/hatred_mp.gdc",
+          29,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "hollow": {
+      "scene_names": [
+        "hollow"
+      ],
+      "adapter": "scripts/mp/npc/hollow_mp.gdc",
+      "call_sites": []
+    },
+    "infested": {
+      "scene_names": [
+        "infested"
+      ],
+      "adapter": "scripts/mp/npc/infested_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/infested.gdc",
+          211,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          212,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          214,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          215,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          217,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          219,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          220,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          222,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          223,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          224,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/infested.gdc",
+          226,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "leech": {
+      "scene_names": [
+        "leech"
+      ],
+      "adapter": "scripts/mp/npc/leech_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/leech.gdc",
+          41,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "masked_wrath": {
+      "scene_names": [
+        "masked_wrath"
+      ],
+      "adapter": "scripts/mp/npc/masked_wrath_mp.gdc",
+      "call_sites": []
+    },
+    "mishap": {
+      "scene_names": [
+        "mishap"
+      ],
+      "adapter": "scripts/mp/npc/mishap_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/mishap.gdc",
+          32,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "negative": {
+      "scene_names": [
+        "negative"
+      ],
+      "adapter": "scripts/mp/npc/negative_mp.gdc",
+      "call_sites": []
+    },
+    "paranoia": {
+      "scene_names": [
+        "paranoia"
+      ],
+      "adapter": "scripts/mp/npc/paranoia_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/paranoia.gdc",
+          135,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/paranoia.gdc",
+          136,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/paranoia.gdc",
+          137,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/paranoia.gdc",
+          139,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/paranoia.gdc",
+          140,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/paranoia.gdc",
+          142,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/paranoia.gdc",
+          143,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/paranoia.gdc",
+          144,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "psilocybin": {
+      "scene_names": [
+        "psilocybin"
+      ],
+      "adapter": "scripts/mp/npc/psilocybin_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/psilocybin.gdc",
+          306,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "rotten": {
+      "scene_names": [
+        "rotten"
+      ],
+      "adapter": "scripts/mp/npc/rotten_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/rotten.gdc",
+          85,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "rupture": {
+      "scene_names": [
+        "rupture"
+      ],
+      "adapter": "scripts/mp/npc/rupture_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/rupture.gdc",
+          97,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "schizo": {
+      "scene_names": [
+        "schizo"
+      ],
+      "adapter": "scripts/mp/npc/schizo_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/schizo.gdc",
+          64,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/schizo.gdc",
+          65,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "slug": {
+      "scene_names": [
+        "slug"
+      ],
+      "adapter": "scripts/mp/npc/slug_mp.gdc",
+      "call_sites": []
+    },
+    "surgeon": {
+      "scene_names": [
+        "surgeon"
+      ],
+      "adapter": "scripts/mp/npc/surgeon_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/surgeon.gdc",
+          315,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/surgeon.gdc",
+          318,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "teddy": {
+      "scene_names": [
+        "teddy"
+      ],
+      "adapter": "scripts/mp/npc/teddy_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/teddy.gdc",
+          31,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "torcher": {
+      "scene_names": [
+        "torcher"
+      ],
+      "adapter": "scripts/mp/npc/torcher_mp.gdc",
+      "call_sites": []
+    },
+    "trauma": {
+      "scene_names": [
+        "trauma"
+      ],
+      "adapter": "scripts/mp/npc/trauma_mp.gdc",
+      "call_sites": []
+    },
+    "vicar": {
+      "scene_names": [
+        "vicar"
+      ],
+      "adapter": "patch/scripts/mp/npc/vicar_mp.gd",
+      "call_sites": [
+        [
+          "scripts/npc/vicar.gdc",
+          251,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/vicar.gdc",
+          253,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/vicar.gdc",
+          255,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/vicar.gdc",
+          256,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "victim": {
+      "scene_names": [
+        "victim"
+      ],
+      "adapter": "scripts/mp/npc/victim_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/victim.gdc",
+          52,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    },
+    "writhe": {
+      "scene_names": [
+        "writhe"
+      ],
+      "adapter": "scripts/mp/npc/writhe_mp.gdc",
+      "call_sites": [
+        [
+          "scripts/npc/writhe.gdc",
+          169,
+          "_on_animation_start",
+          "melee_attack"
+        ],
+        [
+          "scripts/npc/writhe.gdc",
+          174,
+          "_on_animation_start",
+          "melee_attack"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,4676 @@
+{
+ "build": 26923420,
+ "roles": {
+  "1": "host",
+  "2": "guest",
+  "3": "third"
+ },
+ "source_sha256": "4e96c2a6f36283f910d154e15beba1e0ed6037c7605c220923aac2c9b0b0f419",
+ "runs": {
+  "sewer-b": {
+   "case": "target-field-sewer",
+   "case_sha256": "30b3c2466672f3537b8ca0420de6cb99ac9cfa38f637d60d9cd9b360cd537e4a",
+   "pck_sha256": "a510b419f510ed01705bfd51b6ef8626781c537b443efaf470f1a7d03046b9f1",
+   "driver_sha256": "5641e784cefabb2e93551705ad5ae4040c02163e89044ad58f346e8a6460b227",
+   "result_sha256": "c9969da6cdd6919b9027577da7bc4671f7deee319e53e01b49cf81d385f6b881",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "9cad572774fbc7d1d2cc6b67c856a9258d1cca0fe13364efcdce9d2173f75f38",
+    "guest": "f6bd16b72a0fea5ca2f96674887d0196f43c5801f74e6594cff2e78985865535"
+   },
+   "observations": {
+    "host": [
+     [
+      "rotten_before",
+      {
+       "1": {
+        "_has_dropped": false,
+        "_has_landed": false,
+        "alive": true,
+        "frozen": true,
+        "hp": 125.0,
+        "path": "NPCs/rotten_trigger/rotten",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": true,
+        "target": 0
+       },
+       "2": {
+        "_has_dropped": false,
+        "_has_landed": false,
+        "alive": true,
+        "frozen": true,
+        "hp": 125.0,
+        "path": "NPCs/rotten_trigger/rotten",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": true,
+        "target": 0
+       }
+      }
+     ],
+     [
+      "rotten_sensor",
+      [
+       "NPCs/rotten_trigger",
+       "NPCs/rotten_trigger/CollisionShape3D",
+       "(-12.1, -4.9492, -49.0)",
+       "(3.414314, 0.990913, -22.31386)",
+       true
+      ]
+     ],
+     [
+      "rotten_after",
+      {
+       "1": {
+        "_has_dropped": true,
+        "_has_landed": true,
+        "alive": true,
+        "frozen": true,
+        "hp": 125.0,
+        "path": "NPCs/rotten_trigger/rotten",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "_has_dropped": true,
+        "_has_landed": true,
+        "alive": true,
+        "frozen": true,
+        "hp": 125.0,
+        "path": "NPCs/rotten_trigger/rotten",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "door_fixture",
+      [
+       "ViewportContainer/Viewport/NavigationRegion3D/Doors/gate2/chain_door2",
+       "(2.9, 1.0508, -24.4)",
+       "(2.9, 1.0508, -28.0)",
+       "/root/World/ViewportContainer/Viewport/NavigationRegion3D/Doors/gate2/chain_door2",
+       false,
+       true
+      ]
+     ],
+     [
+      "door_before_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "door_geometry",
+      [
+       1,
+       0.45,
+       true,
+       false,
+       1,
+       "(2.970656, 0.991618, -25.61356)",
+       "(2.9, 1.100796, -28.0)",
+       2.20045042037964
+      ]
+     ],
+     [
+      "door_geometry",
+      [
+       1,
+       3.0,
+       true,
+       false,
+       0,
+       "(2.970656, 0.991618, -25.61356)",
+       "(2.9, 1.100796, -28.0)",
+       2.20045042037964
+      ]
+     ],
+     [
+      "door_geometry",
+      [
+       1,
+       2.0,
+       true,
+       false,
+       0,
+       "(2.970656, 0.991618, -25.61356)",
+       "(2.9, 1.100796, -28.0)",
+       2.20045042037964
+      ]
+     ],
+     [
+      "door_after_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 0
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 0
+       }
+      }
+     ],
+     [
+      "door_before_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "door_geometry",
+      [
+       2,
+       0.45,
+       true,
+       false,
+       2,
+       "(2.898632, 0.991646, -23.9316)",
+       "(2.900007, 1.100796, -27.99489)",
+       2.19533705711365
+      ]
+     ],
+     [
+      "door_geometry",
+      [
+       2,
+       3.0,
+       true,
+       false,
+       0,
+       "(2.89866, 0.991635, -25.57156)",
+       "(2.900001, 1.100796, -28.0)",
+       2.20044660568237
+      ]
+     ],
+     [
+      "door_geometry",
+      [
+       2,
+       2.0,
+       true,
+       false,
+       0,
+       "(2.89866, 0.991635, -25.57156)",
+       "(2.900001, 1.100796, -28.0)",
+       2.20044660568237
+      ]
+     ],
+     [
+      "door_after_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 0
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/sewer/sewer1.tscn",
+        "sleep": false,
+        "target": 0
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "keydoor-apartment-g": {
+   "case": "target-field-keydoor-apartment",
+   "case_sha256": "2184e1259e970ae884bbb36960dd7c71864b0750959f4373e813a80fd3c57517",
+   "pck_sha256": "97921f9d14601842028f74f312b090637ef70efb1b7efdb35c0700766e23872f",
+   "driver_sha256": "ff684c2043845470dc56dc5f4d3d0f0ae84bcf101f22f569fbc14ae18ae75668",
+   "result_sha256": "2927c1fa78b5d81a3f7fb0403d15e6e73a6684ea25cf4513b3010d87ad1f07c9",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "93cabc42459327b672f0e1633f30b47873ab9bd4841d3161098cd88aff84e9c3",
+    "guest": "573b48342a234de97912e751de731153c3dfc0b0880fbb19730f3de4c62320bb"
+   },
+   "observations": {
+    "host": [
+     [
+      "door_fixture",
+      [
+       "ViewportContainer/Viewport/door304_pivot/door304",
+       "(11.13949, 0.059999, -2.45)",
+       "(11.13949, 0.059999, -6.05)",
+       "/root/World/ViewportContainer/Viewport/door304_pivot/door304",
+       true,
+       false
+      ]
+     ],
+     [
+      "door_before_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul5",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/apartment/apartment1.scn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul5",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/apartment/apartment1.scn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "door_geometry",
+      [
+       1,
+       0.45,
+       true,
+       false,
+       1,
+       "(11.15964, 0.007651, -3.763868)",
+       "(11.13949, 0.109998, -6.05)",
+       0.090002253651619
+      ]
+     ],
+     [
+      "door_geometry",
+      [
+       1,
+       3.0,
+       true,
+       false,
+       0,
+       "(11.15783, 0.00652, -3.968679)",
+       "(11.13949, 0.109998, -6.05)",
+       0.090002253651619
+      ]
+     ],
+     [
+      "door_geometry",
+      [
+       1,
+       2.0,
+       true,
+       false,
+       0,
+       "(11.15783, 0.00652, -3.968679)",
+       "(11.13949, 0.109998, -6.05)",
+       0.090002253651619
+      ]
+     ],
+     [
+      "door_after_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul5",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/apartment/apartment1.scn",
+        "sleep": false,
+        "target": 0
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul5",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/apartment/apartment1.scn",
+        "sleep": false,
+        "target": 0
+       }
+      }
+     ],
+     [
+      "door_before_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul5",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/apartment/apartment1.scn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul5",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/apartment/apartment1.scn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "door_geometry",
+      [
+       2,
+       0.45,
+       true,
+       false,
+       2,
+       "(11.17226, 0.006977, -2.19719)",
+       "(11.13952, 0.109998, -6.042413)",
+       0.0900022462010384
+      ]
+     ],
+     [
+      "door_geometry",
+      [
+       2,
+       3.0,
+       true,
+       false,
+       0,
+       "(11.1572, 0.006506, -3.968548)",
+       "(11.13949, 0.109998, -6.05)",
+       0.0900022462010384
+      ]
+     ],
+     [
+      "door_geometry",
+      [
+       2,
+       2.0,
+       true,
+       false,
+       0,
+       "(11.1572, 0.006506, -3.968548)",
+       "(11.13949, 0.109998, -6.05)",
+       0.0900022462010384
+      ]
+     ],
+     [
+      "door_after_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul5",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/apartment/apartment1.scn",
+        "sleep": false,
+        "target": 0
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 105.0,
+        "path": "NPCs/ghoul5",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/apartment/apartment1.scn",
+        "sleep": false,
+        "target": 0
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "giant-b": {
+   "case": "target-field-giant",
+   "case_sha256": "1d3babe1b31f4e90f1781e22339b46b40dede76fbe944e52e5660af740fde2fb",
+   "pck_sha256": "a510b419f510ed01705bfd51b6ef8626781c537b443efaf470f1a7d03046b9f1",
+   "driver_sha256": "5641e784cefabb2e93551705ad5ae4040c02163e89044ad58f346e8a6460b227",
+   "result_sha256": "678f648a00d3459f0eda9121724f2e1f704c7073e443b18e6b2617ecf6260e9e",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "c488aeec413acbcb4576d7ea48022a4605ae22d275c88417a1e67f4d7e97bf15",
+    "guest": "fdad70a5f333392d8d974078361f4d45e9bc9c490ec2b2f2c1cca302b313ed51"
+   },
+   "observations": {
+    "host": [
+     [
+      "giant_nav_inventory",
+      [
+       457,
+       1,
+       33,
+       [
+        "(91.13336, 1.0601, -275.0201)",
+        "(57.00003, 1.0601, -274.9535)"
+       ]
+      ]
+     ],
+     [
+      "giant_candidates",
+      [
+       1,
+       false,
+       false,
+       14.0763854980469,
+       1
+      ]
+     ],
+     [
+      "giant_view_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 700.0,
+        "path": "NPCs/giant",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/highway/highway1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 700.0,
+        "path": "NPCs/giant",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/highway/highway1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "giant_candidates",
+      [
+       2,
+       true,
+       true,
+       14.0763244628906,
+       1
+      ]
+     ],
+     [
+      "giant_view_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 700.0,
+        "path": "NPCs/giant",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/highway/highway1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 700.0,
+        "path": "NPCs/giant",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/highway/highway1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "giant-c": {
+   "case": "target-field-giant",
+   "case_sha256": "afdf01e5ccc74f578046d8d85721d7394fd83e0caa6611987896335aeb716ead",
+   "pck_sha256": "ccb9b640ace87de13e83c83b59f835df2d199bfc27f99b0f1ef2aaad05ef77c4",
+   "driver_sha256": "ac9388a137c3417759799985922058a392007bb5c56af0842e458659a6f7b339",
+   "result_sha256": "dce02295bdec2b0798abc7963a145745dda427c49ddee19a7fe41cfb828d0294",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "863ba38b2fc83de6118afbe2f469dea999c0914cfcece5a16bbbf55fffb94a38",
+    "guest": "79c9b6d281316474c08b3659f26ebf5dd573f3540f63cfec6c829cd443a048a4"
+   },
+   "observations": {
+    "host": [
+     [
+      "giant_nav_inventory",
+      [
+       457,
+       1,
+       33,
+       [
+        "(91.13336, 1.0601, -275.0201)",
+        "(57.00003, 1.0601, -274.9535)"
+       ]
+      ]
+     ],
+     [
+      "giant_candidates",
+      [
+       1,
+       true,
+       true,
+       14.0763854980469,
+       0
+      ]
+     ],
+     [
+      "giant_view_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 700.0,
+        "path": "NPCs/giant",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/highway/highway1.tscn",
+        "sleep": false,
+        "target": 0
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 700.0,
+        "path": "NPCs/giant",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/highway/highway1.tscn",
+        "sleep": false,
+        "target": 0
+       }
+      }
+     ],
+     [
+      "giant_probe",
+      [
+       1,
+       true,
+       true,
+       true,
+       true,
+       14.0763854980469,
+       0.0499997138977051,
+       34.133430480957,
+       3.00599575042725
+      ]
+     ],
+     [
+      "giant_probe",
+      [
+       1,
+       false,
+       false,
+       false,
+       false,
+       14.0763854980469,
+       0.0499997138977051,
+       34.133430480957,
+       3.00599575042725
+      ]
+     ],
+     [
+      "giant_candidates",
+      [
+       2,
+       false,
+       false,
+       14.0763244628906,
+       0
+      ]
+     ],
+     [
+      "giant_view_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": true,
+        "hp": 700.0,
+        "path": "NPCs/giant",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/highway/highway1.tscn",
+        "sleep": false,
+        "target": 0
+       },
+       "2": {
+        "alive": true,
+        "frozen": true,
+        "hp": 700.0,
+        "path": "NPCs/giant",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/highway/highway1.tscn",
+        "sleep": false,
+        "target": 0
+       }
+      }
+     ],
+     [
+      "giant_probe",
+      [
+       2,
+       true,
+       true,
+       true,
+       true,
+       14.0763244628906,
+       0.0499999523162842,
+       34.1334228515625,
+       3.00601077079773
+      ]
+     ],
+     [
+      "giant_probe",
+      [
+       2,
+       false,
+       false,
+       false,
+       false,
+       14.0763244628906,
+       0.0499999523162842,
+       34.1334228515625,
+       3.00601077079773
+      ]
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "madness-c": {
+   "case": "target-field-madness",
+   "case_sha256": "f2721ab772de950feef5904211fd41f4bbb522e099526410648eb6ca5d1fc02f",
+   "pck_sha256": "ccb9b640ace87de13e83c83b59f835df2d199bfc27f99b0f1ef2aaad05ef77c4",
+   "driver_sha256": "ac9388a137c3417759799985922058a392007bb5c56af0842e458659a6f7b339",
+   "result_sha256": "263b33b731f9cd01530ed51c5e6b1cd65f6e057d1168b0cbdff93d79beadc14f",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "bc814adb20ecaccc71d06fa9cce44e26575349ce107f7bc8a07f81f60fc1799a",
+    "guest": "839b4eb351086b4410e5b80f1cfa8604ed681cc95fb6b99e65ec47cf5de236a7"
+   },
+   "observations": {
+    "host": [
+     [
+      "madness_station",
+      [
+       0,
+       "(4.696, 3.610192, -10.827)",
+       "(0.0, 0.0, -10000.0)",
+       3
+      ]
+     ],
+     [
+      "madness_1_0",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.0,
+        "frozen": true,
+        "height": 7.66019153594971,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.0,
+        "frozen": true,
+        "height": 3.5703604221344,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": false,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "madness_1_1",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.0,
+        "frozen": true,
+        "height": 7.66019153594971,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.0,
+        "frozen": true,
+        "height": 3.5703604221344,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": false,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "madness_1_2",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 14.823224067688,
+        "frozen": true,
+        "height": 7.66019153594971,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.0,
+        "frozen": true,
+        "height": 3.5703604221344,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": false,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "madness_2_0",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 2.22322538157016e-09,
+        "frozen": true,
+        "height": 7.66019153594971,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 14.9495830535889,
+        "frozen": true,
+        "height": 7.62035846710205,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "madness_2_1",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 6.45409883171097e-16,
+        "frozen": true,
+        "height": 7.66019153594971,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.0659873858094215,
+        "frozen": true,
+        "height": 7.62035846710205,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "madness_2_2",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 1.8736472649e-22,
+        "frozen": true,
+        "height": 7.66019153594971,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.000193669213331304,
+        "frozen": true,
+        "height": 7.62035846710205,
+        "hp": null,
+        "mode": 0,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave2.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ]
+    ],
+    "guest": [
+     [
+      "madness_station",
+      [
+       0,
+       "(4.696, 3.57036, -10.827)",
+       "(0.0, 0.0, -10000.0)",
+       3
+      ]
+     ]
+    ]
+   }
+  },
+  "madness-zone-d": {
+   "case": "target-field-madness-zone",
+   "case_sha256": "c87775eaaca34853f17edc27e5729eea4e72982a836e1b18358ff2af02093e49",
+   "pck_sha256": "f695c9d0428abe2e05f2ff4e2b9c7d8193d6d2845495073d2e26b4b0ab01cc97",
+   "driver_sha256": "23f22c1fe83f17b62e609ce4082526ee5a0d96d77bc39784d7658bdf262fac56",
+   "result_sha256": "a6b413a6e6083c6e4848c4d93554974e44fdf82ef1e75dbfdefeb7b28652630a",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "350187716950fd9bb824280aa33d3c990d9e38f1e3e5b9b45d93cc4781df1051",
+    "guest": "acf55ad2ebc6771e6f0e8fe5275d7fd76da8ccbfe75a81ccb5ec6d8cdc7eac3a"
+   },
+   "observations": {
+    "host": [
+     [
+      "original_zone",
+      [
+       "NPCs/TriggerArea",
+       "(82.0, 9.3, 1.7)"
+      ]
+     ],
+     [
+      "zone_entry_1",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": true,
+        "alive": true,
+        "energy": 0.0,
+        "frozen": true,
+        "height": 11.899998664856,
+        "hp": null,
+        "mode": 1,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave4.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.0,
+        "frozen": true,
+        "height": 37.0,
+        "hp": null,
+        "mode": 1,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave4.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "zone_exit_1",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 3.87052464485168,
+        "frozen": true,
+        "height": 37.0,
+        "hp": null,
+        "mode": 1,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave4.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 3.56318211555481,
+        "frozen": true,
+        "height": 37.0,
+        "hp": null,
+        "mode": 1,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave4.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "zone_entry_2",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 12.1324987411499,
+        "frozen": true,
+        "height": 37.0,
+        "hp": null,
+        "mode": 1,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave4.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": true,
+        "alive": true,
+        "energy": 12.053035736084,
+        "frozen": true,
+        "height": 11.899998664856,
+        "hp": null,
+        "mode": 1,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave4.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "zone_exit_2",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 14.0992374420166,
+        "frozen": true,
+        "height": 37.0,
+        "hp": null,
+        "mode": 1,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave4.scn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 14.0693550109863,
+        "frozen": true,
+        "height": 37.0,
+        "hp": null,
+        "mode": 1,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": true,
+        "scene": "res://scenes/cave/cave4.scn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "arena-d": {
+   "case": "target-field-arena",
+   "case_sha256": "39e987c3b856a2e303794e2b4022de9a0fe8dbbf402d2d26443c90dc52ecbbd1",
+   "pck_sha256": "f695c9d0428abe2e05f2ff4e2b9c7d8193d6d2845495073d2e26b4b0ab01cc97",
+   "driver_sha256": "23f22c1fe83f17b62e609ce4082526ee5a0d96d77bc39784d7658bdf262fac56",
+   "result_sha256": "2ebafe96992720aaed9f6ea4cb2d0e0987c11f14d4cb0ee965cd488d79aefc77",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "726c0a1471059f775a8ccba138ef04bb56ff6a3b70f7a5e9f1629a001a59b7c3",
+    "guest": "92fc084f9bf31fac2516d319e0d39ddb28c8d3983dc9adb876e4d35d4dd7c379"
+   },
+   "observations": {
+    "host": [
+     [
+      "arena_light_before",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.200000002980232,
+        "frozen": true,
+        "height": 100.0,
+        "hp": null,
+        "mode": 2,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": false,
+        "scene": "res://scenes/cave/arena_descension.tscn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 0.200000002980232,
+        "frozen": true,
+        "height": 100.0,
+        "hp": null,
+        "mode": 2,
+        "path": "NPCs/madness",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "ray_player": false,
+        "scene": "res://scenes/cave/arena_descension.tscn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ],
+     [
+      "arena_track",
+      [
+       "NPCs/madness/AnimationPlayer",
+       "descent",
+       ".:position",
+       70.0
+      ]
+     ],
+     [
+      "arena_track",
+      [
+       "NPCs/madness/AnimationPlayer",
+       "descent",
+       "../../DirectionalLight3D:light_energy",
+       70.0
+      ]
+     ],
+     [
+      "arena_light_late",
+      {
+       "1": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 67.9168395996094,
+        "frozen": true,
+        "height": 24.1793594360352,
+        "hp": null,
+        "mode": 2,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": false,
+        "scene": "res://scenes/cave/arena_descension.tscn",
+        "sleep": null,
+        "target": null
+       },
+       "2": {
+        "_defeated": false,
+        "_is_in_special_area": false,
+        "alive": true,
+        "energy": 68.0477066040039,
+        "frozen": true,
+        "height": 24.1533813476562,
+        "hp": null,
+        "mode": 2,
+        "path": "NPCs/madness",
+        "psychosis": true,
+        "psychosis_level": 1,
+        "ray_player": false,
+        "scene": "res://scenes/cave/arena_descension.tscn",
+        "sleep": null,
+        "target": null
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "jester-host-c": {
+   "case": "target-field-jester-host",
+   "case_sha256": "5a51e838873f47ff955b5194966625d07dd952142ae126cb24a7bf5df5420b7a",
+   "pck_sha256": "ccb9b640ace87de13e83c83b59f835df2d199bfc27f99b0f1ef2aaad05ef77c4",
+   "driver_sha256": "ac9388a137c3417759799985922058a392007bb5c56af0842e458659a6f7b339",
+   "result_sha256": "072c61eda9d7a81812a688df7642564a29dbdcf67bd39d6076ef86bbf481039f",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "326d665d88e513f3089e788e7658114a4f1f188605c7993bbb8af08549a43d00",
+    "guest": "8b3d7fcb6da3ab105e667431de2d2769c4a6dbcfc6b106ecad01a7e847c341f6"
+   },
+   "observations": {
+    "host": [
+     [
+      "jester_selected",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_contact",
+      {
+       "1": {
+        "_gehenna_choice_pending": true,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_choice",
+      [
+       "[\"Yes\", \"Yes\", \"No\"]",
+       0,
+       true
+      ]
+     ],
+     [
+      "jester_destination",
+      [
+       "res://scenes/abyss/abyss1.tscn",
+       false,
+       false
+      ]
+     ],
+     [
+      "jester_after",
+      {
+       "1": {
+        "_gehenna_choice_pending": true,
+        "_gehenna_committed": true,
+        "_haunted": 1,
+        "alive": false,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_recovery",
+      {
+       "1": {
+        "_gehenna_choice_pending": true,
+        "_gehenna_committed": true,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "jester-guest-c": {
+   "case": "target-field-jester-guest",
+   "case_sha256": "9c9172bbf7d6abb59ab36da377da303bbc003448ea3b00fb9568039de11442ba",
+   "pck_sha256": "ccb9b640ace87de13e83c83b59f835df2d199bfc27f99b0f1ef2aaad05ef77c4",
+   "driver_sha256": "ac9388a137c3417759799985922058a392007bb5c56af0842e458659a6f7b339",
+   "result_sha256": "0ff59dfd32f2bd210260225e7cebb2be1d80db78c10af059b7f46097504f9e5f",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "a1f7fe67f5600fe186ccf458165f8a1995cea76ab3a7b67bd270e42da0254cb9",
+    "guest": "bb832a5153cf87306f60064cf9dda54450ba4d6e7ace180464b7698d86cdae12"
+   },
+   "observations": {
+    "host": [
+     [
+      "jester_selected",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_contact",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": true,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_after",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": true,
+        "_gehenna_committed": true,
+        "_haunted": 2,
+        "alive": false,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_recovery",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": true,
+        "_gehenna_committed": true,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ]
+    ],
+    "guest": [
+     [
+      "jester_choice",
+      [
+       "[\"Yes\", \"Yes\", \"No\"]",
+       0,
+       true
+      ]
+     ],
+     [
+      "jester_destination",
+      [
+       "res://scenes/abyss/abyss1.tscn",
+       false,
+       false
+      ]
+     ]
+    ]
+   }
+  },
+  "decline-host-e": {
+   "case": "target-field-decline-host",
+   "case_sha256": "edb1806d554cd886cbf83b9d1e625cd5cee942dddc85d2b2d86347c8884da35e",
+   "pck_sha256": "68c22867436855ba637b21e46125e18ce7904152ead74ac6959738afaa57f0c1",
+   "driver_sha256": "7c00fdd7933fcf94c97dd84d2c61d942c185614fbaef18e3ce0dfdf48cc77a9a",
+   "result_sha256": "3b55046ec4e1623dbfcf88f5918e54fc5a5bdc4d8ce44f0977c419608d113592",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "f9ad7e2d38e4b2e843499675bd970dbea05d523a6c48082e9871655a9e414bb6",
+    "guest": "aaddf4ff28624fb9c64dd27656331916098a941c0de20a35f43a0a379591d121"
+   },
+   "observations": {
+    "host": [
+     [
+      "jester_selected",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_contact",
+      {
+       "1": {
+        "_gehenna_choice_pending": true,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_choice",
+      [
+       "[\"Yes\", \"No\", \"Yes\"]",
+       1,
+       true,
+       "No"
+      ]
+     ],
+     [
+      "jester_destination",
+      [
+       "res://scenes/abyss/abyss1.tscn",
+       true,
+       false
+      ]
+     ],
+     [
+      "jester_after",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 0,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 0,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_after_decline_swap",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "decline-guest-e": {
+   "case": "target-field-decline-guest",
+   "case_sha256": "342e245c38fbf4c5f8645b47faf7afb3e990e90433d78c8cd20da8c588db1f4d",
+   "pck_sha256": "68c22867436855ba637b21e46125e18ce7904152ead74ac6959738afaa57f0c1",
+   "driver_sha256": "7c00fdd7933fcf94c97dd84d2c61d942c185614fbaef18e3ce0dfdf48cc77a9a",
+   "result_sha256": "1519e4805aa403be8450527659cde6faf840fd9310ad41107b62612c78369158",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "505e9f3295b44fc4aae976d1b0d18eff4e8c12500156e6a5293f303e7509607b",
+    "guest": "5d99caac23e93c22b402fe10d788ac27f84ff5b7bf8bb5cc639b77ea1327e8ba"
+   },
+   "observations": {
+    "host": [
+     [
+      "jester_selected",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_contact",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": true,
+        "_gehenna_committed": false,
+        "_haunted": 2,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_after",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 0,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 0,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       }
+      }
+     ],
+     [
+      "jester_after_decline_swap",
+      {
+       "1": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null
+       },
+       "2": {
+        "_gehenna_choice_pending": false,
+        "_gehenna_committed": false,
+        "_haunted": 1,
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "NPCs/masked_jester",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": true,
+        "target": null
+       }
+      }
+     ]
+    ],
+    "guest": [
+     [
+      "jester_choice",
+      [
+       "[\"No\", \"Yes\", \"Yes\"]",
+       0,
+       true,
+       "No"
+      ]
+     ],
+     [
+      "jester_destination",
+      [
+       "res://scenes/abyss/abyss1.tscn",
+       true,
+       false
+      ]
+     ]
+    ]
+   }
+  },
+  "children-b": {
+   "case": "target-field-children",
+   "case_sha256": "e191752fe8ef2f477c4f0f199d2a0f8cf96c0c30478e4c3d622161020baa377f",
+   "pck_sha256": "a510b419f510ed01705bfd51b6ef8626781c537b443efaf470f1a7d03046b9f1",
+   "driver_sha256": "5641e784cefabb2e93551705ad5ae4040c02163e89044ad58f346e8a6460b227",
+   "result_sha256": "d42008463b48ea33dbd1f7caadd37932b38ac484a1d7b947bc24948769be6cc2",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "b353f6900becb3fafec73878a83add295522b1d8cbf0c781a3ae731812b1bd63",
+    "guest": "4e92b65377790abca4feccf266c0ebb30a5caee1f1b1b8ad49a98aeebc0b9ae4"
+   },
+   "observations": {
+    "host": [
+     [
+      "shadow_parent_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "shadow_child_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 1.0,
+        "path": "TargetSubject_shadow1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 1.0,
+        "path": "TargetSubject_shadow1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "shadow_cross_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 1.0,
+        "path": "TargetSubject_shadow1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 1.0,
+        "path": "TargetSubject_shadow1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "shadow_parent_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 100.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "shadow_child_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 1.0,
+        "path": "TargetSubject_shadow1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 1.0,
+        "path": "TargetSubject_shadow1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "shadow_cross_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 1.0,
+        "path": "TargetSubject_shadow1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 1.0,
+        "path": "TargetSubject_shadow1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "eye_cast_1",
+      {
+       "1": {
+        "alive": true,
+        "cast_target": 1,
+        "frozen": false,
+        "hp": 10.0,
+        "path": "FieldBloodEye1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null,
+        "tracking_self": true
+       },
+       "2": {
+        "alive": true,
+        "cast_target": 1,
+        "frozen": false,
+        "hp": 10.0,
+        "path": "FieldBloodEye1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null,
+        "tracking_self": false
+       }
+      }
+     ],
+     [
+      "eye_caster_after_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 280.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 280.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "eye_after_1",
+      {
+       "1": {
+        "alive": true,
+        "cast_target": 1,
+        "frozen": false,
+        "hp": 10.0,
+        "path": "FieldBloodEye1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null,
+        "tracking_self": true
+       },
+       "2": {
+        "alive": true,
+        "cast_target": 1,
+        "frozen": false,
+        "hp": 10.0,
+        "path": "FieldBloodEye1",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null,
+        "tracking_self": false
+       }
+      }
+     ],
+     [
+      "eye_cast_2",
+      {
+       "1": {
+        "alive": true,
+        "cast_target": 2,
+        "frozen": false,
+        "hp": 10.0,
+        "path": "FieldBloodEye2",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null,
+        "tracking_self": false
+       },
+       "2": {
+        "alive": true,
+        "cast_target": 2,
+        "frozen": false,
+        "hp": 10.0,
+        "path": "FieldBloodEye2",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null,
+        "tracking_self": true
+       }
+      }
+     ],
+     [
+      "eye_caster_after_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 280.0,
+        "path": "TargetSubject",
+        "psychosis": true,
+        "psychosis_level": 3,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 280.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "eye_after_2",
+      {
+       "1": {
+        "alive": true,
+        "cast_target": 2,
+        "frozen": false,
+        "hp": 10.0,
+        "path": "FieldBloodEye2",
+        "psychosis": true,
+        "psychosis_level": 3,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null,
+        "tracking_self": false
+       },
+       "2": {
+        "alive": true,
+        "cast_target": 2,
+        "frozen": false,
+        "hp": 10.0,
+        "path": "FieldBloodEye2",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": null,
+        "tracking_self": true
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "wrath-b": {
+   "case": "target-field-wrath",
+   "case_sha256": "75b0812fae1e144cf7214e105b4595a79d36f2cf972c2826bf25f8c097e52227",
+   "pck_sha256": "a510b419f510ed01705bfd51b6ef8626781c537b443efaf470f1a7d03046b9f1",
+   "driver_sha256": "5641e784cefabb2e93551705ad5ae4040c02163e89044ad58f346e8a6460b227",
+   "result_sha256": "3efdafc987edec6eebce2ec70e4b01822b2d3b272904bcbadd3a214cf23c40dd",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save0.save",
+    "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+   },
+   "logs": {
+    "host": "53c041030fd2846b7ffee222e3a732816086dc900a2cfec7a81a7c9136f60bd1",
+    "guest": "d7c6e222d6e6a4ecd8e54de8a0d6f0581677f57cfeb30210c9ba30612dbc4367"
+   },
+   "observations": {
+    "host": [
+     [
+      "phase_before",
+      {
+       "1": {
+        "_in_transform": false,
+        "_is_stage_two": false,
+        "alive": true,
+        "frozen": false,
+        "hp": 900.0,
+        "path": "NPCs/wrath",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss4.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "_in_transform": false,
+        "_is_stage_two": false,
+        "alive": true,
+        "frozen": false,
+        "hp": 900.0,
+        "path": "NPCs/wrath",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss4.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "phase_changed",
+      {
+       "1": {
+        "_in_transform": true,
+        "_is_stage_two": true,
+        "alive": true,
+        "frozen": false,
+        "hp": 2500.0,
+        "path": "NPCs/wrath",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss4.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "_in_transform": true,
+        "_is_stage_two": false,
+        "alive": true,
+        "frozen": false,
+        "hp": 900.0,
+        "path": "NPCs/wrath",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss4.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "phase_reselect_1",
+      {
+       "1": {
+        "_in_transform": true,
+        "_is_stage_two": true,
+        "alive": true,
+        "frozen": false,
+        "hp": 2500.0,
+        "path": "NPCs/wrath",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss4.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "_in_transform": true,
+        "_is_stage_two": true,
+        "alive": true,
+        "frozen": false,
+        "hp": 2500.0,
+        "path": "NPCs/wrath",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss4.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "phase_reselect_2",
+      {
+       "1": {
+        "_in_transform": true,
+        "_is_stage_two": true,
+        "alive": true,
+        "frozen": false,
+        "hp": 2500.0,
+        "path": "NPCs/wrath",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss4.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "_in_transform": true,
+        "_is_stage_two": true,
+        "alive": true,
+        "frozen": false,
+        "hp": 2500.0,
+        "path": "NPCs/wrath",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss4.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "abomination-b": {
+   "case": "target-field-abomination",
+   "case_sha256": "afae0c44001d2236faf47d320b99cd5e7cf01fc1e11c2b95ec29ebbaa81e9791",
+   "pck_sha256": "a510b419f510ed01705bfd51b6ef8626781c537b443efaf470f1a7d03046b9f1",
+   "driver_sha256": "5641e784cefabb2e93551705ad5ae4040c02163e89044ad58f346e8a6460b227",
+   "result_sha256": "2fb6b8ab483fd1af735c1c85ed09777f3d840bd06d82513d4dd7d9db7c308188",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save0.save",
+    "sha256": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc"
+   },
+   "logs": {
+    "host": "8121bc0d5ba5408a4b5df1b7175a9b7d940122c6498b7648d94fdc145b143080",
+    "guest": "111f35964565bfc06cb341b96fcac6e42caec549da980a314b62066f2661bf40"
+   },
+   "observations": {
+    "host": [
+     [
+      "phase_before",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "head_left": true,
+        "hp": 3000.0,
+        "path": "abomination",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/parking_lot/parking_lot3.scn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "head_left": true,
+        "hp": 3000.0,
+        "path": "abomination",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/parking_lot/parking_lot3.scn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "phase_changed",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "head_left": false,
+        "hp": 2198.0,
+        "path": "abomination",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/parking_lot/parking_lot3.scn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "head_left": false,
+        "hp": 2198.0,
+        "path": "abomination",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/parking_lot/parking_lot3.scn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "phase_reselect_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "head_left": false,
+        "hp": 2198.0,
+        "path": "abomination",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/parking_lot/parking_lot3.scn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "head_left": false,
+        "hp": 2198.0,
+        "path": "abomination",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/parking_lot/parking_lot3.scn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "phase_reselect_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "head_left": false,
+        "hp": 2198.0,
+        "path": "abomination",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/parking_lot/parking_lot3.scn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "head_left": false,
+        "hp": 2198.0,
+        "path": "abomination",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/parking_lot/parking_lot3.scn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ]
+    ],
+    "guest": []
+   }
+  },
+  "swords-d": {
+   "case": "target-field-swords",
+   "case_sha256": "7bf1c23294f6d53db5f8ff266a3eba4566ca9f4d8f487cfda5b24d084910966e",
+   "pck_sha256": "f695c9d0428abe2e05f2ff4e2b9c7d8193d6d2845495073d2e26b4b0ab01cc97",
+   "driver_sha256": "23f22c1fe83f17b62e609ce4082526ee5a0d96d77bc39784d7658bdf262fac56",
+   "result_sha256": "c1cb8defc75bd6ea05059763f430ed56ef8f309326b2d9f674c97f1bb9469082",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "d530e4e73e1e081e7b6188920d67ce776de722dd0728c81d8fe3e76e8d02f385",
+    "guest": "439e52cc6dd2ca486d7ceaa5bd5da29076045d8b64f545f751520613d4b962e6"
+   },
+   "observations": {
+    "host": [
+     [
+      "missile_lock_masked_wrath_1",
+      {
+       "1": {
+        "_in_transform": false,
+        "_is_stage_two": false,
+        "alive": true,
+        "frozen": false,
+        "hp": 900.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "_in_transform": false,
+        "_is_stage_two": false,
+        "alive": true,
+        "frozen": false,
+        "hp": 900.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       14778,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        1.0,
+        -0.454
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       15279,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.545
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       15296,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        1.0,
+        -0.454
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       15778,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.358
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       15795,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.545
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       16162,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        1.0,
+        -0.316
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       16295,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.34
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       16661,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.545
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       16979,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        1.0,
+        -0.454
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       17162,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.358
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       17479,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.545
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       17895,
+       true,
+       "(0.861645, -0.12305, -0.492369)",
+       "(1.232091, 112.8241, -0.704052)",
+       [
+        1.0,
+        -0.564
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       17979,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.358
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       18396,
+       true,
+       "(0.848112, -0.128458, -0.514008)",
+       "(2.012741, 112.8163, -0.734995)",
+       [
+        1.0,
+        -0.641
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       18412,
+       true,
+       "(0.861645, -0.12305, -0.492369)",
+       "(7.50878, 111.9277, -4.290732)",
+       [
+        1.0,
+        -0.843
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       18895,
+       true,
+       "(0.87356, -0.118008, -0.472194)",
+       "(0.449129, 112.8313, -0.675205)",
+       [
+        1.0,
+        -0.481
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       18912,
+       true,
+       "(0.848112, -0.128458, -0.514008)",
+       "(8.190852, 111.8806, -4.479304)",
+       [
+        1.0,
+        -0.871
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       19412,
+       true,
+       "(0.87356, -0.118008, -0.472194)",
+       "(6.812611, 111.9716, -4.114924)",
+       [
+        1.0,
+        -0.812
+       ],
+       0
+      ]
+     ],
+     [
+      "missile_lock_masked_wrath_2",
+      {
+       "1": {
+        "_in_transform": false,
+        "_is_stage_two": false,
+        "alive": true,
+        "frozen": false,
+        "hp": 900.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "_in_transform": false,
+        "_is_stage_two": false,
+        "alive": true,
+        "frozen": false,
+        "hp": 900.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       21478,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        1.0,
+        -0.454
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       21978,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.545
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       21995,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        1.0,
+        -0.454
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       22478,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.358
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       22495,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.545
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       22862,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        1.0,
+        -0.412
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       22995,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.353
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       23361,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.545
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       23678,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        1.0,
+        -0.454
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       23861,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.358
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       24178,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.545
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       24595,
+       true,
+       "(0.0, -0.216859, 0.976203)",
+       "(0.0, 112.6899, 1.395901)",
+       [
+        1.0,
+        -0.52
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       24678,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        1.0,
+        -0.358
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       25095,
+       true,
+       "(-0.086449, -0.216048, 0.972548)",
+       "(0.676384, 112.6911, 1.390676)",
+       [
+        1.0,
+        -0.605
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       25594,
+       true,
+       "(0.086449, -0.216048, 0.972548)",
+       "(-0.676384, 112.6911, 1.390676)",
+       [
+        1.0,
+        -0.428
+       ],
+       0
+      ]
+     ]
+    ],
+    "guest": [
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       14872,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        -0.454,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       15355,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        -0.545,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       15389,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        -0.454,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       15872,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        -0.545,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       15872,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        -0.358,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       16239,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        -0.446,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       16389,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        -0.357,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       16722,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        -0.545,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       17039,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        -0.454,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       17239,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        -0.358,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       17522,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        -0.545,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       17939,
+       true,
+       "(0.0, -0.216859, 0.976203)",
+       "(0.0, 112.7875, 0.956679)",
+       [
+        -0.5,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       18039,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        -0.358,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       18422,
+       true,
+       "(-0.086449, -0.216048, 0.972548)",
+       "(0.71528, 112.7883, 0.953097)",
+       [
+        -0.587,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       1,
+       "projectile_holy_sword.tscn",
+       18456,
+       true,
+       "(0.0, -0.216859, 0.976203)",
+       "(0.000001, 111.3085, 7.614382)",
+       [
+        -0.724,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       18939,
+       true,
+       "(0.086449, -0.216048, 0.972548)",
+       "(-0.71528, 112.7883, 0.953097)",
+       [
+        -0.407,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       2,
+       "projectile_holy_sword.tscn",
+       18939,
+       true,
+       "(-0.086449, -0.216048, 0.972548)",
+       "(0.1257, 111.3148, 7.585877)",
+       [
+        -0.781,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_1",
+       3,
+       "projectile_holy_sword.tscn",
+       19455,
+       true,
+       "(0.086449, -0.216048, 0.972548)",
+       "(-0.1257, 111.3148, 7.585877)",
+       [
+        -0.659,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       21572,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        -0.454,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       22055,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        -0.545,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       22089,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        -0.454,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       22572,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        -0.545,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       22572,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        -0.358,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       22939,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        -0.438,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       23089,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        -0.356,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       23422,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        -0.545,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       23738,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.0, 113.0, 0.0)",
+       [
+        -0.454,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       23939,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        -0.358,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       24222,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(0.8, 113.0, 0.0)",
+       [
+        -0.545,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       24638,
+       true,
+       "(0.861645, -0.12305, -0.492369)",
+       "(0.844412, 112.8794, -0.482521)",
+       [
+        -0.532,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       24739,
+       false,
+       "(0.0, 0.0, 0.0)",
+       "(-0.8, 113.0, 0.0)",
+       [
+        -0.358,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       25121,
+       true,
+       "(0.848112, -0.128458, -0.514008)",
+       "(1.63115, 112.8741, -0.503727)",
+       [
+        -0.614,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       1,
+       "projectile_holy_sword.tscn",
+       25155,
+       true,
+       "(0.861645, -0.12305, -0.492369)",
+       "(6.720829, 112.0402, -3.840475)",
+       [
+        -0.825,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       25638,
+       true,
+       "(0.87356, -0.118008, -0.472194)",
+       "(0.056088, 112.8844, -0.462751)",
+       [
+        -0.445,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       2,
+       "projectile_holy_sword.tscn",
+       25638,
+       true,
+       "(0.848112, -0.128458, -0.514008)",
+       "(7.415278, 111.998, -4.00926)",
+       [
+        -0.856,
+        1.0
+       ],
+       0
+      ]
+     ],
+     [
+      "flight",
+      [
+       "masked_wrath_2",
+       3,
+       "projectile_holy_sword.tscn",
+       26155,
+       true,
+       "(0.87356, -0.118008, -0.472194)",
+       "(6.013766, 112.0795, -3.683116)",
+       [
+        -0.79,
+        1.0
+       ],
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  "flame-d": {
+   "case": "target-field-flame",
+   "case_sha256": "086b23f281511223590fd1faa837e468cdbb2aa8d53ac532b5cce62cff22e545",
+   "pck_sha256": "f695c9d0428abe2e05f2ff4e2b9c7d8193d6d2845495073d2e26b4b0ab01cc97",
+   "driver_sha256": "23f22c1fe83f17b62e609ce4082526ee5a0d96d77bc39784d7658bdf262fac56",
+   "result_sha256": "9f11185998dee363e412c1d7c83810f04750dcea75711b1dbd71a97856288cc8",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "f13f3e6d488ecc3bc7169c77900605148b54f0f3415faee11a8f84c0a2fd0919",
+    "guest": "4b88d53d94d22bbde9ba53960e1825b91d5d5c4dd488b8051c42dc35e83e53cc"
+   },
+   "observations": {
+    "host": [
+     [
+      "missile_lock_cultist_1",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 280.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 280.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 1
+       }
+      }
+     ],
+     [
+      "flight",
+      [
+       "cultist_1",
+       1,
+       "projectile_cultist_flame.tscn",
+       14752,
+       null,
+       "<null>",
+       "(-0.114041, 111.636, 2.547737)",
+       [
+        0.984,
+        -0.585
+       ],
+       1
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_1",
+       1,
+       "projectile_cultist_flame.tscn",
+       15269,
+       null,
+       "<null>",
+       "(0.032948, 111.8767, 10.86413)",
+       [
+        -0.793,
+        -0.937
+       ],
+       1
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_1",
+       1,
+       "projectile_cultist_flame.tscn",
+       16138,
+       null,
+       "<null>",
+       "(0.263065, 110.8373, 23.8838)",
+       [
+        -0.908,
+        -0.996
+       ],
+       1
+      ]
+     ],
+     [
+      "missile_lock_cultist_2",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 280.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 280.0,
+        "path": "TargetSubject",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "flight",
+      [
+       "cultist_1",
+       1,
+       "projectile_cultist_flame.tscn",
+       16952,
+       null,
+       "<null>",
+       "(0.329133, 110.2199, 27.62184)",
+       [
+        -0.854,
+        -0.929
+       ],
+       1
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_2",
+       1,
+       "projectile_cultist_flame.tscn",
+       17352,
+       null,
+       "<null>",
+       "(-0.114041, 111.636, 2.547737)",
+       [
+        -0.585,
+        0.984
+       ],
+       2
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_2",
+       1,
+       "projectile_cultist_flame.tscn",
+       17869,
+       null,
+       "<null>",
+       "(-0.00426, 111.8781, 8.758958)",
+       [
+        0.188,
+        -0.756
+       ],
+       2
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_2",
+       1,
+       "projectile_cultist_flame.tscn",
+       18735,
+       null,
+       "<null>",
+       "(-0.00426, 111.8781, 8.758958)",
+       [
+        0.188,
+        -0.756
+       ],
+       2
+      ]
+     ]
+    ],
+    "guest": [
+     [
+      "flight",
+      [
+       "cultist_1",
+       1,
+       "projectile_cultist_flame.tscn",
+       14677,
+       null,
+       "<null>",
+       "(-0.11891, 111.617, 2.272241)",
+       [
+        0.986,
+        -0.575
+       ],
+       1
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_1",
+       1,
+       "projectile_cultist_flame.tscn",
+       15193,
+       null,
+       "<null>",
+       "(-0.00426, 111.8781, 8.758957)",
+       [
+        -0.756,
+        0.188
+       ],
+       1
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_1",
+       1,
+       "projectile_cultist_flame.tscn",
+       16043,
+       null,
+       "<null>",
+       "(-0.00426, 111.8781, 8.758957)",
+       [
+        -0.756,
+        0.188
+       ],
+       1
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_2",
+       1,
+       "projectile_cultist_flame.tscn",
+       17277,
+       null,
+       "<null>",
+       "(-0.11891, 111.617, 2.272241)",
+       [
+        -0.575,
+        0.986
+       ],
+       2
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_2",
+       1,
+       "projectile_cultist_flame.tscn",
+       17793,
+       null,
+       "<null>",
+       "(0.028324, 111.8792, 10.60251)",
+       [
+        -0.924,
+        -0.789
+       ],
+       2
+      ]
+     ],
+     [
+      "flight",
+      [
+       "cultist_2",
+       1,
+       "projectile_cultist_flame.tscn",
+       18643,
+       null,
+       "<null>",
+       "(0.254579, 110.9092, 23.40365)",
+       [
+        -0.996,
+        -0.906
+       ],
+       2
+      ]
+     ]
+    ]
+   }
+  },
+  "late-e": {
+   "case": "target-field-late",
+   "case_sha256": "1992162f2fd3251e3746f3f437d5ab35861f5324e73fa27d361e101d5825d64c",
+   "pck_sha256": "68c22867436855ba637b21e46125e18ce7904152ead74ac6959738afaa57f0c1",
+   "driver_sha256": "7c00fdd7933fcf94c97dd84d2c61d942c185614fbaef18e3ce0dfdf48cc77a9a",
+   "result_sha256": "4fa6b2a64a530544966bfd5fa451e3f210c14a003f4e358418bbe3b26a345674",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "6889d5995ad06fe38a2776de1ef58f0713c5bb2cc5a4c0021b07efb2bd209d1a",
+    "guest": "95d9aa69e732fd74389b81ef9cd200db3d2703d80fc987d0cc6796e9e0b800c5",
+    "third": "78a3c9e0cc7283b712aaec2d4a916898e2da82f818bb54c777cd8f36d708eef7"
+   },
+   "observations": {
+    "host": [
+     [
+      "late_before",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "late_last_pair",
+      [
+       45716,
+       2,
+       true,
+       true
+      ]
+     ],
+     [
+      "late_arrival",
+      [
+       true,
+       2,
+       false,
+       false
+      ]
+     ],
+     [
+      "late_snapshot",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "3": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 0
+       }
+      }
+     ],
+     [
+      "late_third_close",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 3
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 3
+       },
+       "3": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 3
+       }
+      }
+     ]
+    ],
+    "guest": [],
+    "third": []
+   }
+  },
+  "late-f2": {
+   "case": "target-field-late",
+   "case_sha256": "1992162f2fd3251e3746f3f437d5ab35861f5324e73fa27d361e101d5825d64c",
+   "pck_sha256": "cd55914d96426c82a6b8dcfa5ddbcdb450aadbc0d6d373ec9296def642bbc2f7",
+   "driver_sha256": "2ca85c59bcb2005bc6f71bca6d6175affc0c649a6d61a1403601277d97637dd8",
+   "result_sha256": "70df04befa6e498ad73f4250bbd81342c440e4e471ce94084cd5df4a2d477200",
+   "seed": {
+    "path": "HypnostasisCoop/mp_save3.save",
+    "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+   },
+   "logs": {
+    "host": "34bbf51d4e3e7190ab278c7f6ee61486de622c83c78aad3d753c2b77a859fbaf",
+    "guest": "2d7594ab2fdf99cf11a88b7a2226452cb7ec5febd49c81c2c7b755f2015c743c",
+    "third": "b416b59c3b4fd525ea5a45c9987a230f9295f93909a0b6407d3385486257b050"
+   },
+   "observations": {
+    "host": [
+     [
+      "late_before",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 0
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 0
+       }
+      }
+     ],
+     [
+      "late_last_pair",
+      [
+       45462,
+       2,
+       true,
+       true
+      ]
+     ],
+     [
+      "late_arrival",
+      [
+       true,
+       2,
+       false,
+       false
+      ]
+     ],
+     [
+      "late_snapshot",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "3": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "late_settle_0",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       },
+       "3": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 2
+       }
+      }
+     ],
+     [
+      "late_convergence",
+      [
+       0,
+       316,
+       true
+      ]
+     ],
+     [
+      "late_third_close",
+      {
+       "1": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 3
+       },
+       "2": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 3
+       },
+       "3": {
+        "alive": true,
+        "frozen": false,
+        "hp": 105.0,
+        "path": "NPCs/ghoul",
+        "psychosis": false,
+        "psychosis_level": 0,
+        "scene": "res://scenes/abyss/abyss1.tscn",
+        "sleep": false,
+        "target": 3
+       }
+      }
+     ]
+    ],
+    "guest": [],
+    "third": []
+   }
+  }
+ },
+ "reference_audit": {
+  "counts": {
+   "resource": 3696,
+   "script": 678
+  },
+  "entry_mentions": {
+   "amalgam": [
+    ".godot/exported/1028060487/export-0e7af1bcf8bcb4f118443ca772afb956-amalgam.scn",
+    ".godot/imported/amalgam.glb-fec9fc854a83446110cd342fcaa9b45d.scn",
+    "scripts/mp/npc/amalgam_mp.gdc"
+   ],
+   "devourer": [
+    ".godot/exported/1028060487/export-865dfae5fab3566d7f5e3a814cf99998-accessory_ring_of_devouring.scn",
+    ".godot/exported/1028060487/export-d94ebf5db8b01488b8721d1bcb479d5e-ring_ref.scn",
+    ".godot/imported/accessory_ring_of_devouring.glb-463f3ef5e1a44aa5e17998c6b722c3da.scn"
+   ]
+  },
+  "uid_references": {
+   "scope": "Exact 64-bit resource UIDs in decompressed shipped scripts and scene/resource payloads, supplementing the path and identifier scan",
+   "counts": {
+    "resource": 3696,
+    "script": 678
+   },
+   "uid_hex": {
+    "res://entities/npc/amalgam.tscn": "198d38c02bcd254d",
+    "res://scripts/npc/amalgam.gd": "883909f4342e034c",
+    "res://scripts/npc/devourer.gd": "46dae948c351046d"
+   },
+   "hits": {
+    "res://entities/npc/amalgam.tscn": [],
+    "res://scripts/npc/amalgam.gd": [
+     ".godot/exported/1028060487/export-0e7af1bcf8bcb4f118443ca772afb956-amalgam.scn"
+    ],
+    "res://scripts/npc/devourer.gd": []
+   }
+  },
+  "friendly_writers": {
+   "scripts/mp/npc/npc_net.gdc": [
+    [
+     "_net_flags",
+     "96 npc 81 friendly 28 f 73 3 74"
+    ]
+   ],
+   "scripts/npc/afflicted.gdc": [
+    [
+     "_ready",
+     "46 friendly 28 1"
+    ]
+   ],
+   "scripts/npc/anima.gdc": [
+    [
+     "_ready",
+     "204 friendly 28 1"
+    ]
+   ],
+   "scripts/npc/corvid_male.gdc": [
+    [
+     "_ready",
+     "36 friendly 28 1"
+    ]
+   ],
+   "scripts/npc/cultist_acolyte.gdc": [
+    [
+     "_ready",
+     "37 friendly 28 1"
+    ]
+   ],
+   "scripts/npc/psilocybin.gdc": [
+    [
+     "_ready",
+     "38 friendly 28 1"
+    ],
+    [
+     "_provoke",
+     "288 friendly 28 0"
+    ],
+    [
+     "load_vars",
+     "324 friendly 28 0"
+    ]
+   ],
+   "scripts/npc/visage.gdc": [
+    [
+     "_ready",
+     "20 friendly 28 1"
+    ]
+   ]
+  },
+  "serialized_friendly_mentions": {
+   ".godot/exported/1028060487/export-9d2ffc0f77b1f9e93d543aaa4c232abb-toy_friendly.scn": [
+    "res://scripts/npc/toy_friendly.gd",
+    "toy_friendly"
+   ],
+   ".godot/exported/1028060487/export-a8ffa8455ee75708b6c34cd8d7888dc7-test.scn": [
+    "res://entities/npc/toy_friendly.tscn",
+    "toy_friendly"
+   ],
+   "scenes/slaughterhouse/slaughterhouse2.scn": [
+    "res://scripts/npc/butcher_friendly.gd",
+    "res://entities/npc/toy_friendly.tscn",
+    "toy_friendly",
+    "toy_friendly2"
+   ]
+  }
+ },
+ "coverage": {
+  "confirmed_bugs": [
+   "Giant uses cached navigation reachability for both candidates",
+   "Wrath holy swords acquire local player independently on the two endpoints"
+  ],
+  "not_observed_in_campaign": [
+   "generic hostile NPC becoming friendly through a story event",
+   "Amalgam natural encounter",
+   "Devourer natural encounter"
+  ],
+  "requires_external_hardware": [
+   "cross-PC Steam latency and visible turning"
+  ]
+ }
+}

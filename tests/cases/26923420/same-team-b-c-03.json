@@ -1,0 +1,46 @@
+{
+  "label": "same-team-b-c-03",
+  "scope": "Separate full-health slot; original internal ladder, terrain-supported path and normal movement on both clients to C.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--early-campaign",
+    "--early-start=corridor",
+    "--early-slot=0",
+    "--early-guard"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "profile_input": "continuation-b-26923420:host",
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "continuation-b-26923420:guest"
+    }
+  ],
+  "required_markers": [
+    "EARLY_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "EARLY_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/early_campaign_case.gd"
+  ],
+  "port": 28637,
+  "timeout": 900
+}

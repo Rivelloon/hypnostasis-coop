@@ -1,0 +1,52 @@
+{
+  "label": "contact-measure-froggy-floor-01",
+  "scope": "Paired follow-up on outstanding attack criteria. Original checkpoints, eligible players, timestamped native events and position changes. Collection alone is not a gameplay verdict.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/abyss/abyss1.tscn",
+    "--contact-slot=3",
+    "--contact-source=res://scenes/abyss/abyss1.tscn",
+    "--contact-isolated",
+    "--contact-intercept",
+    "--contact-detail",
+    "--contact-jobs=froggy:weapon-one;froggy:weapon-both"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [],
+  "driver_resources": [
+    "scripts/coop/contact_detail.gd"
+  ],
+  "port": 29801,
+  "timeout": 480,
+  "resume_case": "attack-window-ghoul-01",
+  "resume_result_sha256": "e3d0029aa4e41ba93073ab7e1702c37333aa257824a1857354664dcd4fa73c07",
+  "resume_previous_products": {
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "bbf60b1effb65ef40d970ad42f268906503cb9bc3c5a78759ec0c1c1802c005e",
+    "scripts/mp/npc/npc_net.gd": "d387f1d2b828aa3d0083d8986f02d41eaedc045a8181e7665dfe5aed00119ed8"
+  }
+}

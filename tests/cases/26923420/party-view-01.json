@@ -1,0 +1,43 @@
+{
+  "label": "party-view-01",
+  "scope": "Local camera and animation regression from checkpoint 01.26; no campaign progress or save mutation.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--slot3-case=observer"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "profile_input": "continuation-b-26923420:host",
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "continuation-b-26923420:guest"
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "port": 28637,
+  "timeout": 900
+}

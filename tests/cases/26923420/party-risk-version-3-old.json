@@ -1,0 +1,48 @@
+{
+  "label": "party-risk-version-3-old",
+  "scope": "Cold start and resave the exact prior release whole-party output. Individually frozen release sources plus private observation driver.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--party-risks=version"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "cfd4d8144de9326cb5012eddf615e6c04e57c7f83ef15a3b8b9ced3fe7060772"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "port": 28744,
+  "timeout": 900,
+  "resume_case": "party-risk-version-2-new",
+  "resume_result_sha256": "8774a7a24eea797cdd8edccd4b1c67d4f89eeed3698e32352f4d318725667a3a",
+  "resume_previous_products": {
+    "scripts/coop/survivor_rig.gd": "de49286a5942f6e0261793b2b606a31be6cc775fcf1251cd14b76ac66b59dc1f",
+    "scripts/mp/session/mp_session.gd": "c2f22bb9c2d587f056b6da411820b549f169d3f748e988e3bfd612dd0c5eec40",
+    "scripts/player/player.gd": "bbf60b1effb65ef40d970ad42f268906503cb9bc3c5a78759ec0c1c1802c005e"
+  }
+}

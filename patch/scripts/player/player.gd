@@ -2876,6 +2876,9 @@ func die():
 		func():
 
 			set_process(true)
+			var spectator = get_node_or_null("CoopSpectator")
+			if not _dead or (spectator != null and spectator.current):
+				return
 			var event_load_game: = Event.new()
 			add_child(event_load_game)
 			event_load_game.persist = false
@@ -2920,6 +2923,9 @@ func die_despair():
 		func():
 
 			set_process(true)
+			var spectator = get_node_or_null("CoopSpectator")
+			if not _dead or (spectator != null and spectator.current):
+				return
 			var event_load_game: = Event.new()
 			add_child(event_load_game)
 			event_load_game.persist = false

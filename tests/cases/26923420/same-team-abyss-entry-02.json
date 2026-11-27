@@ -1,0 +1,44 @@
+{
+  "label": "same-team-abyss-entry-02",
+  "scope": "Same invited tutorial party through original interactions with disclosed local placement and post-engagement boss test damage. Muted.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ABYSS_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "ABYSS_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/abyss_campaign_case.gd"
+  ],
+  "args": [
+    "--abyss-campaign",
+    "--abyss-from=entry"
+  ],
+  "port": 28637,
+  "timeout": 900,
+  "mute_audio": true,
+  "resume_case": "same-team-venue-eligible-02",
+  "resume_result_sha256": "441faf851130f6cee8674a46697833b9117d1ffede2eff48847e447f61889421"
+}

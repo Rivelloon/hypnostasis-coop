@@ -1,0 +1,44 @@
+{
+  "label": "party-risk-spectator-three-01",
+  "scope": "Fresh three-person tutorial, actual host death, bracket key changes followed peer, watched peer dies and camera selects survivor.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--party-risks=spectator-three"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "night-view-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "night-view-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    },
+    {
+      "role": "third",
+      "identity": "night-view-third",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "port": 28742,
+  "timeout": 180
+}

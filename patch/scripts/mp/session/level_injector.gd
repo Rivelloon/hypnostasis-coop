@@ -19,6 +19,10 @@ const SYNC_NODES: = {
 }
 
 const SWAPS: = {
+	"res://scripts/npc/froggy.gd": "res://scripts/mp/npc/froggy_coop.gd",
+	"res://scripts/npc/projectile/projectile_rupture_spit.gd": "res://scripts/mp/npc/projectile_rupture_spit_coop.gd",
+	"res://scripts/npc/giant.gd": "res://scripts/mp/npc/giant_coop.gd",
+	"res://scripts/npc/masked_jester.gd": "res://scripts/mp/npc/masked_jester_coop.gd",
 	"res://scripts/props/prop_lighthouse_seed.gd": "res://scripts/mp/world/prop_lighthouse_seed_mp.gd",
 	"res://scripts/npc/cultist_acolyte.gd": "res://scripts/mp/world/cultist_acolyte_mp.gd",
 	"res://scripts/npc/masked_servant.gd": "res://scripts/mp/world/masked_servant_mp.gd",
@@ -222,11 +226,15 @@ func _add_sync_nodes(level: Node) -> void :
 		var s: Script = c.get_script()
 		if s:
 			have[s.resource_path] = true
+			if s.resource_path == SYNC_NODES["NetThrowables"]:
+				MPScripts.swap_script(c, load("res://scripts/coop/team_throwables.gd"))
 	var i: = 0
 	for node_name in SYNC_NODES:
 		var path: String = SYNC_NODES[node_name]
 		if have.has(path):
 			continue
+		if node_name == "NetThrowables":
+			path = "res://scripts/coop/team_throwables.gd"
 		var node: Node = (load(path) as GDScript).new()
 		node.name = node_name
 		level.add_child(node)

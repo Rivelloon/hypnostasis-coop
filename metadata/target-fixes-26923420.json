@@ -1,0 +1,457 @@
+{
+  "giant-fix": {
+    "checkpoint": "01.39 深渊一区（公路分支起点）",
+    "slot": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "build": 26923420,
+    "pck_sha256": "ee7f47e5fbbb0fbda679de2f5e85ec22656c9d74d3acd93f3c5de7c7f79c3145",
+    "roles": {
+      "host": {
+        "sha256": "586b265679dcb1912915d033ebd9828d1897855ad2d65d06044fa4596b58dc17",
+        "measurements": [
+          [
+            "giant_probe",
+            [
+              1,
+              true,
+              true,
+              false,
+              true,
+              14.0763854980469,
+              0.0499997138977051,
+              34.133430480957,
+              3.00599575042725
+            ]
+          ],
+          [
+            "giant_selected_2_true",
+            {
+              "1": {
+                "target": 2,
+                "alive": true,
+                "scene": "res://scenes/highway/highway1.tscn"
+              },
+              "2": {
+                "target": 2,
+                "alive": true,
+                "scene": "res://scenes/highway/highway1.tscn"
+              }
+            }
+          ],
+          [
+            "giant_probe",
+            [
+              1,
+              false,
+              false,
+              false,
+              true,
+              14.0763854980469,
+              0.0499997138977051,
+              34.133430480957,
+              3.00599575042725
+            ]
+          ],
+          [
+            "giant_selected_2_false",
+            {
+              "1": {
+                "target": 2,
+                "alive": true,
+                "scene": "res://scenes/highway/highway1.tscn"
+              },
+              "2": {
+                "target": 2,
+                "alive": true,
+                "scene": "res://scenes/highway/highway1.tscn"
+              }
+            }
+          ],
+          [
+            "giant_probe",
+            [
+              2,
+              true,
+              true,
+              false,
+              true,
+              14.0763244628906,
+              0.0499999523162842,
+              34.1334228515625,
+              3.00601077079773
+            ]
+          ],
+          [
+            "giant_selected_1_true",
+            {
+              "1": {
+                "target": 1,
+                "alive": true,
+                "scene": "res://scenes/highway/highway1.tscn"
+              },
+              "2": {
+                "target": 1,
+                "alive": true,
+                "scene": "res://scenes/highway/highway1.tscn"
+              }
+            }
+          ],
+          [
+            "giant_probe",
+            [
+              2,
+              false,
+              false,
+              false,
+              true,
+              14.0763244628906,
+              0.0499999523162842,
+              34.1334228515625,
+              3.00601077079773
+            ]
+          ],
+          [
+            "giant_selected_1_false",
+            {
+              "1": {
+                "target": 1,
+                "alive": true,
+                "scene": "res://scenes/highway/highway1.tscn"
+              },
+              "2": {
+                "target": 1,
+                "alive": true,
+                "scene": "res://scenes/highway/highway1.tscn"
+              }
+            }
+          ]
+        ]
+      },
+      "guest": {
+        "sha256": "72874477e4b3b23249ef0e507f45fdf9c937ee0c10e7e9122fa742ad3101a3d3",
+        "measurements": []
+      }
+    }
+  },
+  "sword-fix": {
+    "checkpoint": "01.45 深渊四区 Wrath 战前",
+    "slot": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+    },
+    "build": 26923420,
+    "pck_sha256": "f07df23a1563a45ff9fdbf9457274c95331cd88522188b5b801b4caf87e781e5",
+    "roles": {
+      "host": {
+        "sha256": "7f80af9753aa4becd314deb2849b5e3266effd72f3ca32a59aa3382f96465267",
+        "measurements": [
+          [
+            "arena_positions",
+            [
+              "(6.036201, 5.06, -180.2816)",
+              "(14.0362, 5.06, -180.2816)",
+              "(-1.963799, 5.06, -180.2816)"
+            ]
+          ],
+          [
+            "arena_sword_1_lock",
+            {
+              "1": {
+                "target": 1,
+                "alive": true,
+                "scene": "res://scenes/abyss/abyss4.tscn"
+              },
+              "2": {
+                "target": 1,
+                "alive": true,
+                "scene": "res://scenes/abyss/abyss4.tscn"
+              }
+            }
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_1",
+              "(6.007686, 8.075573, -173.0941)"
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_2",
+              "(6.800488, 8.0795, -171.2784)"
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_3",
+              "(4.499434, 8.087287, -169.8538)"
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_1",
+              1,
+              "(-0.729183, -0.189804, -0.65747)",
+              "(-0.729199, -0.189812, -0.65745)",
+              1.0
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_2",
+              1,
+              "(-0.68818, -0.163236, -0.706939)",
+              "(-0.688155, -0.163227, -0.706965)",
+              1.00000011920929
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_3",
+              1,
+              "(-0.519364, -0.167677, -0.837941)",
+              "(-0.519373, -0.167676, -0.837936)",
+              1.0
+            ]
+          ],
+          [
+            "sword_ids",
+            [
+              "arena_sword_1",
+              [
+                "HolySword_969ec8f062157260_1",
+                "HolySword_969ec8f062157260_2",
+                "HolySword_969ec8f062157260_3"
+              ],
+              [
+                "HolySword_969ec8f062157260_1",
+                "HolySword_969ec8f062157260_2",
+                "HolySword_969ec8f062157260_3"
+              ]
+            ]
+          ],
+          [
+            "arena_sword_2_lock",
+            {
+              "1": {
+                "target": 2,
+                "alive": true,
+                "scene": "res://scenes/abyss/abyss4.tscn"
+              },
+              "2": {
+                "target": 2,
+                "alive": true,
+                "scene": "res://scenes/abyss/abyss4.tscn"
+              }
+            }
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_4",
+              "(3.703094, 8.099594, -169.3663)"
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_5",
+              "(4.503088, 8.099594, -169.3631)"
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_6",
+              "(2.903101, 8.099594, -169.3695)"
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_4",
+              2,
+              "(0.681507, -0.131446, -0.71991)",
+              "(0.6815, -0.131442, -0.719917)",
+              1.0
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_5",
+              2,
+              "(0.651568, -0.136217, -0.74626)",
+              "(0.651584, -0.136224, -0.746245)",
+              1.0
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_6",
+              2,
+              "(0.70839, -0.126813, -0.694335)",
+              "(0.708385, -0.12681, -0.694341)",
+              1.00000011920929
+            ]
+          ],
+          [
+            "sword_ids",
+            [
+              "arena_sword_2",
+              [
+                "HolySword_969ec8f062157260_4",
+                "HolySword_969ec8f062157260_5",
+                "HolySword_969ec8f062157260_6"
+              ],
+              [
+                "HolySword_969ec8f062157260_4",
+                "HolySword_969ec8f062157260_5",
+                "HolySword_969ec8f062157260_6"
+              ]
+            ]
+          ]
+        ]
+      },
+      "guest": {
+        "sha256": "9034a87bd3c415dd66c146a2848ef1767a711d54f401f88801793ae500f158a5",
+        "measurements": [
+          [
+            "sword_spawn",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_1",
+              "(6.007686, 8.075573, -173.0941)"
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_2",
+              "(6.800488, 8.0795, -171.2784)"
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_3",
+              "(4.499434, 8.087287, -169.8538)"
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_1",
+              1,
+              "(-0.729183, -0.189804, -0.65747)",
+              "(-0.729199, -0.189812, -0.65745)",
+              0.999999940395355
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_2",
+              1,
+              "(-0.68818, -0.163236, -0.706939)",
+              "(-0.688155, -0.163227, -0.706965)",
+              1.0
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_1",
+              "HolySword_969ec8f062157260_3",
+              1,
+              "(-0.519364, -0.167677, -0.837941)",
+              "(-0.519373, -0.167676, -0.837936)",
+              1.0
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_4",
+              "(3.703094, 8.099594, -169.3663)"
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_5",
+              "(4.503088, 8.099594, -169.3631)"
+            ]
+          ],
+          [
+            "sword_spawn",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_6",
+              "(2.903101, 8.099594, -169.3695)"
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_4",
+              2,
+              "(0.681507, -0.131446, -0.71991)",
+              "(0.6815, -0.131442, -0.719917)",
+              1.0
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_5",
+              2,
+              "(0.651568, -0.136217, -0.74626)",
+              "(0.651584, -0.136224, -0.746245)",
+              0.999999940395355
+            ]
+          ],
+          [
+            "sword_motion",
+            [
+              "arena_sword_2",
+              "HolySword_969ec8f062157260_6",
+              2,
+              "(0.70839, -0.126813, -0.694335)",
+              "(0.708385, -0.12681, -0.694341)",
+              1.0
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}

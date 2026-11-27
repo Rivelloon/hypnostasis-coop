@@ -1,6 +1,19 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/team_rules_case.gd": "e3306d1cd2c53cd3bc72705b65ee39b0f52c6f0749e715f7d1132c6e416cf2b4",
+    "scripts/coop/melee_wall_case.gd": "6f9e4dd3c8d85b62451c8781a1843b19f40d822d11223a7e0fe44b7652101911",
+    "scripts/coop/contact_detail.gd": "a8cfdae6e959bc377a1d0478e688a2b8d77aeca3d752feb20bea98bfac615b21",
+    "scripts/coop/contact_boundary.gd": "53e658d40427edb9ba5c44991f52acfc6c58a8ec78766e33109e3f9711730c1b",
+    "scripts/coop/contact_isolation.gd": "6fd73c556099e2364092623dda20b13013271f429a596df220e75b709e52d1d2",
+    "scripts/coop/contact_matrix.gd": "baf5b408572d099c89c278adde2e335dfe600b075f54e26d52861e5d09e11897",
+    "scripts/coop/attack_window_case.gd": "fe7db0764669fe537a4413f59edd8c0047cde7d444130e149dfd8f9ec8007860",
+    "scripts/coop/party_inventory_case.gd": "f05e2b4a3a594f42f3e54361b343a81eeb223b8d417d2cbbf29346c70573384e",
+    "scripts/coop/party_risk_case.gd": "70170ab61c629d3120855f7aafe51eb2195cb4da4fc51fe104d7b60600fdabb2",
+    "scripts/coop/targeting_case.gd": "459a2929b39a329ea1d1f677db70d45301f6a7da801a2eaad145445cb1807950",
+    "scripts/coop/targeting_natural_case.gd": "21c82ac6adace9d7cb8eb12e3735d796c90875d3efa2e7f22490897345054202",
+    "scripts/coop/target_field_gaps.gd": "b1724ba4f74ef69398600093f40221e771f1d601fd7abc8e13b43a36168e5b72",
+    "scripts/coop/wrath_damage_case.gd": "49ae8516fed00129bd7ecbe8e1c2e2cdc241a751a546a1e9728f4dd1be35ab12",
     "coop_batch_map_cases.json": "acbc18a8aa2fd775ef9ce5949daf4cb4a138a515c65565befc737a1d87f3ad3d",
     "coop_source_audit_paths.json": "bcb755686ac57f73107c3ddfa7cd578c90b115d5cc9ad34ac8226862fcc751bf",
     "scripts/coop/alchemy_chain_driver.gd": "0a900803c997c77ff9885b642bbdf8bcf19b00800c0ae3d4ad596ec2a69d0949",
@@ -23,13 +36,13 @@
     "scripts/coop/venue_batch_driver.gd": "a04eb55394d6285d9ce4cece15f33792b968ec864e9e3207aae8b818679552bb",
     "scripts/coop/venue_incense_fixture.gd": "844c2f5a76e774da871925eb4b42a2374aa4ce79360d0db463f561fab252576b",
     "scripts/coop/venue_puzzle_fixture.gd": "840082a703c3f93f73eb989d6466215dc1c594db5e3e7ea223d6a7c80ee82c62",
-    "scripts/coop/venue_campaign_case.gd": "ca7400b8d95efa0b91121389d771b94c392bab7a39a66c9289751d98dc543341",
+    "scripts/coop/venue_campaign_case.gd": "039f6aedcba24ef141cb9cf514b865be745f17ca7a783ebb6dcc5e98cd82c182",
     "scripts/coop/abyss_campaign_case.gd": "50e9f91a3e09bf5e3caeff766aad13f6ed8230fd3cd0ede425668bb19d8c4ea9",
     "scripts/coop/venue_story_fixture.gd": "767ac4e2def4e0506f0a278290c8d22b8d8504c586ea3af9572bd54c183486af",
     "scripts/coop/sulfur_campaign_case.gd": "4de758dc3fdf9add2a920145c2dc82d5f5443dad6be5e46b9d96c9434a0eeb57",
     "scripts/coop/qualified_endings_case.gd": "fa0b7e4c9bf346af5af459cfdc5a43cf85331e8dc6194368a555d8d9833f39bd",
-    "scripts/coop/early_campaign_case.gd": "e4182cbb75c1edb42670c593234539d2744814ae467340c1dc33d25995f50964",
-    "scripts/coop/sewer_slot3_case.gd": "2c8d4e6729200282de717c1642f2fa33c6999ef4e59ca7b2182fbea3b56596e0"
+    "scripts/coop/early_campaign_case.gd": "fade1f420c716a8ea6fdcd74daeedfd590b9f427730206908cae4a5194cefd61",
+    "scripts/coop/sewer_slot3_case.gd": "372e6f6cd0961b2c3aa1cb63deae0816387a49d61f95445d9d8cc7c80e71c2fa"
   },
   "autoloads": {
     "VenueStoryFixture": "res://scripts/coop/venue_story_fixture.gd",

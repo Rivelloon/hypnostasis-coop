@@ -56,7 +56,15 @@ func mark(label: String) -> bool:
 	return await checkpoint(label,SLOTS[STAGES.find(label)])
 
 func both(op: String,arg: String="") -> bool:
-	return await task(guest,op,arg) and await task(1,op,arg)
+	for peer in [guest,1]:
+		if op in ["contraband_check","enter_gate"]:
+			var path = str(doorman().get_path())
+			var locks = session().get_node("TalkLocks")
+			if not await until(func():return not locks._locks.has(path),8):
+				failure="previous doorman conversation still held"
+				return false
+		if not await task(peer,op,arg): return false
+	return true
 
 func campaign(start: String) -> bool:
 	var idx=STAGES.find(start)

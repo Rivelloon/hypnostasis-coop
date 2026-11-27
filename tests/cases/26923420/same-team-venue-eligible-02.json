@@ -1,0 +1,44 @@
+{
+  "label": "same-team-venue-eligible-02",
+  "scope": "Same invited tutorial party through original interactions with disclosed local placement and post-engagement boss test damage. Muted.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save1.save",
+          "sha256": "31d894dbe2b6bb04360397a97425dcbeb92253c0f2fc6bc6e94f76aad6fc5a11"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "VENUE_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "VENUE_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/venue_campaign_case.gd"
+  ],
+  "args": [
+    "--venue-campaign",
+    "--venue-from=eligible"
+  ],
+  "port": 28637,
+  "timeout": 900,
+  "mute_audio": true,
+  "resume_case": "same-team-venue-invited-02",
+  "resume_result_sha256": "2060f27aae66117438dcff1544b7662150e670b22d92ad7f2cf7ccda852a93c7"
+}

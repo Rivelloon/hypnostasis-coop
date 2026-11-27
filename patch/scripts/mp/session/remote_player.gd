@@ -144,6 +144,18 @@ func _update_label() -> void:
 const NPC_BLOCKER_LAYER: = 256
 const STAND_CAPSULE_HEIGHT: = 2.25
 const CROUCH_CAPSULE_HEIGHT: = 1.05
+# Only weapon hitboxes accept stock weapon damage calls. NPCs may also hold
+# this RemotePlayer as a target and must keep their own damage routing.
+class TeamWeaponHitBox extends HitBox:
+	var _corroded_duration := 0.0
+
+	func take_damage(amount: float, _group: int) -> void:
+		var remote = get_parent()
+		if remote.visible and not remote.is_dead():
+			remote.get_parent().team_weapon_hit(remote.peer_id, amount)
+
+var _team_hitbox: HitBox
+var _team_shape: CollisionShape3D
 var _npc_shape: CollisionShape3D
 var _npc_capsule: CapsuleShape3D
 var _collision_crouched: = false
@@ -164,6 +176,18 @@ func _add_npc_blocker() -> void :
 	_npc_capsule = capsule
 	body.add_child(shape)
 	add_child(body)
+	_team_hitbox = TeamWeaponHitBox.new()
+	_team_hitbox.name = "TeamHitBox"
+	_team_hitbox.entity = _team_hitbox
+	_team_hitbox.hit_group = HitBox.HitGroup.BODY
+	_team_hitbox.hide_effects = true
+	_team_hitbox.collision_mask = 0
+	_team_shape = CollisionShape3D.new()
+	_team_shape.shape = capsule
+	_team_shape.position = shape.position
+	_team_hitbox.add_child(_team_shape)
+	add_child(_team_hitbox)
+	_update_collision()
 
 func _set_collision_crouch(crouched: bool) -> void:
 	# Match Player._handle_crouch immediately. Camera/visual interpolation and
@@ -175,6 +199,7 @@ func _set_collision_crouch(crouched: bool) -> void:
 	if not is_equal_approx(_npc_capsule.height, height):
 		_npc_capsule.height = height
 		_npc_shape.position.y = height * 0.5
+		_team_shape.position.y = height * 0.5
 
 func capsule_height() -> float:
 	return CROUCH_CAPSULE_HEIGHT if _collision_crouched else STAND_CAPSULE_HEIGHT
@@ -195,6 +220,8 @@ func set_present(present: bool) -> void :
 
 
 func _update_collision() -> void :
+	if _team_hitbox:
+		_team_hitbox.collision_layer = 4 if visible and not _dead and get_parent().friendly_fire else 0
 	var b: = get_node_or_null("NpcBlocker") as CollisionObject3D
 	if b:
 		b.collision_layer = NPC_BLOCKER_LAYER if visible and not _dead else 0

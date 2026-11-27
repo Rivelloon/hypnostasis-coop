@@ -1,0 +1,44 @@
+{
+  "label": "same-team-venue-c-01",
+  "scope": "Same retail tutorial party through original cooperative interactions; local placement at interaction points, muted. See versioned report for corridor and combat coverage.",
+  "launch_enabled": true,
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "d4d020f3f08594154d3ab003f21546b42f8d5db1849c74e333fb5bbd7f72ef13"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "VENUE_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "VENUE_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/venue_campaign_case.gd"
+  ],
+  "args": [
+    "--venue-campaign",
+    "--venue-from=C"
+  ],
+  "port": 28637,
+  "timeout": 900,
+  "mute_audio": true,
+  "resume_case": "same-team-cold-c-01",
+  "resume_result_sha256": "be7ee890f3bb39f5bb3b062614d0efbeec133ce5ea9544263af9dcfdfa60cf92"
+}

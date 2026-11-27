@@ -1,0 +1,43 @@
+{
+  "label": "party-risk-enemy-01",
+  "scope": "Use an original live hostile on the real Abyss I checkpoint. Floor placement in line of sight; verify replicated target before and after real guest death.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--party-risks=enemy"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "port": 28743,
+  "timeout": 900,
+  "resume_case": "same-team-venue-eligible-02",
+  "resume_result_sha256": "441faf851130f6cee8674a46697833b9117d1ffede2eff48847e447f61889421"
+}

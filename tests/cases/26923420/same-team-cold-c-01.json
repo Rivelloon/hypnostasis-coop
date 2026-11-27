@@ -1,0 +1,43 @@
+{
+  "label": "same-team-cold-c-01",
+  "scope": "Same retail tutorial party through original cooperative interactions; local placement at interaction points, muted. See versioned report for corridor and combat coverage.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--slot3-case=cold"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "d4d020f3f08594154d3ab003f21546b42f8d5db1849c74e333fb5bbd7f72ef13"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "port": 28637,
+  "timeout": 900,
+  "resume_case": "same-team-b-c-door",
+  "resume_result_sha256": "6f3f2ff62e834346a98aa9da1de25295e4686a41576ec89a8b23e96470fb371a"
+}

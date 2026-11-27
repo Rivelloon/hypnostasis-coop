@@ -1,0 +1,1685 @@
+[
+  {
+    "case": "wrath-sword",
+    "native_collection_completed": true,
+    "pck_sha256": "a88dd6bd0ddf7d3e9b72fa229c294fa128e696e93383399f1032496da66e649b",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+    },
+    "log_sha256": {
+      "host": "61e6178183c6cf36e1e6f9cc5b75527121433c9fc52ff5bff160fc344cf6cad8",
+      "guest": "56a0f99ebb9061ebf0c7783000dbe6777cb0102a59681e8030f79df6c08b96ef"
+    },
+    "trials": [
+      {
+        "move": "attack_summon",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                1484,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                1518,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                1553,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [],
+            "contacts": [
+              [
+                1484,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_1"
+              ],
+              [
+                1518,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_2"
+              ],
+              [
+                1553,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_3"
+              ]
+            ],
+            "windups": [
+              [
+                1223,
+                [
+                  "attack_summon",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 3
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1279,
+                [
+                  "attack_summon",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 3
+          }
+        }
+      },
+      {
+        "move": "attack_summon",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1938,
+                [
+                  "attack_summon",
+                  1152900550
+                ]
+              ]
+            ],
+            "spawns": 3
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                2254,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                2288,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                2323,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                2323,
+                5.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [
+              [
+                2254,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_4"
+              ],
+              [
+                2288,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_5"
+              ],
+              [
+                2323,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_6"
+              ]
+            ],
+            "windups": [
+              [
+                1994,
+                [
+                  "attack_summon",
+                  1152900550
+                ]
+              ]
+            ],
+            "spawns": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "archangel-blades",
+    "native_collection_completed": true,
+    "pck_sha256": "a88dd6bd0ddf7d3e9b72fa229c294fa128e696e93383399f1032496da66e649b",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+    },
+    "log_sha256": {
+      "host": "d72a08c92907f31ee54c57530698b93c9583cece51ef50fa7fe1475d3ca54258",
+      "guest": "87ed220809b45049fc04018ea70df52cfa6f5475bcfaedca71177897f2fbff3b"
+    },
+    "trials": [
+      {
+        "move": "attack_weapon1",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                1507,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1471,
+                [
+                  "attack_weapon1",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1518,
+                [
+                  "attack_weapon1",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 0
+          }
+        }
+      },
+      {
+        "move": "attack_weapon1",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1876,
+                [
+                  "attack_weapon1",
+                  1019158781
+                ]
+              ]
+            ],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                1960,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1923,
+                [
+                  "attack_weapon1",
+                  1019158781
+                ]
+              ]
+            ],
+            "spawns": 0
+          }
+        }
+      },
+      {
+        "move": "attack_weapon2",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                2328,
+                22.0,
+                2,
+                1,
+                100.0,
+                78.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                2329,
+                1.0,
+                7,
+                0
+              ],
+              [
+                2360,
+                1.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [],
+            "windups": [
+              [
+                2281,
+                [
+                  "attack_weapon2",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                2328,
+                [
+                  "attack_weapon2",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 0
+          }
+        }
+      },
+      {
+        "move": "attack_weapon2",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                2686,
+                [
+                  "attack_weapon2",
+                  1019158781
+                ]
+              ]
+            ],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                2780,
+                22.0,
+                2,
+                1,
+                100.0,
+                78.0
+              ]
+            ],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                2733,
+                [
+                  "attack_weapon2",
+                  1019158781
+                ]
+              ]
+            ],
+            "spawns": 0
+          }
+        }
+      },
+      {
+        "move": "attack_weapon3",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                3127,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                3128,
+                5.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [],
+            "windups": [
+              [
+                3091,
+                [
+                  "attack_weapon3",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                3138,
+                [
+                  "attack_weapon3",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 0
+          }
+        }
+      },
+      {
+        "move": "attack_weapon3",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                3496,
+                [
+                  "attack_weapon3",
+                  1019158781
+                ]
+              ]
+            ],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                3580,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                3581,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3612,
+                1.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [],
+            "windups": [
+              [
+                3543,
+                [
+                  "attack_weapon3",
+                  1019158781
+                ]
+              ]
+            ],
+            "spawns": 0
+          }
+        }
+      },
+      {
+        "move": "attack_excalibur",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                4034,
+                25.0,
+                2,
+                1,
+                100.0,
+                75.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                4035,
+                5.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [],
+            "windups": [
+              [
+                3901,
+                [
+                  "attack_excalibur",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 5
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                3948,
+                [
+                  "attack_excalibur",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 5
+          }
+        }
+      },
+      {
+        "move": "attack_excalibur",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                4397,
+                [
+                  "attack_excalibur",
+                  1019158781
+                ]
+              ]
+            ],
+            "spawns": 5
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                4576,
+                25.0,
+                2,
+                1,
+                100.0,
+                75.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                4577,
+                1.0,
+                7,
+                0
+              ],
+              [
+                4608,
+                1.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [],
+            "windups": [
+              [
+                4443,
+                [
+                  "attack_excalibur",
+                  1019158781
+                ]
+              ]
+            ],
+            "spawns": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "archangel-magic",
+    "native_collection_completed": true,
+    "pck_sha256": "a88dd6bd0ddf7d3e9b72fa229c294fa128e696e93383399f1032496da66e649b",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+    },
+    "log_sha256": {
+      "host": "0cb0fa86d1af134cbed9753a85bb6a55d56003ed18526a534f8a8303ff9e2f3f",
+      "guest": "d65ce853a6ce89a45de70d4cc2ce54277ab3da2cfd8bef4fdddcc63e6ac7bbbd"
+    },
+    "trials": [
+      {
+        "move": "attack_summon",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                1712,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                1741,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                1772,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                1741,
+                5.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [
+              [
+                1712,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_4"
+              ],
+              [
+                1741,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_5"
+              ],
+              [
+                1772,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_6"
+              ]
+            ],
+            "windups": [
+              [
+                1464,
+                [
+                  "attack_summon",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 3
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1510,
+                [
+                  "attack_summon",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 3
+          }
+        }
+      },
+      {
+        "move": "attack_summon",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                2179,
+                [
+                  "attack_summon",
+                  1716370872
+                ]
+              ]
+            ],
+            "spawns": 3
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                2473,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                2501,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                2533,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                2473,
+                5.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [
+              [
+                2473,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_7"
+              ],
+              [
+                2501,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_8"
+              ],
+              [
+                2533,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_9"
+              ]
+            ],
+            "windups": [
+              [
+                2225,
+                [
+                  "attack_summon",
+                  1716370872
+                ]
+              ]
+            ],
+            "spawns": 3
+          }
+        }
+      },
+      {
+        "move": "attack_ground",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                3031,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3048,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3065,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3082,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3099,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3116,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3133,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3150,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3167,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3184,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                3049,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3080,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3111,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3142,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3173,
+                1.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [
+              [
+                3015,
+                "particle_flame_pillar",
+                "@GPUParticles3D@378"
+              ]
+            ],
+            "windups": [
+              [
+                2894,
+                [
+                  "attack_ground",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 42
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                2941,
+                [
+                  "attack_ground",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 42
+          },
+          "flames": 21
+        }
+      },
+      {
+        "move": "attack_ground",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                3519,
+                [
+                  "attack_ground",
+                  1716370872
+                ]
+              ]
+            ],
+            "spawns": 42
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                3702,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3719,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3736,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3753,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3770,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3787,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3804,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3821,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3838,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                3855,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                3720,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3751,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3782,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3813,
+                1.0,
+                7,
+                0
+              ],
+              [
+                3844,
+                1.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [
+              [
+                3687,
+                "particle_flame_pillar",
+                "@GPUParticles3D@443"
+              ]
+            ],
+            "windups": [
+              [
+                3565,
+                [
+                  "attack_ground",
+                  1716370872
+                ]
+              ]
+            ],
+            "spawns": 42
+          },
+          "flames": 21
+        }
+      },
+      {
+        "move": "excalibur_fire",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                4366,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                4383,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                4400,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                4417,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                4434,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                4451,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                4367,
+                1.0,
+                7,
+                0
+              ],
+              [
+                4398,
+                1.0,
+                7,
+                0
+              ],
+              [
+                4429,
+                1.0,
+                7,
+                0
+              ],
+              [
+                4460,
+                1.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [
+              [
+                4350,
+                "particle_flame_pillar",
+                "@GPUParticles3D@511"
+              ]
+            ],
+            "windups": [
+              [
+                4144,
+                [
+                  "attack_excalibur",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 10
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                4190,
+                [
+                  "attack_excalibur",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 10
+          },
+          "flames": 5
+        }
+      },
+      {
+        "move": "excalibur_fire",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                4782,
+                [
+                  "attack_excalibur",
+                  1716370872
+                ]
+              ]
+            ],
+            "spawns": 10
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                5049,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                5066,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                5083,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                5100,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                5117,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ],
+              [
+                5134,
+                5.0,
+                9,
+                1,
+                100.0,
+                95.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                5084,
+                1.0,
+                7,
+                0
+              ],
+              [
+                5115,
+                1.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [
+              [
+                5034,
+                "particle_flame_pillar",
+                "@GPUParticles3D@530"
+              ]
+            ],
+            "windups": [
+              [
+                4828,
+                [
+                  "attack_excalibur",
+                  1716370872
+                ]
+              ]
+            ],
+            "spawns": 10
+          },
+          "flames": 5
+        }
+      },
+      {
+        "move": "spell_teleport",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [],
+            "spawns": 0
+          },
+          "landing": [
+            [
+              6.060268,
+              5.0,
+              -195.3441
+            ],
+            [
+              6.060268,
+              5.000001,
+              -195.3441
+            ]
+          ]
+        }
+      },
+      {
+        "move": "spell_teleport",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [],
+            "spawns": 0
+          },
+          "landing": [
+            [
+              6.060269,
+              5.0,
+              -195.3441
+            ],
+            [
+              6.060268,
+              5.000001,
+              -195.344
+            ]
+          ]
+        }
+      },
+      {
+        "move": "hyper_attack",
+        "aimed_at": "host",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                6553,
+                35.0,
+                2,
+                1,
+                100.0,
+                65.0
+              ]
+            ],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [],
+            "spawns": 0
+          }
+        }
+      },
+      {
+        "move": "hyper_attack",
+        "aimed_at": "guest",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [],
+            "spawns": 0
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                7000,
+                35.0,
+                2,
+                1,
+                100.0,
+                65.0
+              ]
+            ],
+            "status_or_other": [
+              [
+                7001,
+                5.0,
+                7,
+                0
+              ]
+            ],
+            "contacts": [],
+            "windups": [],
+            "spawns": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "case": "wrath-intercept",
+    "native_collection_completed": true,
+    "pck_sha256": "8a3c0e9c616e28be8847f85fc191bce0e52d5211866b1fb2515acc5588b2b296",
+    "checkpoint": {
+      "path": "HypnostasisCoop/mp_save0.save",
+      "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+    },
+    "log_sha256": {
+      "host": "d22caf6db6c9b8a5abb9bd410c8593d299810930aec0a867e184fdd44e58fbee",
+      "guest": "e24069a7490993126846c9269911c39d35a39254cfe45fe6fb61900a8b346e35"
+    },
+    "trials": [
+      {
+        "move": "intercept",
+        "aimed_at": "host",
+        "inside": "guest",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1201,
+                [
+                  "attack_summon",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 3
+          },
+          "guest": {
+            "direct_hits": [
+              [
+                1498,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                1533,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                1570,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [],
+            "contacts": [
+              [
+                1498,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_1"
+              ],
+              [
+                1533,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_2"
+              ],
+              [
+                1570,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_3"
+              ]
+            ],
+            "windups": [
+              [
+                1246,
+                [
+                  "attack_summon",
+                  1
+                ]
+              ]
+            ],
+            "spawns": 3
+          }
+        }
+      },
+      {
+        "move": "intercept",
+        "aimed_at": "guest",
+        "inside": "host",
+        "passed": true,
+        "failed_checks": [],
+        "measurements": {
+          "host": {
+            "direct_hits": [
+              [
+                2190,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                2225,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ],
+              [
+                2262,
+                15.0,
+                2,
+                1,
+                100.0,
+                85.0
+              ]
+            ],
+            "status_or_other": [],
+            "contacts": [
+              [
+                2190,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_4"
+              ],
+              [
+                2225,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_5"
+              ],
+              [
+                2262,
+                "projectile_holy_sword",
+                "HolySword_969ec8f062157260_6"
+              ]
+            ],
+            "windups": [
+              [
+                1938,
+                [
+                  "attack_summon",
+                  531522139
+                ]
+              ]
+            ],
+            "spawns": 3
+          },
+          "guest": {
+            "direct_hits": [],
+            "status_or_other": [],
+            "contacts": [],
+            "windups": [
+              [
+                1984,
+                [
+                  "attack_summon",
+                  531522139
+                ]
+              ]
+            ],
+            "spawns": 3
+          }
+        }
+      }
+    ]
+  }
+]

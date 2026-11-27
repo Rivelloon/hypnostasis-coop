@@ -95,6 +95,47 @@ var _broken: Dictionary = {}
 var friendly_fire := false
 var _friendly_fire_revision := 0
 
+# The transport keeps its hard four-player ceiling plus one rejection slot.
+# Room capacity is host policy, not a client build-compatibility constant.
+var _host_player_limit := 4
+var _room_player_limit := 4
+
+func player_limit() -> int:
+	return _room_player_limit if is_online() and not multiplayer.is_server() else _host_player_limit
+
+func player_limit_error() -> String:
+	if not can_connect_here(): return "请回到合作大厅设置人数上限。"
+	if not multiplayer.multiplayer_peer is OfflineMultiplayerPeer and (not is_online() or not multiplayer.is_server()):
+		return "只有房主可以设置人数上限；连接期间请稍候。"
+	var lobby = get_node_or_null("SteamLobby")
+	if lobby != null and (lobby.busy() or (lobby.in_lobby() and not lobby.is_host())):
+		return "房间正在连接，或你不是房主，请稍候。"
+	var admission = get_node_or_null("CampaignAdmission")
+	if admission != null and admission.connection_pending(): return "有队员正在加入，请等连接完成后修改。"
+	return ""
+
+func set_player_limit(value: int) -> String:
+	if value not in [2, 3, 4]: return "人数上限只能选择 2、3 或 4 人（含房主）。"
+	var reason = player_limit_error()
+	if not reason.is_empty(): return reason
+	if is_online() and multiplayer.get_peers().size() + 1 > value:
+		return "当前房间人数超过所选上限，请先让队员离开。"
+	var lobby = get_node_or_null("SteamLobby")
+	if lobby != null and lobby.in_lobby():
+		reason = lobby.apply_player_limit(value)
+		if not reason.is_empty(): return reason
+	_host_player_limit = value
+	_room_player_limit = value
+	var lan = get_node_or_null("LANAuth")
+	if lan != null: lan.set_player_limit(value)
+	if is_online(): _sync_player_limit.rpc(value)
+	_update_status()
+	return ""
+
+@rpc("authority", "call_remote", "reliable")
+func _sync_player_limit(value: int) -> void:
+	if value in [2, 3, 4]: _room_player_limit = value
+
 func set_friendly_fire(enabled: bool) -> void:
 	if is_online() and multiplayer.is_server() and friendly_fire != enabled:
 		_sync_friendly_fire.rpc(enabled, _friendly_fire_revision + 1)
@@ -411,7 +452,7 @@ func _install_lan_auth(peer: ENetMultiplayerPeer, server: bool) -> bool:
 		gate = load("res://scripts/coop/lan_auth.gd").new()
 		gate.name = "LANAuth"
 		add_child(gate)
-	var reason: String = gate.install(peer, server, MAX_CLIENTS)
+	var reason: String = gate.install(peer, server, player_limit() - 1 if server else MAX_CLIENTS)
 	if reason.is_empty(): return true
 	peer.close()
 	_role = reason
@@ -1421,6 +1462,7 @@ func _on_peer_connected(id: int) -> void :
 
 	if multiplayer.is_server():
 		_sync_friendly_fire.rpc_id(id, friendly_fire, _friendly_fire_revision)
+		_sync_player_limit.rpc_id(id, player_limit())
 		_net_host_difficulty.rpc_id(id, int(Util.difficulty()), int(Util.Seed()))
 	_scene_entered.rpc_id(id, _my_scene, _arrival_door)
 

@@ -71,6 +71,8 @@ var _team_rule: CheckButton
 var _connection_mode: OptionButton
 var _address_row: HBoxContainer
 var _address_input: LineEdit
+var _capacity: OptionButton
+var _capacity_count: Label
 
 func _ready() -> void :
 	layer = 50
@@ -205,6 +207,19 @@ func _build() -> void :
 		if _is_host(): _session().set_friendly_fire(on)
 	)
 	body.add_child(_team_rule)
+	var capacity_row := HBoxContainer.new()
+	capacity_row.add_child(_label(_tr("人数上限（含房主）", "Player limit (including host)"), 18, TEXT_COLOR))
+	_capacity = OptionButton.new()
+	_capacity.add_theme_font_override("font", L10n.get_ui_font())
+	for count in [2, 3, 4]: _capacity.add_item(_tr("%d 人", "%d players") % count, count)
+	_capacity.item_selected.connect(func(index):
+		_notice = _session().set_player_limit(_capacity.get_item_id(index))
+		_refresh(true)
+	)
+	capacity_row.add_child(_capacity)
+	_capacity_count = _label("", 16, DIM_COLOR)
+	capacity_row.add_child(_capacity_count)
+	body.add_child(capacity_row)
 
 	_status = _label("", 18, DIM_COLOR)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -373,6 +388,12 @@ func _refresh(force: bool) -> void :
 	_team_rule.visible = online
 	_team_rule.disabled = not server
 	_team_rule.set_pressed_no_signal(online and s.friendly_fire)
+	if s != null:
+		_capacity.select(s.player_limit() - 2)
+		_capacity.tooltip_text = s.player_limit_error()
+		_capacity.disabled = not _capacity.tooltip_text.is_empty()
+		var count: int = members.size() if steam and not members.is_empty() else (s.multiplayer.get_peers().size() + 1 if online else 1)
+		_capacity_count.text = "%d / %d" % [count, s.player_limit()]
 	_address_row.visible = not steam
 	_address_input.editable = not online and not connecting
 	if not server or (steam and not l.in_lobby()):
@@ -382,7 +403,7 @@ func _refresh(force: bool) -> void :
 		online, server, connecting, Array(s.multiplayer.get_peers()) if online else [], 
 		members.map( func(m): return [m.id, m.name, l.avatar(m.id) != null]), 
 		friends.map( func(fr): return [fr.id, fr.name, fr.lobby, l.avatar(fr.id) != null]), 
-		_choosing, _games, _notice, _launching, _ban_armed, _moderation_ids()])
+		_choosing, _games, _notice, _launching, _ban_armed, _moderation_ids(), s.player_limit() if s != null else 4])
 	if sig == _signature and not force:
 		return
 	_signature = sig
@@ -412,7 +433,7 @@ func _refresh(force: bool) -> void :
 		_focus_first.call_deferred()
 
 func _fill_steam(l: Node, members: Array[Dictionary], friends: Array[Dictionary], server: bool) -> void :
-	_status.text = l.status if l.status != "" else "Host a lobby, or join a friend's."
+	_status.text = _notice if not _notice.is_empty() else (l.status if l.status != "" else "Host a lobby, or join a friend's.")
 	_friends_header.text = "Friends in a lobby"
 	_friends_header.show()
 	if members.is_empty():

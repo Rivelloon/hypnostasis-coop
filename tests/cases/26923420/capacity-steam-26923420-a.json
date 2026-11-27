@@ -1,0 +1,33 @@
+{
+  "label": "capacity-steam-26923420-a",
+  "scope": "Room capacity only: original lobby callbacks and real local ENet admission; single-account actual Steam room limit; no cross-PC or campaign claim.",
+  "port": 26300,
+  "timeout": 120,
+  "mute_audio": true,
+  "args": [
+    "--capacity=2",
+    "--capacity-steam"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "capacity-steam-26923420-a-host",
+      "gpu": false,
+      "connection": false,
+      "args": []
+    }
+  ],
+  "required_markers": [
+    "CAPACITY_FINAL PASS"
+  ],
+  "failure_markers": [
+    "CAPACITY_CHECK FAIL",
+    "CAPACITY_FINAL FAIL",
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/room_capacity_case.gd"
+  ]
+}

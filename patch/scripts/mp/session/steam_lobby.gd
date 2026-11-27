@@ -142,6 +142,25 @@ func my_id() -> int:
 func is_host() -> bool:
 	return lobby_id != 0 and _host_id == my_id()
 
+func apply_player_limit(value: int) -> String:
+	if value not in [2, 3, 4] or not is_host() or _steam == null:
+		return "只有房主可以设置 2、3 或 4 人上限。"
+	if int(_steam.getNumLobbyMembers(lobby_id)) > value:
+		return "当前 Steam 房间人数超过所选上限，请先让队员离开。"
+	if not _steam.has_method("setLobbyMemberLimit") or not _steam.setLobbyMemberLimit(lobby_id, value):
+		return "Steam 未能修改人数上限，请稍后重试。"
+	if not _steam.setLobbyData(lobby_id, "coop_max_players", str(value)):
+		if not _steam.setLobbyMemberLimit(lobby_id, _session().player_limit()):
+			leave("人数设置失败，请重新创建房间。")
+		return "Steam 未能更新房间信息，人数设置未生效。"
+	changed.emit()
+	return ""
+
+func advertised_player_limit() -> int:
+	if _steam == null or lobby_id == 0: return 0
+	var value: String = str(_steam.getLobbyData(lobby_id, "coop_max_players"))
+	return int(value) if value in ["2", "3", "4"] else 0
+
 
 func members() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -192,7 +211,7 @@ func host() -> void :
 		return
 	_creating = true
 	_set_status("Creating a lobby...")
-	_steam.createLobby(LOBBY_TYPE_FRIENDS_ONLY, _session().MAX_CLIENTS + 1)
+	_steam.createLobby(LOBBY_TYPE_FRIENDS_ONLY, _session().player_limit())
 
 func join(lobby: int) -> void :
 	if _steam == null or lobby == 0 or lobby == lobby_id or busy():
@@ -254,7 +273,7 @@ func _on_lobby_created(result: int, lobby: int) -> void :
 	_steam.setLobbyData(lobby, "host", str(_host_id))
 	_steam.setLobbyData(lobby, "coop_protocol", str(ModVersion.NETWORK_PROTOCOL))
 	_steam.setLobbyData(lobby, "coop_fingerprint", ModVersion.fingerprint(ModVersion.local_description()))
-	_steam.setLobbyData(lobby, "coop_max_players", str(_session().MAX_CLIENTS + 1))
+	_steam.setLobbyData(lobby, "coop_max_players", str(_session().player_limit()))
 	_publish_campaign_state()
 	_steam.setLobbyJoinable(lobby, true)
 	var peer: = _new_peer()
@@ -290,10 +309,12 @@ func _on_lobby_joined(lobby: int, _permissions: int, _locked: bool, response: in
 	if _host_id == 0 or _host_id != owner or not _is_member(_host_id):
 		leave("Lobby host identity is invalid. Reopen the lobby with the host.")
 		return
-	if str(_steam.getLobbyData(lobby, "coop_max_players")) != str(_session().MAX_CLIENTS + 1):
+	var limit := advertised_player_limit()
+	if limit == 0:
 		leave("Lobby player limit is incompatible.")
 		return
-	if int(_steam.getNumLobbyMembers(lobby)) > _session().MAX_CLIENTS + 1:
+	_session()._room_player_limit = limit
+	if int(_steam.getNumLobbyMembers(lobby)) > limit:
 		leave("That lobby is full.")
 		return
 	_join_campaign = _steam.getLobbyData(lobby, "coop_campaign") == "active"
@@ -456,7 +477,7 @@ func _admission_error(peer_id: int, steam_id: int) -> String:
 		return "The lobby owner changed. Host migration is unavailable."
 	if not _is_member(my_id()) or not _is_member(steam_id):
 		return "Connection rejected: the Steam account is not a member of this lobby."
-	if int(_steam.getNumLobbyMembers(lobby_id)) > _session().MAX_CLIENTS + 1:
+	if int(_steam.getNumLobbyMembers(lobby_id)) > _session().player_limit():
 		return "Connection rejected: the lobby exceeds the player limit."
 	if is_host():
 		if steam_id == _host_id:
@@ -464,7 +485,7 @@ func _admission_error(peer_id: int, steam_id: int) -> String:
 		for admitted_peer in _admitted:
 			if admitted_peer != peer_id and int(_admitted[admitted_peer]) == steam_id:
 				return "Connection rejected: duplicate Steam identity."
-		if not _admitted.has(peer_id) and _admitted.size() >= _session().MAX_CLIENTS:
+		if not _admitted.has(peer_id) and _admitted.size() >= _session().player_limit() - 1:
 			return "Connection rejected: the team is full."
 	elif peer_id == 1 and steam_id != _host_id:
 		return "Connection rejected: the server is not the lobby owner."

@@ -1,0 +1,32 @@
+{
+  "label": "capacity-source-audit-26923420-a",
+  "scope": "Room capacity only: original lobby callbacks and real local ENet admission; single-account actual Steam room limit; no cross-PC or campaign claim.",
+  "port": 26299,
+  "timeout": 120,
+  "mute_audio": true,
+  "args": [
+    "--coop-source-audit"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "capacity-source-audit-26923420-a-host",
+      "gpu": false,
+      "connection": false,
+      "args": []
+    }
+  ],
+  "required_markers": [
+    "COOP_SOURCE_AUDIT RESULT"
+  ],
+  "failure_markers": [
+    "CAPACITY_CHECK FAIL",
+    "CAPACITY_FINAL FAIL",
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/batch_source_audit.gd"
+  ]
+}

@@ -75,6 +75,11 @@ func release() -> void:
 func handles(peer: MultiplayerPeer) -> bool:
 	return _api != null and peer == _peer
 
+func set_player_limit(total: int) -> void:
+	if _server and total in [2, 3, 4]:
+		_max_clients = total - 1
+		if _api != null: _set_status("host · %d/%d players" % [_api.get_peers().size() + 1, total])
+
 func host_admitted() -> bool:
 	return _api != null and _api.get_peers().has(1)
 
@@ -129,8 +134,9 @@ func _receive(id: int, bytes: PackedByteArray) -> void:
 		_reject(id, "Unsupported LAN handshake. Both players must use the same current co-op mod.")
 		return
 	var reason := ModVersion.mismatch(_version, packet.version)
-	if reason.is_empty() and packet.get("max_players") != _max_clients + 1:
-		reason = "LAN player-limit configuration differs. Use the same co-op build."
+	# JSON numbers are floats; Array.has compares Variant types strictly.
+	if reason.is_empty() and packet.get("max_players") != 2 and packet.get("max_players") != 3 and packet.get("max_players") != 4:
+		reason = "Invalid room capacity. Expected 2, 3 or 4 players."
 	# Reserve capacity before complete_auth: several clients can finish in one poll.
 	if reason.is_empty() and _server and not _admitted.has(id) and _admitted.size() >= _max_clients:
 		reason = "The co-op team is full (%d players maximum)." % (_max_clients + 1)
@@ -138,6 +144,8 @@ func _receive(id: int, bytes: PackedByteArray) -> void:
 		_reject(id, reason)
 		return
 	if not _server and id == 1:
+		_max_clients = int(packet.max_players) - 1
+		get_parent()._room_player_limit = int(packet.max_players)
 		_host_version_checked = true
 		return
 	if _server:

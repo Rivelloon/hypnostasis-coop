@@ -1,0 +1,1472 @@
+{
+  "build": 26923420,
+  "scope": "六组最终本机双端换位。使用战前槽 3，分招调用原发射入口，火弹由测试角色进入真实飞行路径。其余十四组为定位或中间构建，不计入通过。",
+  "before": "three-encounter-checks-26923420.json",
+  "status": "本机通过",
+  "runs": {
+    "vicar-impact-swarm-guest": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1790230553,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(2.144406, 2.106449, 36.94846)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(2.144406, 2.106449, 36.94846)",
+              "/root/MPSession/RemotePlayer_1790230553/NpcBlocker",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "bbf3e05017116c0bd336e862f15bdc12683317f4cff8c86da3e9e32759b3f31f",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1790230553,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(2.144406, 2.106449, 36.94846)",
+              80.0
+            ]
+          ],
+          "contact": [],
+          "damage": [
+            [
+              10.0,
+              3
+            ],
+            [
+              10.0,
+              4
+            ]
+          ],
+          "log_sha256": "fb101e255f92a5799df1fc2aae2bd34521e10bf6c7f56980aef16162ac3d0bb8",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "aba21ad3b9d9bc4dadb332e8eba7ae6a7947f35991024ea789b2d062a2ea2d2a",
+      "spec_sha256": "4784f5517cd74523dad457298d823b7a88af641587732a8a4a75afaa45818fdb"
+    },
+    "vicar-impact-swarm-host": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(-0.069649, 2.106591, 38.14264)",
+              73.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(-0.069649, 2.106591, 38.14264)",
+              "/root/World/ViewportContainer/Viewport/Player/AbsoluteBound",
+              false
+            ],
+            [
+              "r2",
+              "(-0.069649, 2.106591, 38.14264)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [
+            [
+              10.0,
+              3
+            ],
+            [
+              10.0,
+              4
+            ]
+          ],
+          "log_sha256": "fa0f225299ba18ccc80bd8b8a94d6ed31abb905c242b447bd29370913f4cfc81",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(-0.069649, 2.106591, 38.14264)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "2efde7fb3a04d38387e0eb0ad0dfde38b676ece5e413d728280d3d48c8b48dea",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "aba21ad3b9d9bc4dadb332e8eba7ae6a7947f35991024ea789b2d062a2ea2d2a",
+      "spec_sha256": "a112ee77c7fe74a0b424d0c43601369dae6a7b3f29eb1150ff6c7034be8826e0"
+    },
+    "vicar-impact-spiral-guest": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              1388927890,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(0.309341, 1.796316, 38.2007)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "69a81315f7b4b612d25e9df9d1477dd2d1c46c5dac93f53f8d4ac1063561c5b8",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              1388927890,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(0.309341, 1.796316, 38.2007)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(0.033084, 1.833875, 38.11452)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "588e531c686bac38342f1d39002f226149de38ff023d25d396f915c91b2eb5aa",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "aba21ad3b9d9bc4dadb332e8eba7ae6a7947f35991024ea789b2d062a2ea2d2a",
+      "spec_sha256": "1d50a0c23bdcf78769ac888f06796133ec02cdaf1119b173b9d12506ff9653d8"
+    },
+    "vicar-impact-spiral-host": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(0.093365, 1.747881, 40.02317)",
+              99.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(0.093365, 1.747881, 40.02317)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [
+            [
+              1.0,
+              10
+            ]
+          ],
+          "log_sha256": "8709b0c87bd3f42aedeb19d382b808486907d177f82f0eed5820e43ddfe6993f",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(0.093365, 1.747881, 40.02317)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "9ee283817be57b60939f5e7550af1009e69efee4bd641d380dcd2090721cebae",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "aba21ad3b9d9bc4dadb332e8eba7ae6a7947f35991024ea789b2d062a2ea2d2a",
+      "spec_sha256": "1654d586ae8be0d9e43d6b352957fa68ba8c74c3c2d733dde737bb42d6e6897a"
+    },
+    "vicar-impact-flame-guest": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1373783854,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(7.507067, 0.293427, 26.22627)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(7.507067, 0.293427, 26.22627)",
+              "/root/World/ViewportContainer/Viewport/NavigationRegion3D/sulfur_pit2/Cube_137/StaticBody3D",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "14db39e499b86bb6f23cc28a4ac6ce97d7661f75911e39dfa1274d1efb837cd5",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1373783854,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(7.507067, 0.293427, 26.22627)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "efef139164d48e78248abfdb2c56c27afa999c8336becc52751ecf445bf22da7",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "aba21ad3b9d9bc4dadb332e8eba7ae6a7947f35991024ea789b2d062a2ea2d2a",
+      "spec_sha256": "0385f565f1fcebf791be022e04985c70d13b0b9277acc49581b6b5c878bcdb18"
+    },
+    "vicar-impact-flame-host": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.127078, 2.843791, 36.81548)",
+              65.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(1.127078, 2.843791, 36.81548)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [
+            [
+              28.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ]
+          ],
+          "log_sha256": "d2de40229725fbdf382f9a70c9d154c5cf40a7c5f1f6438522c3f6fa62ad2205",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.127078, 2.843791, 36.81548)",
+              98.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "ef4fb489ee213a6eaf070dbd00feb6cb2f0ad7763aac4a2de2daf2570423a404",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "aba21ad3b9d9bc4dadb332e8eba7ae6a7947f35991024ea789b2d062a2ea2d2a",
+      "spec_sha256": "6713051ebe7ba107763dcac092a613059908f0b2e615cbf961c294a2421be08b"
+    },
+    "vicar-contact-swarm-guest": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1176307112,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.922594, 1.711415, 40.35925)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(1.922594, 1.711415, 40.35925)",
+              "/root/MPSession/RemotePlayer_1176307112/NpcBlocker",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "ec5a1fda1f28bc0ff43a245538e674b29c1bbb2169a68044f70e17324f8ef700",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1176307112,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.922594, 1.711415, 40.35925)",
+              78.0
+            ]
+          ],
+          "contact": [],
+          "damage": [
+            [
+              10.0,
+              3
+            ],
+            [
+              10.0,
+              4
+            ]
+          ],
+          "log_sha256": "1237e7019ee0963e6ac19fb50f3163b6d35ece53a96025ce67b6c2700ab1e78a",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "5fadb07607aaea4f42707925b5b14aa4b3ff3d05ecd4d31afe46f5f60191f36f",
+      "spec_sha256": "38b1675327909cbe199a7ab2166efbb0afd916e30ee3eec4f84ca15acfe1fe21"
+    },
+    "vicar-contact-swarm-host": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(2.822536, 1.712393, 40.69994)",
+              80.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(2.822536, 1.712393, 40.69994)",
+              "/root/World/ViewportContainer/Viewport/Player/AbsoluteBound",
+              false
+            ],
+            [
+              "r2",
+              "(2.822536, 1.712393, 40.69994)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [
+            [
+              10.0,
+              3
+            ],
+            [
+              10.0,
+              4
+            ]
+          ],
+          "log_sha256": "e570f7d389e1dbba03e2309d11cbdb48ec72f843235fccd8d45f736b89d41e76",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(2.822536, 1.712393, 40.69994)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "4800454909d5c676a68c17d918b8cea0c9127f8296d065dc34e44bc44d76deb3",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "5fadb07607aaea4f42707925b5b14aa4b3ff3d05ecd4d31afe46f5f60191f36f",
+      "spec_sha256": "b32e3c931cdfae44052af6e30950e6d035439af2e9b2d23e4f67bbf8b8844a09"
+    },
+    "vicar-contact-spiral-guest": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              129536309,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(-1.84886, 1.72692, 39.00856)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(-1.873779, 1.721236, 39.01932)",
+              "/root/World/NPCs/bosssquad/vicar",
+              false
+            ],
+            [
+              "r2",
+              "(-1.84886, 1.72692, 39.00856)",
+              "/root/MPSession/RemotePlayer_129536309/NpcBlocker",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "fcfbd0d67248d4f63f3137f9a0ee6cc280889061076cf4a9ef6b0fb200f94722",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              129536309,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(-1.84886, 1.72692, 39.00856)",
+              97.0
+            ]
+          ],
+          "contact": [],
+          "damage": [
+            [
+              1.0,
+              10
+            ]
+          ],
+          "log_sha256": "0f687d14e47d5e3a380e0957699da06121bfa5cd4beb61d2c47373e0986e2def",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "5fadb07607aaea4f42707925b5b14aa4b3ff3d05ecd4d31afe46f5f60191f36f",
+      "spec_sha256": "bbd75b8f83bae4e49e9123ca37176f080590c42e989c80d7e86f9000212e000d"
+    },
+    "vicar-contact-spiral-host": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.784428, 1.7144, 40.01175)",
+              99.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(1.51096, 1.714675, 40.42094)",
+              "/root/World/NPCs/bosssquad/vicar",
+              false
+            ],
+            [
+              "r2",
+              "(1.784428, 1.7144, 40.01175)",
+              "/root/World/ViewportContainer/Viewport/Player/AbsoluteBound",
+              false
+            ],
+            [
+              "r2",
+              "(1.784428, 1.7144, 40.01175)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [
+            [
+              1.0,
+              10
+            ]
+          ],
+          "log_sha256": "7517060edd7068743b13771205ab707ef250b472674ffd0e364ae2b0d500fe3c",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.784428, 1.7144, 40.01175)",
+              98.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "dc586b2c50320dbfc4c765ad7767ef154cf1a5c482062f7d074035c1ee9cc535",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "5fadb07607aaea4f42707925b5b14aa4b3ff3d05ecd4d31afe46f5f60191f36f",
+      "spec_sha256": "5b79bc63535e7e96225ae3072e5b2c658ae8d0fd9b87cb6762c9718ba9cb5990"
+    },
+    "vicar-contact-flame-guest": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1939723244,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(10.06285, 0.375441, 26.21052)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(10.06285, 0.375441, 26.21052)",
+              "/root/World/ViewportContainer/Viewport/NavigationRegion3D/sulfur_pit2/Cube_137/StaticBody3D",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "78f704fad7fe0dad44bee337ede472de9bec33303d1148c89881e2f084e51d1f",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1939723244,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(10.06285, 0.375441, 26.21052)",
+              96.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "527df0d417821323d51b83c22a7d3653931ad334a0cb98c2208ad869052c61fd",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "5fadb07607aaea4f42707925b5b14aa4b3ff3d05ecd4d31afe46f5f60191f36f",
+      "spec_sha256": "964d698278b45b5873fbd78bab55b20ff918ac39f82793666c5158c640c864a2"
+    },
+    "vicar-contact-flame-host": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(10.11188, 0.37716, 26.21043)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(10.11188, 0.37716, 26.21043)",
+              "/root/World/ViewportContainer/Viewport/NavigationRegion3D/sulfur_pit2/Cube_137/StaticBody3D",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "aae36ab7c38180fd6e5a63b08ce513238f9f286c7855cee8b48919b660b21c4c",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(10.11188, 0.37716, 26.21043)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "b22b60582d5f10f1abae76e32f640d001df8bd297a6df99d120f94fd565c9cfd",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "5fadb07607aaea4f42707925b5b14aa4b3ff3d05ecd4d31afe46f5f60191f36f",
+      "spec_sha256": "6175587ca6bf45328839e9356de8fc4fa5d941a0c10741bc26237edb37c9f171"
+    },
+    "vicar-cross-flame-guest": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              2109970323,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(8.472307, 1.682982, 26.21197)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(8.472307, 1.682982, 26.21197)",
+              "/root/World/ViewportContainer/Viewport/NavigationRegion3D/sulfur_pit2/Cube_137/StaticBody3D",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "5e909e9e7fa39a91521939925923a962b64106d9fbac7b288b1121846ca55258",
+          "identity": "room-key-two-e-host",
+          "floor": [
+            "(8.472307, 1.682982, 26.21197)"
+          ]
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              2109970323,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(8.472307, 1.682982, 26.21197)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "234a7de7a9e7709dcb22985b8b3b2e242c04fe94fbdb0356b9a660685b29d1f4",
+          "identity": "room-key-two-e-guest",
+          "floor": [
+            "(8.472307, 1.682982, 26.21197)"
+          ]
+        }
+      },
+      "package_sha256": "78a3e6952ff0afd280fc0ec5411f69f260173dbd9aadfbb7998b5ed5dff47ade",
+      "spec_sha256": "f82b3f4717d10d2280bed276d6f4d30fe8669638c3c3403b22776b88dadefdc1"
+    },
+    "vicar-cross-flame-host": {
+      "final": false,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.394362, 1.960399, 37.92766)",
+              62.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(1.394362, 1.960399, 37.92766)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [
+            [
+              28.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ]
+          ],
+          "log_sha256": "7db4fa70e3252f2fc3bbf789037c3d762617e838580d86f29dfcd14904839907",
+          "identity": "room-key-two-e-host",
+          "floor": [
+            "(1.394362, 1.960399, 37.92766)"
+          ]
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.394362, 1.960399, 37.92766)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "0bfd799f8e43ab02e89988da617d397e6d3c8575f93bdbcc3fc578afb0969eaf",
+          "identity": "room-key-two-e-guest",
+          "floor": [
+            "(1.394362, 1.960399, 37.92766)"
+          ]
+        }
+      },
+      "package_sha256": "78a3e6952ff0afd280fc0ec5411f69f260173dbd9aadfbb7998b5ed5dff47ade",
+      "spec_sha256": "19f635c76e762f010c3a16268c5f3e392e3af7afa3b65c2fe2806ea77735fadc"
+    },
+    "vicar-final-swarm-guest": {
+      "final": true,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              495554790,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.893586, 1.711784, 39.85839)",
+              96.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(1.893586, 1.711784, 39.85839)",
+              "/root/MPSession/RemotePlayer_495554790/NpcBlocker",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "bb0ad03f8bdbe181c43133f950ad7842c515e3e26eb6649ef98d60039fa01e60",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              495554790,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.893586, 1.711784, 39.85839)",
+              76.0
+            ]
+          ],
+          "contact": [],
+          "damage": [
+            [
+              10.0,
+              3
+            ],
+            [
+              10.0,
+              4
+            ]
+          ],
+          "log_sha256": "148d8c5e51c8dae338d842d3095b842331bb4b914d1a061b3fe2e1dee5fc4419",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "4f4ae028e4bc41ac89d3fd60ef264dfe8a879fba3eae025c3ac5cb3570820283",
+      "spec_sha256": "7bd4777710583e2062496bba2e4f0b803c8113e83ba35fa3fdb881d11fd14593"
+    },
+    "vicar-final-swarm-host": {
+      "final": true,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(2.416368, 1.706419, 39.60008)",
+              80.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(2.416368, 1.706419, 39.60008)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ],
+            [
+              "r2",
+              "(2.416368, 1.706419, 39.60008)",
+              "/root/World/ViewportContainer/Viewport/Player/AbsoluteBound",
+              false
+            ]
+          ],
+          "damage": [
+            [
+              10.0,
+              3
+            ],
+            [
+              10.0,
+              4
+            ]
+          ],
+          "log_sha256": "fe342ee04446c5cccb44c6ac46120cd01e97567ff1421c164a86513d8595a1e0",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_swarm.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(2.416368, 1.706419, 39.60008)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "fd7250251d018f1ed508a3dd1c29cb22c9eb8685d33bdee7a928f6d0b76b7f81",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "4f4ae028e4bc41ac89d3fd60ef264dfe8a879fba3eae025c3ac5cb3570820283",
+      "spec_sha256": "e00cff88bdd63e217197a3c70b1c8b003c9fb5b453b05ee1d7236c218dde8ba1"
+    },
+    "vicar-final-spiral-guest": {
+      "final": true,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              237980087,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(4.952656, 1.715411, 38.98983)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(4.952656, 1.715411, 38.98983)",
+              "/root/MPSession/RemotePlayer_237980087/NpcBlocker",
+              false
+            ],
+            [
+              "r2",
+              "(4.952656, 1.715411, 38.98983)",
+              "/root/World/NPCs/bosssquad/vicar",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "c52746ec65b09f7e128c74211af3b823262652eb513b4009b98114aba8d5a3a2",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              237980087,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(4.952656, 1.715411, 38.98983)",
+              99.0
+            ]
+          ],
+          "contact": [],
+          "damage": [
+            [
+              1.0,
+              10
+            ]
+          ],
+          "log_sha256": "8a950e1c9fbdb995762c9f46a3e143f6b6dc9964c71c11bd90533c722bb38f23",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "4f4ae028e4bc41ac89d3fd60ef264dfe8a879fba3eae025c3ac5cb3570820283",
+      "spec_sha256": "20fda081689d9fd4d72dbf291dfdf49df5185cd0ab6314404d15e835cf705a5b"
+    },
+    "vicar-final-spiral-host": {
+      "final": true,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(0.629246, 1.709928, 39.20793)",
+              95.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(0.369559, 1.710188, 39.59389)",
+              "/root/World/NPCs/bosssquad/vicar",
+              false
+            ],
+            [
+              "r2",
+              "(0.629246, 1.709928, 39.20793)",
+              "/root/World/ViewportContainer/Viewport/Player/AbsoluteBound",
+              false
+            ],
+            [
+              "r2",
+              "(0.629246, 1.709928, 39.20793)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [
+            [
+              1.0,
+              10
+            ]
+          ],
+          "log_sha256": "23177be4985c21fd6760ec22d3881589393ed50a7ed9889c8ed8c381b1a13934",
+          "identity": "room-key-two-e-host",
+          "floor": []
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_black_spiral.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(0.629246, 1.709928, 39.20793)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "19ede6e687d7efcd53ceeb3d0e3303c5f82f28cc9c3184fb80c9a30a3748eeb1",
+          "identity": "room-key-two-e-guest",
+          "floor": []
+        }
+      },
+      "package_sha256": "4f4ae028e4bc41ac89d3fd60ef264dfe8a879fba3eae025c3ac5cb3570820283",
+      "spec_sha256": "efcea821a1fa7e0dc36d80742f873fa2268860a56bbf82eeb2700d4b6c3b007e"
+    },
+    "vicar-final-flame-guest": {
+      "final": true,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1601824955,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(6.026096, 2.287953, 37.55304)",
+              100.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(6.026096, 2.287953, 37.55304)",
+              "/root/MPSession/RemotePlayer_1601824955/NpcBlocker",
+              false
+            ]
+          ],
+          "damage": [],
+          "log_sha256": "64c3c7ab21dc41a5b387e7d0a7a8930151dddacdaef9aef062af0c2084b8b739",
+          "identity": "room-key-two-e-host",
+          "floor": [
+            "(6.026096, 2.287953, 37.55304)"
+          ]
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1601824955,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(6.026096, 2.287953, 37.55304)",
+              62.0
+            ]
+          ],
+          "contact": [],
+          "damage": [
+            [
+              28.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ]
+          ],
+          "log_sha256": "8e0720cea7576fd9c7f48368385db2874764b7c6cbb06956df395850818c1343",
+          "identity": "room-key-two-e-guest",
+          "floor": [
+            "(6.026096, 2.287953, 37.55304)"
+          ]
+        }
+      },
+      "package_sha256": "4f4ae028e4bc41ac89d3fd60ef264dfe8a879fba3eae025c3ac5cb3570820283",
+      "spec_sha256": "08e7aaef1af32faa5db4c589c7954ee6f2e486c958bcfc0efc103ec1a19a4fbc"
+    },
+    "vicar-final-flame-host": {
+      "final": true,
+      "roles": {
+        "host": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.435978, 1.960706, 37.9836)",
+              62.0
+            ]
+          ],
+          "contact": [
+            [
+              "r2",
+              "(1.435978, 1.960706, 37.9836)",
+              "/root/World/ViewportContainer/Viewport/Player",
+              true
+            ]
+          ],
+          "damage": [
+            [
+              28.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ],
+            [
+              2.0,
+              9
+            ]
+          ],
+          "log_sha256": "f2c52b6fb4bc441cfb9932cdda5db6c0c500c200971d20807381d8de18cc101b",
+          "identity": "room-key-two-e-host",
+          "floor": [
+            "(1.435978, 1.960706, 37.9836)"
+          ]
+        },
+        "guest": {
+          "birth": [
+            [
+              "r2",
+              "projectile_cultist_flame.tscn",
+              1,
+              "res://scripts/npc/projectile/projectile_base.gd"
+            ]
+          ],
+          "end": [
+            [
+              "r2",
+              "(1.435978, 1.960706, 37.9836)",
+              100.0
+            ]
+          ],
+          "contact": [],
+          "damage": [],
+          "log_sha256": "8d967f005b116b39c9f42de56ed1952bb06fef1f87d90a08367676aaef8d3065",
+          "identity": "room-key-two-e-guest",
+          "floor": [
+            "(1.435978, 1.960706, 37.9836)"
+          ]
+        }
+      },
+      "package_sha256": "4f4ae028e4bc41ac89d3fd60ef264dfe8a879fba3eae025c3ac5cb3570820283",
+      "spec_sha256": "fafa67227dba04a3b2facc32c1885e8e0f097773d7b3e6c49b905cc7b7f81773"
+    }
+  },
+  "seed": {
+    "战前起点/host/Roaming/HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5",
+    "战前起点/host/Roaming/HypnostasisCoop/mp_save2.save": "f3607c7d991fc5020adfe6163245e77b227848088147781221cd64843737af16",
+    "战前起点/host/Roaming/HypnostasisCoop/mp_save3.save": "e86b67768502191e78c988dc5bd0518f330416d79462eceeace15ce2d7a958ef",
+    "战前起点/guest/Roaming/HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5"
+  },
+  "archive": "主教三法术-修复回归.zip"
+}

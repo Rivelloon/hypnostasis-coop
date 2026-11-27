@@ -1,0 +1,52 @@
+{
+  "label": "mechanism-recheck-06-host",
+  "scope": "Pending mechanism recheck only; original map / restored party, or staged original entity for owl: archive rupture:cast:attack_laser",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/cave/cave3.scn",
+    "--contact-source=res://scenes/cave/cave3.scn",
+    "--contact-slot=4",
+    "--monster-recheck",
+    "--contact-jobs=rupture:cast:attack_laser",
+    "--gap-host"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "04f865e34dfb9ff648cc2ebf6d75f38c8019705be13b5023011275f4c9d80dc8"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR:"
+  ],
+  "driver_resources": [
+    "scripts/coop/monster_recheck_case.gd"
+  ],
+  "port": 31211,
+  "timeout": 175,
+  "resume_case": "monster-final-rupture",
+  "resume_result_sha256": "287469fc766960d72539b06be84db49181713b4ed88b3c69d684b09a664763ee",
+  "resume_previous_products": {
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "cf1fc201a5c119c292e4046aa903c738ec60428451a6df900a44338f5d9dddd1"
+  }
+}

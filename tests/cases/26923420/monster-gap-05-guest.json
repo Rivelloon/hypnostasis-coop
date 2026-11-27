@@ -1,0 +1,64 @@
+{
+  "label": "monster-gap-05-guest",
+  "scope": "Original abyss2, archived 01.41 二区解除伏击, guest initially near. Bounded observations: torcher:interrupt:attack_weapon;infested:down:attack_twisted1;cure:down:attack_multiple;teddy:down:attack;alcoholic:cast:throw;anemone:cross:attack. Only individual endpoint records qualify.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/abyss/abyss2.tscn",
+    "--contact-slot=1",
+    "--contact-source=res://scenes/abyss/abyss2.tscn",
+    "--monster-gap",
+    "--contact-jobs=torcher:interrupt:attack_weapon;infested:down:attack_twisted1;cure:down:attack_multiple;teddy:down:attack;alcoholic:cast:throw;anemone:cross:attack"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save1.save",
+          "sha256": "24074730474745954a63cf07e51cd7bd964d79fab676befc14a3e56a8458b45d"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR:"
+  ],
+  "driver_resources": [
+    "scripts/coop/monster_gap_case.gd"
+  ],
+  "port": 30408,
+  "timeout": 575,
+  "resume_case": "attack-window-wrath-01",
+  "resume_result_sha256": "feba0945c164e4c1b42c8cf22a9a7e5828504d1620cfd2331d12bb86d732dc1a",
+  "resume_previous_products": {
+    "scripts/coop/team_throwables.gd": null,
+    "scripts/coop/team_chat.gd": null,
+    "scripts/mp/npc/projectile_rupture_spit_coop.gd": null,
+    "scripts/mp/npc/froggy_coop.gd": null,
+    "scripts/mp/npc/holy_sword_coop.gd": null,
+    "scripts/mp/npc/giant_coop.gd": null,
+    "scripts/coop/spectator_camera.gd": "f4ea025f2dee57bc29dcff842539648f4c13a96ee76340066741c7f647f3f829",
+    "scripts/mp/npc/masked_jester_coop.gd": null,
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/mp/npc/npc_net.gd": "d387f1d2b828aa3d0083d8986f02d41eaedc045a8181e7665dfe5aed00119ed8",
+    "scripts/mp/session/level_injector.gd": "73b0bc1efaeb4f52409615bf9215092fe091b55c80707613d5e74d3b26ddc422",
+    "scripts/mp/session/mp_session.gd": "c2f22bb9c2d587f056b6da411820b549f169d3f748e988e3bfd612dd0c5eec40",
+    "scripts/mp/session/remote_player.gd": "be440a467c6556233d5a3bdce00439672d423b5a8ccc5d2bc486199cba0750f7",
+    "scripts/mp/ui/lobby_panel.gd": "e704cefa5dcf647e40fdcc779c22574cccde44ffc508c79660d172dade40ae20",
+    "scripts/mp/world/venue_wrath_mp.gd": "99df482458ef1ca581d94223e55903990594db88fcaafaf47716724c57232857"
+  }
+}

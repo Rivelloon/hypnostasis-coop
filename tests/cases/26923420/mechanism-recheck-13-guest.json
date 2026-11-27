@@ -1,0 +1,66 @@
+{
+  "label": "mechanism-recheck-13-guest",
+  "scope": "Pending mechanism recheck only; original map / restored party, or staged original entity for owl: community_center1_alt surgeon:wake",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/community_center/community_center1_alt.scn",
+    "--contact-slot=0",
+    "--contact-source=res://scenes/community_center/community_center1_alt.scn",
+    "--monster-recheck",
+    "--contact-jobs=surgeon:wake"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "15de512039dd55e469d3fd7a006cffbe31424b3ac98d75c825dcdd1224d17fe9"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR:"
+  ],
+  "driver_resources": [
+    "scripts/coop/monster_recheck_case.gd"
+  ],
+  "port": 31224,
+  "timeout": 175,
+  "resume_case": "early-campaign-09",
+  "resume_result_sha256": "3dca0858240a19985b50d4ffa16da83c61fe06d23e31bb1e0c60487c411b492f",
+  "resume_previous_products": {
+    "scripts/coop/team_throwables.gd": null,
+    "scripts/coop/team_chat.gd": null,
+    "scripts/mp/npc/projectile_rupture_spit_coop.gd": null,
+    "scripts/mp/npc/froggy_coop.gd": null,
+    "scripts/mp/npc/holy_sword_coop.gd": null,
+    "scripts/mp/npc/giant_coop.gd": null,
+    "scripts/coop/spectator_camera.gd": null,
+    "scripts/mp/npc/masked_jester_coop.gd": null,
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/coop/survivor_rig.gd": "b84248dfa6768667ed61c5d7fbaebfafce3c15e72fc7c4324d7063eed01ba176",
+    "scripts/player/player.gd": "dbbcc719727daa4f9f89fa577d4b3b08caf053d68cddd781f12b7cf5de8dd36a",
+    "scripts/mp/npc/npc_net.gd": "484128a54e10e9af225fc4e203e2d5ec9806485a65a982fc494dc19ec64c16d6",
+    "scripts/mp/session/level_injector.gd": "73b0bc1efaeb4f52409615bf9215092fe091b55c80707613d5e74d3b26ddc422",
+    "scripts/mp/session/mp_session.gd": "5682e3965a2fd94c79baf0222ef5075cd3b5807c60ff17b7207443486f3a36b7",
+    "scripts/mp/session/remote_player.gd": "be440a467c6556233d5a3bdce00439672d423b5a8ccc5d2bc486199cba0750f7",
+    "scripts/mp/ui/lobby_panel.gd": "e704cefa5dcf647e40fdcc779c22574cccde44ffc508c79660d172dade40ae20",
+    "scripts/mp/world/venue_wrath_mp.gd": "99df482458ef1ca581d94223e55903990594db88fcaafaf47716724c57232857"
+  }
+}

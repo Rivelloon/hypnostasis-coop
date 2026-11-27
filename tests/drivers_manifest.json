@@ -1,6 +1,8 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/campaign_checkpoint_cold.gd": "41e30ab0b2a4610448f10b71d20388f9ec6e36021e64ee7ac1771bceea6c38c6",
+    "scripts/coop/campaign_route_closure.gd": "ad4336b3838b902e7360fcee3d576f0208adcde35acb7576dbb9a036e8f59579",
     "scripts/coop/team_rules_case.gd": "e3306d1cd2c53cd3bc72705b65ee39b0f52c6f0749e715f7d1132c6e416cf2b4",
     "scripts/coop/melee_wall_case.gd": "6f9e4dd3c8d85b62451c8781a1843b19f40d822d11223a7e0fe44b7652101911",
     "scripts/coop/contact_detail.gd": "a8cfdae6e959bc377a1d0478e688a2b8d77aeca3d752feb20bea98bfac615b21",
@@ -18,13 +20,13 @@
     "coop_source_audit_paths.json": "bcb755686ac57f73107c3ddfa7cd578c90b115d5cc9ad34ac8226862fcc751bf",
     "scripts/coop/alchemy_chain_driver.gd": "0a900803c997c77ff9885b642bbdf8bcf19b00800c0ae3d4ad596ec2a69d0949",
     "scripts/coop/batch_map_wiring.gd": "2e98e8569ee1fb5eeaa752ff04e18f16e5c56f76c8e0b1c33514c7be14833038",
-    "scripts/coop/batch_source_audit.gd": "d301c492420080178f08f59d7b88abe012c800418e54ea63ac8f3d083dbcd461",
+    "scripts/coop/batch_source_audit.gd": "c63e4815d811beaf1b6c518c8f1de51f713015b6c881ec2597132cc22fe3623a",
     "scripts/coop/battery_recovery_driver.gd": "9b5898168f85a2cf9478a163a6b3edd87113300eba64dd28ecae7593d3131254",
     "scripts/coop/camera_opening_driver.gd": "7e1c4f1e6fca4480c085c4e71305557ff501be5d7082c1940be3e89d6ef49184",
     "scripts/coop/full_campaign_abyss2_fixture.gd": "fef9225c130c4d10ff096abefde7e9279a5cb13e96225ca17d5f6d35016e1348",
     "scripts/coop/full_campaign_cave_intro_fixture.gd": "9cc5ad03917c2e37277583d4d1540c94311bc2f74f0f6f1b2a149474b723e0d7",
-    "scripts/coop/full_campaign_ending_fixture.gd": "e2cd69c722a38a486a415f321c823f6539174c58a0fe828c7d133b162b46725f",
-    "scripts/coop/full_campaign_gehenna_fixture.gd": "3bfa9d821a2690c5eb845355bfa9ceb6da37e223fae1a9dcad0b7d792edcb493",
+    "scripts/coop/full_campaign_ending_fixture.gd": "2386112621da3112a32086d20d0fecc093f1cefbe4ea0bbace13ee72a9e05270",
+    "scripts/coop/full_campaign_gehenna_fixture.gd": "929768d53d2201914a7b834ecf5d823ae479c93833932513f97916b8f6b51530",
     "scripts/coop/full_campaign_lighthouse_fixture.gd": "34ed2d53fdfd3242b2f001cdf7253abb8b6f2740d7363f4f33e1ee91ae794eba",
     "scripts/coop/full_campaign_material_fixture.gd": "715a2c04efc08208a16727480b21e13d060d7a74da77c2f1b00d63f570ce05b4",
     "scripts/coop/library_wrath_fixture.gd": "8340d75c2f6a2272afd8149787c150f9b8ad2c704f0ed42e217b285395bf3381",
@@ -45,6 +47,8 @@
     "scripts/coop/sewer_slot3_case.gd": "372e6f6cd0961b2c3aa1cb63deae0816387a49d61f95445d9d8cc7c80e71c2fa"
   },
   "autoloads": {
+    "CampaignCheckpointCold": "res://scripts/coop/campaign_checkpoint_cold.gd",
+    "CampaignRouteClosure": "res://scripts/coop/campaign_route_closure.gd",
     "VenueStoryFixture": "res://scripts/coop/venue_story_fixture.gd",
     "OwlTripFixture": "res://scripts/coop/owl_trip_fixture.gd",
     "AlchemyChainCase": "res://scripts/coop/alchemy_chain_driver.gd",
@@ -75,5 +79,5 @@
       "reason": "G logging-only original-derived FS was misclassified as private in first migration; retained byte-identical only for history. Actual use requires explicit diagnostics/g overlay."
     }
   },
-  "revision": "26923420-campaign-interactions"
+  "revision": "26923420-campaign-route-closure"
 }

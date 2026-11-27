@@ -24,7 +24,7 @@ def main():
     index=ROOT/'metadata/game-index-26923420.json'
     if hashlib.sha256(index.read_bytes()).hexdigest()!=version['index_sha256']:errors.append('Audited game index hash changed')
     if len(json.loads(index.read_text(encoding='utf-8')))!=version['original_resource_count']:errors.append('Wrong indexed resource count')
-    banned={'.exe','.dll','.pck','.bin','.save','.dmp','.log','.zip','.pyc'}
+    banned={'.exe','.dll','.pck','.bin','.save','.dmp','.log','.zip','.pyc','.cache'}
     personal=re.compile(r'(?i)[A-Z]:[/\\]Users[/\\](?!<|YOUR|Example)[^/\\\s]+')
     secrets=re.compile(r'(?:gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
     for p in files:

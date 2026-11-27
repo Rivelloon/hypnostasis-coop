@@ -1,8 +1,11 @@
 {
   "launch_allowed": false,
-  "reason": "26923420 campaign candidate reviewed for offline assembly. Run the interaction and cold-restore checks together after the full route review. Skip repeated navigation and combat. Historical batches remain paused.",
-  "product_fixes_authorized": false,
+  "reason": "2026-11-27 user authorized item 2 campaign closure and independent local parties: special map roundtrips, close Gehenna returns, early credits exit. Only individually reviewed cases launch; historical pause retained; AI/Boss reserved for collaborator.",
+  "product_fixes_authorized": true,
+  "accepted_increment": "metadata/campaign-route-closure-26923420.json",
   "allowed_production_sources": {
+    "scripts/mp/ui/save_slot_mp.gd": "673144500d8df2cf71eb980723544bce4b57e45b972c0faedd496d0c4f9e3986",
+    "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
     "scripts/coop/team_chat.gd": "88f7817e6c670419e6067e793496438e07203bcc3bc3ecfe2191338041d382de",
     "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
@@ -97,7 +100,7 @@
     "scripts/mp/session/item_gifts.gd": "05de63be7f4445bb0563b49bdd6b4f7f6aaf695d023d087cefffd83c086569af",
     "scripts/mp/session/level_injector.gd": "610baeb372c0698f38bbe4c9bff26a9bebe240dfb0b77ec5795cccdada0a2c4b",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "1f23a3211d01d09506a3dfc94995667db26c93d4ee44ae15a22006951e1af70a",
+    "scripts/mp/session/mp_saves.gd": "bd2c2b9e49f043fdd1b3ea2c1af2763bf28ca84a7d204decce3d6a9011fb8ddf",
     "scripts/mp/session/mp_session.gd": "fc2e81c15fd5fe6d908304fa40716c437cedce2e66c419b14d7cb2199212c482",
     "scripts/mp/session/remote_player.gd": "7e42ee1b9054ebb05e55f99b437b1b27f96a72e1dd820368f0f7be3c7c4b8d5e",
     "scripts/mp/session/revive_trigger.gd": "0038cb507005666f2675ce2c441095eb1aa99c8ea347a17f9417feb9ecc90d72",
@@ -163,6 +166,86 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "closure-source-audit-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "c4ba6bc546ed3acdc48e6bc7bc4b59a13c73aea8eea4fec6bb819b5fb500ba91",
+      "scope": "Load and compile every exact overlay GDScript including the scatter cleanup override. No gameplay acceptance."
+    },
+    "closure-forest-cold-2-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "09f1b541566b411c75358658e9757a53c42cb43bd0b409141bbca1e86173041c",
+      "scope": "New processes restore exact prior isolated party slot 1; verify identity, scene, position, health, inventory/storage, story, wallet and receipts against the stored body. No state injection."
+    },
+    "closure-highway-cold-2-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "2bc330f6aebc0c07e65449617d24885b02ae438ca0fc86aebccff1f4ced08537",
+      "scope": "New processes restore exact prior isolated party slot 1; verify identity, scene, position, health, inventory/storage, story, wallet and receipts against the stored body. No state injection."
+    },
+    "closure-clock-cold-2-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "3b62afb53911ae7ee5a11375c3903dc592976b364ce1c3f16c43f3d16a121bca",
+      "scope": "New processes restore exact prior isolated party slot 1; verify identity, scene, position, health, inventory/storage, story, wallet and receipts against the stored body. No state injection."
+    },
+    "closure-flower-cold-2-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "5fa0d46f90ceff355d31070330ba6931197b1aa3545d6a52bfaeb7f16cf0f905",
+      "scope": "New processes restore exact prior isolated party slot 1; verify identity, scene, position, health, inventory/storage, story, wallet and receipts against the stored body. No state injection."
+    },
+    "closure-credits-ending3-2-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "8a6111713e9394c50611768aba8714c870c9818aa318ff422e295c7fa6d25d21",
+      "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent."
+    },
+    "closure-gehenna-near-4-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "e507da89482ca79fc027819711be06bf52b9af34e2dc303314521642d00dfc7a",
+      "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent."
+    },
+    "closure-gehenna-near-2-26923420-a": {
+      "spec_sha256": "46ab4c539494149980857dd3ede2408fdbfcf90ebbf7958d5fcc4c70a0e92933",
+      "game_build": "26923420",
+      "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent."
+    },
+    "closure-credits-quit-2-26923420-a": {
+      "spec_sha256": "a524f772793ebc008d86637297a8d2a4dd4ae4d5920ddc8d66d7b6f0296ddb53",
+      "game_build": "26923420",
+      "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent."
+    },
+    "closure-forest-2-26923420-a": {
+      "spec_sha256": "2e852e543d07f0e74c6892a00cdec7bc802821d11b4d03bff4a162ae1aad1e43",
+      "game_build": "26923420",
+      "scope": "Independent original-map roundtrips, initial scene/ordinary inventory/local floor placement fixtures. Original door/circle/telephone callbacks, consent, arrivals, exact inventory and whole saves. Not continuous earned campaign."
+    },
+    "closure-highway-2-26923420-a": {
+      "spec_sha256": "1b6ba57d45809b2e4cec2168df9257fdc2975835da4fc3b6a99a3fcfc0258a15",
+      "game_build": "26923420",
+      "scope": "Independent original-map roundtrips, initial scene/ordinary inventory/local floor placement fixtures. Original door/circle/telephone callbacks, consent, arrivals, exact inventory and whole saves. Not continuous earned campaign."
+    },
+    "closure-clock-2-26923420-a": {
+      "spec_sha256": "b86f0c793ff3ed30f58b0e73c23e2ac4a886e349501258a1c5ee9f2a8133d242",
+      "game_build": "26923420",
+      "scope": "Independent original-map roundtrips, initial scene/ordinary inventory/local floor placement fixtures. Original door/circle/telephone callbacks, consent, arrivals, exact inventory and whole saves. Not continuous earned campaign."
+    },
+    "closure-flower-2-26923420-a": {
+      "spec_sha256": "1ca7a06d17485e51339fbf6709e264dfe5e8fcc6360cc655bd7d2a8a7a8ceba8",
+      "game_build": "26923420",
+      "scope": "Independent original-map roundtrips, initial scene/ordinary inventory/local floor placement fixtures. Original door/circle/telephone callbacks, consent, arrivals, exact inventory and whole saves. Not continuous earned campaign."
+    },
+    "closure-credits-quit-2-26923420-diag": {
+      "game_build": "26923420",
+      "spec_sha256": "95ec8475027c756352e26ce31ff169adca1a08c04a3de68ac43161150c1c736d",
+      "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent. Native crash capture of this isolated guest only; dump stays private."
+    },
+    "closure-credits-orphans-2-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "2789c8172fa300b28507b64dcd989a3a077d8de780452febb1fbff8344d4b7d0",
+      "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent. Native crash capture of this isolated guest only; dump stays private."
+    },
+    "closure-credits-verbose-2-26923420-a": {
+      "game_build": "26923420",
+      "spec_sha256": "5656d292b1fbf48735c21079322e54567b4b09a2d659471b601150406a72ed22",
+      "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent. Native crash capture of this isolated guest only; dump stays private."
+    },
     "team-rules-direct": {"game_build": "26923420", "spec_sha256": "78f97cd66b0b5ce5e448bea7d81f75223fb744de57c32dc6813c1d0501c18ecd"},
     "team-rules-extra": {"game_build": "26923420", "spec_sha256": "20d1777a34e8efaf65052dcab083701b9bf7cd0ff03f99e8babfc672e981e120"},
     "target-field-keydoor-apartment": {"game_build": "26923420", "spec_sha256": "2184e1259e970ae884bbb36960dd7c71864b0750959f4373e813a80fd3c57517"},

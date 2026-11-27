@@ -4,6 +4,9 @@
 /dist/
 __pycache__/
 *.pyc
+*.cache
+shader_cache/
+vulkan/
 .godot/
 *.exe
 *.dll

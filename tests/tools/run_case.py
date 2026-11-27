@@ -113,6 +113,7 @@ def main():
     envelope=read(checkpoint)
     if hashlib.sha256(envelope['payload'].encode()).hexdigest()!=envelope['sha256']:raise ValueError('Checkpoint envelope checksum mismatch')
    command=[str(executable),'--main-pack',str(runtime/'hypnostasis_coop.pck'),'--max-fps','60','--language','zh_CN','--log-file',str(profile/'logs/godot.log')]
+   if spec.get('verbose_engine',False):command+=['--verbose']
    if spec.get('mute_audio',False):command+=['--audio-driver','Dummy']
    command+=['--windowed','--position','32,32','--resolution','1280x720'] if member.get('gpu') else ['--headless']
    command+=['--','--mp-port='+str(spec['port']),'--mp-player-id='+member['identity']]

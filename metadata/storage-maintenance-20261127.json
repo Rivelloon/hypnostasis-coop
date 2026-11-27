@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-27",
+  "scope": "GitHub storage audit and local test runtime retention; no gameplay changes or game launches",
+  "remote_campaign_closure_commit": "58e023a9ca1cb15fe9a2b2c776ea94c214a249e9",
+  "closure_remote_branch": "fix/26923420-campaign-route-closure",
+  "closure_in_main_at_audit": false,
+  "github_reported_repository_size_KiB": 3211,
+  "reachable_history_blob_bytes": 16970843,
+  "actions_artifacts": 0,
+  "actions_caches": 0,
+  "release_cleanup": {
+    "old_asset_id": 794614271,
+    "old_name": "sewer2a-lower-entry-slot3-26871657.zip",
+    "old_bytes": 120575159,
+    "new_name": "sewer2a-lower-entry-slot3-26871657-no-cache.zip",
+    "new_bytes": 15747658,
+    "new_sha256": "7fff8b1f6045880719f683641d698ced6f3603d0ef72f31b7b645a1c167b849c",
+    "unchanged_entries": 253,
+    "new_asset_id": 799669293,
+    "download_url": "https://github.com/Rivelloon/hypnostasis-coop/releases/download/checkpoint-sewer2a-lower-entry-20261125/sewer2a-lower-entry-slot3-26871657-no-cache.zip",
+    "remote_verified": true,
+    "released_bytes_saved": 104827501
+  },
+  "removed_graphics_cache_count": 41,
+  "retained_historical_evidence_zip": "historical-evidence-and-route-context-26898169.zip",
+  "validation": {
+    "tool_unit_tests_passed": 12,
+    "existing_accepted_runtime_reuse": "PASS: original game, engine, native dependencies, override fingerprint and actual PCK inputs checked; no new package",
+    "repository_static_check": "PASS"
+  },
+  "retention_policy": {
+    "max_full_private_runtimes": 3,
+    "reuse_before_build": true,
+    "separate_evidence_per_run": true,
+    "cleanup_requires_matching_pck_evidence": true,
+    "pinned_runtime_marker": ".keep-runtime"
+  },
+  "historical_profile_manifest_note": "Cache-free release is not byte-identical to original full profiles; retain historical manifests, register explicit new input identities for automated replay. Save bytes and all other retained entries are unchanged."
+}

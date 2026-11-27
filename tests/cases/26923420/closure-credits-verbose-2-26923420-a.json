@@ -1,0 +1,43 @@
+{
+  "label": "closure-credits-verbose-2-26923420-a",
+  "scope": "Independent original-mechanism fixture; declared scene and safe local placement, no natural campaign or earned ending qualification claim. Chinese, headless, silent. Native crash capture of this isolated guest only; dump stays private.",
+  "port": 25952,
+  "timeout": 480,
+  "args": [
+    "--late-case=ending",
+    "--late-players=2",
+    "--ending-number=1",
+    "--credits-orphan-audit"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "closure-credits-verbose-2-26923420-a-host",
+      "gpu": false,
+      "mute_audio": true,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "closure-credits-verbose-2-26923420-a-guest",
+      "gpu": false,
+      "mute_audio": true,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "ENDING_FINAL"
+  ],
+  "failure_markers": [
+    "ENDING_CHECK FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/full_campaign_ending_fixture.gd"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "mute_audio": true,
+  "verbose_engine": true
+}

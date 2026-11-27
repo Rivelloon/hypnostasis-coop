@@ -1,0 +1,46 @@
+{
+  "label": "closure-clock-cold-2-26923420-a",
+  "scope": "New processes restore exact prior isolated party slot 1; verify identity, scene, position, health, inventory/storage, story, wallet and receipts against the stored body. No state injection.",
+  "port": 25957,
+  "timeout": 150,
+  "args": [
+    "--closure-cold=clock"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "closure-clock-2-26923420-a-host",
+      "gpu": false,
+      "mute_audio": true,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "closure-clock-2-26923420-a-guest",
+      "gpu": false,
+      "mute_audio": true,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL",
+    "SEWER_BOUNDARY_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/campaign_checkpoint_cold.gd"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "mute_audio": true,
+  "resume_case": "closure-clock-2-26923420-a",
+  "resume_previous_products": {
+    "addons/proton_scatter/src/common/scatter_util.gd": "9be5955bd37e2d3ae53692b34cad73147472150b40ee95d1e043ac278fd1b127",
+    "project.godot": "63805613966bfff5f2ed853b36aaa0a5b38307617d5d02a6a5925173bd5bdbdb"
+  },
+  "resume_input_review": "Pins exact previous packed inputs, including project.godot private autoload additions. Production delta: scatter temporary copy cleanup, early unsupported-scene save guard and message. No save schema or gameplay-state rewrites."
+}

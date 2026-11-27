@@ -1,0 +1,28 @@
+{
+  "label": "closure-source-audit-26923420-a",
+  "scope": "Load and compile every exact overlay GDScript including the scatter cleanup override. No gameplay acceptance.",
+  "port": 25960,
+  "timeout": 120,
+  "mute_audio": true,
+  "args": [
+    "--coop-source-audit"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "closure-source-audit-host",
+      "gpu": false,
+      "connection": false
+    }
+  ],
+  "required_markers": [
+    "COOP_SOURCE_AUDIT RESULT"
+  ],
+  "failure_markers": [
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "driver_resources": [
+    "scripts/coop/batch_source_audit.gd"
+  ]
+}

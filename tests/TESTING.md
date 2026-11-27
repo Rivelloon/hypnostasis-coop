@@ -2,6 +2,14 @@
 
 双端操控、修复与集中回归的顺序、卡点停测和关键档备份，见 [AGENTS.md 操作约定](../AGENTS.md#修-bug操控双端和处理卡点)。
 
+## 26923420 第 2 项收尾
+
+用例位于 `tests/cases/26923420/closure-*.json`。先构建独立 overlay/runtime，再按 `run_case.py` 执行区域用例；`*-cold-*` 用例通过 `--resume-from` 指向该区域已通过的输出目录，复制双方自己的 profile。原档不修改。冷启动需使用同一队伍身份，不要用一端档替代另一端。历史诊断用例与最后通过证据分别见 [收尾记录](../metadata/campaign-route-closure-26923420.json)。
+
+所有新用例在 spec 顶层设置 `mute_audio: true`，成员设置 `gpu: false`；`verbose_engine: true` 仅增加原引擎资源清理日志。原生崩溃转储只留 `.local`。来源不同的运行包需要逐项声明前序输入指纹，不能关掉校验。
+
+地图夹具调用原门、电话、Luna、噩梦谜题入口，允许声明的场景与局部站位；不伪造主线资格，不改变敌人、伤害或演出长度。花田原版标记 `in_development`，验收标准是明确拒绝场内保存、旧检查点不变、返回后可正常保存，并非把花田改成完整关卡。
+
 ## 26923420 双人存读档
 
 使用独立构建的产品运行包，Steam 客户端保持登录。下列命令从空白配置启动两个无窗口进程，走原开场进入教程，保存并退出，再启动两端从房间读回同一存档。每次选择新的输出目录。
@@ -28,6 +36,29 @@ python -B tests/tools/checkpoint_migration.py --runtime .local/runtime-26923420 
 26923420 的正式版教程队伍从下水道 B 下层的满血分档接到了结局 1。B 下层走廊仍缺自然步行证据，客机从门前局部定位发起原过门交互。C 后走会场、礼拜堂与深渊；硫区及其他结局见各自的分支记录。四人全流程、真人连续操作和复杂跨网环境仍待验。[11 月 27 日验收与边界](../metadata/overnight-party-26923420.json)
 
 ## 输入与隔离
+
+### 构建复用与每批清理
+
+同一组打包输入只构建一次，所有相关用例复用同一个 `--runtime` 和 `--inputs`；每次 `run_case.py` 仍使用新的 `--output`，保留独立 profile 和证据。改变用例参数或换存档不需要重新打包；改变产品源码、私有驱动、原游戏或原生库才需要核对并重建。
+
+需要重新组装输入并确认能否复用时：
+
+```powershell
+python -B tests/tools/build_overlay.py --output .local/overlay-check --reuse-runtime .local/runtime-current --game "<合法安装的 hypnostasis.exe>"
+```
+
+工具核对原游戏、引擎、原生库、完整覆盖清单、实际 PCK 中的输入字节。不同即拒绝，不复制完整包，也不启动游戏。私有构建入口在发现已有三个大于 100 MiB 的 PCK 后拒绝继续堆包；优先复用，或完成当前批次后退役过时包。不要换目录绕过限制。保留当前验收、必要回退和正在诊断的版本即可。
+
+每批结束，先保留并检查 `result.json`、`packed_verification.json`、`packed_inputs`、日志和整队档，再执行（PowerShell 7）：
+
+```powershell
+pwsh -File tests/tools/retire_runtime.ps1 -Runtime .local/runtime-old -Evidence .local/finished-case
+pwsh -File tests/tools/retire_runtime.ps1 -Runtime .local/runtime-old -Evidence .local/finished-case -Apply
+```
+
+第一条仅预览；第二条删除经证据 PCK 哈希匹配的顶层 PCK、游戏 EXE 和 DLL，留下构建与退役记录。不递归删除目录、存档或日志。仅接受本仓库 `.local` 下无重解析点的目录；运行中的包、证据不匹配的包，以及含 `.keep-runtime` 的包均拒绝清理。失败用例的完整证据同样可以支持退役，但原生崩溃仍需调查时应先固定参考包。
+
+源码和证据进入 Git；游戏包、运行副本、显卡缓存留本地。向协作者提供 profile ZIP 时排除 `vulkan/*.cache` 与 `shader_cache/**/*.cache`，保留所有存档、身份和记录，生成新 SHA 清单，不声称去缓存包等于历史整包。旧外部输入清单保持原样；需要自动重放时登记新的去缓存输入，不能关闭完整性校验。
 
 `build_overlay.py` 核对原 143 项生产基线和私有资源哈希，然后输出新的 `patch/`、生产清单、实际打包清单及 overlay 元数据。只在私有 project 插入 autoload；生产目录不变。源码审查清单按实际 overlay 生成，因此不能照搬旧包的“163 脚本”计数。
 

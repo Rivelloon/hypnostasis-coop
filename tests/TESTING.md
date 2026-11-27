@@ -1,5 +1,13 @@
 # 如何运行、解释和继续测试
 
+## 26923420 第 5 项恢复收尾
+
+入口为 `tests/cases/26923420/recovery-*-26923420-a.json`，9 组多端专项加 1 组 source-audit。先以 `build_overlay.py` 建立同一套独立输入与运行包，再逐个 `run_case.py --spec <用例> --runtime <同一运行包> --inputs <同一 overlay> --output <新的证据目录> --execute`；不用每组重新打包。全部无窗口、静音、独立 profile。
+
+私有驱动 `party_recovery_closure.gd` 和两个 `recovery_fault_*.gd` 子类保留真实服务状态与 RPC 路径，只丢弃选定应用回执；不改变产品扣物、复活、存盘和原 FS 读档。提交后超时通过推进私有截止时间测试，不宣称实际等待 180 秒。非空仓库通过原 UI 初始化，领奖基线等待全部实际收据；个人库存只排除原 Resource 实例 UUID，不能丢掉槽位、数量或非空收据来凑通过。
+
+已验 C/F 使用相同产品字节；G 仅为新倒地提示增加换行，并回归加载与开场恢复。F 仅加强非空仓库、原 NPC 对话锁及 F8 已读记录的私有夹具。既有通过组不用因私有夹具扩充重跑。[全部结果和历史失败](../metadata/party-recovery-closure-26923420.json) · [首版规则与边界](../docs/game/死亡救援与队伍恢复.md)。
+
 双端操控、修复与集中回归的顺序、卡点停测和关键档备份，见 [AGENTS.md 操作约定](../AGENTS.md#修-bug操控双端和处理卡点)。
 
 ## 26923420 第 2 项收尾

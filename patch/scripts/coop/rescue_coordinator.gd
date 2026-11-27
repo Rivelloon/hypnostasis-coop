@@ -208,7 +208,7 @@ func _begin(token: int, id: String, target: int, scene: String) -> void:
 		_to_host_cancel(id)
 		return
 	_local = {"id": id, "target": target, "scene": scene, "health": player.get_health(),
-		"position": player.global_position, "started": Time.get_ticks_msec(), "pulse": 0, "state": "channel"}
+		"position": player.global_position, "started": Time.get_ticks_msec(), "pulse": 0, "state": "channel", "last_query": 0}
 
 func _local_valid() -> bool:
 	if _local.is_empty() or _scene() != _local.scene or _blocked():
@@ -434,8 +434,15 @@ func _process(_delta: float) -> void:
 			var left: float = maxf(0.0, float(RESCUE_MS - (now - int(_local.started))) / 1000.0)
 			_label.text = ("救援中 %.1f 秒 · 请勿移动 · F7 取消\n成功消耗 1 份纱布；受伤会中断。" if _chinese() else "Rescuing: %.1f s · stay still · F7 cancels\nCosts 1 gauze on success; damage interrupts.") % left
 		else:
-			_label.show()
-			_label.text = "正在完成救援……" if _chinese() else "Completing rescue..."
+			# The final outcome can lag after the host has retired its job. Replay
+			# the debit receipt until the cached host outcome closes this escrow.
+			if _paid.has(str(_local.id)) and now - int(_local.get("last_query", 0)) >= RETRY_MS:
+				_local.last_query = now
+				if multiplayer.is_server(): _host_consumed(role, str(_local.id), true)
+				else: _consumed.rpc_id(1, str(_local.id), true)
+			if not _local.is_empty():
+				_label.show()
+				_label.text = "正在完成救援……" if _chinese() else "Completing rescue..."
 	if multiplayer.is_server():
 		_tick_host(now)
 	if _local.is_empty() and _notice_until > 0 and now >= _notice_until:

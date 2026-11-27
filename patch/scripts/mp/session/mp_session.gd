@@ -630,7 +630,7 @@ func _check_all_down() -> void :
 			return
 		# Never turn a team wipe into free healing with retained progress.
 		_all_down_since = now + 25.0
-		Util.simple_message("No valid co-op checkpoint is available. Return to the menu to restart the campaign.")
+		Util.simple_message("暂时无法恢复队伍检查点。可按 F10 重试；若没有有效档，请按 Esc 返回菜单重新开始。不会免费原地复活。" if TranslationServer.get_locale().begins_with("zh") else "No co-op checkpoint can be restored now. F10 retries; if none is valid, Esc opens the menu to restart.")
 
 @rpc("authority", "call_remote", "reliable")
 func _net_revive_in_place() -> void :
@@ -667,6 +667,9 @@ func join_host_keeping_state() -> void :
 
 const DOWNED_TEXT: = "You are down. Wait for a teammate to revive you."
 
+func _downed_text() -> String:
+	return "你已倒地。等待队友用纱布救援；无法施救时，可由房主确认整队回档。" if TranslationServer.get_locale().begins_with("zh") else DOWNED_TEXT
+
 func _is_death_prompt(choice_names: Array) -> bool:
 	return choice_names.has(tr("Main Menu")) and choice_names.has(tr("Load Game"))
 
@@ -684,11 +687,11 @@ func _replace_death_prompt(p: Node) -> void :
 			shown.push_back(t.text)
 		if _is_death_prompt(shown):
 			hud.end_multiple_messages()
-			Util.multiple_messages([DOWNED_TEXT], true, [], [])
+			Util.multiple_messages([_downed_text()], true, [], [])
 			print("MPSession: death prompt replaced")
 
 func _make_downed_message(m) -> void :
-	var text: Array[String] = [DOWNED_TEXT]
+	var text: Array[String] = [_downed_text()]
 	var no_names: Array[String] = []
 	var no_events: Array[Event] = []
 	m.message = text
@@ -698,7 +701,7 @@ func _make_downed_message(m) -> void :
 	print("MPSession: death prompt replaced")
 
 func _is_downed_message(hud: Node) -> bool:
-	return hud.messages.size() == 1 and hud.messages[0] == DOWNED_TEXT
+	return hud.messages.size() == 1 and hud.messages[0] in [DOWNED_TEXT, _downed_text()]
 
 func _dismiss_death_leftovers(p: Node) -> void :
 	p.cam.attributes.dof_blur_amount = 0.0
@@ -708,7 +711,7 @@ func _dismiss_death_leftovers(p: Node) -> void :
 
 	for i in range(hud.message_queue.size() - 1, -1, -1):
 		var m = hud.message_queue[i]
-		if m.message.size() == 1 and m.message[0] == DOWNED_TEXT and m.choice_names.is_empty():
+		if m.message.size() == 1 and m.message[0] in [DOWNED_TEXT, _downed_text()] and m.choice_names.is_empty():
 			hud.message_queue.remove_at(i)
 	if _is_downed_message(hud):
 		print("MPSession: dismissed the downed message")

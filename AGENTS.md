@@ -1,5 +1,7 @@
 # 接手本工程
 
+2026-11-27 第 5 项已完成功能收尾，验收增量为 `metadata/party-recovery-closure-26923420.json`，当前允许源见 `tests/launch_policy.json`。死亡/恢复与缺席队员规则见 [专题](docs/game/死亡救援与队伍恢复.md)。本轮未安装到用户 Steam 游戏目录；产品源码与私有测试包分开。
+
 先读 README → docs/status-roadmap.md → docs/design-principles.md → docs/architecture.md → docs/game/README.md → tests/TESTING.md。实际代码和带版本的证据优先于历史口头估计。
 
 接续联机功能先查[AI 验收工作表](docs/联机验收工作表.md)，按已复现问题、实测范围和通过条件选项。找存档先查[按进度排列的槽位和用途](docs/存档索引.md)。全量副本与文件指纹在游戏外备份盘。新增关键节点时，登记压缩包及包内文件、槽位、人数、当时进度、复测用途和 SHA-256。相同字节沿用已有节点，并列出新用途；补血、人工定位或不同结局的分支分别标明。
@@ -7,6 +9,8 @@
 接手续测敌人或 Boss 时，按敌人名定位已测招式和缺口，再沿专题链接核对存档、角色站位和证据指纹。玩家进度表只汇总实际体验与当前范围。[敌人与 Boss 清单](docs/game/敌人与Boss攻击判定清单.md) · [玩家进度表](docs/联机进度.md)
 
 ## 当前授权边界
+
+2026-11-27（第 5 项收尾）：用户授权完善死亡、救援、团灭/异常存读和人员变化，并完成可复现的原引擎无窗口静音验收。本分支负责 RescueCoordinator、MPSaves、RecoveryPanel 与会话死亡入口；AI/Boss 不改，真实跨网另验。
 
 2026-11-27 第 8 项验收增量：metadata/player-experience-26923420.json；代码及本机双人/四人机制通过，真人观感与 Windows 输入法候选窗另见 docs/game/玩家操作与界面验收.md。实际允许源仍以 tests/launch_policy.json 为准。
 

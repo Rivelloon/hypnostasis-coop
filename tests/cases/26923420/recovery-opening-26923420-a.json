@@ -1,0 +1,40 @@
+{
+  "label": "recovery-opening-26923420-a",
+  "scope": "Item 5 opening; new original tutorial party, declared dark-room/item/death stimuli, private message-loss shims. Local ENet headless/muted; not human/Steam/balance acceptance.",
+  "port": 26020,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--recovery-case=opening",
+    "--recovery-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "recovery-opening-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "recovery-opening-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd"
+  ]
+}

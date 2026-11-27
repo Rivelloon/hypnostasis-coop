@@ -70,6 +70,8 @@ var _release_deadline := 0
 
 
 const GATHER_TIMEOUT: = 5.0
+const LOAD_TIMEOUT_MS := 180000
+var _load_deadline := 0
 const ID_PATH: = "user://mp_player_id.txt"
 
 
@@ -209,28 +211,34 @@ func save(slot: int, done: Callable) -> void :
 	if not _session.host_in_my_scene():
 		done.call("", "arriving")
 		return
+	if _save_done.is_valid():
+		done.call("", "busy")
+		return
 	_save_ticket += 1
 	var ticket: = _save_ticket
 	_save_done = done
-	_session.host_rpc(self, "_req_save", [slot])
+	_session.host_rpc(self, "_req_save", [slot, ticket])
 	get_tree().create_timer(GATHER_TIMEOUT + 5.0).timeout.connect( func():
 		if _save_ticket == ticket and _save_done.is_valid():
 			print("MPSaves: the host never answered the save")
 			var d: = _save_done
 			_save_done = Callable()
-			d.call("", "")
+			d.call("", "timeout")
 	)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _req_save(slot: int) -> void :
+func _req_save(slot: int, ticket: int) -> void :
 	if not multiplayer.is_server():
 		return
 	var from: = multiplayer.get_remote_sender_id()
 	print("MPSaves: peer %d asks to save in slot %d" % [from, slot])
-	_host_save(slot, func(header: String, error: String): _save_reply.rpc_id(from, header, error))
+	_host_save(slot, func(header: String, error: String):
+		if from in multiplayer.get_peers(): _save_reply.rpc_id(from, ticket, header, error)
+	)
 
 @rpc("authority", "call_remote", "reliable")
-func _save_reply(header: String, error: String) -> void :
+func _save_reply(ticket: int, header: String, error: String) -> void :
+	if ticket != _save_ticket: return
 	_save_ticket += 1
 	if _save_done.is_valid():
 		var d: = _save_done
@@ -246,6 +254,9 @@ func _host_save(slot: int, done: Callable) -> void:
 		return
 	if _travel_busy() or _anyone_arriving() or not _join_wait_peers.is_empty():
 		done.call("", "arriving")
+		return
+	if not missing_members().is_empty():
+		done.call("", "member_absent")
 		return
 	if _anyone_down() or Util.World() == null:
 		done.call("", "down")
@@ -282,6 +293,15 @@ func _host_save(slot: int, done: Callable) -> void:
 	)
 	if peers.is_empty():
 		_begin_capture.call_deferred(gid)
+
+func missing_members() -> Array[String]:
+	var missing: Array[String] = []
+	if _membership_campaign.is_empty() or _membership_campaign != _current_campaign(): return missing
+	var present: Array = _peer_ids.values() if _session.is_online() else []
+	present.append(player_id)
+	for pid in _campaign_members:
+		if str(pid) not in present: missing.append(str(pid))
+	return missing
 
 func _anyone_down() -> bool:
 	var p: = Util.Player()
@@ -457,7 +477,7 @@ func load_slot(slot: int) -> bool:
 	if _session.is_online():
 		for peer in multiplayer.get_peers():
 			if not body.players.has(player_id_for_peer(peer)):
-				Util.simple_message("This checkpoint has no state for every connected player. Rejoin after loading it.")
+				Util.simple_message("此存档不包含所有在线队员。请缺少记录的队员先退出，整队读回后再加入。" if TranslationServer.get_locale().begins_with("zh") else "This checkpoint has no state for every connected player. Rejoin after loading it.")
 				return false
 	# Every application of a checkpoint is a fresh cohort, even the same slot.
 	_reset_load_release()
@@ -692,6 +712,9 @@ func reset_campaign(campaign: String, preserve_admission: bool = false) -> void:
 
 func _process(delta: float) -> void:
 	if _failed_load and _load_id.is_empty(): hold_failed_world()
+	if _is_host() and not _load_id.is_empty() and not _load_preparing and _load_deadline > 0 and Time.get_ticks_msec() >= _load_deadline:
+		_fail_group_load("Timed out waiting for the complete restored party. Restore the checkpoint again.")
+		return
 	if _session.is_online():
 		_release_retry += delta
 		if _load_releasing and _is_host():
@@ -882,6 +905,14 @@ func _peer_left(peer: int) -> void:
 		_fail_group_load("A player disconnected while loading the checkpoint.")
 
 func _server_left() -> void:
+	_save_ticket += 1
+	if _save_done.is_valid():
+		var done := _save_done
+		_save_done = Callable()
+		done.call("", "disconnected")
+	_load_waiting.clear()
+	_join_wait_peers.clear()
+	_ready_notify_pending = false
 	_failed_load = false
 	_prepare_backup.clear()
 	_hold_end(_hold_gid)
@@ -908,7 +939,7 @@ func _join_waiting() -> void:
 	# after its _ready would stop loading itself. Admission owns the waiting
 	# state until notify_scene_ready can freeze the actual arriving player.
 	if Util.World() != null: _hold_begin(0)
-	Util.simple_message("Reconnected. Waiting for the host to reload a complete co-op checkpoint for the team.")
+	Util.simple_message("已重连，正在等待房主读取完整队伍检查点；不会把旧背包放入当前进度。" if TranslationServer.get_locale().begins_with("zh") else "Reconnected. Waiting for the host to reload a complete co-op checkpoint for the team.")
 
 func _valid_files(files: Dictionary, need_world: bool) -> bool:
 	if not files.get("inventory") is String: return false
@@ -996,6 +1027,7 @@ func _commit_group_load() -> void:
 		return
 	if _journal() != null: _journal().restore_campaign(_restore_body.get("narrative_campaign", {}))
 	_load_preparing = false
+	_load_deadline = Time.get_ticks_msec() + LOAD_TIMEOUT_MS
 	_prepare_backup.clear()
 	_load_waiting.clear()
 	_session.begin_group_load()
@@ -1072,7 +1104,7 @@ func _cancel_local_load(message: String, preparation_only: bool) -> void:
 		_failed_load = true
 		_hold_end(0)
 		hold_failed_world()
-	Util.simple_message("Co-op checkpoint load failed: " + message)
+	Util.simple_message((("读档准备未完成，当前世界未替换。请由房主从菜单重试读档。\n" if preparation_only else "队伍存档恢复未完成，请由房主按 F10 重试，或按 Esc 返回菜单。\n") if TranslationServer.get_locale().begins_with("zh") else "Co-op checkpoint load failed: ") + message)
 	push_error("MPSaves: " + message)
 
 ## Called by SceneBarrier/bootstrap only after scene+player+inventory restore.
@@ -1200,6 +1232,7 @@ func _reset_load_release() -> void:
 	_release_retry = 0.0
 	_last_sealed_load = ""
 	_release_deadline = 0
+	_load_deadline = 0
 
 @rpc("authority", "call_remote", "reliable")
 func _ready_acked(snapshot_id: String, scene: String) -> void:

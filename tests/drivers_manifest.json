@@ -1,6 +1,9 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/party_recovery_closure.gd": "8891d8ceb0358dc83b5b1e23f441fd24b37d809d51af001cff38b8fd4ec271fc",
+    "scripts/coop/recovery_fault_rescue.gd": "787a49cfc2f102e93feac8dea803404dc52b1b8e51a34c9ae46115a3a0d459f6",
+    "scripts/coop/recovery_fault_saves.gd": "48275bcacb43db3a7ef38fc5930fc375ce6419f732c4f8f99f40cfc8e788fbf1",
     "scripts/coop/player_experience_case.gd": "3f6038d748e09cf4d2a1dcaa6b437d851358336d5aa988548238ffb6f792c658",
 
     "scripts/coop/campaign_checkpoint_cold.gd": "41e30ab0b2a4610448f10b71d20388f9ec6e36021e64ee7ac1771bceea6c38c6",
@@ -49,6 +52,7 @@
     "scripts/coop/sewer_slot3_case.gd": "372e6f6cd0961b2c3aa1cb63deae0816387a49d61f95445d9d8cc7c80e71c2fa"
   },
   "autoloads": {
+    "PartyRecoveryClosure": "res://scripts/coop/party_recovery_closure.gd",
     "PlayerExperienceCase": "res://scripts/coop/player_experience_case.gd",
 
     "CampaignCheckpointCold": "res://scripts/coop/campaign_checkpoint_cold.gd",
@@ -83,5 +87,5 @@
       "reason": "G logging-only original-derived FS was misclassified as private in first migration; retained byte-identical only for history. Actual use requires explicit diagnostics/g overlay."
     }
   },
-  "revision": "26923420-player-experience"
+  "revision": "26923420-party-recovery"
 }

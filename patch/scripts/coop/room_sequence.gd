@@ -570,6 +570,7 @@ func _publish(method: String, args: Array) -> void:
 	callv(method, args)
 
 func _input(event: InputEvent) -> void:
+	if preload("res://scripts/coop/ui_input_guard.gd").text_entry_active(get_tree()): return
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	if _mode == "voting" and event.keycode in [KEY_F6, KEY_F7]:
 		get_viewport().set_input_as_handled()

@@ -1,6 +1,8 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/player_experience_case.gd": "3f6038d748e09cf4d2a1dcaa6b437d851358336d5aa988548238ffb6f792c658",
+
     "scripts/coop/campaign_checkpoint_cold.gd": "41e30ab0b2a4610448f10b71d20388f9ec6e36021e64ee7ac1771bceea6c38c6",
     "scripts/coop/campaign_route_closure.gd": "ad4336b3838b902e7360fcee3d576f0208adcde35acb7576dbb9a036e8f59579",
     "scripts/coop/team_rules_case.gd": "e3306d1cd2c53cd3bc72705b65ee39b0f52c6f0749e715f7d1132c6e416cf2b4",
@@ -47,6 +49,8 @@
     "scripts/coop/sewer_slot3_case.gd": "372e6f6cd0961b2c3aa1cb63deae0816387a49d61f95445d9d8cc7c80e71c2fa"
   },
   "autoloads": {
+    "PlayerExperienceCase": "res://scripts/coop/player_experience_case.gd",
+
     "CampaignCheckpointCold": "res://scripts/coop/campaign_checkpoint_cold.gd",
     "CampaignRouteClosure": "res://scripts/coop/campaign_route_closure.gd",
     "VenueStoryFixture": "res://scripts/coop/venue_story_fixture.gd",
@@ -79,5 +83,5 @@
       "reason": "G logging-only original-derived FS was misclassified as private in first migration; retained byte-identical only for history. Actual use requires explicit diagnostics/g overlay."
     }
   },
-  "revision": "26923420-campaign-route-closure"
+  "revision": "26923420-player-experience"
 }

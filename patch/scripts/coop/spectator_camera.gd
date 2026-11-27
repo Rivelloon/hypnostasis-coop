@@ -1,4 +1,5 @@
 extends Camera3D
+const CoopUI = preload("res://scripts/coop/ui_input_guard.gd")
 ## A local view in the dead player's SubViewport. Network pose and rescue still use player.cam.
 var session: Node
 var player: Node
@@ -23,6 +24,7 @@ func _ready() -> void:
 	_caption.position.y += 24
 	_caption.add_theme_color_override("font_outline_color", Color.BLACK)
 	_caption.add_theme_constant_override("outline_size", 4)
+	_caption.add_theme_font_override("font", CoopUI.font())
 	_caption.hide()
 
 func _eligible() -> Array:
@@ -39,7 +41,10 @@ func _physics_process(_delta: float) -> void:
 		release_view()
 		queue_free()
 		return
-	if get_tree().paused or (not current and not player.cam.current):
+	if get_tree().paused:
+		_caption.hide()
+		return
+	if not current and not player.cam.current:
 		release_view()
 		return
 	var ids := _eligible()
@@ -72,7 +77,7 @@ func _physics_process(_delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if not current or get_tree().paused or player.hud.esc_menu.visible or not event is InputEventKey or not event.pressed or event.echo:
 		return
-	if get_viewport().gui_get_focus_owner() is LineEdit or event.keycode not in [KEY_BRACKETLEFT, KEY_BRACKETRIGHT]:
+	if CoopUI.text_entry_active(get_tree()) or event.keycode not in [KEY_BRACKETLEFT, KEY_BRACKETRIGHT]:
 		return
 	var ids := _eligible()
 	if ids.size() < 2:
@@ -81,7 +86,7 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func release_view() -> void:
-	if current and is_instance_valid(player) and player.is_inside_tree() and player.cam.is_inside_tree():
+	if current and is_instance_valid(player) and player.is_inside_tree() and is_instance_valid(player.cam) and player.cam.is_inside_tree():
 		player.cam.make_current()
 	if _hid_death_screen and is_instance_valid(player) and player._dead and is_instance_valid(player.hud):
 		player.hud.screen_die.show()
@@ -91,5 +96,6 @@ func release_view() -> void:
 		_caption.hide()
 
 func _exit_tree() -> void:
+	release_view()
 	if is_instance_valid(_caption):
 		_caption.queue_free()

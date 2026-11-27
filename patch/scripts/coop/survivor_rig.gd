@@ -29,6 +29,11 @@ var _action_left := 0.0
 var _held := ""
 var _kind := "none"
 var _rest: Array[Transform3D] = []
+var _reloading := false
+var _reload_phase := 0.0
+var _hurt := false
+var _shot_left := 0.0
+var _bone_indices: Dictionary = {}
 
 func _ready() -> void:
 	if not _build():
@@ -62,7 +67,9 @@ func _build() -> bool:
 	_skeleton.add_child(head)
 	head.layers = HEAD_LAYER
 	_skeleton.get_node("torso_butler").layers = BODY_LAYER
-	for i in _skeleton.get_bone_count(): _rest.append(_skeleton.get_bone_global_rest(i))
+	for i in _skeleton.get_bone_count():
+		_rest.append(_skeleton.get_bone_global_rest(i))
+		_bone_indices[_skeleton.get_bone_name(i)] = i
 	_animation = AnimationPlayer.new()
 	_actor.add_child(_animation)
 	var source: AnimationPlayer = donor.find_children("*","AnimationPlayer",true,false)[0]
@@ -104,6 +111,13 @@ func set_aiming(value: bool) -> void:
 func set_throw_hold(value: bool) -> void:
 	_throw_hold = value
 	if _fallback: _fallback.set_throw_hold(value)
+func set_reloading(value: bool) -> void:
+	if value != _reloading: _reload_phase = 0.0
+	_reloading = value
+func set_hurt(value: bool) -> void:
+	_hurt = value
+func play_shot() -> void:
+	if not _dead: _shot_left = 0.12
 func play_action() -> void:
 	if not _dead: _action_left = 0.45
 	if _fallback: _fallback.play_action()
@@ -156,7 +170,7 @@ func camera_overlaps_visual_body(world_point: Vector3, margin: float) -> bool:
 		if world_point.distance_squared_to(points[i] + segment * along) <= radius * radius: return true
 	return false
 
-func _bone(name_value: String) -> int: return _skeleton.find_bone(name_value)
+func _bone(name_value: String) -> int: return int(_bone_indices.get(name_value, -1))
 func _global_bone(name_value: String) -> Transform3D:
 	_skeleton.force_update_all_bone_transforms()
 	return _skeleton.get_bone_global_pose(_bone(name_value))
@@ -203,6 +217,8 @@ func _solve_limb(upper: String,lower: String,end: String,target: Vector3,pole: V
 
 func _apply_pose(delta: float) -> void:
 	_action_left = maxf(0.0,_action_left-delta)
+	_shot_left = maxf(0.0, _shot_left-delta)
+	if _reloading: _reload_phase += delta
 	_gait_speed = lerpf(_gait_speed, _speed, 1.0 - exp(-10.0 * delta))
 	_phase += delta*minf(_gait_speed,6.0)/(0.5 if _crouch>0.1 else 1.6)
 	_skeleton.reset_bone_poses()
@@ -241,6 +257,7 @@ func _apply_pose(delta: float) -> void:
 			ankle.basis = _rest[_bone("ankle."+side)].basis
 			_set_global_bone("ankle."+side,ankle)
 	_rotate_local("head",Vector3.RIGHT,-_pitch*0.65-_crouch*0.45)
+	if _hurt: _rotate_local("spine3",Vector3.RIGHT,0.12)
 	if _kind != "none": _pose_arms()
 	_carry_helpers()
 
@@ -270,6 +287,15 @@ func _pose_arms() -> void:
 		right += Vector3(0.40*swing,0.30*swing,0.20*swing)
 	if _throw_hold:
 		right = Vector3(-0.27,1.9,-0.10)
+	elif _kind == "throwable" and _action_left > 0.0:
+		var throw_phase := 1.0 - _action_left / 0.45
+		right = Vector3(-0.27, 1.9, -0.10).lerp(Vector3(-0.12, 1.55, 0.72), sin(throw_phase * PI * 0.5))
+	if _reloading and _kind in ["pistol", "long"]:
+		right = Vector3(-0.18,1.30,0.30)
+		left = Vector3(-0.05,1.10 + sin(_reload_phase * 5.0) * 0.08,0.25)
+	elif _shot_left > 0.0 and _kind in ["pistol", "long"]:
+		right.z -= 0.055 * _shot_left / 0.12
+		left.z -= 0.055 * _shot_left / 0.12
 	var lower := Vector3(0,-0.80*_crouch,0.20*_crouch)
 	var anchor := Vector3(0,1.5,0)
 	if _kind in ["pistol","long"]:

@@ -347,7 +347,7 @@ func _give_owed() -> void:
 			if not p.inventory_data.can_pick_up_item_data(data):
 				if not _no_room_notified.has(item):
 					_no_room_notified[item] = true
-					Util.simple_message("Co-op equipment is waiting. Make room in your bag: %s" % data.get_display_name())
+					Util.simple_message(("装备待领取，请腾出背包空间：%s" if TranslationServer.get_locale().begins_with("zh") else "Co-op equipment is waiting. Make room in your bag: %s") % data.get_display_name())
 				continue
 			if not p.give_item_data(data):
 				continue

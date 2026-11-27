@@ -1,0 +1,55 @@
+{
+  "label": "experience-four-26923420-a",
+  "scope": "Headless Chinese four-endpoint UI geometry, input focus, original visual assets, live pose replication and spectator camera restoration. Declared tutorial-to-dark-room fixture, inventory and health stimuli; not human visual/IME/cross-PC acceptance.",
+  "port": 26008,
+  "timeout": 280,
+  "mute_audio": true,
+  "args": [
+    "--experience-case=all",
+    "--experience-players=4",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "experience-a-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "experience-a-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "experience-a-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "experience-a-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "EXPERIENCE_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/player_experience_case.gd"
+  ]
+}

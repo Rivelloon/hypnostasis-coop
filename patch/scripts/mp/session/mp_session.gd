@@ -1153,11 +1153,22 @@ func _send_player_state(delta: float) -> void :
 
 func _arms(p: Player) -> int:
 	var out: = _actions << RemotePlayerScript.ARMS_ACTION_SHIFT
+	if _pose_player != p.get_instance_id():
+		_pose_player = p.get_instance_id()
+		_pose_health = p.get_health()
+		_pose_hurt_until = 0
+	if p.get_health() < _pose_health:
+		_pose_hurt_until = Time.get_ticks_msec() + 350
+	_pose_health = p.get_health()
+	if Time.get_ticks_msec() < _pose_hurt_until:
+		out |= RemotePlayerScript.ARMS_HURT
 	if p._is_crouched:
 		out |= RemotePlayerScript.ARMS_CROUCH
 	var w = p.weapon
 	if not is_instance_valid(w) or not w.is_visible_in_tree():
 		return out
+	if w.is_reloading():
+		out |= RemotePlayerScript.ARMS_RELOAD
 	if w is WeaponThrowable:
 		if w._ready_to_release:
 			out |= RemotePlayerScript.ARMS_HOLD
@@ -1166,6 +1177,9 @@ func _arms(p: Player) -> int:
 	return out
 
 var _actions: = 0
+var _pose_player: int = 0
+var _pose_health: float = 0.0
+var _pose_hurt_until: int = 0
 var _action_anim: = ""
 var _action_anim_pos: = 0.0
 

@@ -18,6 +18,8 @@
 
 extends CanvasLayer
 
+const CoopUI = preload("res://scripts/coop/ui_input_guard.gd")
+
 const MPSession: = preload("res://scripts/mp/session/mp_session.gd")
 const FONT: = preload("res://resources/fonts/ModernDOS9x16.ttf")
 const BUTTON_THEME: = preload("res://resources/styles/default_button.tres")
@@ -88,7 +90,9 @@ func _ready() -> void :
 func _scaling() -> float:
 	var menu: = get_tree().current_scene
 	var control: = menu.get_node_or_null("Control") as Control if menu else null
-	return Util.get_ui_scaling_factor() * (control.scale.x if control else 1.0)
+	var preferred := Util.get_ui_scaling_factor() * (control.scale.x if control else 1.0)
+	var bounds := get_viewport().get_visible_rect().size
+	return minf(preferred, minf((bounds.x - 24.0) / BASE_SIZE.x, (bounds.y - 24.0) / BASE_SIZE.y))
 
 
 func _rescale(f: float) -> void :
@@ -98,7 +102,8 @@ func _rescale(f: float) -> void :
 	_build()
 	_signature = ""
 	_refresh(true)
-	_window.set_deferred("position", centre - BASE_SIZE * _f / 2.0)
+	_window.position = centre - BASE_SIZE * _f / 2.0
+	_clamp_window.call_deferred()
 	_focus_first.call_deferred()
 
 func _session() -> Node:
@@ -277,7 +282,11 @@ func _person_row(steam_id: int, person: String, tag: String) -> HBoxContainer:
 	if steam_id != 0 and l != null:
 		pic.texture = l.avatar(steam_id)
 	row.add_child(pic)
-	var n: = _label(person.left(24), 18, TEXT_COLOR)
+	var n: = _label(person.replace("\n", " ").replace("\r", " ").left(24), 18, TEXT_COLOR)
+	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	n.clip_text = true
+	n.set_meta("literal_player_name", true)
+	n.custom_minimum_size.x = 40 * _f
 	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(n)
 	if tag != "":
@@ -342,6 +351,7 @@ func _process(delta: float) -> void :
 		_refresh_accum = 0.0
 		_dirty = false
 		_refresh(false)
+	_clamp_window()
 
 
 func _refresh(force: bool) -> void :
@@ -391,6 +401,8 @@ func _refresh(force: bool) -> void :
 
 
 	_window.set_deferred("size", BASE_SIZE * _f)
+	_localize_controls(_window)
+	_clamp_window.call_deferred()
 
 	if focus_key != "":
 		for b in _buttons.get_children() + _friends.find_children("*", "Button", true, false):
@@ -449,9 +461,9 @@ func _fill_lan(s: Node, online: bool, server: bool, connecting: bool) -> void :
 				addresses.append(address)
 		_status.text += "\n" + ", ".join(addresses)
 	if online:
-		_players.add_child(_person_row(0, "Player %d" % s.multiplayer.get_unique_id(), "(you)"))
+		_players.add_child(_person_row(0, _tr("玩家 %d", "Player %d") % s.multiplayer.get_unique_id(), "(you)"))
 		for id in s.multiplayer.get_peers():
-			var row: = _person_row(0, "Player %d" % id, "(host)" if id == 1 else "")
+			var row: = _person_row(0, _tr("玩家 %d", "Player %d") % id, "(host)" if id == 1 else "")
 			if server:
 				_add_moderation_buttons(row, id)
 			_players.add_child(row)
@@ -500,7 +512,7 @@ func _fill_choice() -> void :
 	if _games.is_empty():
 		_friends.add_child(_label("No co-op saves yet.", 16, DIM_COLOR))
 	for g in _games:
-		var text: String = g.text if g.ok else "%s (another version)" % g.text
+		var text: String = g.text if g.ok else _tr("%s（版本不兼容）", "%s (another version)") % g.text
 		_friends.add_child(_game_button(text, "game_%d" % g.slot, _load_game.bind(g.slot), g.ok))
 
 func _game_button(text: String, key: String, action: Callable, enabled: bool) -> Button:
@@ -594,6 +606,7 @@ func _on_grabber_input(event: InputEvent) -> void :
 		_drag_offset = _window.get_global_mouse_position() - _window.position
 	elif event is InputEventMouseMotion and _dragging:
 		_window.position = _window.get_global_mouse_position() - _drag_offset
+		_clamp_window()
 
 func _input(event: InputEvent) -> void :
 	if event.is_action_pressed("esc") or event.is_action_pressed("ui_cancel"):
@@ -627,3 +640,35 @@ func _free_session_if_unused() -> void :
 	or (l != null and (l.in_lobby() or l.busy())))
 	if not in_use:
 		s.queue_free()
+
+func _clamp_window() -> void:
+	if not is_instance_valid(_window): return
+	var bounds := get_viewport().get_visible_rect().size
+	_window.position.x = clampf(_window.position.x, 0, maxf(0, bounds.x - _window.size.x))
+	_window.position.y = clampf(_window.position.y, 0, maxf(0, bounds.y - _window.size.y))
+
+func _localize_controls(node: Node) -> void:
+	if node is Control: node.add_theme_font_override("font", CoopUI.font())
+	if CoopUI.chinese() and (node is Label or node is Button) and not node.get_meta("literal_player_name", false):
+		var words := {
+			"Co-op":"合作战役", "Players":"队伍成员", "Friends in a lobby":"好友房间",
+			"Host":"创建房间", "Invite friends":"邀请好友", "Start":"开始", "Leave":"离开房间",
+			"Join":"加入", "Back":"返回", "New game":"新游戏", "Disconnect":"断开连接",
+			"Kick":"移出", "Ban":"禁止加入", "Sure?":"确认？", "(host)":"（房主）",
+			"(you)":"（你）", "(host, you)":"（房主 · 你）", "(not in a lobby)":"（未加入房间）",
+			"Host a lobby, or join a friend's.":"创建房间，或加入好友的房间。",
+			"None right now. Friends who host show up here.":"暂时没有好友房间；好友建房后会显示在这里。",
+			"Starting the session...":"正在建立会话…", "Choose a game":"选择战役",
+			"Start a new co-op game, or load a co-op save.":"开始新合作战役，或读取队伍存档。",
+			"Starting...":"正在开始…", "No co-op saves yet.":"尚无合作战役存档。",
+			"That save couldn't be loaded.":"无法读取此存档，请确认游戏与模组版本并检查存档。",
+			"Steam isn't running.":"Steam 未启动。", "Already connected; leave first.":"已连接，请先离开当前房间。",
+			"Creating a lobby...":"正在创建房间…", "Joining...":"正在加入…",
+			"Hosting. Invite friends, then start.":"房间已创建，邀请好友后即可开始。",
+			"Connected. The host starts the game.":"已连接，等待房主开始游戏。",
+			"Join from the main menu.":"请从主菜单加入房间。"
+		}
+		node.text = words.get(node.text, node.text)
+		if node.text.begins_with("Connecting to "):
+			node.text = "正在连接 " + node.text.trim_prefix("Connecting to ")
+	for child in node.get_children(): _localize_controls(child)

@@ -1,0 +1,46 @@
+{
+  "label": "same-team-b-c-04",
+  "scope": "Pinned full-health B fork; original ladder, multilevel floor samples and ordinary directional input, original C door and whole save.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--early-campaign",
+    "--early-start=north",
+    "--early-slot=3",
+    "--early-guard"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "897ca76c5268e5082ea8fab5ca91ccdb5b4f8ebddd946ded42581b2ce1eb8de1"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "EARLY_CAMPAIGN PASS"
+  ],
+  "failure_markers": [
+    "EARLY_CAMPAIGN STOP"
+  ],
+  "driver_resources": [
+    "scripts/coop/early_campaign_case.gd"
+  ],
+  "port": 28637,
+  "timeout": 900,
+  "resume_case": "same-team-b-c-03",
+  "resume_result_sha256": "2df538bc1f9a4fb46d3024376327b29806ce0ea70c3dc6d8adb99a36e3521bec"
+}

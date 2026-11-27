@@ -24,7 +24,7 @@ var _throw_hold := false
 var _airborne := false
 var _vertical_speed := 0.0
 var _phase := 0.0
-var _idle_time := 0.0
+var _gait_speed := 0.0
 var _action_left := 0.0
 var _held := ""
 var _kind := "none"
@@ -73,9 +73,10 @@ func _build() -> bool:
 		for track in range(clip.get_track_count()-1,-1,-1):
 			if clip.track_get_type(track) not in [Animation.TYPE_POSITION_3D,Animation.TYPE_ROTATION_3D,Animation.TYPE_SCALE_3D]:
 				clip.remove_track(track)
+		clip.loop_mode = Animation.LOOP_LINEAR
 		library.add_animation(clip_name,clip)
 	_animation.add_animation_library("",library)
-	_animation.active = false
+	_animation.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	donor.free()
 	_grip = Node3D.new()
 	_grip.name = "RightHandGrip"
@@ -202,15 +203,16 @@ func _solve_limb(upper: String,lower: String,end: String,target: Vector3,pole: V
 
 func _apply_pose(delta: float) -> void:
 	_action_left = maxf(0.0,_action_left-delta)
-	_idle_time += delta
-	_phase += delta*minf(_speed,6.0)/(0.5 if _crouch>0.1 else 1.6)
+	_gait_speed = lerpf(_gait_speed, _speed, 1.0 - exp(-10.0 * delta))
+	_phase += delta*minf(_gait_speed,6.0)/(0.5 if _crouch>0.1 else 1.6)
 	_skeleton.reset_bone_poses()
-	var moving := _speed > 0.15 and not _airborne and not _dead
+	var threshold := 0.12 if _animation.current_animation == "walk_weapon" else 0.28
+	var moving := _gait_speed > threshold and not _airborne and not _dead
 	var clip := "walk_weapon" if moving and _crouch<0.1 else "idle_weapon"
-	_animation.play(clip)
-	_animation.seek(fposmod(_phase*0.875,0.875) if clip=="walk_weapon" else 0.0,true)
-	_animation.advance(0)
-	_animation.active = false
+	if _animation.current_animation != clip:
+		_animation.play(clip, 0.15)
+	var pace := clampf(_gait_speed * _animation.current_animation_length / 1.6, 0.2, 3.5) if clip == "walk_weapon" else 1.0
+	_animation.advance(delta * pace)
 	var root_pose := _global_bone("spine1")
 	if _dead:
 		# Start from the neutral standing skeleton, lay the pelvis on the floor,

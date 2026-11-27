@@ -1,0 +1,49 @@
+{
+  "label": "contact-abyss2-01",
+  "scope": "Collect original attack events in isolated same-party profiles. Stage player positions and request original animation states. Collection is not a gameplay verdict.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/abyss/abyss2.tscn",
+    "--contact-slot=1",
+    "--contact-source=res://scenes/abyss/abyss2.tscn",
+    "--contact-jobs=infested:attack_twisted1,attack_weapon1;trauma:@both;torcher:attack_weapon;cure:attack1,attack_multiple;anemone:attack;brute:attack_weapon1,attack1;teddy:attack;alcoholic:throw,attack_fist1"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save1.save",
+          "sha256": "24074730474745954a63cf07e51cd7bd964d79fab676befc14a3e56a8458b45d"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [],
+  "driver_resources": [
+    "scripts/coop/contact_matrix.gd"
+  ],
+  "port": 29122,
+  "timeout": 600,
+  "resume_case": "attack-window-wrath-01",
+  "resume_result_sha256": "feba0945c164e4c1b42c8cf22a9a7e5828504d1620cfd2331d12bb86d732dc1a",
+  "resume_previous_products": {
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "bbf60b1effb65ef40d970ad42f268906503cb9bc3c5a78759ec0c1c1802c005e",
+    "scripts/mp/npc/npc_net.gd": "d387f1d2b828aa3d0083d8986f02d41eaedc045a8181e7665dfe5aed00119ed8"
+  }
+}

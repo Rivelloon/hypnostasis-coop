@@ -1,0 +1,50 @@
+{
+  "label": "contact-measure-ambush-01",
+  "scope": "Paired follow-up on outstanding attack criteria. Original checkpoints, eligible players, timestamped native events and position changes. Collection alone is not a gameplay verdict.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/sewer/sewer2a.tscn",
+    "--contact-slot=0",
+    "--contact-source=res://scenes/sewer/sewer2a.tscn",
+    "--contact-detail",
+    "--contact-jobs=rotten_trigger:sight;rotten:chain:attack"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [],
+  "driver_resources": [
+    "scripts/coop/contact_detail.gd"
+  ],
+  "port": 29819,
+  "timeout": 480,
+  "resume_case": "same-team-b-c-01",
+  "resume_result_sha256": "4ee7af81726c39332a4a2fa6961ce0fe3b0894720a73eb956e7b04ce29ce4528",
+  "resume_previous_products": {
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "bbf60b1effb65ef40d970ad42f268906503cb9bc3c5a78759ec0c1c1802c005e",
+    "scripts/mp/npc/npc_net.gd": "484128a54e10e9af225fc4e203e2d5ec9806485a65a982fc494dc19ec64c16d6"
+  }
+}

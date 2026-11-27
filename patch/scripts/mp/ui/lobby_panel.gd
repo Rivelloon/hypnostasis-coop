@@ -65,6 +65,7 @@ var _ban_armed: = 0
 var _drag_offset: = Vector2.ZERO
 var _lan_mode := false
 var _lan_address := "127.0.0.1"
+var _team_rule: CheckButton
 var _connection_mode: OptionButton
 var _address_row: HBoxContainer
 var _address_input: LineEdit
@@ -192,6 +193,13 @@ func _build() -> void :
 	_address_input.text_submitted.connect(func(_value): _join_lan())
 	_address_row.add_child(_address_input)
 	body.add_child(_address_row)
+	_team_rule = CheckButton.new()
+	_team_rule.text = _tr("多人设置 · 友军伤害", "Multiplayer settings · Friendly fire")
+	_team_rule.tooltip_text = _tr("房主控制队友武器直击和炸弹误伤", "Host controls teammate weapon hits and bomb blasts")
+	_team_rule.toggled.connect(func(on: bool):
+		if _is_host(): _session().set_friendly_fire(on)
+	)
+	body.add_child(_team_rule)
 
 	_status = _label("", 18, DIM_COLOR)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -352,6 +360,9 @@ func _refresh(force: bool) -> void :
 	var connecting: bool = s != null and not online and s.is_inside_tree()\
 	and not s.multiplayer.multiplayer_peer is OfflineMultiplayerPeer
 	_connection_mode.disabled = online or connecting or (l != null and (l.in_lobby() or l.busy()))
+	_team_rule.visible = online
+	_team_rule.disabled = not server
+	_team_rule.set_pressed_no_signal(online and s.friendly_fire)
 	_address_row.visible = not steam
 	_address_input.editable = not online and not connecting
 	if not server or (steam and not l.in_lobby()):

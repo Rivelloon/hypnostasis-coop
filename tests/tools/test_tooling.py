@@ -18,7 +18,10 @@ class ToolingTests(unittest.TestCase):
   self.assertEqual(production,read(TESTS/'launch_policy.json')['allowed_production_sources'])
   historical={name:entry['sha256'] for name,entry in manifest['unloaded_historical_artifacts'].items()}
   self.assertTrue(manifest['files'].keys().isdisjoint(historical))
-  self.assertEqual({**manifest['files'],**historical},drivers)
+  self.assertEqual(manifest['files'],drivers)
+  for name,digest in historical.items():
+   retained=below(TESTS/'diagnostics/g/patch',name)
+   self.assertEqual(hashlib.sha256(retained.read_bytes()).hexdigest(),digest)
   self.assertNotIn('FS',manifest['autoloads'])
   self.assertNotIn('scripts/filesystem/fs.gd',manifest['files'])
   with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,2017 @@
+{
+  "game_build": 26923420,
+  "base_commit": "7086a2b91c75625ce9fd791189a2d7f6248b1d64",
+  "original_game_sha256": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
+  "before": {
+    "dysmorphia": "target-run-focused-d: either isolated candidate at 2.5 m initially produced target 0",
+    "fire_status_entry": [
+      [
+        1,
+        105.0,
+        102.0,
+        99.0,
+        99.0,
+        4.88
+      ],
+      [
+        2,
+        105.0,
+        102.0,
+        99.0,
+        99.0,
+        4.88
+      ]
+    ],
+    "targets_at_burn_ticks": [
+      1,
+      1
+    ],
+    "native_haunt_after_sanity_restoration": {
+      "haunts": "host",
+      "asleep": false,
+      "physics_enabled": false,
+      "sanity": 99,
+      "busy": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "log_sha256": {
+      "natural-run-b": "f475c6f15ab3c307abc06e222de867b7cd8736fa843e47fadc857ccaadc04939",
+      "natural-run-c": "6a15c69863ac20b3088e89571db12ec736a8d809f24d0593e1d11c60bed7ee84"
+    }
+  },
+  "product": {
+    "scripts/mp/npc/npc_net.gd": "9657ff1d351e7edd33bfac66d48d9cfedadfd0b276f150ada701805ec336764e",
+    "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
+    "scripts/mp/session/level_injector.gd": "e9a9688ffc2186520e06e331620b72c774707f38aa77482fdd6cf4e6634fbc68"
+  },
+  "suites": {
+    "targeting-natural": {
+      "input_slot_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "results": "both endpoint assertions passed",
+      "headless_muted": true,
+      "spec_sha256": "5872306809eb2af6ec45c2cceffd3fdd5191f5425737dd9955f9af0ffd862b37",
+      "pack_sha256": "90140c010436602c3dac916915e345064062e7606ac27ec3e6ec5ce2b0d1c5bd",
+      "log_sha256": {
+        "host": "2ab6ec43d99d4b6d6717bd620f46eef431d48e3393adf098389c32969d65a0ae",
+        "guest": "1ae5ceebb579de1f8258abb130b69ba3a478f5c5baa055b84c38b102fcd22a7d"
+      },
+      "target_observations": [
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              0,
+              false,
+              false,
+              true
+            ],
+            [
+              2,
+              0,
+              false,
+              false,
+              true
+            ]
+          ],
+          "expected": 0,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.1,
+          "id": "dysmorphia",
+          "key": "dys_wall_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              2.5,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ],
+            [
+              2,
+              35.49,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ]
+          ],
+          "range": 25.0,
+          "scene_members": 2,
+          "target": 0
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "dysmorphia",
+          "key": "dys_visible_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              2.5,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              null
+            ],
+            [
+              2,
+              35.51,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ]
+          ],
+          "range": 25.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              0,
+              false,
+              false,
+              true
+            ],
+            [
+              2,
+              0,
+              false,
+              false,
+              true
+            ]
+          ],
+          "expected": 0,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "dysmorphia",
+          "key": "dys_memory_end_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              2.5,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ],
+            [
+              2,
+              35.51,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ]
+          ],
+          "range": 25.0,
+          "scene_members": 2,
+          "target": 0
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              0,
+              false,
+              false,
+              true
+            ],
+            [
+              2,
+              0,
+              false,
+              false,
+              true
+            ]
+          ],
+          "expected": 0,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.1,
+          "id": "dysmorphia",
+          "key": "dys_wall_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              35.51,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ],
+            [
+              2,
+              2.43,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ]
+          ],
+          "range": 25.0,
+          "scene_members": 2,
+          "target": 0
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "dysmorphia",
+          "key": "dys_visible_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              35.51,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ],
+            [
+              2,
+              2.5,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              null
+            ]
+          ],
+          "range": 25.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              0,
+              false,
+              false,
+              true
+            ],
+            [
+              2,
+              0,
+              false,
+              false,
+              true
+            ]
+          ],
+          "expected": 0,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "dysmorphia",
+          "key": "dys_memory_end_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              35.51,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ],
+            [
+              2,
+              2.5,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ]
+          ],
+          "range": 25.0,
+          "scene_members": 2,
+          "target": 0
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "dysmorphia",
+          "key": "dys_only_host_visible",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              5.0,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              null
+            ],
+            [
+              2,
+              2.47,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ]
+          ],
+          "range": 25.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "dysmorphia",
+          "key": "dys_only_guest_after_memory",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              2.5,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              null
+            ],
+            [
+              2,
+              5.65,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              null
+            ]
+          ],
+          "range": 25.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              0,
+              false,
+              false,
+              true
+            ],
+            [
+              2,
+              0,
+              false,
+              false,
+              true
+            ]
+          ],
+          "expected": 0,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.1,
+          "id": "ghoul",
+          "key": "burn_unseen_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              10.3,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              11.66,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 0
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              0,
+              false,
+              false,
+              true
+            ],
+            [
+              2,
+              0,
+              false,
+              false,
+              true
+            ]
+          ],
+          "expected": 0,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.22,
+          "id": "ghoul",
+          "key": "burn_hidden_after_ticks_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              10.3,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              11.66,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 0
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 4.9,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "direct_hit_still_alerts_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              10.3,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              11.66,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              0,
+              false,
+              false,
+              true
+            ],
+            [
+              2,
+              0,
+              false,
+              false,
+              true
+            ]
+          ],
+          "expected": 0,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.1,
+          "id": "ghoul",
+          "key": "burn_unseen_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              10.3,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              11.66,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 0
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              0,
+              false,
+              false,
+              true
+            ],
+            [
+              2,
+              0,
+              false,
+              false,
+              true
+            ]
+          ],
+          "expected": 0,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.22,
+          "id": "ghoul",
+          "key": "burn_hidden_after_ticks_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              10.3,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              11.66,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 0
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 4.9,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "direct_hit_still_alerts_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              10.3,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              11.66,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "cover_acquire_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              3.0,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              12.82,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 2.9,
+          "id": "ghoul",
+          "key": "cover_just_before_expiry_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              3.0,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              2.9,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              7.2,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "cover_just_after_expiry_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              3.0,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              7.21,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "cover_reappears_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              3.0,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              7.21,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "cover_visible_closer_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              3.0,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.05,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              2.72,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "cover_acquire_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              12.81,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              2.97,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 2.9,
+          "id": "ghoul",
+          "key": "cover_just_before_expiry_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              7.21,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              3.0,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              2.9,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "cover_just_after_expiry_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              7.21,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              3.0,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "cover_reappears_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              7.21,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              3.0,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "cover_visible_closer_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              2.72,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              3.0,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.05,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        }
+      ],
+      "jester": {
+        "host": [
+          {
+            "step": "jester_awake_0",
+            "haunts": "host",
+            "asleep": false,
+            "model_visible": true,
+            "detected": false,
+            "physics_enabled": true,
+            "distance_m": 162.01
+          },
+          {
+            "step": "jester_slept_0",
+            "haunts": "none",
+            "asleep": true,
+            "model_visible": false,
+            "detected": false,
+            "physics_enabled": true,
+            "distance_m": 162.01
+          },
+          {
+            "step": "jester_awake_1",
+            "haunts": "guest",
+            "asleep": false,
+            "model_visible": true,
+            "detected": false,
+            "physics_enabled": true,
+            "distance_m": 162.01
+          },
+          {
+            "step": "jester_slept_1",
+            "haunts": "none",
+            "asleep": true,
+            "model_visible": false,
+            "detected": false,
+            "physics_enabled": true,
+            "distance_m": 162.01
+          }
+        ],
+        "guest": [
+          {
+            "step": "jester_awake_0",
+            "haunts": "host",
+            "asleep": false,
+            "model_visible": true,
+            "detected": false,
+            "physics_enabled": true,
+            "distance_m": 152.33
+          },
+          {
+            "step": "jester_slept_0",
+            "haunts": "none",
+            "asleep": true,
+            "model_visible": false,
+            "detected": false,
+            "physics_enabled": true,
+            "distance_m": 152.33
+          },
+          {
+            "step": "jester_awake_1",
+            "haunts": "guest",
+            "asleep": false,
+            "model_visible": true,
+            "detected": false,
+            "physics_enabled": true,
+            "distance_m": 152.33
+          },
+          {
+            "step": "jester_slept_1",
+            "haunts": "none",
+            "asleep": true,
+            "model_visible": false,
+            "detected": false,
+            "physics_enabled": true,
+            "distance_m": 152.33
+          }
+        ]
+      },
+      "burn_health_steps": [
+        [
+          1,
+          105.0,
+          103.5,
+          102.0,
+          102.0,
+          0.0
+        ],
+        [
+          2,
+          105.0,
+          103.5,
+          102.0,
+          102.0,
+          0.0
+        ]
+      ],
+      "rounds_by_role": {
+        "host": [],
+        "guest": []
+      },
+      "live_fire": [],
+      "cover_nav": [],
+      "cover_melee": []
+    },
+    "targeting-natural-field": {
+      "input_slot_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "results": "both endpoint assertions passed",
+      "headless_muted": true,
+      "spec_sha256": "d131964b50ba7625bc81fc5fd1cf6b7e3eb644769f590d7dabb0701cbffa4588",
+      "pack_sha256": "90140c010436602c3dac916915e345064062e7606ac27ec3e6ec5ce2b0d1c5bd",
+      "log_sha256": {
+        "host": "d49fe59d576ffb9d5cb80030166982b1c85ca6b0f75394c376d8c622ca1e361e",
+        "guest": "f0210a3d51869e3682603e5eda08e6e66dd90a60fdbd4d22500672f40e87a246"
+      },
+      "target_observations": [
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 4.9,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "live_shooter_after_tick_0",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              6.0,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              10.82,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              2,
+              true,
+              false,
+              true
+            ],
+            [
+              2,
+              2,
+              true,
+              true,
+              true
+            ]
+          ],
+          "expected": 2,
+          "force": 4.9,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "live_shooter_after_tick_1",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              10.82,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              -1,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              6.0,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.1,
+              true,
+              true,
+              false
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 2
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "nav_before_cover",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              3.0,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              9.17,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.35,
+          "id": "ghoul",
+          "key": "nav_remembers_host",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              4.5,
+              true,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.35,
+              true,
+              true,
+              false
+            ],
+            [
+              2,
+              9.22,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        },
+        {
+          "actor": "TargetSubject",
+          "endpoints": [
+            [
+              1,
+              1,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              1,
+              true,
+              false,
+              true
+            ]
+          ],
+          "expected": 1,
+          "force": 0.0,
+          "forward": "(0.0, 0.0, 1.0)",
+          "held": 0.0,
+          "id": "ghoul",
+          "key": "melee_before_cover",
+          "lock": 0,
+          "memory_cap": 3.0,
+          "positions": [
+            [
+              1,
+              1.1,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              9.18,
+              false,
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              0.0,
+              true,
+              true,
+              true
+            ]
+          ],
+          "range": 15.0,
+          "scene_members": 2,
+          "target": 1
+        }
+      ],
+      "jester": {
+        "host": [],
+        "guest": []
+      },
+      "burn_health_steps": [],
+      "rounds_by_role": {
+        "host": [
+          [
+            "v_m3",
+            2,
+            1,
+            "StaticBody3D",
+            true
+          ]
+        ],
+        "guest": [
+          [
+            "v_m3",
+            2,
+            1,
+            "StaticBody3D",
+            true
+          ]
+        ]
+      },
+      "live_fire": [
+        [
+          1,
+          true,
+          98.88
+        ],
+        [
+          2,
+          true,
+          96.25
+        ]
+      ],
+      "cover_nav": [
+        [
+          "(0.0, 110.0007, 4.5)",
+          "(0.0, 110.0007, 4.5)",
+          0.0,
+          false
+        ]
+      ],
+      "cover_melee": [
+        [
+          false,
+          true,
+          true,
+          75.0,
+          72.0,
+          1.75
+        ],
+        [
+          true,
+          false,
+          true,
+          72.0,
+          69.0,
+          1.75
+        ]
+      ]
+    }
+  },
+  "array_columns": {
+    "burn_health_steps": [
+      "instigator_role",
+      "before",
+      "first_tick",
+      "second_tick_host",
+      "replicated_guest",
+      "forced_chase_seconds"
+    ],
+    "rounds_by_role": [
+      "weapon",
+      "clip_before",
+      "clip_after",
+      "struck_hitbox",
+      "ignited_locally"
+    ],
+    "cover_nav": [
+      "goal",
+      "current_player_position",
+      "difference_m",
+      "clear_los"
+    ],
+    "cover_melee": [
+      "wall_present",
+      "clear_los",
+      "stock_range_and_angle_ok",
+      "victim_hp_before",
+      "victim_hp_after",
+      "native_range_m"
+    ]
+  },
+  "coverage": "Offline save copies, with real local ENet processes. Native dragon-breath proc isolated from bullet damage and actual firing through Weapon.fire1 tested separately. Original Abyss Jester runs its own controller, using isolated far positions and player sanity setup. Thin-wall result is for Ghoul single-target melee; obstacle and windup were controlled. Molotov contact was not used as proof of ignition."
+}

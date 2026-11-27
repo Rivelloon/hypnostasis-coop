@@ -1,0 +1,180 @@
+{
+  "build": 26923420,
+  "network": "Two local headless ENet processes, Dummy audio",
+  "frog": {
+    "case": "impact-frog-roles",
+    "save": {
+      "path": "HypnostasisCoop/mp_save2.save",
+      "sha256": "32865fd3ae1f9b03fde079b35a7747f5ac430f2bc5443c95e8981f5bec6d2114"
+    },
+    "pck_sha256": "1dbae4827a9cc33b1c68c81af0d3f459aa3f31becaa613bcdc6230cea1b09418",
+    "result_sha256": "1c88c3df10cacb7be26127b4651f7affca9f845573fc2e15c4b288c38d636c33",
+    "log_sha256": {
+      "host": "0659373c493ad8c060cc7482dd1385ef9d5ba6169c50e31b5e598d4d645a4a15",
+      "guest": "bfddbc94041ab16ed558c3ba1278c01da71fcee66233c95396b058c5811d436d"
+    },
+    "trials": {
+      "froggy:weapon-both": {
+        "host": {
+          "direct_hp": [
+            [
+              100.0,
+              81.79
+            ]
+          ],
+          "distance_m": 2.32,
+          "inside": true,
+          "frog_removed": true
+        },
+        "guest": {
+          "direct_hp": [
+            [
+              100.0,
+              81.48
+            ]
+          ],
+          "distance_m": 2.31,
+          "inside": true,
+          "frog_removed": true
+        },
+        "shooter": "guest",
+        "weapon": "v_glock",
+        "ammo": [
+          16,
+          15
+        ]
+      },
+      "froggy:weapon-both-host": {
+        "host": {
+          "direct_hp": [
+            [
+              100.0,
+              81.78
+            ]
+          ],
+          "distance_m": 2.31,
+          "inside": true,
+          "frog_removed": true
+        },
+        "shooter": "host",
+        "weapon": "v_revolver",
+        "ammo": [
+          6,
+          5
+        ],
+        "guest": {
+          "direct_hp": [
+            [
+              100.0,
+              81.88
+            ]
+          ],
+          "distance_m": 2.32,
+          "inside": true,
+          "frog_removed": true
+        }
+      },
+      "froggy:weapon-one": {
+        "host": {
+          "direct_hp": [],
+          "distance_m": 7.24,
+          "inside": false,
+          "frog_removed": true
+        },
+        "guest": {
+          "direct_hp": [
+            [
+              100.0,
+              81.4
+            ]
+          ],
+          "distance_m": 2.31,
+          "inside": true,
+          "frog_removed": true
+        },
+        "shooter": "guest",
+        "weapon": "v_glock",
+        "ammo": [
+          16,
+          15
+        ]
+      },
+      "froggy:weapon-one-host": {
+        "host": {
+          "direct_hp": [
+            [
+              100.0,
+              81.78
+            ]
+          ],
+          "distance_m": 2.31,
+          "inside": true,
+          "frog_removed": true
+        },
+        "shooter": "host",
+        "weapon": "v_revolver",
+        "ammo": [
+          6,
+          5
+        ],
+        "guest": {
+          "direct_hp": [],
+          "distance_m": 7.24,
+          "inside": false,
+          "frog_removed": true
+        }
+      }
+    }
+  },
+  "spit": {
+    "case": "impact-spit-roles",
+    "save": {
+      "path": "HypnostasisCoop/mp_save3.save",
+      "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+    },
+    "pck_sha256": "d77070e88766438b9a8c6f528f5821989a0842c148c8637950d5421031aac362",
+    "result_sha256": "eb803b8d1d4c8296bfd77cbbb7b277390d04c4ff467c28e1dd2cd989ace9c77d",
+    "log_sha256": {
+      "host": "1fe37f8f68c22486f10f3cd927d26b9a045e37ad3fec3d2a78008c872d47fd7a",
+      "guest": "77ac9db3057e7584f0248639ea4226dc859d2cec64e7ce898c25eb88e4cd5904"
+    },
+    "trials": {
+      "rupture:range:attack_laser": {
+        "host": {
+          "direct_hp": [
+            [
+              75.0,
+              52.0
+            ]
+          ],
+          "impact_to_removal_ms": 1
+        },
+        "projectile": "r1",
+        "front": "host",
+        "guest": {
+          "direct_hp": [],
+          "impact_to_removal_ms": 4
+        },
+        "paired_ground_spawns": 3
+      },
+      "rupture:range-reverse:attack_laser": {
+        "host": {
+          "direct_hp": [],
+          "impact_to_removal_ms": 1
+        },
+        "projectile": "r1",
+        "front": "guest",
+        "guest": {
+          "direct_hp": [
+            [
+              100.0,
+              77.0
+            ]
+          ],
+          "impact_to_removal_ms": 15
+        },
+        "paired_ground_spawns": 3
+      }
+    }
+  }
+}

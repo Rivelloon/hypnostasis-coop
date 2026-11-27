@@ -1,0 +1,55 @@
+{
+  "label": "targeting-field-late",
+  "scope": "Original Abyss enemy authority and late-arriving peer on a routed branch of the same OWL team.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/abyss/abyss1.tscn",
+    "--contact-source=res://scenes/owl_room/owl_room.tscn",
+    "--contact-slot=3",
+    "--targeting",
+    "--target-suite=field-late",
+    "--target-count=3",
+    "--contact-jobs="
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "profile_input": "inventory-invited-26923420:host"
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "inventory-invited-26923420:guest"
+    },
+    {
+      "role": "third",
+      "identity": "inventory-new-third",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=32"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [],
+  "driver_resources": [
+    "scripts/coop/targeting_case.gd"
+  ],
+  "port": 30177,
+  "timeout": 180
+}

@@ -10,6 +10,29 @@ func _ready() -> void:
 		early.name = "EarlyCampaign"
 		add_child(early)
 	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--contact-map="):
+			var driver = preload("res://scripts/coop/contact_matrix.gd")
+			if "--contact-isolated" in OS.get_cmdline_user_args(): driver = preload("res://scripts/coop/contact_isolation.gd")
+			if "--contact-boundary" in OS.get_cmdline_user_args(): driver = preload("res://scripts/coop/contact_boundary.gd")
+			if "--contact-detail" in OS.get_cmdline_user_args(): driver = preload("res://scripts/coop/contact_detail.gd")
+			if OS.get_cmdline_user_args().has("--targeting"): driver = preload("res://scripts/coop/targeting_case.gd") # --target-suite= selects trials
+			if "--melee-wall" in OS.get_cmdline_user_args(): driver = preload("res://scripts/coop/melee_wall_case.gd")
+			if "--target-natural" in OS.get_cmdline_user_args(): driver = preload("res://scripts/coop/targeting_natural_case.gd")
+			if "--target-fields" in OS.get_cmdline_user_args(): driver = preload("res://scripts/coop/target_field_gaps.gd")
+			if "--final-wrath" in OS.get_cmdline_user_args(): driver = preload("res://scripts/coop/wrath_damage_case.gd")
+			if "--team-rules-case" in OS.get_cmdline_user_args(): driver = preload("res://scripts/coop/team_rules_case.gd")
+			var matrix = driver.new()
+			matrix.name = "ContactMatrix"
+			add_child(matrix)
+		if arg.begins_with("--attack-window="):
+			var attack = preload("res://scripts/coop/attack_window_case.gd").new()
+			attack.name = "AttackWindow"
+			add_child(attack)
+		if arg.begins_with("--party-risks="):
+			var resource = preload("res://scripts/coop/party_inventory_case.gd") if "--inventory-admission-case" in OS.get_cmdline_user_args() else preload("res://scripts/coop/party_risk_case.gd")
+			var risk = resource.new()
+			risk.name = "PartyRisk"
+			add_child(risk)
 		if arg.begins_with("--slot3-case="): phase = arg.get_slice("=", 1)
 	if "--abyss-campaign" in OS.get_cmdline_user_args():
 		var abyss = preload("res://scripts/coop/abyss_campaign_case.gd").new()
@@ -36,7 +59,7 @@ func _ready() -> void:
 func run() -> void:
 	roster = [1]
 	roster.append_array(multiplayer.get_peers())
-	var cold := phase in ["cold", "b-cold"]
+	var cold := phase in ["cold", "b-cold", "observer", "corridor"]
 	var start_slot := NEW_SLOT if cold else 3
 	var expected_scene := C if phase == "cold" else LOWER
 	var body: Dictionary = saves()._read_body(start_slot)
@@ -79,6 +102,9 @@ func run() -> void:
 		stop_case.rpc("FAIL_RESTORED_STATE")
 		return
 	print("SLOT3_PARTY_VERIFIED")
+	if phase == "observer":
+		await observer_case()
+		return
 	if phase == "b-save":
 		await save_arrival(LOWER)
 		return
@@ -236,4 +262,38 @@ func save_arrival(expected_scene: String, source_checkpoint: Dictionary = {}) ->
 			if not same_data(item_rows(before.files), item_rows(after.files)) or not same_data(before.wallet_receipts, after.wallet_receipts):
 				stop_case.rpc("FAIL_DOOR_CHANGED_ITEMS")
 				return
+	stop_case.rpc("PASS")
+
+func observer_case() -> void:
+	var peer = multiplayer.get_peers()[0]
+	var actor = session().get_remote_players()[peer]
+	var rig = actor._model
+	var animation = rig._animation
+	if animation == null:
+		stop_case.rpc("FAIL_VISUAL_MODEL")
+		return
+	var before: float = animation.current_animation_position
+	await delay(0.23)
+	if animation.current_animation != "idle_weapon" or is_equal_approx(before, animation.current_animation_position):
+		stop_case.rpc("FAIL_IDLE_ANIMATION_CLOCK")
+		return
+	var p = Util.Player()
+	var origin: Vector3 = p.global_position
+	p.die()
+	if not await until(func(): return p.has_node("CoopSpectator") and p.get_node("CoopSpectator").current, 10):
+		stop_case.rpc("FAIL_OBSERVER_ENTER")
+		return
+	await delay(4.5)
+	var view = p.get_node("CoopSpectator")
+	if view.target_id != peer or p.get_viewport().get_camera_3d() != view or not p._dead or p.hud.screen_die.visible or p.global_position.distance_to(origin) > 0.3 or view.global_position.distance_to(actor.global_position) > 5:
+		stop_case.rpc("FAIL_OBSERVER_OWNERSHIP")
+		return
+	print("OBSERVER_VIEW PASS peer=",peer," distance=",view.global_position.distance_to(actor.global_position))
+	# Exercise the same local presentation boundary the paid rescue commits.
+	session()._revive_local(p)
+	await delay(0.5)
+	if not p.alive() or not p.cam.current or p.has_node("CoopSpectator"):
+		stop_case.rpc("FAIL_OBSERVER_RELEASE")
+		return
+	print("OBSERVER_RELEASE PASS")
 	stop_case.rpc("PASS")

@@ -1,0 +1,50 @@
+{
+  "label": "contact-measure-wrath-01",
+  "scope": "Paired follow-up on outstanding attack criteria. Original checkpoints, eligible players, timestamped native events and position changes. Collection alone is not a gameplay verdict.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/abyss/abyss4.tscn",
+    "--contact-slot=0",
+    "--contact-source=res://scenes/abyss/abyss4.tscn",
+    "--contact-detail",
+    "--contact-jobs=masked_wrath:area:attack_ground;masked_wrath:range:attack_summon"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [],
+  "driver_resources": [
+    "scripts/coop/contact_detail.gd"
+  ],
+  "port": 29810,
+  "timeout": 480,
+  "resume_case": "attack-window-wrath-01",
+  "resume_result_sha256": "feba0945c164e4c1b42c8cf22a9a7e5828504d1620cfd2331d12bb86d732dc1a",
+  "resume_previous_products": {
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "bbf60b1effb65ef40d970ad42f268906503cb9bc3c5a78759ec0c1c1802c005e",
+    "scripts/mp/npc/npc_net.gd": "d387f1d2b828aa3d0083d8986f02d41eaedc045a8181e7665dfe5aed00119ed8"
+  }
+}

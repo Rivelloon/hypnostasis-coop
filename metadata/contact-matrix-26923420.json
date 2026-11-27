@@ -1,0 +1,2028 @@
+{
+  "build": 26923420,
+  "party_campaign_id": "8547593-6a57c34e",
+  "scope": "Local paired processes. Runs include map-native encounters, instanced original actors and selected native callbacks. Shared poses are sampled animation states. Melee entries require paired animation, a matching source and local HP loss. Collection completion alone does not validate a gameplay case.",
+  "archive": "敌人攻击判定-26923420/存档和证据导航.md",
+  "rows": {
+    "abomination": {
+      "status": "部分",
+      "finding": "停车场 B3 实测三种近战，伤害为 25、25、20。喷吐、两种触手和断头后的招式仍缺独立命中对照。",
+      "runs": [
+        "contact-run-parking_lot3-b"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack2",
+        "attack3",
+        "attack_spit",
+        "roar",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack1",
+          "host",
+          25
+        ],
+        [
+          "attack2",
+          "guest",
+          25
+        ],
+        [
+          "attack3",
+          "guest",
+          20
+        ]
+      ],
+      "projectiles": []
+    },
+    "vicar": {
+      "status": "部分",
+      "finding": "队友挨了 18 点近战，另一人靠近未接走这一下；火焰弹两端都有。还缺各法术落点与离开地面效果后的停伤。",
+      "runs": [
+        "contact-run-sulfur_pit2-b"
+      ],
+      "paired_poses": [
+        "attack_alchemy",
+        "attack_melee1",
+        "attack_melee3",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack_melee1",
+          "guest",
+          18
+        ]
+      ],
+      "projectiles": [
+        "projectile_cultist_flame.tscn"
+      ]
+    },
+    "surgeon": {
+      "status": "部分",
+      "finding": "轻击 18、重击 33，麻醉瓶在两端生成。气体的个人状态和游荡遭遇仍需单列验证。",
+      "runs": [
+        "contact-run-arena_surgery_room-a",
+        "contact-run-garden1-b"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack2",
+        "attack_heavy1",
+        "attack_throw",
+        "idle",
+        "mourning",
+        "wake",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack1",
+          "guest",
+          18
+        ],
+        [
+          "attack2",
+          "host",
+          18
+        ],
+        [
+          "attack_heavy1",
+          "host",
+          33
+        ]
+      ],
+      "projectiles": [
+        "projectile_anesthesia_bottle.tscn"
+      ]
+    },
+    "butcher_rabbit": {
+      "status": "部分",
+      "finding": "同场识别到兔子的电锯二、三式，分别命中 24、42。还需逐段区分直接伤害与后续残伤。",
+      "runs": [
+        "contact-run-arena_guilt-specific-d",
+        "contact-run-isolation8-c"
+      ],
+      "paired_poses": [
+        "attack_chainsaw1",
+        "attack_chainsaw2",
+        "attack_chainsaw3",
+        "walk_chainsaw"
+      ],
+      "melee": [
+        [
+          "attack_chainsaw2",
+          "guest",
+          24
+        ],
+        [
+          "attack_chainsaw3",
+          "guest",
+          42
+        ]
+      ],
+      "projectiles": []
+    },
+    "butcher_bear": {
+      "status": "部分",
+      "finding": "两种武器动作实际造成 20 点伤害，测到另一人贴近后的原目标命中；附加状态仍需逐击归因。",
+      "runs": [
+        "contact-run-arena_guilt-specific-d",
+        "contact-run-isolation8-c"
+      ],
+      "paired_poses": [
+        "attack_weapon",
+        "attack_weapon2",
+        "attack_weapon3",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack_weapon",
+          "guest",
+          20
+        ],
+        [
+          "attack_weapon2",
+          "guest",
+          20
+        ]
+      ],
+      "projectiles": []
+    },
+    "butcher_frog": {
+      "status": "部分",
+      "finding": "两种舌击各命中 12，大吐弹在两端出现。其他吐弹、地面毒区和散开后的清理待验。",
+      "runs": [
+        "contact-run-arena_guilt-specific-d",
+        "contact-run-isolation8-c"
+      ],
+      "paired_poses": [
+        "attack_spit",
+        "attack_tongue1",
+        "attack_tongue2",
+        "walk_tongue"
+      ],
+      "melee": [
+        [
+          "attack_tongue1",
+          "host",
+          12
+        ],
+        [
+          "attack_tongue2",
+          "guest",
+          12
+        ]
+      ],
+      "projectiles": [
+        "projectile_frog_spit_large.tscn"
+      ]
+    },
+    "dark_beast": {
+      "status": "部分",
+      "finding": "在公路启动原遭遇，两端都出现跳击、冲击波和吼叫。近战有实际掉血，仍缺扇面外、落地及波前各自的独立对照。",
+      "runs": [
+        "contact-run-highway1-c",
+        "contact-run-highway1-fight-h",
+        "contact-run-isolation8-c"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack2",
+        "attack3",
+        "attack_shockwave",
+        "idle",
+        "jump_attack",
+        "roar",
+        "walk"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "masked_wrath": {
+      "status": "部分",
+      "finding": "已补刀外对照：客机受伤 25，房主距敌约 6.6 米。两人进刀、圣剑和二阶段转换也有记录；地面招式及召唤物独立归因待验。",
+      "runs": [
+        "contact-run-abyss4-a",
+        "contact-run-abyss4-node-f",
+        "contact-run-abyss4-specific-d"
+      ],
+      "paired_poses": [
+        "attack_excalibur",
+        "attack_ground",
+        "attack_weapon1",
+        "attack_weapon2",
+        "attack_weapon3",
+        "spell_teleport",
+        "transform",
+        "walk_weapon"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "madness": {
+      "status": "部分",
+      "finding": "双方都进入特殊区，灯光开启、强度 0.2。仍缺一人被光照中、另一人遮挡的个人状态及结束资格。",
+      "runs": [
+        "contact-run-arena_descension-edge-g",
+        "contact-run-arena_descension-specific-d"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "ghoul": {
+      "status": "部分",
+      "finding": "扭曲和持械挥击都有双方动作、房主伤害与受击者血量记录。还缺第一击至下一击之间换位的连续对照。",
+      "runs": [
+        "contact-run-abyss1-a",
+        "contact-run-isolation2-c",
+        "contact-run-parking_lot1-b"
+      ],
+      "paired_poses": [
+        "attack_twisted1",
+        "attack_twisted2",
+        "attack_twisted3",
+        "attack_weapon1",
+        "attack_weapon2",
+        "attack_weapon3",
+        "attack_weapon4",
+        "attack_weapon5",
+        "attack_weapon6",
+        "idle_twisted1",
+        "idle_weapon",
+        "walk_twisted1",
+        "walk_weapon"
+      ],
+      "melee": [
+        [
+          "attack_twisted1",
+          "guest",
+          9
+        ],
+        [
+          "attack_twisted2",
+          "guest",
+          13
+        ],
+        [
+          "attack_twisted3",
+          "guest",
+          9
+        ],
+        [
+          "attack_weapon1",
+          "guest",
+          9
+        ],
+        [
+          "attack_weapon1",
+          "guest",
+          13
+        ],
+        [
+          "attack_weapon2",
+          "guest",
+          13
+        ],
+        [
+          "attack_weapon4",
+          "guest",
+          9
+        ],
+        [
+          "attack_weapon6",
+          "guest",
+          9
+        ]
+      ],
+      "projectiles": []
+    },
+    "ghoul_female": {
+      "status": "通过",
+      "finding": "两种挥击均有两端动作记录。另一人已更近时，房主裁定的受击者与实际掉血者仍一致。",
+      "runs": [
+        "contact-run-isolation1-c",
+        "contact-run-parking_lot1-b"
+      ],
+      "paired_poses": [
+        "attack_female1",
+        "attack_female2",
+        "idle_female",
+        "run_female",
+        "walk_female"
+      ],
+      "melee": [
+        [
+          "attack_female1",
+          "guest",
+          9
+        ],
+        [
+          "attack_female1",
+          "guest",
+          11
+        ],
+        [
+          "attack_female2",
+          "guest",
+          9
+        ],
+        [
+          "attack_female2",
+          "guest",
+          11
+        ]
+      ],
+      "projectiles": []
+    },
+    "infested": {
+      "status": "部分",
+      "finding": "两种形态均有可归因的 18 点命中，贴近者未接走已出手的一击。还缺同一套连击逐段核对。",
+      "runs": [
+        "contact-run-isolation2-c",
+        "contact-run-sewer2a-b"
+      ],
+      "paired_poses": [
+        "attack_twisted1",
+        "attack_twisted3",
+        "attack_weapon1",
+        "attack_weapon2",
+        "attack_weapon3",
+        "attack_weapon6",
+        "idle_twisted1",
+        "walk",
+        "walk_twisted1"
+      ],
+      "melee": [
+        [
+          "attack_twisted1",
+          "guest",
+          18
+        ],
+        [
+          "attack_twisted3",
+          "guest",
+          18
+        ],
+        [
+          "attack_weapon1",
+          "guest",
+          18
+        ],
+        [
+          "attack_weapon3",
+          "guest",
+          18
+        ]
+      ],
+      "projectiles": []
+    },
+    "bound": {
+      "status": "通过",
+      "finding": "队友引招，房主贴到约 0.75 米时，约 1.56 米处的队友受到 12 点。两端记录对得上。",
+      "runs": [
+        "contact-run-isolation1-c"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack3",
+        "idle",
+        "idle_underground",
+        "wake"
+      ],
+      "melee": [
+        [
+          "attack1",
+          "guest",
+          12
+        ],
+        [
+          "attack3",
+          "guest",
+          12
+        ]
+      ],
+      "projectiles": []
+    },
+    "folded": {
+      "status": "通过",
+      "finding": "两种挥击各造成 13 点。两端动作及受击者一致，均有另一人中途靠近的样本。",
+      "runs": [
+        "contact-run-community_center1-a",
+        "contact-run-isolation1-c",
+        "contact-run-parking_lot1-b"
+      ],
+      "paired_poses": [
+        "attack",
+        "attack2",
+        "walk",
+        "walk2"
+      ],
+      "melee": [
+        [
+          "attack",
+          "guest",
+          13
+        ],
+        [
+          "attack",
+          "host",
+          13
+        ],
+        [
+          "attack2",
+          "guest",
+          13
+        ],
+        [
+          "attack2",
+          "host",
+          13
+        ]
+      ],
+      "projectiles": []
+    },
+    "brute": {
+      "status": "部分",
+      "finding": "徒手、持械都实际命中 26 点，有贴近后的受击者对照。两种出手距离的边界仍待比对。",
+      "runs": [
+        "contact-run-isolation2-c",
+        "contact-run-parking_lot1-b"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack2",
+        "attack3",
+        "attack_weapon1",
+        "attack_weapon2",
+        "idle_weapon",
+        "walk",
+        "walk_protect_body"
+      ],
+      "melee": [
+        [
+          "attack3",
+          "guest",
+          26
+        ],
+        [
+          "attack_weapon1",
+          "guest",
+          26
+        ],
+        [
+          "attack_weapon2",
+          "guest",
+          26
+        ]
+      ],
+      "projectiles": []
+    },
+    "teddy": {
+      "status": "部分",
+      "finding": "小体型近战确实命中 8 点。仍需两人同时贴近、其中一人刚好离开有效范围的对照。",
+      "runs": [
+        "contact-run-abyss2-a",
+        "contact-run-isolation2-c"
+      ],
+      "paired_poses": [
+        "attack",
+        "idle",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack",
+          "guest",
+          8
+        ],
+        [
+          "attack",
+          "host",
+          8
+        ]
+      ],
+      "projectiles": []
+    },
+    "mishap": {
+      "status": "通过",
+      "finding": "原目标退出射程，第一下落空；后来对房主重新起手才扣血。两次出手的目标与时间可区分。",
+      "runs": [
+        "contact-run-detailed3-e",
+        "contact-run-isolation1-c"
+      ],
+      "paired_poses": [
+        "attack_small1",
+        "attack_small2",
+        "idle_small",
+        "walk_small"
+      ],
+      "melee": [
+        [
+          "attack_small1",
+          "guest",
+          8
+        ],
+        [
+          "attack_small1",
+          "host",
+          8
+        ]
+      ],
+      "projectiles": []
+    },
+    "leech": {
+      "status": "通过",
+      "finding": "低位近战命中 5 点，贴近换位时，两端动作、房主裁定和受击者本地血量一致。",
+      "runs": [
+        "contact-run-isolation1-c",
+        "contact-run-sewer2a-b"
+      ],
+      "paired_poses": [
+        "attack",
+        "wiggle"
+      ],
+      "melee": [
+        [
+          "attack",
+          "guest",
+          5
+        ],
+        [
+          "attack",
+          "host",
+          5
+        ]
+      ],
+      "projectiles": []
+    },
+    "creation": {
+      "status": "部分",
+      "finding": "异常形态单击与连击动作分别有 17、10 点命中。还缺两击间换位后第二击的独立证据。",
+      "runs": [
+        "contact-run-community_center1_alt-b",
+        "contact-run-isolation1-c"
+      ],
+      "paired_poses": [
+        "abnormal_attack1",
+        "abnormal_attack2",
+        "abnormal_idle",
+        "abnormal_walk"
+      ],
+      "melee": [
+        [
+          "abnormal_attack1",
+          "guest",
+          17
+        ],
+        [
+          "abnormal_attack2",
+          "guest",
+          10
+        ]
+      ],
+      "projectiles": []
+    },
+    "despair": {
+      "status": "部分",
+      "finding": "影子近战命中 15，两端都记录到本体拥抱动作。冻结到特殊死亡、影子对谁可见及抑郁归属待验。",
+      "runs": [
+        "contact-run-detailed3-e",
+        "contact-run-isolation3-c"
+      ],
+      "paired_poses": [
+        "attack2",
+        "hug",
+        "walk_seizure"
+      ],
+      "melee": [
+        [
+          "attack2",
+          "guest",
+          15
+        ]
+      ],
+      "projectiles": []
+    },
+    "rotten": {
+      "status": "部分",
+      "finding": "已唤醒的敌人挥击命中 15，受击者一致。客机触发伏击时仅生成一次仍待核对。",
+      "runs": [
+        "contact-run-isolation3-c",
+        "contact-run-sewer2a-b"
+      ],
+      "paired_poses": [
+        "attack",
+        "idle",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack",
+          "guest",
+          15
+        ]
+      ],
+      "projectiles": []
+    },
+    "driller": {
+      "status": "部分",
+      "finding": "钻击窗口有 5 点命中，换位时可定位受击者。单次动作的每一段是否都只结算一次仍待验。",
+      "runs": [
+        "contact-run-isolation2-c",
+        "contact-run-parking_lot1-b"
+      ],
+      "paired_poses": [
+        "attack_weapon",
+        "idle_weapon",
+        "walk_weapon"
+      ],
+      "melee": [
+        [
+          "attack_weapon",
+          "guest",
+          5
+        ]
+      ],
+      "projectiles": []
+    },
+    "grinder": {
+      "status": "部分",
+      "finding": "切割窗口有 5 点命中，受击者与房主记录一致。跨出及重新进入切割区的每段结算待验。",
+      "runs": [
+        "contact-run-isolation2-c",
+        "contact-run-parking_lot1-b"
+      ],
+      "paired_poses": [
+        "attack_grinder",
+        "idle_grinder",
+        "walk_grinder"
+      ],
+      "melee": [
+        [
+          "attack_grinder",
+          "guest",
+          5
+        ]
+      ],
+      "projectiles": []
+    },
+    "cure": {
+      "status": "部分",
+      "finding": "单击 25、多段动作命中 20。仍缺三段完整时序与个人击退、残伤记录。",
+      "runs": [
+        "contact-run-isolation4-c"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack_multiple",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack1",
+          "host",
+          25
+        ],
+        [
+          "attack_multiple",
+          "guest",
+          20
+        ]
+      ],
+      "projectiles": []
+    },
+    "butcher": {
+      "status": "部分",
+      "finding": "普通屠夫三种持械挥击实际命中 20、20、30。还需分别将麻痹、残伤对应到那一击的受击者。",
+      "runs": [
+        "contact-run-isolation4-c",
+        "contact-run-slaughterhouse3a-b"
+      ],
+      "paired_poses": [
+        "attack_weapon",
+        "attack_weapon2",
+        "attack_weapon3",
+        "attack_weapon4",
+        "idle_weapon",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack_weapon",
+          "guest",
+          20
+        ],
+        [
+          "attack_weapon2",
+          "guest",
+          20
+        ],
+        [
+          "attack_weapon3",
+          "guest",
+          30
+        ]
+      ],
+      "projectiles": []
+    },
+    "addiction": {
+      "status": "部分",
+      "finding": "两种近战分别命中 25、17，另有客机出现状态的记录。仍需把毒状态起止与具体命中逐次对齐。",
+      "runs": [
+        "contact-run-isolation4-c",
+        "contact-run-sewer2a-b"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack2",
+        "idle",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack1",
+          "guest",
+          25
+        ],
+        [
+          "attack2",
+          "host",
+          17
+        ]
+      ],
+      "projectiles": []
+    },
+    "hatred": {
+      "status": "部分",
+      "finding": "宽挥命中 26，另一人靠近后受击者一致。普通挥击、击退和抑郁的归属待验。",
+      "runs": [
+        "contact-run-cave3-a",
+        "contact-run-isolation4-c"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack_wide",
+        "idle",
+        "ritual1",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack_wide",
+          "guest",
+          26
+        ]
+      ],
+      "projectiles": []
+    },
+    "schizo": {
+      "status": "部分",
+      "finding": "三种挥击都实际命中 8。断头部位的双端状态及断头后招式待验。",
+      "runs": [
+        "contact-run-community_center1-a",
+        "contact-run-isolation3-c"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack2",
+        "attack3",
+        "idle",
+        "run"
+      ],
+      "melee": [
+        [
+          "attack1",
+          "guest",
+          8
+        ],
+        [
+          "attack1",
+          "host",
+          8
+        ],
+        [
+          "attack2",
+          "guest",
+          8
+        ],
+        [
+          "attack2",
+          "host",
+          8
+        ],
+        [
+          "attack3",
+          "host",
+          8
+        ]
+      ],
+      "projectiles": []
+    },
+    "paranoia": {
+      "status": "部分",
+      "finding": "两种挥击均命中 23。还缺身体状态和可受击部位变化前后的对照。",
+      "runs": [
+        "contact-run-isolation3-c"
+      ],
+      "paired_poses": [
+        "attack2",
+        "attack3",
+        "run1"
+      ],
+      "melee": [
+        [
+          "attack2",
+          "guest",
+          23
+        ],
+        [
+          "attack3",
+          "guest",
+          23
+        ]
+      ],
+      "projectiles": []
+    },
+    "psilocybin": {
+      "status": "通过",
+      "finding": "客机触发原敌对条件，双方见到攻击动作，首次近战由客机承受 60 点，房主未受该击。",
+      "runs": [
+        "contact-run-deep_forest1-a",
+        "contact-run-detailed3-e"
+      ],
+      "paired_poses": [
+        "attack",
+        "idle",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack",
+          "guest",
+          60
+        ]
+      ],
+      "projectiles": []
+    },
+    "victim": {
+      "status": "部分",
+      "finding": "普通挥击实际命中 12。视线遮挡与暴露的个人精神异常还缺成对样本。",
+      "runs": [
+        "contact-run-deep_forest1-a",
+        "contact-run-isolation4-c",
+        "contact-run-slaughterhouse3a-b"
+      ],
+      "paired_poses": [
+        "attack",
+        "idle",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack",
+          "guest",
+          12
+        ]
+      ],
+      "projectiles": []
+    },
+    "writhe": {
+      "status": "部分",
+      "finding": "两种攻击分别命中 24、40。跃扑接触、抱持期间谁受控以及恢复时机待验。",
+      "runs": [
+        "contact-run-community_center1-a",
+        "contact-run-detailed3-e",
+        "contact-run-isolation3-c"
+      ],
+      "paired_poses": [
+        "attack2",
+        "attack3",
+        "idle",
+        "leap_end",
+        "leap_start",
+        "leaping",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack2",
+          "guest",
+          24
+        ],
+        [
+          "attack3",
+          "guest",
+          40
+        ],
+        [
+          "attack3",
+          "host",
+          40
+        ]
+      ],
+      "projectiles": []
+    },
+    "alcoholic": {
+      "status": "部分",
+      "finding": "两端均记录到瓶与砖的原弹体。拳击、横穿后首次碰撞者及酸伤或恶心归属待验。",
+      "runs": [
+        "contact-run-detailed1-e",
+        "contact-run-isolation4-c"
+      ],
+      "paired_poses": [
+        "puke",
+        "throw",
+        "walk_weapon"
+      ],
+      "melee": [],
+      "projectiles": [
+        "projectile_alcoholic_bottle.tscn",
+        "projectile_alcoholic_brick.tscn"
+      ]
+    },
+    "cultist": {
+      "status": "部分",
+      "finding": "两种近战均命中 15，火焰和虫群两端生成。毒、螺旋、血眼照射及摧毁后停伤待验。",
+      "runs": [
+        "contact-run-detailed2-e",
+        "contact-run-isolation5-c",
+        "contact-run-sewer2a-b"
+      ],
+      "paired_poses": [
+        "attack_alchemy",
+        "attack_melee2",
+        "attack_melee3",
+        "idle",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack_melee2",
+          "guest",
+          15
+        ],
+        [
+          "attack_melee3",
+          "guest",
+          15
+        ]
+      ],
+      "projectiles": [
+        "projectile_cultist_flame_burst.tscn",
+        "projectile_cultist_swarm.tscn"
+      ]
+    },
+    "duality": {
+      "status": "部分",
+      "finding": "两种持械近战各命中 20，恐惧球两端生成。发射后第二人横穿并实际吃到该球仍缺证据。",
+      "runs": [
+        "contact-run-deep_forest1-a",
+        "contact-run-detailed1-e",
+        "contact-run-isolation5-c"
+      ],
+      "paired_poses": [
+        "attack_sorcery",
+        "attack_weapon1",
+        "attack_weapon2",
+        "idle",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack_weapon1",
+          "guest",
+          20
+        ],
+        [
+          "attack_weapon2",
+          "guest",
+          20
+        ],
+        [
+          "attack_weapon2",
+          "host",
+          20
+        ]
+      ],
+      "projectiles": [
+        "projectile_fear_ball.tscn"
+      ]
+    },
+    "dysmorphia": {
+      "status": "证据不足",
+      "finding": "两端见到吐唾动作，未取得能唯一对应到该弹体的首次碰撞与受伤者。",
+      "runs": [
+        "contact-run-detailed1-e",
+        "contact-run-isolation5-c",
+        "contact-run-sewer2a-b"
+      ],
+      "paired_poses": [
+        "attack",
+        "idle"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "hanged": {
+      "status": "部分",
+      "finding": "两端都生成呕吐弹。伏击只生成一次、第二人穿过后具体命中谁仍待验。",
+      "runs": [
+        "contact-run-detailed1-e",
+        "contact-run-isolation6-c"
+      ],
+      "paired_poses": [
+        "idle_twitching",
+        "vomit"
+      ],
+      "melee": [],
+      "projectiles": [
+        "projectile_hanged_spit.tscn"
+      ]
+    },
+    "hollow": {
+      "status": "部分",
+      "finding": "两端记录到相同球体。仍缺两人同时靠近时的完整数量核对及首次命中归属。",
+      "runs": [
+        "contact-run-detailed1-e",
+        "contact-run-isolation6-c"
+      ],
+      "paired_poses": [
+        "idle"
+      ],
+      "melee": [],
+      "projectiles": [
+        "projectile_hollow_orb.tscn"
+      ]
+    },
+    "slug": {
+      "status": "部分",
+      "finding": "直喷和雾弹两端均有记录。仍缺离开雾区后最后一次伤害与停伤时间。",
+      "runs": [
+        "contact-run-abyss1-a",
+        "contact-run-abyss1-b",
+        "contact-run-detailed4-e",
+        "contact-run-sewer2a-b"
+      ],
+      "paired_poses": [
+        "crawl",
+        "idle_ambush",
+        "spew_long",
+        "spew_quick"
+      ],
+      "melee": [],
+      "projectiles": [
+        "projectile_slug_mist.tscn",
+        "projectile_slug_spit.tscn"
+      ]
+    },
+    "rupture": {
+      "status": "部分",
+      "finding": "普通近战命中 18，远程吐弹两端生成。激光动作的预警、发射与首次碰撞还需串起。",
+      "runs": [
+        "contact-run-isolation5-c"
+      ],
+      "paired_poses": [
+        "attack_laser",
+        "attack_melee1",
+        "walk"
+      ],
+      "melee": [
+        [
+          "attack_melee1",
+          "guest",
+          18
+        ]
+      ],
+      "projectiles": [
+        "projectile_rupture_spit.tscn"
+      ]
+    },
+    "negative": {
+      "status": "部分",
+      "finding": "独立实例在客机消失，困难深林原图复测两端均有同一敌人并出现祈祷。尚不能将独立实例的缺失算作战役缺陷；火、矛、毒球分别命中谁仍待验。",
+      "runs": [
+        "contact-run-deep_forest1-hard-h"
+      ],
+      "paired_poses": [
+        "idle",
+        "pray",
+        "walk"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "negative2": {
+      "status": "部分",
+      "finding": "独立实例中两端出现挥击与掉血；困难深林原图也确认实体存在。仍缺两臂各自碰撞区内外的对照。",
+      "runs": [
+        "contact-run-deep_forest1-hard-h",
+        "contact-run-detailed2-e",
+        "contact-run-isolation5-c"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack2",
+        "walk_weapon"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "torcher": {
+      "status": "部分",
+      "finding": "客机处于喷火区有 10 点伤害，双人进区也有各自掉血记录。离开与打断后最后一次伤害待验。",
+      "runs": [
+        "contact-run-abyss2-a",
+        "contact-run-detailed4-e",
+        "contact-run-isolation6-c",
+        "contact-run-slaughterhouse3a-b"
+      ],
+      "paired_poses": [
+        "attack_weapon",
+        "idle_weapon",
+        "walk_weapon"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "anemone": {
+      "status": "部分",
+      "finding": "两端均见出手并记到附近伤害。预警位置、具体哪只手命中和复用后的旧手是否停伤仍待验。",
+      "runs": [
+        "contact-run-cave3-a",
+        "contact-run-isolation6-c"
+      ],
+      "paired_poses": [
+        "attack",
+        "idle",
+        "walk"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "trauma": {
+      "status": "通过",
+      "finding": "一人在圈外时仅圈内队友受爆炸伤害；两人都在圈内时各结算一次。另计每次 2 点的持续伤。原目标倒地后的改追已通过。",
+      "runs": [
+        "contact-run-abyss1-a",
+        "contact-run-abyss1-b",
+        "contact-run-detailed4-e",
+        "contact-run-isolation7-c"
+      ],
+      "paired_poses": [
+        "explode",
+        "idle",
+        "walk"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "froggy": {
+      "status": "差异待复核",
+      "finding": "屠宰场原图，客机触发原受击入口。仅客机进圈时正常掉血；两人距敌均约 1.18 米时客机 100→71.12，房主仍为 100。两端敌人均消失；待用可操作状态与正常武器复核。",
+      "runs": [
+        "contact-run-detailed4-e",
+        "contact-run-isolation7-c",
+        "contact-run-slaughterhouse3a-b",
+        "contact-run-slaughterhouse3a-edge-callback-h",
+        "contact-run-slaughterhouse3a-edge-g"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "giant": {
+      "status": "部分",
+      "finding": "两端见到身体挥击与踩踏，记录到目标掉血。跨越扩散波前的时机与伤害来源待验。",
+      "runs": [
+        "contact-run-highway1-c",
+        "contact-run-isolation6-c"
+      ],
+      "paired_poses": [
+        "attack1",
+        "attack_step1",
+        "idle",
+        "walk"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "cradle": {
+      "status": "部分",
+      "finding": "原爆开动作后，单人暴露时仅客机出现状态 9，两人暴露时两端都有。还需核对同一次爆开是否重复施加。",
+      "runs": [
+        "contact-run-isolation6-c"
+      ],
+      "paired_poses": [
+        "burst",
+        "walk_bursted"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "stasis_trap": {
+      "status": "部分",
+      "finding": "破坏后双方的陷阱都消失。没有取得完整的吐弹命中与掉落领取记录。",
+      "runs": [
+        "contact-run-cave1-b",
+        "contact-run-cave1-edge-g",
+        "contact-run-cave1-specific-d",
+        "contact-run-detailed4-e",
+        "contact-run-isolation7-c"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "reflection": {
+      "status": "证据不足",
+      "finding": "已做两人不同朝向与远程条件。尚无可归因的诅咒或呕吐弹命中样本。",
+      "runs": [
+        "contact-run-detailed3-e",
+        "contact-run-venue1_library-b",
+        "contact-run-venue1_library-specific-d"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "dolores_haunt": {
+      "status": "部分",
+      "finding": "两端实体都已激活并进入危险窗口，贴近时本轮未抓住玩家。还缺冻结、致死与同伴能否继续操作。",
+      "runs": [
+        "contact-run-venue1_library-edge-g",
+        "contact-run-venue1_library-specific-d"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "mannequin7": {
+      "status": "部分",
+      "finding": "客机在抓取范围内被抓、冻结并延迟死亡，房主在外存活且未冻结。双方交换注视者后的对照待补。",
+      "runs": [
+        "contact-run-gehenna1-edge-death-h",
+        "contact-run-gehenna1-edge-g",
+        "contact-run-gehenna1-specific-d"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "masked_jester": {
+      "status": "部分",
+      "finding": "低理智客机接触后进入个人对话，远处房主仍可活动。选择后的转移与控制解除待验。",
+      "runs": [
+        "contact-run-abyss1-edge-g",
+        "contact-run-abyss1-node-f",
+        "contact-run-detailed3-e"
+      ],
+      "paired_poses": [
+        "female_idle1",
+        "female_walk",
+        "take_off_mask"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "anima": {
+      "status": "部分",
+      "finding": "客机触发一次反伤，记录到 1 点。反复击打后的特殊转移及其接收者待验。",
+      "runs": [
+        "contact-run-parking_lot3-specific-d"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "visage": {
+      "status": "通过",
+      "finding": "客机触发原反伤入口后独自承受 1 点黑暗反伤，旁边房主血量不变。取样从受击回调开始。",
+      "runs": [
+        "contact-run-sulfur_pit3-specific-d"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "masked": {
+      "status": "通过",
+      "finding": "客机独自参与原赌局砸瓶回合，血量从 100 降到 90，房主维持 100。",
+      "runs": [
+        "contact-run-venue1_library-b",
+        "contact-run-venue1_library-specific-d"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "corvian_male": {
+      "status": "通过",
+      "finding": "客机触发角色原伤害事件，血量从 100 降到 80，房主未扣血。",
+      "runs": [
+        "contact-run-cave1-b"
+      ],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    },
+    "amalgam": {
+      "status": "证据不足",
+      "finding": "已加载原实体做视线对照，未得到可归因的精神异常。自然出现地点与条件仍待定位。",
+      "runs": [
+        "contact-run-abyss1-b",
+        "contact-run-detailed3-e",
+        "contact-run-isolation7-c"
+      ],
+      "paired_poses": [
+        "idle"
+      ],
+      "melee": [],
+      "projectiles": []
+    },
+    "devourer": {
+      "status": "入口受阻",
+      "finding": "可定位追踪与吞噬脚本；未找到可加载的原敌人场景或正式地图入口，无法取得双人吞噬实测。",
+      "runs": [],
+      "paired_poses": [],
+      "melee": [],
+      "projectiles": []
+    }
+  },
+  "runs": {
+    "contact-run-abyss1-a": {
+      "label": "contact-abyss1-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "e0fee26f4d4bcdbd4cb935b830847c4f68a108883eb1e25b56031f7f40fd288d",
+        "e3b7728146d48492d212d26c4e9da57caea521a8e8285048accb96714894b0cd"
+      ]
+    },
+    "contact-run-abyss1-b": {
+      "label": "contact-abyss1-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "98b5db4452675ad2338812433810adbae13dbbf742ced61e48fce0e874c773d4",
+        "968c9252b7066dae39cec297899a59c3083686b3da4d3c8ded1a67289ef0cb32"
+      ]
+    },
+    "contact-run-abyss1-edge-g": {
+      "label": "contact-abyss1-edge-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "e5a05ab749ba01c6d3303649ee417989cc4e1de70a322d23b429a6d51ff0062c",
+        "be072e11b39ffcfba88d55ead4a8c95f652f0fd07ebffc06be747ee87bff3a49"
+      ]
+    },
+    "contact-run-abyss1-node-f": {
+      "label": "contact-abyss1-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "8cc470769eee61b20c0032f73f9f8821df955cd23ebeb12fc1e0c7891490d0cc",
+        "f79fe2a6a7c708aa61ffe4ae1fbae2e2ca2e0c12786df1f112449bf840b7d00f"
+      ]
+    },
+    "contact-run-abyss2-a": {
+      "label": "contact-abyss2-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "24074730474745954a63cf07e51cd7bd964d79fab676befc14a3e56a8458b45d",
+      "log_sha256": [
+        "9c858c08aba30cc370d7a6b780d704b751ab1ffff8a202ebe803e04183db9dfa",
+        "46dca3ac79d742fa6f13c7212608b170218dc26ff7b47883fde3b2ff3ff709ca"
+      ]
+    },
+    "contact-run-abyss4-a": {
+      "label": "contact-abyss4-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8",
+      "log_sha256": [
+        "257debcd17bf9ecb2b879c36cece31a3b73c216e431108dc04e513578e7a0f48",
+        "29268a8ada187fbfe046e5c067f8ac0a871e34b55982b67ad7a822cb9cef85bb"
+      ]
+    },
+    "contact-run-abyss4-node-f": {
+      "label": "contact-abyss4-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8",
+      "log_sha256": [
+        "b1ab99f12ad2701579a480dfe2b4a9dc2f9a2fe351de771b49ffe5f5352430be",
+        "12925915631f1169566c9cd7edd13cfe64b9a0395a850bd4d38ba2fa15fba900"
+      ]
+    },
+    "contact-run-abyss4-specific-d": {
+      "label": "contact-abyss4-specific-02",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8",
+      "log_sha256": [
+        "b194dc13cdb8d1a08ea4181e097f3f77c982ca9ac176fbcb7eeb6af4391efeb4",
+        "e0463d0a6ebb35aaf78a2203a2585997fc02db504f7bf96fcb2d8377f55c9d39"
+      ]
+    },
+    "contact-run-arena_descension-a": {
+      "label": "contact-arena-descension-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "4e407d75a9d68cd231550ace2a0bae555774d7b870cf4ed6f7ef1ae7648b72a4",
+        "ebfe6054061583c1cb9d8b126bb38fa3d4533adb815f62e0db12efdcf86c895e"
+      ]
+    },
+    "contact-run-arena_descension-edge-g": {
+      "label": "contact-arena-descension-edge-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "6fff455a9a671aa823c9a036fd0466bf5dd2b4f8a2052e3ad7f160053629d5f4",
+        "61f3e75386a4a98bbaba0fcd964d25af5eb0c7536f4fecd6cd42cd28274f5788"
+      ]
+    },
+    "contact-run-arena_descension-node-f": {
+      "label": "contact-arena-descension-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "5b7eafef5cdb736c3e2d9f12af843b0c1865a22c95b978d7493deb942c7c9654",
+        "c3f6fb0b8e53b88e6e66bbe3ccc7b16986efb6c5f42a6141c693a94bb83cc4ac"
+      ]
+    },
+    "contact-run-arena_descension-specific-d": {
+      "label": "contact-arena-descension-specific-02",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "5378ac1c97cf39a651e1637f599e29f182cbecfa765dbddefbdb5b625a898d54",
+        "10dcfad521f658b10619f44ec79f28517759ad0fce315e7ce7d5dd2c5b21a899"
+      ]
+    },
+    "contact-run-arena_guilt-a": {
+      "label": "contact-arena-guilt-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "40fbb9f0239a6c5d33d6a5730e7d3a74190b111baf240609fb8dc9199cbb2bc3",
+        "f786bef342932b615b25d9a48ddd3884655ebdd24017b75385f93cb8f6580237"
+      ]
+    },
+    "contact-run-arena_guilt-b": {
+      "label": "contact-arena-guilt-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "cf760c532d74217810c0b2d214e5291a3563343819dba3a3e8bb03e2d44bd95c",
+        "fd848f5c2dcefce07a183b867330ffd43ede7e612220616f195658ee8f589ad6"
+      ]
+    },
+    "contact-run-arena_guilt-node-f": {
+      "label": "contact-arena-guilt-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "0ee5db5d7800c8814471a08795402a51d5348fc9183d3079a773a5d35c9b15b9",
+        "0fdbef998240aeeb349872042143c590680f1c763164843569dc788e70feec03"
+      ]
+    },
+    "contact-run-arena_guilt-specific-d": {
+      "label": "contact-arena-guilt-specific-02",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "09ecdafdbbd275f32863a8c60541d931bdc8a298a98a8903453829137f09819a",
+        "4d1cdbb239653e7070c6ebab608763a57af41722e18b183a7e7e3be0613e5a7b"
+      ]
+    },
+    "contact-run-arena_surgery_room-a": {
+      "label": "contact-arena-surgery-room-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "dde9705b6dd23d11a07761b3496d2df9b6b23482d6d5e921154a924f99d3311c",
+        "4aa50d81cbd0e8e0924655cc594d760de634330542987646b2f81ccea3571088"
+      ]
+    },
+    "contact-run-arena_surgery_room-node-f": {
+      "label": "contact-arena-surgery-room-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "29fc52ae596bec40f19accd1be91e1975c01bd0279c00f60e429c1a0a543c072",
+        "acaf747ed65f526c64a32fd065bd5b077d776f46eec723e6db8806ae181ee146"
+      ]
+    },
+    "contact-run-cave1-b": {
+      "label": "contact-cave1-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "e59977355fd7d7e52a1f00da2faa086323262be15efa92bb9035bc8f102f213b",
+        "a54fd66b11d06749536547052f2ba3e444822c9871778aa132e516318e89e751"
+      ]
+    },
+    "contact-run-cave1-edge-g": {
+      "label": "contact-cave1-edge-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "b65f556c33d95e2570096b4dcdbd925c6a0dae78fa0c4e0fd9bb457702621f22",
+        "88987c625006cf7c54e311e0c5ad0da88689e743bca8669bf31ff98cbef61a7d"
+      ]
+    },
+    "contact-run-cave1-node-f": {
+      "label": "contact-cave1-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "c50565af494152367828d14777e029d8f7f6b0c3c2a70d1e90c66bb9c5de2cb1",
+        "10eeae55818d6748de4b4b8c7eb26059b175b9e0f5903c556fb5b83d1fe86e15"
+      ]
+    },
+    "contact-run-cave1-specific-d": {
+      "label": "contact-cave1-specific-02",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "b76b246d2178c13192887f179da882fb14ee09efee52d13136a8bfc049aa755b",
+        "839b3b97fcf88a4044307b144c86c54f269a9a4d55a6f817cd7b7688e815e1e1"
+      ]
+    },
+    "contact-run-cave3-a": {
+      "label": "contact-cave3-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "0b64164cbac34f2809e96056a45e07a3c9faf42f2f198db9fb974b280624b2c0",
+        "c5bb7cdc78409adc83338a30356cdf1e60113fce72c58b49b6e54fc4eb20a91d"
+      ]
+    },
+    "contact-run-cave3-node-f": {
+      "label": "contact-cave3-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "3020036f7cd76ea8c7cf7377efa99408e579fb3b18ad41d63d0cfa9bccd4905d",
+        "e28c81ec902fdb0050f3545b96cfb417b63d1afe04721e88bf3615c34bdde18e"
+      ]
+    },
+    "contact-run-community_center1-a": {
+      "label": "contact-community-center1-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "c4c91d3852716e71235c567dbd7ee16c86a72d0598b6a9ca9b5d8a55557b93ff",
+      "log_sha256": [
+        "d27295419e61a0caae4d6ae77ab54d38424a0b9361b952e3b779382f409a6394",
+        "88650f75acb252aea552703ac3729ea5a29fa8e9f0f927ff435ba73ff8ec677b"
+      ]
+    },
+    "contact-run-community_center1_alt-b": {
+      "label": "contact-community-center1-alt-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "15de512039dd55e469d3fd7a006cffbe31424b3ac98d75c825dcdd1224d17fe9",
+      "log_sha256": [
+        "cf42d9b141934b84f7b7ccdc51fd9f54e7ea01d7c3112957e298ec5568914c88",
+        "14ff9ec867af528fd5edab370c04d9b8454f22210fb1fd3c58ca23a3ea1e8f46"
+      ]
+    },
+    "contact-run-deep_forest1-a": {
+      "label": "contact-deep-forest1-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "da6abdb328f124f181da11cfb4730afdf6065830fa67cb469db6e736d5efbca8",
+        "5c8fdff1de085fd13f941467fe8fe89b9ac606d8bc89961febc00d94f0cecf6c"
+      ]
+    },
+    "contact-run-deep_forest1-hard-h": {
+      "label": "contact-deep-forest1-hard-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "95addec57ff3d453fe1ab9e55712684b18a8c7faa806caf5d2cfcf1ddc2256b2",
+        "56a879f64f45bfa28d5cf41cb06367a3e86520d5ac7c2ecf51c40c7905f92219"
+      ]
+    },
+    "contact-run-deep_forest1-node-f": {
+      "label": "contact-deep-forest1-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "37f1707b3112790095f32bf940f6888c991cbb2bbbf0f3810f8dc3eaeb4e1958",
+        "23f5eaf75a7752365d845244d569740630233f320c01bad380405e06a716fdee"
+      ]
+    },
+    "contact-run-detailed1-e": {
+      "label": "contact-detailed1-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "62eff3caa6260ae6f9f07717663f263e5e20f78df3740cb156f1980929f25799",
+        "331e6e352376569adee4dc08890f164f78e5d4b274d53eee48a5ef90391dc102"
+      ]
+    },
+    "contact-run-detailed2-e": {
+      "label": "contact-detailed2-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "3ea3d2a91dd8be5d358fe98209c5a3bcd23170f741408c4f6c1927ced1dc27ff",
+        "9a7fe1cc31fc1c911d0775a6b00af554f160ef4f9157b110936a79523780f305"
+      ]
+    },
+    "contact-run-detailed3-e": {
+      "label": "contact-detailed3-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "8254ee4e3921b4ddb3d5c7ead4815deb01896294e3eb2bb4f1992a2a28fbcebd",
+        "8fe09c7c59ad24ce0fe3aa5bf3bf91a085285f40d008e0ead83cb2e217a75c34"
+      ]
+    },
+    "contact-run-detailed4-e": {
+      "label": "contact-detailed4-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "8a91941684b8d08c2fbc9242cc04258073db77bcb04a28e54133a97c7ad3653b",
+        "0733296ed97fbad3aefad4ee2a25d7c1b95c49277f7fc4f7932491a964ab3850"
+      ]
+    },
+    "contact-run-garden1-b": {
+      "label": "contact-garden1-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "80843edb67209783e28e7fa7e0e53c47df7c23d34369953b3b4efc1be2c5bf1e",
+      "log_sha256": [
+        "961af22364b9d7f344e5e37cefdfd1482ba24976cc8010da9ea5321ee7b815cc",
+        "fc0dc1548ca4ed9478c56a4e337f8f5e0ff19d74f10fabe49e73e062004e89e4"
+      ]
+    },
+    "contact-run-gehenna1-a": {
+      "label": "contact-gehenna1-01",
+      "collection_finished": false,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "f3d65964ad7dce9de9dd8025a328571ef0c5c9d36df409bc87e3aaa9c7218177",
+        "4db0ab70ceab0e9e961d85b81c02de70b5127b55696c1a2d8cd715e95faf33c0"
+      ]
+    },
+    "contact-run-gehenna1-edge-death-h": {
+      "label": "contact-gehenna1-edge-death-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "5d4d037b4b9f38a951e8a770fbda9b9e19e7c44388a83cdc921d4447592a1ea0",
+        "02a17d212072193116f203598cfe7150d9371e30626d93e91fd9ef2fe5eecb1c"
+      ]
+    },
+    "contact-run-gehenna1-edge-g": {
+      "label": "contact-gehenna1-edge-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "8079984e81533f51a110b7c1dc652b22cb6f2960d30da5f17be299588fb6f867",
+        "0798271da57c30c1763ec2924e5415ce3e6a5a6cc0c16bc333dcc2d184b5735c"
+      ]
+    },
+    "contact-run-gehenna1-specific-d": {
+      "label": "contact-gehenna1-specific-02",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "6fbba2a8a50018836c839d2f2ff643c3e511af2bbe9f1c31b8d0421da002b805",
+        "554efda58f96dd4c7338a90cb7fbd229ba8812cf8c431bf1355c4b7b519e6dc6"
+      ]
+    },
+    "contact-run-highway1-a": {
+      "label": "contact-highway1-01",
+      "collection_finished": false,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "7826804c94b872cd7b4b28aa2280f3a5630b5d425dd87002824bb446bcd62569",
+        "4f289260a3f85ebcf560fbdfdb3d8bda3f052714bbea54958cd8387ff5387d5f"
+      ]
+    },
+    "contact-run-highway1-c": {
+      "label": "contact-highway1-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "275ef06ee7c4454dea352c976c427830b4b3b6d7b858e4b5505377dd9b7410a9",
+        "2ad83c23af38a6d878bad12ec9ff6995ea74d060c266aa01fbb991fa2c52098c"
+      ]
+    },
+    "contact-run-highway1-fight-h": {
+      "label": "contact-highway1-fight-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "e132dac5273869fbe70b66366c4ad4809fda00a6961f79e6271b559a1ba9ddc3",
+        "e9ef38dabf56db564d3caf67bc28b962c70128349010d6ade30e36f3b2d0907e"
+      ]
+    },
+    "contact-run-isolation1-c": {
+      "label": "contact-isolation1-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "1089c28d0d783c129a55ddebb79231ca65438b0fb253623cc741315b262081cf",
+        "5ae91e5b9ea4d02bd7a519fe1f5f31c3ccbe75afc4d8979f4bdbbb6c3ac43c6e"
+      ]
+    },
+    "contact-run-isolation2-c": {
+      "label": "contact-isolation2-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "35a67d1c09df0d39f63cac310f54540c7d4c3f9ca6595ba16a92b284061b7f2b",
+        "68240d608f23935bff17e0189deb44e3b4df2b2b0ebe19628cbfb503a1508398"
+      ]
+    },
+    "contact-run-isolation3-c": {
+      "label": "contact-isolation3-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "d21f5bdf797045bd8cfe3acd6d1ce16efe1a901de38f6251947f848488f87c7e",
+        "4f8d6a4d0adb11383995af7cc200ce96ed53ce8adb417004bb2083df28bf2e17"
+      ]
+    },
+    "contact-run-isolation4-c": {
+      "label": "contact-isolation4-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "2a0aceccb74ad4d080301d5bda0640cba116905e80533ee33b8e4108c1cf3593",
+        "25d573cc95933431ed31226c0e1aa452a05447069a99afc96c5c3a984e2e7fb7"
+      ]
+    },
+    "contact-run-isolation5-c": {
+      "label": "contact-isolation5-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "5977c36db7183dc766d9f98179edbca1bb25f01282872ede935627cbcf7e29ed",
+        "c4fdc4959305e02925721212e52618d9512aee1bf6760f5bbd4a048e8aa985aa"
+      ]
+    },
+    "contact-run-isolation6-c": {
+      "label": "contact-isolation6-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "f1217c71d647f572071b9e3244672721330df10393d624042fb0cf7bbba4f7a0",
+        "df764cd800b579a7c0ff037ce9c5e467819fc9ccd694d39adf14ad813077c189"
+      ]
+    },
+    "contact-run-isolation7-c": {
+      "label": "contact-isolation7-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "11eccb79438551c2e91f12e43e661c88722d52c85cc0743d03c0b31591df356f",
+        "04952aa6ca24d52d74194b4169b281ee420980e1296ce171a81255dbe433b634"
+      ]
+    },
+    "contact-run-isolation8-c": {
+      "label": "contact-isolation8-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "f667fb6f3ca6f36a86c8c0aeaba17d7b0cf348c0f3458d0a970b7e0a50da6759",
+        "e063885a56a611077473a99a47396140b2801a5258b7ff1c8179ad4f9575a116"
+      ]
+    },
+    "contact-run-parking_lot1-b": {
+      "label": "contact-parking-lot1-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "f9e724784e282fada535868c7b774d6fbba726ac820968889354c07bea7b0e96",
+      "log_sha256": [
+        "1608a835b021daf9e5d56f87b7627813924156052ef88c5a19142f18de0bbf03",
+        "3a8991a5e54d62d520c65a02d3bdd3e538054164ce0412b9ba6a34ac040d581e"
+      ]
+    },
+    "contact-run-parking_lot3-a": {
+      "label": "contact-parking-lot3-01",
+      "collection_finished": true,
+      "headless": false,
+      "seed_sha256": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc",
+      "log_sha256": [
+        "d6f198784c8c8faf172e7b21d3622d6629adab1260d8ef7b3fb55f524f4f012a",
+        "c1bbfbba9ee551940c0a08fca8927eaaac5cf8439147bfbb78ad7fde1318f76a"
+      ]
+    },
+    "contact-run-parking_lot3-b": {
+      "label": "contact-parking-lot3-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc",
+      "log_sha256": [
+        "05236ce4a98d18c67cb771b953569d0850fdb655a34d563efa85584ccddede0a",
+        "c82490f0272c58e95cae95a4520aca74c7764c86f17455af42520cbea9d107b1"
+      ]
+    },
+    "contact-run-parking_lot3-specific-d": {
+      "label": "contact-parking-lot3-specific-02",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc",
+      "log_sha256": [
+        "dd9febfd7daa8e0e18fb599a9c816ed558c3c52e6731f8e1a60a53b3a773f03e",
+        "8d30eae80d0618a42139529e067f18b52f5ee1ce701cf3bac37d22e0983a1881"
+      ]
+    },
+    "contact-run-sewer2a-b": {
+      "label": "contact-sewer2a-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e",
+      "log_sha256": [
+        "68544150039a7a6ec5d02347e71e674ac47b519f79812dc228effebc8820473d",
+        "7e54ea0d5cd67308eff6d91d6bc4bc24f3d0825bdb0e79397a19fbbad5d20c7e"
+      ]
+    },
+    "contact-run-slaughterhouse3a-a": {
+      "label": "contact-slaughterhouse3a-01",
+      "collection_finished": false,
+      "headless": false,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "71846624226bb7a9895a9cae1eacadaa472810ac949d2a147ed23b73a76617ff",
+        "e0124ad73398571aa44fbf090ee04610589ef7fb878e565378e1129eed74f8ae"
+      ]
+    },
+    "contact-run-slaughterhouse3a-b": {
+      "label": "contact-slaughterhouse3a-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "4bed5d0078c6c18f039e1544810a6da9fe85f2a5390a58fed77068fec69fe82b",
+        "521144a153afef9216c3de408b34f68c964b13de0985a1bea5f65d1bdc53ecd0"
+      ]
+    },
+    "contact-run-slaughterhouse3a-edge-callback-h": {
+      "label": "contact-slaughterhouse3a-edge-callback-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "ff8d3372a3596f8738c2d366c046d158886846ba6d85f4cd7817957e145645f3",
+        "b7a6e630343f536396ecd798ea543244b50c2af9ba8c3eee3b4489d0d1b53ced"
+      ]
+    },
+    "contact-run-slaughterhouse3a-edge-g": {
+      "label": "contact-slaughterhouse3a-edge-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "83d5a96eeda80fb2708489d502fce9a5690842887264d3d2d7db6442420de4e0",
+        "64f3f7b0368249b630b9639b68a62aac114904c2e1089178f643e80a076ebe0d"
+      ]
+    },
+    "contact-run-slaughterhouse3a-node-f": {
+      "label": "contact-slaughterhouse3a-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "7ce131f1901c28a35aec21748bd91b1bda39e4701c03ad4953f6604577afb109",
+        "24b299cc2f3ac0225f35f4d95c5ae1e58865d7556fabbfb93354fe71c9dd2d7e"
+      ]
+    },
+    "contact-run-sulfur_pit2-b": {
+      "label": "contact-sulfur-pit2-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "0c04e517c09c381f8840469ffe71a81d8736892f30b21ef4f98e80ee71dd73ad",
+        "b449487572fa3ab64fc812f65d765a1f31588faf3b234a66bb2f2bdcaeab6d24"
+      ]
+    },
+    "contact-run-sulfur_pit2-node-f": {
+      "label": "contact-sulfur-pit2-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "24710f37b76f4c5245b3052b3046c59e4c65b077178a460932b0aea2950dd89b",
+        "1b57276fa2953e2f2885ec20df130f992429c7caada7178c5b82ea40ae0c724c"
+      ]
+    },
+    "contact-run-sulfur_pit3-b": {
+      "label": "contact-sulfur-pit3-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "b8992e19c80dec184aa8edfe031f43ff562ce2c291156e12ed1a259c33a228f7",
+        "710a1cb4dbcd0778242d94112d0a9dd702b331612e416eb532b1422327b73f01"
+      ]
+    },
+    "contact-run-sulfur_pit3-node-f": {
+      "label": "contact-sulfur-pit3-node-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "feecf3ef3feb79267ff866da5f60ed3ad8cfe911e7234cbe8851ddfe8809f67c",
+        "a80ed579bb864302c709a17dc28fd492fece64114093754eeb1dc2d02f56ba1a"
+      ]
+    },
+    "contact-run-sulfur_pit3-specific-d": {
+      "label": "contact-sulfur-pit3-specific-02",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12",
+      "log_sha256": [
+        "5ed5dc982b8747b96067274925b5422a5406209d96c84c504d8430591457c6b0",
+        "8fd108ee828594de45ebec2f2d830ce404740ca1dad8a6a612b9d5a3d764afdd"
+      ]
+    },
+    "contact-run-venue1_library-b": {
+      "label": "contact-venue1-library-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b",
+      "log_sha256": [
+        "bf2a9f9fee0b679e36d37ab4c12eeff9e95a4d412133f18962b765d0498d1ad8",
+        "8417c7691101371a7646af494eeabdce6e067a993768c27017e12f9053d8c4d3"
+      ]
+    },
+    "contact-run-venue1_library-edge-g": {
+      "label": "contact-venue1-library-edge-01",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b",
+      "log_sha256": [
+        "5c0a33f0e6b0e6e9bb3f92a67af60d3a696a60444474338672a3621184974f9c",
+        "d8c2443452054036cf2ef880fe630efe640499d9faf4c5134b49865f4ee1b3e2"
+      ]
+    },
+    "contact-run-venue1_library-specific-d": {
+      "label": "contact-venue1-library-specific-02",
+      "collection_finished": true,
+      "headless": true,
+      "seed_sha256": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b",
+      "log_sha256": [
+        "8fc892569228a234c1ce6522b2a314d8db041a73685e44f856113ab8a30812fa",
+        "f75dc880e2cff5676018cff367f1ad572df284c44618ad9062357d3647ea94f4"
+      ]
+    }
+  }
+}

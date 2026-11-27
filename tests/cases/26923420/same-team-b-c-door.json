@@ -1,0 +1,43 @@
+{
+  "label": "same-team-b-c-door",
+  "scope": "Same team health fork. Only the guest is placed near the authored C door. Corridor traversal remains unverified.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--slot3-case=guest-door"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "897ca76c5268e5082ea8fab5ca91ccdb5b4f8ebddd946ded42581b2ce1eb8de1"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "port": 28637,
+  "timeout": 900,
+  "resume_case": "same-team-b-c-03",
+  "resume_result_sha256": "2df538bc1f9a4fb46d3024376327b29806ce0ea70c3dc6d8adb99a36e3521bec"
+}

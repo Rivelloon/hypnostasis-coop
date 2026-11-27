@@ -92,6 +92,46 @@ var _base_title: = ""
 var _broken: Dictionary = {}
 
 
+var friendly_fire := false
+var _friendly_fire_revision := 0
+
+func set_friendly_fire(enabled: bool) -> void:
+	if is_online() and multiplayer.is_server() and friendly_fire != enabled:
+		_sync_friendly_fire.rpc(enabled, _friendly_fire_revision + 1)
+
+@rpc("authority", "call_local", "reliable")
+func _sync_friendly_fire(enabled: bool, revision: int) -> void:
+	friendly_fire = enabled
+	_friendly_fire_revision = revision
+	for remote in _remotes.values():
+		remote._update_collision()
+
+func team_weapon_hit(victim: int, amount: float) -> void:
+	if not is_online() or not friendly_fire or throwable_effect_depth > 0:
+		return
+	if multiplayer.is_server():
+		_apply_team_hit(1, victim, amount)
+	else:
+		_request_team_hit.rpc_id(1, victim, amount, _friendly_fire_revision)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_team_hit(victim: int, amount: float, revision: int) -> void:
+	if multiplayer.is_server() and revision == _friendly_fire_revision:
+		_apply_team_hit(multiplayer.get_remote_sender_id(), victim, amount)
+
+func _apply_team_hit(shooter: int, victim: int, amount: float) -> void:
+	if not friendly_fire or shooter == victim or not is_finite(amount) or amount <= 0:
+		return
+	if _my_scene == "" or not _team_member_live(shooter) or not _team_member_live(victim):
+		return
+	player_call(victim, "take_damage", [amount, 1, G.DamageType.NONE, G.DamageSource.OTHER])
+
+func _team_member_live(peer: int) -> bool:
+	if peer == 1:
+		return Util.Player() != null and Util.Player().alive()
+	var other = _remotes.get(peer)
+	return is_instance_valid(other) and other.visible and not other.is_dead() and _peer_scene.get(peer, "") == _my_scene
+
 var throwable_effect_depth: = 0
 
 
@@ -174,7 +214,7 @@ func _ready() -> void :
 	var scoreboard: Node = (load("res://scripts/mp/session/scoreboard.gd") as GDScript).new()
 	scoreboard.name = "Scoreboard"
 	add_child(scoreboard)
-	var chat: Node = (load("res://scripts/mp/session/chat.gd") as GDScript).new()
+	var chat: Node = (load("res://scripts/coop/team_chat.gd") as GDScript).new()
 	chat.name = "Chat"
 	add_child(chat)
 	var death_feed: Node = (load("res://scripts/mp/session/death_feed.gd") as GDScript).new()
@@ -503,6 +543,12 @@ func _track_local_death() -> void :
 			_local_died_at = now
 			print("MPSession: I died; waiting for a revive")
 		_replace_death_prompt(p)
+		if is_online() and not _group_reloading and now - _local_died_at > 3.0 and not p.has_node("CoopSpectator"):
+			var camera = preload("res://scripts/coop/spectator_camera.gd").new()
+			camera.name = "CoopSpectator"
+			camera.session = self
+			camera.player = p
+			p.add_child(camera)
 
 func request_revive(peer_id: int) -> void :
 	var rescue = get_node_or_null("RescueCoordinator")
@@ -515,6 +561,10 @@ func _net_revive() -> void :
 	return
 
 func _revive_local(p: Node) -> void :
+	var spectator = p.get_node_or_null("CoopSpectator")
+	if spectator != null:
+		spectator.release_view()
+		spectator.queue_free()
 	var screen_was_up: bool = p.hud.screen_die.visible
 	p._dead = false
 	p._trauma = 0
@@ -1352,6 +1402,7 @@ func _on_peer_connected(id: int) -> void :
 
 
 	if multiplayer.is_server():
+		_sync_friendly_fire.rpc_id(id, friendly_fire, _friendly_fire_revision)
 		_net_host_difficulty.rpc_id(id, int(Util.difficulty()), int(Util.Seed()))
 	_scene_entered.rpc_id(id, _my_scene, _arrival_door)
 
@@ -1498,6 +1549,8 @@ func _on_connected_to_server() -> void :
 		)
 
 func _forget_peers() -> void :
+	friendly_fire = false
+	_friendly_fire_revision = 0
 	_peer_scene.clear()
 	_peer_door.clear()
 	_host_was_here = false

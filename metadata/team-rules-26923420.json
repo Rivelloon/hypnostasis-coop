@@ -1,0 +1,320 @@
+{
+  "build": 26923420,
+  "scope": "Two local headless ENet peers, Dummy audio. Restored copies of the 01.31 team checkpoint. No desktop GUI, real IME, WAN latency or balance evaluation.",
+  "archive": "主线/01.31 猫头鹰房间领函前.zip",
+  "member": "host/Roaming/HypnostasisCoop/mp_save2.save",
+  "cases": [
+    {
+      "case": "team-rules-roles",
+      "passed": true,
+      "spec_sha256": "340e0ccd6e6eaa9673164b8150f7312a9300b1dd9f8f17d66e803393b7911d96",
+      "driver_sha256": "82c2f3cd264c10e8dae4f2ec86bbbb5d239291eca0182fca54b2c293c7940354",
+      "pck_sha256": "6a10b2dd1690efd4235528dcd07e8a34dbdaf76a95910fa0e09ecea1bdf48117",
+      "result_sha256": "7a4e4e3aff712deecf2dc0cc010be57ee67199849b13f7afd36ca5f63d391d41",
+      "logs": {
+        "host": "eae6f29d1e753f8327d12c8654f3c66e88e2c2a1aa6acafd96ac6a6621e09762",
+        "guest": "16c94d14f241e6ab12eac104d355af70d6cac189992c06e85b19b85dd94a9a52"
+      },
+      "health": [
+        {
+          "attack": "shot",
+          "enabled": false,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "shot",
+          "enabled": false,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "shot",
+          "enabled": true,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            66.0
+          ]
+        },
+        {
+          "attack": "shot",
+          "enabled": true,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            90.0
+          ]
+        },
+        {
+          "attack": "bomb",
+          "enabled": false,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "bomb",
+          "enabled": false,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "bomb",
+          "enabled": true,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            50.0
+          ]
+        },
+        {
+          "attack": "bomb",
+          "enabled": true,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            50.0
+          ]
+        }
+      ],
+      "chat": "Panel hotkey opened; each role submitted Chinese through LineEdit and Enter. Both histories contained the same two messages and sender identities. Esc cancelled the third line. Forward stayed inactive while typing and use bindings returned."
+    },
+    {
+      "case": "team-rules-extra",
+      "passed": false,
+      "spec_sha256": "20d1777a34e8efaf65052dcab083701b9bf7cd0ff03f99e8babfc672e981e120",
+      "driver_sha256": "a294470323f150dfa764fbf3cf79ecf48eb0b4d0da599d8464f7cd4a171a5941",
+      "pck_sha256": "0b8b2d8cabfb49f479870f54e743e4befd9e50c218e73099492a6f97ce64e287",
+      "result_sha256": "36bd304c6a0d3eca33b24339e425cd3a23ffcfa3906ccca37279d408eccf9f44",
+      "logs": {
+        "host": "a96d9c67016be2ad546b5861f8ca0701517826b92ffd508c3e79ed70080b1326",
+        "guest": "0a72a011dd8a2a0db79b64fe241c210253b86a9c21e16804431c4257f3b1087e"
+      },
+      "health": [
+        {
+          "attack": "knife",
+          "enabled": false,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "knife",
+          "enabled": false,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "knife",
+          "enabled": true,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            82.0
+          ]
+        },
+        {
+          "attack": "knife",
+          "enabled": true,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            82.0
+          ]
+        },
+        {
+          "attack": "nail",
+          "enabled": false,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "nail",
+          "enabled": false,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "nail",
+          "enabled": true,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            21.93
+          ]
+        },
+        {
+          "attack": "nail",
+          "enabled": true,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        }
+      ],
+      "boundary": "First nail fixture put the bomb beyond the receiver at knife spacing. Last guest-to-host nail did not damage the host. This layout is not a passing blast case. The next case places the bomb between the peers."
+    },
+    {
+      "case": "team-rules-nail",
+      "passed": true,
+      "spec_sha256": "05501999cb827df3f38a080168cbab55724b311a399a05791122859b74fe420f",
+      "driver_sha256": "0b0dc9964586dfe669959e4c72b272d6f5c6e5ea309abd1ca5b57abcc813279c",
+      "pck_sha256": "d871c6c1ef46be60702d607e2daf4b334271a7157131ef29256503c516cc8f5e",
+      "result_sha256": "f13139e55379ca9a76fc83cb27054b721a9ddc502661a6d9382044e426b454fa",
+      "logs": {
+        "host": "a3c199659ab75fa570e04c01752b9d7894aee959b1e7b62137e2d92186e5efc9",
+        "guest": "9d0b254a25a7b2906a718e260019ca5515e5167cdc67feab93ace6f72aa92419"
+      },
+      "health": [
+        {
+          "attack": "nail",
+          "enabled": false,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "nail",
+          "enabled": false,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "nail",
+          "enabled": true,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            21.93
+          ]
+        },
+        {
+          "attack": "nail",
+          "enabled": true,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            21.93
+          ]
+        }
+      ]
+    },
+    {
+      "case": "team-rules-direct",
+      "passed": true,
+      "spec_sha256": "78f97cd66b0b5ce5e448bea7d81f75223fb744de57c32dc6813c1d0501c18ecd",
+      "driver_sha256": "e3306d1cd2c53cd3bc72705b65ee39b0f52c6f0749e715f7d1132c6e416cf2b4",
+      "pck_sha256": "c6422338b66ab9a5d60c548b81d3ea6cf6bdc0c08258f1fa4dc4ceb39be40eec",
+      "result_sha256": "2aa0e937e469010fbc1dff19a15cf4fa61159d3025a79e9765fd2c4123c23b0e",
+      "logs": {
+        "host": "3c2bd0f7762d8e4f63190ea545e8ea196929c6574ec3cbf05293983a12f797ca",
+        "guest": "16738060e8c7d483f9d4c9f3daadbe8c16bcca61499edd0e3ac60c8bb005e907"
+      },
+      "health": [
+        {
+          "attack": "shot",
+          "enabled": false,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "shot",
+          "enabled": false,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "shot",
+          "enabled": true,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            66.0
+          ]
+        },
+        {
+          "attack": "shot",
+          "enabled": true,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            90.0
+          ]
+        },
+        {
+          "attack": "knife",
+          "enabled": false,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "knife",
+          "enabled": false,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "attack": "knife",
+          "enabled": true,
+          "shooter": "host",
+          "teammate_hp": [
+            100.0,
+            82.0
+          ]
+        },
+        {
+          "attack": "knife",
+          "enabled": true,
+          "shooter": "guest",
+          "teammate_hp": [
+            100.0,
+            82.0
+          ]
+        }
+      ],
+      "boundary": "Final receiver is a weapon HitBox separate from the remote avatar. Normal fire input for guns; controlled native knife hit_check at contact frame."
+    }
+  ],
+  "save_sha256": "32865fd3ae1f9b03fde079b35a7747f5ac430f2bc5443c95e8981f5bec6d2114"
+}

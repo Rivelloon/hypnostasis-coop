@@ -1,0 +1,53 @@
+{
+  "label": "contact-measure-parking-01",
+  "scope": "Paired follow-up on outstanding attack criteria. Original checkpoints, eligible players, timestamped native events and position changes. Collection alone is not a gameplay verdict.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/parking_lot/parking_lot3.scn",
+    "--contact-slot=0",
+    "--contact-source=res://scenes/parking_lot/parking_lot3.scn",
+    "--contact-detail",
+    "--contact-jobs=abomination:area:attack_tentacle1;abomination:head:attack_spit;anima:repeat"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [],
+  "driver_resources": [
+    "scripts/coop/contact_detail.gd"
+  ],
+  "port": 29813,
+  "timeout": 480,
+  "resume_case": "early-campaign-10",
+  "resume_result_sha256": "bf54b3db842853681b444bd564d83f4cc12b26f5acd779d2a82e149d6d51c25d",
+  "resume_previous_products": {
+    "scripts/coop/spectator_camera.gd": null,
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/coop/survivor_rig.gd": "b84248dfa6768667ed61c5d7fbaebfafce3c15e72fc7c4324d7063eed01ba176",
+    "scripts/player/player.gd": "dbbcc719727daa4f9f89fa577d4b3b08caf053d68cddd781f12b7cf5de8dd36a",
+    "scripts/mp/npc/npc_net.gd": "484128a54e10e9af225fc4e203e2d5ec9806485a65a982fc494dc19ec64c16d6",
+    "scripts/mp/session/mp_session.gd": "5682e3965a2fd94c79baf0222ef5075cd3b5807c60ff17b7207443486f3a36b7"
+  }
+}

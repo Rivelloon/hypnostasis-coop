@@ -1,0 +1,44 @@
+{
+  "label": "inventory-capacity-cold-b",
+  "scope": "Real guest selects expansion from Anima shop in dark room, six shared coins, one personal row. Fresh process readback checks both identities.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--party-risks=capacity-cold",
+    "--inventory-admission-case"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "6e67aa11706d06210fe0d425d8e0138445e1756fd0964311593a1ba75a20cd0e"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd"
+  ],
+  "port": 28765,
+  "timeout": 150,
+  "resume_case": "inventory-capacity-b",
+  "resume_result_sha256": "984db07624b6694eaa5d6b5bf12047d9dac92dc025927fba9e592e4131b8ea5e"
+}

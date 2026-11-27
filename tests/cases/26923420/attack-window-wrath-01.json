@@ -1,0 +1,48 @@
+{
+  "label": "attack-window-wrath-01",
+  "scope": "One real enemy wind-up with staged player positions and timed logging-only melee attribution; capture requires separate two-endpoint adjudication.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--attack-window=wrath"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": true,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": true,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "SLOT3_RESULT PASS"
+  ],
+  "failure_markers": [
+    "SLOT3_RESULT FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/sewer_slot3_case.gd",
+    "scripts/coop/attack_window_case.gd"
+  ],
+  "port": 28637,
+  "timeout": 155,
+  "resume_case": "same-team-abyss-entry-02",
+  "resume_result_sha256": "ca7f97fca00ad85ad6b3516936157b0a3347b8fa6de0e9e634dc9f3c13f45090",
+  "resume_previous_products": {
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/mp/npc/npc_net.gd": "484128a54e10e9af225fc4e203e2d5ec9806485a65a982fc494dc19ec64c16d6"
+  }
+}

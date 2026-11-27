@@ -597,10 +597,12 @@ func target_track_rate(tangential_speed: float, rate_min: float, rate_max: float
 
 
 func has_los() -> bool:
-	if not is_instance_valid(target):
+	# During acquisition the selector probes each candidate before committing a target.
+	var subject: Node3D = _probe if _probe != null else target
+	if not is_instance_valid(subject):
 		return false
 	var from: Vector3 = npc.global_position + Vector3(0, 1.5, 0)
-	var to: Vector3 = target.global_position + Vector3(0, 1.0, 0)
+	var to: Vector3 = subject.global_position + Vector3(0, 1.0, 0)
 	var r = Util.trace_line(from, (to - from).normalized(), npc.get_world_3d().direct_space_state, from.distance_to(to), 1)
 	return not r.hit
 
@@ -638,6 +640,8 @@ func melee_attack(delay: float, damage: int, slow_multiplier: float, damage_type
 		npc.emit_sound(npc.sounds_melee_attack, false)
 		npc.emit_sound(npc.sounds_melee_attack_extra, false)
 		if npc._can_melee_attack(range_override):
+			if not has_los():
+				return
 			var dmg: int = damage
 			var kb_dir: Vector3 = (1 if npc.angle_radius_flip else -1) * Util.get_forward(npc)
 			var status: = ailment if ailment >= 0 and randf() < ailment_chance else -1
@@ -759,7 +763,14 @@ func _net_projectile_event(id: String, ev: String, args: Array) -> void :
 
 func on_take_damage(dmg: float, hit_group: int, is_from_player: bool) -> bool:
 	if is_host():
-		if online() and is_from_player and not npc._is_dealing_damage_tick and not npc.dead():
+		if online() and npc._is_dealing_damage_tick:
+			# The host settles the existing effect. A tick supplies no new attacker.
+			var previous_block: bool = npc._mp_block_force_chase
+			npc._mp_block_force_chase = true
+			npc._mp_stock_take_damage(dmg, hit_group, is_from_player)
+			npc._mp_block_force_chase = previous_block
+			return false
+		if online() and is_from_player and not npc.dead():
 			_last_hitter = multiplayer.get_unique_id()
 		return true
 	if npc.dead() or npc._is_dealing_damage_tick:

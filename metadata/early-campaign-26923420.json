@@ -355,6 +355,46 @@
       "状态": "本轮暂停点，双方共同存档通过",
       "场景": "res://scenes/community_center/community_center1.tscn",
       "SHA256": "657c520e4d7a4c99558dd9922cfeec9d267684f7ad137ae84b4615314227abdd"
+    },
+    {
+      "节点": "01.23 停车场 B2 心锁前",
+      "压缩包": "主线/01.23-24 停车场B2心锁与下水道井盖.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "从社区心锁后经安保门、B1 和楼梯到 B2，持原螺旋钥匙。",
+      "状态": "同队双人共同保存",
+      "场景": "res://scenes/parking_lot/parking_lot2.scn",
+      "SHA256": "49153ec823c82b6cec8877411246a7b53954e34bb3eb644ce2bf20643aa85a82"
+    },
+    {
+      "节点": "01.24 停车场 B2 心锁后",
+      "压缩包": "主线/01.23-24 停车场B2心锁与下水道井盖.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "开锁后另一把联动心锁已关闭，尚未进井盖。",
+      "状态": "双端从本槽重启后队友触发原井盖",
+      "场景": "res://scenes/parking_lot/parking_lot2.scn",
+      "SHA256": "ad60eb41c9c4cec7d54cb6c428f29bd34320fae00d0f1da0f2484c2e7a0ef25f"
+    },
+    {
+      "节点": "01.25 下水道 A 首入后",
+      "压缩包": "主线/01.25-26 下水道A与B下层.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "队友蹲下与停车场井盖交互，双方完成首次入井过场。",
+      "状态": "同队共同保存",
+      "场景": "res://scenes/sewer/sewer1.tscn",
+      "SHA256": "f995f582da6fb671b8153bc5fb661ae4d02adbdd83c5a95e040a6107d1044cd3"
+    },
+    {
+      "节点": "01.26 下水道 B 下层入口",
+      "压缩包": "主线/01.25-26 下水道A与B下层.zip",
+      "槽位": 0,
+      "人数": 2,
+      "进度": "同队经 A 和 B 上层，由队友发起梯口旅行到 B 下层。",
+      "状态": "双端冷启动分别核对位置、背包、仓库、剧情与余额通过",
+      "场景": "res://scenes/sewer/sewer2a.tscn",
+      "SHA256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
     }
   ],
   "runs": {
@@ -679,7 +719,23 @@
       ]
     }
   },
-  "pause": {
+  "retail_product": {
+    "game_build": "26923420",
+    "original_sha256": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
+    "engine_sha256": "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884",
+    "patch_sha256": "f7ee299bbbe8e630e4881cdcec3bfc28e5ff968fcb66f8f8f289c441d8ac3f2a",
+    "native_sha256": "bfd9d6e31b3fc2b7e4d2b66c6418db301b950ce88d85d87aeb6ffea63d4d4518"
+  },
+  "case_notes": {
+    "0102": "保留旧教程档拒载证据，确认试玩与正式版标记不同。",
+    "0305": "正式版从头到停车场。原血量遭普通敌人击倒，同队满血副本在旧档之外建立。",
+    "0607": "修正测试工具的人数前置后，验证真实扣款中断、重连读档及一次重交。",
+    "0809": "三块实物安装，原电梯、梦魇和返场。等待装备握手再保存。",
+    "1011": "B3 原咆哮后击杀、原搜尸获充电器，返回房间。",
+    "1214": "原镜像触区会启用左轮。同队完成电脑剧情、取得钥匙与武器。",
+    "1516": "等两端分别读完预言再存档，锁后档成功。"
+  },
+  "prior_pause_at_community_heart": {
     "node": "01.22 社区心锁后",
     "slot": 3,
     "scene": "res://scenes/community_center/community_center1.tscn",
@@ -696,20 +752,223 @@
     },
     "cold_restart_after_this_save": "本轮未执行"
   },
-  "retail_product": {
-    "game_build": "26923420",
-    "original_sha256": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
-    "engine_sha256": "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884",
-    "patch_sha256": "f7ee299bbbe8e630e4881cdcec3bfc28e5ff968fcb66f8f8f289c441d8ac3f2a",
-    "native_sha256": "bfd9d6e31b3fc2b7e4d2b66c6418db301b950ce88d85d87aeb6ffea63d4d4518"
+  "community_to_sewer_b": {
+    "start": {
+      "node": "01.22",
+      "slot": 3,
+      "sha256": "657c520e4d7a4c99558dd9922cfeec9d267684f7ad137ae84b4615314227abdd"
+    },
+    "route": [
+      "community_center1",
+      "parking_lot1",
+      "parking_lot1a",
+      "parking_lot2",
+      "transition3",
+      "sewer1",
+      "sewer2",
+      "sewer2a"
+    ],
+    "scope": "同队槽位接续。交互附近有局部落地站位。房主开停车场心锁、队友从井盖和 B 层梯口发起全队旅行。沿途步行与战斗难度未验。",
+    "attempts": {
+      "17": {
+        "case": "early-campaign-17",
+        "spec_sha256": "7e3edd10ed62199c86a0bb03fbbabc6b99296fefa762b734c2a0eac80a266f8f",
+        "test_pck_sha256": "634f025c46c9d8e116991f77f0d5c272a5eb1e63bf0ed411492d306f42ae4bb3",
+        "result_sha256": "1668c2a1b6c956e3ffd182164be3def85e8b2fb75fc02f98a886637ec2f09ba8",
+        "passed": false,
+        "detail": "沙箱未找到 Steam 客户端，两端在加载队伍前退出。",
+        "both_audio_dummy": true,
+        "members": [
+          {
+            "role": "host",
+            "exit_code": 0,
+            "errors": [],
+            "log_sha256": "466b34dfaafbcbffdb43a801d066ab8be861160ccfd819a30311f793bd387555",
+            "engine_errors_for_review": [
+              "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+              "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+              "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+            ]
+          },
+          {
+            "role": "guest",
+            "exit_code": 0,
+            "errors": [],
+            "log_sha256": "b815020a0aab9ce2753352a4e3bfe212a4c43ef772bd40face7f0114e5d85cac",
+            "engine_errors_for_review": [
+              "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+              "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+              "ERROR: 3 resources still in use at exit (run with --verbose for details)."
+            ]
+          }
+        ]
+      },
+      "17-steam": {
+        "case": "early-campaign-17",
+        "spec_sha256": "7e3edd10ed62199c86a0bb03fbbabc6b99296fefa762b734c2a0eac80a266f8f",
+        "test_pck_sha256": "634f025c46c9d8e116991f77f0d5c272a5eb1e63bf0ed411492d306f42ae4bb3",
+        "result_sha256": "16bc260b9c6b09828b7f8e9aa1dd88f2b34722db0cf8e3f07122ab1ef161eb28",
+        "passed": false,
+        "detail": "原队伍到达 B2，锁前、开锁后保存成功。测试端以站姿寻找井盖附近站位失败。",
+        "both_audio_dummy": true,
+        "members": [
+          {
+            "role": "host",
+            "exit_code": 2,
+            "errors": [],
+            "log_sha256": "101a207bc03f58a0e6282ac03e1a78ca46a859c2bb1049c12b370c6bff8f8d2d",
+            "engine_errors_for_review": [
+              "ERROR: Failed to read the root certificate store.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+              "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+              "ERROR: 7 resources still in use at exit (run with --verbose for details)."
+            ]
+          },
+          {
+            "role": "guest",
+            "exit_code": 2,
+            "errors": [],
+            "log_sha256": "3076ad89ac311d38419a13b4b5727f98995177b0dff21c199ff8d16ff84d37fc",
+            "engine_errors_for_review": [
+              "ERROR: Failed to read the root certificate store.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+              "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+              "ERROR: 9 resources still in use at exit (run with --verbose for details)."
+            ]
+          }
+        ]
+      },
+      "18": {
+        "case": "early-campaign-18",
+        "spec_sha256": "1574e270421d7e497368d56ac34e8c6ffd23116a731daa473b08824bbf27700d",
+        "test_pck_sha256": "b414f767b59f577f8d9b10edb4cc18da3b5085d64494c22dd6f570bc20b6d22b",
+        "result_sha256": "7b9c0dc7108636e46b90f1ae5e74db6106eb9b7a1a01929ab9c4fa13aa36dda4",
+        "passed": true,
+        "detail": "仅修改测试端对低处入口的站位和射线检查。从自己的 B2 槽位 2 冷启动，由队友发起井盖和梯口，双方抵达 B 下层并保存槽位 0。",
+        "both_audio_dummy": true,
+        "members": [
+          {
+            "role": "host",
+            "exit_code": 0,
+            "errors": [],
+            "log_sha256": "5dec0a09220003328005f0527735b9893dd4c54d9e7d215f10c7cfab637823cd",
+            "engine_errors_for_review": [
+              "ERROR: Failed to read the root certificate store.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+              "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+              "ERROR: 7 resources still in use at exit (run with --verbose for details)."
+            ]
+          },
+          {
+            "role": "guest",
+            "exit_code": 0,
+            "errors": [],
+            "log_sha256": "a5936337e94ef5e320b5a38228c319e70e608db15bb58ecba0e89b5838942df2",
+            "engine_errors_for_review": [
+              "ERROR: Failed to read the root certificate store.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+              "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+              "ERROR: 7 resources still in use at exit (run with --verbose for details)."
+            ]
+          }
+        ]
+      },
+      "19": {
+        "case": "early-campaign-19",
+        "spec_sha256": "f20a9acd987ea1015d943dd8bbe5542dc21934b0f6b10ff1f3a5b54eb3a03598",
+        "test_pck_sha256": "b414f767b59f577f8d9b10edb4cc18da3b5085d64494c22dd6f570bc20b6d22b",
+        "result_sha256": "300e5e07fba723361456d5325a00174a8ad4a9a43c5809f8a0a9dca8a5591f6c",
+        "passed": true,
+        "detail": "两个新进程从槽位 0 核对各自保存状态。",
+        "both_audio_dummy": true,
+        "members": [
+          {
+            "role": "host",
+            "exit_code": 0,
+            "errors": [],
+            "log_sha256": "d0805594088faa38ee4435cb67aaebacfa10fdf6e629b7b1db98aa00f5a33699",
+            "engine_errors_for_review": [
+              "ERROR: Failed to read the root certificate store.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+              "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+              "ERROR: 8 resources still in use at exit (run with --verbose for details)."
+            ]
+          },
+          {
+            "role": "guest",
+            "exit_code": 0,
+            "errors": [],
+            "log_sha256": "a18e3412e03f87d7a9afdc3571cf3ceee91ff2a59543a1c104eafba805db5f0f",
+            "engine_errors_for_review": [
+              "ERROR: Failed to read the root certificate store.",
+              "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+              "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+              "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+              "ERROR: 8 resources still in use at exit (run with --verbose for details)."
+            ]
+          }
+        ]
+      }
+    },
+    "cold_restore": {
+      "host": {
+        "hp": 35.0,
+        "checks": {
+          "alive": true,
+          "campaign_story": true,
+          "health": true,
+          "host_wallet": true,
+          "identity": true,
+          "inventory_and_storage": true,
+          "narrative": true,
+          "personal_receipts": true,
+          "player_story": true,
+          "position": true,
+          "scene": true,
+          "wallet_balance": true
+        }
+      },
+      "guest": {
+        "hp": 100.0,
+        "checks": {
+          "alive": true,
+          "campaign_story": true,
+          "health": true,
+          "host_wallet": true,
+          "identity": true,
+          "inventory_and_storage": true,
+          "narrative": true,
+          "personal_receipts": true,
+          "player_story": true,
+          "position": true,
+          "scene": true,
+          "wallet_balance": true
+        }
+      }
+    }
   },
-  "case_notes": {
-    "0102": "保留旧教程档拒载证据，确认试玩与正式版标记不同。",
-    "0305": "正式版从头到停车场。原血量遭普通敌人击倒，同队满血副本在旧档之外建立。",
-    "0607": "修正测试工具的人数前置后，验证真实扣款中断、重连读档及一次重交。",
-    "0809": "三块实物安装，原电梯、梦魇和返场。等待装备握手再保存。",
-    "1011": "B3 原咆哮后击杀、原搜尸获充电器，返回房间。",
-    "1214": "原镜像触区会启用左轮。同队完成电脑剧情、取得钥匙与武器。",
-    "1516": "等两端分别读完预言再存档，锁后档成功。"
+  "pause": {
+    "node": "01.26 下水道 B 下层入口",
+    "slot": 0,
+    "scene": "res://scenes/sewer/sewer2a.tscn",
+    "sha256": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e",
+    "cold_restart": "同一支队伍两端冷启动通过"
   }
 }

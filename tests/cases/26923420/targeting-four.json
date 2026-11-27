@@ -1,0 +1,63 @@
+{
+  "label": "targeting-four",
+  "scope": "Original target selectors and ENet endpoints; positions, sensing inputs and explicit selector time are isolated. Collection is not gameplay acceptance.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-map=res://scenes/owl_room/owl_room.tscn",
+    "--contact-source=res://scenes/owl_room/owl_room.tscn",
+    "--contact-slot=3",
+    "--targeting",
+    "--target-suite=roster",
+    "--target-count=4",
+    "--contact-jobs="
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "profile_input": "inventory-invited-26923420:host"
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "inventory-invited-26923420:guest"
+    },
+    {
+      "role": "third",
+      "identity": "inventory-new-third",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=32"
+      ]
+    },
+    {
+      "role": "fourth",
+      "identity": "targeting-fourth",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=38"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [],
+  "driver_resources": [
+    "scripts/coop/targeting_case.gd"
+  ],
+  "port": 30122,
+  "timeout": 180
+}

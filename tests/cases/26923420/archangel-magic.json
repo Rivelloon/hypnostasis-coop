@@ -1,0 +1,65 @@
+{
+  "label": "archangel-magic",
+  "scope": "Paired actual health debits in original abyss4 Wrath arena: archangel-magic",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-slot=0",
+    "--contact-source=res://scenes/abyss/abyss4.tscn",
+    "--contact-map=res://scenes/abyss/abyss4.tscn",
+    "--targeting",
+    "--target-fields",
+    "--target-suite=archangel-magic",
+    "--contact-jobs=",
+    "--final-wrath",
+    "--batch-native-diagnostics"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save0.save",
+          "sha256": "5f463424cc652596ec149532bd5fa0f6e3eb2cc51584af126b08dded63e9cda8"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED",
+    "TARGET_FIX_VERIFIED Wrath damage collection archangel-magic"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR"
+  ],
+  "driver_resources": [
+    "scripts/coop/target_field_gaps.gd",
+    "scripts/coop/targeting_natural_case.gd",
+    "scripts/coop/targeting_case.gd",
+    "scripts/coop/wrath_damage_case.gd"
+  ],
+  "port": 31043,
+  "timeout": 250,
+  "resume_case": "attack-window-wrath-01",
+  "resume_result_sha256": "feba0945c164e4c1b42c8cf22a9a7e5828504d1620cfd2331d12bb86d732dc1a",
+  "resume_previous_products": {
+    "scripts/mp/npc/holy_sword_coop.gd": null,
+    "scripts/mp/npc/giant_coop.gd": null,
+    "scripts/mp/npc/masked_jester_coop.gd": null,
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "bbf60b1effb65ef40d970ad42f268906503cb9bc3c5a78759ec0c1c1802c005e",
+    "scripts/mp/npc/npc_net.gd": "d387f1d2b828aa3d0083d8986f02d41eaedc045a8181e7665dfe5aed00119ed8",
+    "scripts/mp/session/level_injector.gd": "73b0bc1efaeb4f52409615bf9215092fe091b55c80707613d5e74d3b26ddc422",
+    "scripts/mp/world/venue_wrath_mp.gd": "99df482458ef1ca581d94223e55903990594db88fcaafaf47716724c57232857"
+  }
+}

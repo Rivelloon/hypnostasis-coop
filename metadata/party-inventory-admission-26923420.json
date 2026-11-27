@@ -1,0 +1,1618 @@
+{
+  "date": "2026-11-27",
+  "game_build": "26923420",
+  "git_base": "7086a2b91c75625ce9fd791189a2d7f6248b1d64",
+  "environment": "本机 ENet 独立配置、静音。位于游戏目录外的独立任务备份是可交互的原队伍存档。",
+  "findings": {
+    "equipment": "在邀请函节点的隔离副本用纱布填满客机背包，摆放原版匕首拾取物并由房主实际拾取。满包时资格未核销，读回待领档后仅腾一格，自动收到一把。再次读回双方各一把。",
+    "expansion": "原计划中的猫头鹰没有扩容商品。改从另一支原双人队伍的暗室档验证 Anima；隔离钱包补至 7，实际商店买第一排花 6，两端冷启动时钱包各显示 1。房主真实网格 8×6，客机 8×7。",
+    "admission": "第三人取得共享装备和邀请函。原客机保留 16 发 9mm，新人没有复制弹药。三人档读回后，新人以原交互键读完个人预言、恢复镜头与操作。",
+    "admission_reading": [
+      "INVENTORY_NEWCOMER_READING original_inputs=9 camera=true frozen=false"
+    ],
+    "prior_stops": "猫头鹰商店缺商品时立即停止。第三人最初两次在读档后处于个人预言，日志中结束标记在测试退出时，不能据此判为永久卡死。最后一次通过原阅读按键验证。"
+  },
+  "archives": [
+    {
+      "节点": "联机专项 01 满包领刀前",
+      "压缩包": "独立任务/联机专项 01 满包领刀前.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "邀请函节点的副本，客机用测试纱布填满背包，匕首尚未拾取。",
+      "状态": "整档与原角色身份校验通过",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "9f66d241f76ed920602f48e86fac234d26b37e3d91ec58592f7005aac7bc03e3"
+    },
+    {
+      "节点": "联机专项 02 满包匕首待领",
+      "压缩包": "独立任务/联机专项 02 满包匕首待领.zip",
+      "槽位": 2,
+      "人数": 2,
+      "进度": "房主已拿刀，客机满包，个人领取记录仍为空。",
+      "状态": "整档与原角色身份校验通过",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "3f41ad098a12e94242ee61676a76bc4fdaa2474025bb5dbc5f7fc77dd605d375"
+    },
+    {
+      "节点": "联机专项 03 腾格补领后",
+      "压缩包": "独立任务/联机专项 03 腾格补领后.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "双方各持一把匕首，客机领取已记账。",
+      "状态": "整档与原角色身份校验通过",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "3c9d166ae36652ebf8c6f3d0cbc6053efff51e7f0434224c02cf116895f44334"
+    },
+    {
+      "节点": "联机专项 04 扩包购买前",
+      "压缩包": "独立任务/联机专项 04 扩包购买前.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "暗室商店。两人均未扩包，测试钱包已备足。",
+      "状态": "整档与原角色身份校验通过",
+      "场景": "res://scenes/abyss/dark_room.scn",
+      "SHA256": "650811cb35e441beae7dca68135eaa07082d0b9b672aa96ebdcfe92b5938b601"
+    },
+    {
+      "节点": "联机专项 05 队友扩包后",
+      "压缩包": "独立任务/联机专项 05 队友扩包后.zip",
+      "槽位": 4,
+      "人数": 2,
+      "进度": "暗室商店。队友购买第一排，房主容量不变。",
+      "状态": "整档与原角色身份校验通过",
+      "场景": "res://scenes/abyss/dark_room.scn",
+      "SHA256": "6e67aa11706d06210fe0d425d8e0138445e1756fd0964311593a1ba75a20cd0e"
+    },
+    {
+      "节点": "联机专项 06 第三人入队前",
+      "压缩包": "独立任务/联机专项 06 第三人入队前.zip",
+      "槽位": 1,
+      "人数": 2,
+      "进度": "正式版教程队伍已读回邀请函档，仅两位原成员。",
+      "状态": "整档与原角色身份校验通过",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "428f0ab448e1d1c64de4c719d281a08fb35922cab063668a2fe2bbf11fc3f9da"
+    },
+    {
+      "节点": "联机专项 07 第三人加入后三人档",
+      "压缩包": "独立任务/联机专项 07 第三人加入后三人档.zip",
+      "槽位": 4,
+      "人数": 3,
+      "进度": "同战役三人共同保存，可复测新人个人物品、共享资格与读回后的预言。",
+      "状态": "整档与原角色身份校验通过",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "edbbaabfe107f8acf0f135c7b1068b226325b5dc3c59cc035ee1a0cf2c78a0b2"
+    },
+    {
+      "节点": "联机专项 08 三人预言读回验证档",
+      "压缩包": "独立任务/联机专项 08 三人预言读回验证档.zip",
+      "槽位": 4,
+      "人数": 3,
+      "进度": "与 07 同一游戏进度。本份存档在通过的用例中由三人读回，新队员按原交互键读完个人预言，三端恢复控制。",
+      "状态": "整档与原角色身份校验通过",
+      "场景": "res://scenes/owl_room/owl_room.tscn",
+      "SHA256": "adedc337e24cdabec5cb9d80e7883506d4541db3c6129d67073f4ccac9a7c9d1"
+    }
+  ],
+  "runs": [
+    {
+      "case": "inventory-owed-a",
+      "pass": true,
+      "scope": "Full guest bag, original knife pickup interaction on placed stock pickup, queued equipment reload then free space; exact count and receipt.",
+      "processes": {
+        "host": 8696,
+        "guest": 41312
+      },
+      "slot_input": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "result_sha256": "f26612c1a529a101604352c875c4068a7000ff5ca1de7d0826151f547adb458a",
+      "logs": {
+        "host": "c39c09ad96944938d1eac2c3417841a1baad80f4100e1a22864e5cf6efdb0615",
+        "guest": "804cc6ac1992203e57aa929747a91802e6041a8394b21a2c4a9d987c12cfff91"
+      },
+      "source_sha256": "cdd464e17ef3d40fabcf252499754bd2fb7f596ecc92491718a03a63938864a9",
+      "runtime_sha256": "0190f01783487a5188f03d4af3543671fa2d25f604633a93d3fc04f2befafcc6",
+      "observations": [
+        {
+          "step": "full",
+          "players": {
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": false,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 19,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        },
+        {
+          "step": "pending",
+          "players": {
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": false,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 19,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": true,
+              "owed": true,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 1,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_knife": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        },
+        {
+          "step": "pending_after_restore",
+          "players": {
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": false,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 19,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": true,
+              "owed": true,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 1,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_knife": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        },
+        {
+          "step": "delivered",
+          "players": {
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": false,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 18,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 1,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_knife": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 1,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_knife": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        },
+        {
+          "step": "delivered_restored",
+          "players": {
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": false,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 18,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 1,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_knife": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 1,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_knife": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "inventory-capacity-a",
+      "pass": false,
+      "scope": "Guest buys the first personal expansion from the actual owl shop using shared coins; save slot four.",
+      "processes": {
+        "host": 42960,
+        "guest": 34108
+      },
+      "slot_input": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "result_sha256": "85fdfa5058778e2f8f59669f704b2b0bf772df070a80d374cc5f500a63a41075",
+      "logs": {
+        "host": "ced0c75ebd7505a5fc27be989a7b0262699677f05177c6b97f32a84add58382a",
+        "guest": "f39947c9a497740f15cb8faf15e001cd54bb23feb4ddfcc3c07498be277c3185"
+      },
+      "source_sha256": "81e44df3feeb339283ae5a35f4b458283e348ac7e8b0f7e6a453ccb3837bd89c",
+      "runtime_sha256": "0190f01783487a5188f03d4af3543671fa2d25f604633a93d3fc04f2befafcc6",
+      "observations": []
+    },
+    {
+      "case": "inventory-capacity-b",
+      "pass": true,
+      "scope": "Real guest selects expansion from Anima shop in dark room, six shared coins, one personal row. Fresh process readback checks both identities.",
+      "processes": {
+        "host": 35448,
+        "guest": 26312
+      },
+      "slot_input": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "e5c2b6e8d3bce8a46c35ec6642c016cf25cd1c8bd338ddee448a81ebba0f9254"
+        }
+      ],
+      "result_sha256": "984db07624b6694eaa5d6b5bf12047d9dac92dc025927fba9e592e4131b8ea5e",
+      "logs": {
+        "host": "06b8281caa6bf2f94933ee0452245472e40518d3eb75699f502992c92ebeba05",
+        "guest": "1fadb0197a2f9e71b90587f8e54acf3d218dd8924266df92168a987ed14dacce"
+      },
+      "source_sha256": "257a8c8536866b77bd02348d9a14ebae72eadb2bcbe89b2a9d6294be1ec6c617",
+      "runtime_sha256": "8d45183f3765ec1b08a2842b44748e01ed35eebe706edee42154836a79ef24cc",
+      "observations": [
+        {
+          "step": "capacity_before",
+          "players": {
+            "room-key-two-e-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 7,
+              "flashlight": 0,
+              "g17": 0,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 0,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "room-key-two-e-guest",
+              "ready": false,
+              "receipts": {
+                "campaign_id": "9352683-c3bac2d4",
+                "items": {
+                  "weapon_hunting_shotgun": true,
+                  "weapon_revolver": true,
+                  "weapon_smg": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/abyss/dark_room.scn"
+            },
+            "room-key-two-e-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 7,
+              "flashlight": 0,
+              "g17": 0,
+              "gauze": 0,
+              "hp": 90.0,
+              "invitation": 0,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "room-key-two-e-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "9352683-c3bac2d4",
+                "items": {
+                  "weapon_hunting_shotgun": true,
+                  "weapon_revolver": true,
+                  "weapon_smg": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/abyss/dark_room.scn"
+            }
+          }
+        },
+        {
+          "step": "capacity_after",
+          "players": {
+            "room-key-two-e-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 0,
+              "g17": 0,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 0,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "room-key-two-e-guest",
+              "ready": false,
+              "receipts": {
+                "campaign_id": "9352683-c3bac2d4",
+                "items": {
+                  "weapon_hunting_shotgun": true,
+                  "weapon_revolver": true,
+                  "weapon_smg": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 1,
+              "scene": "res://scenes/abyss/dark_room.scn"
+            },
+            "room-key-two-e-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 0,
+              "g17": 0,
+              "gauze": 0,
+              "hp": 90.0,
+              "invitation": 0,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "room-key-two-e-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "9352683-c3bac2d4",
+                "items": {
+                  "weapon_hunting_shotgun": true,
+                  "weapon_revolver": true,
+                  "weapon_smg": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/abyss/dark_room.scn"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "inventory-capacity-cold-b",
+      "pass": true,
+      "scope": "Real guest selects expansion from Anima shop in dark room, six shared coins, one personal row. Fresh process readback checks both identities.",
+      "processes": {
+        "host": 36348,
+        "guest": 43652
+      },
+      "slot_input": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "6e67aa11706d06210fe0d425d8e0138445e1756fd0964311593a1ba75a20cd0e"
+        }
+      ],
+      "result_sha256": "d94552be92a6b385ae64c1ec80d0515fd438b5529f7b620487c7e713f66d8253",
+      "logs": {
+        "host": "6830e19c389f202f8ba5a9fdf17d43d189423e8998479f87bb4d9bf16f7b3c74",
+        "guest": "bcc8ca135c7f3086ea6d07fdab05568d0d02ae4d6f0872afdb9a8b3b323a530f"
+      },
+      "source_sha256": "7853f286d6ad2dc6827062e622f960cef84a58b583440b9ee82d066c86b9578f",
+      "runtime_sha256": "8d45183f3765ec1b08a2842b44748e01ed35eebe706edee42154836a79ef24cc",
+      "observations": [
+        {
+          "step": "capacity_cold",
+          "players": {
+            "room-key-two-e-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 0,
+              "g17": 0,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 0,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "room-key-two-e-guest",
+              "ready": false,
+              "receipts": {
+                "campaign_id": "9352683-c3bac2d4",
+                "items": {
+                  "weapon_hunting_shotgun": true,
+                  "weapon_revolver": true,
+                  "weapon_smg": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 1,
+              "scene": "res://scenes/abyss/dark_room.scn"
+            },
+            "room-key-two-e-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 0,
+              "g17": 0,
+              "gauze": 0,
+              "hp": 90.0,
+              "invitation": 0,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "room-key-two-e-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "9352683-c3bac2d4",
+                "items": {
+                  "weapon_hunting_shotgun": true,
+                  "weapon_revolver": true,
+                  "weapon_smg": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/abyss/dark_room.scn"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "inventory-capacity-grid-cold-c",
+      "pass": true,
+      "scope": "Fresh host and guest processes verify saved expansion, actual stock inventory grid dimensions, and observed endpoint state after a bounded wait.",
+      "processes": {
+        "host": 21072,
+        "guest": 4060
+      },
+      "slot_input": [
+        {
+          "path": "HypnostasisCoop/mp_save4.save",
+          "sha256": "6e67aa11706d06210fe0d425d8e0138445e1756fd0964311593a1ba75a20cd0e"
+        }
+      ],
+      "result_sha256": "cc0030c451cc934fcb58d7a7a3f520623d91195dadb4b925d79b83e4a85d946b",
+      "logs": {
+        "host": "7e08db983b79ac76e6c3c13c2571a4dd1412bf44745f24583bc8cbbf4e97d5c1",
+        "guest": "38337a304a5a716d0d36b771863a455f2b63033a15c3ecb950d20811e3b58609"
+      },
+      "source_sha256": "b18ad279e72f729f45312acada27cb17018d2af7935d39d4de268c9c59b59d9d",
+      "runtime_sha256": "3b808dc136156dd2abbefa6e6dd44dfb568ab950d859ac4ad2bd02b06ed06478",
+      "observations": [
+        {
+          "step": "capacity_cold",
+          "players": {
+            "room-key-two-e-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 0,
+              "frozen": false,
+              "g17": 0,
+              "gauze": 0,
+              "grid_height": 7,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 0,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "room-key-two-e-guest",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "9352683-c3bac2d4",
+                "items": {
+                  "weapon_hunting_shotgun": true,
+                  "weapon_revolver": true,
+                  "weapon_smg": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 1,
+              "scene": "res://scenes/abyss/dark_room.scn",
+              "world_ready": true
+            },
+            "room-key-two-e-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 0,
+              "frozen": false,
+              "g17": 0,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 90.0,
+              "invitation": 0,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "room-key-two-e-host",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "9352683-c3bac2d4",
+                "items": {
+                  "weapon_hunting_shotgun": true,
+                  "weapon_revolver": true,
+                  "weapon_smg": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/abyss/dark_room.scn",
+              "world_ready": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "inventory-late-third-a",
+      "pass": false,
+      "scope": "Second ENet guest with unused canonical identity joins a live two-person saved world. Check shared entitlements, finite ammo, original party and complete three-person save/restore.",
+      "processes": {
+        "host": 46732,
+        "guest": 5820,
+        "third": 34492
+      },
+      "slot_input": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "result_sha256": "e2f539e0d1a6933a45b5287ba9381b6a8af8bdaa6a0cbb3f1ea3822388c7f7fa",
+      "logs": {
+        "host": "41cde88bd4c0cc617ea9f8f064c1d8f95b82f7634a644f3ea8a29b4de5283b23",
+        "guest": "8034e25eea0de1b84edb0ec95e80e1568dd6216dbe5bf069cefd31e228db3517",
+        "third": "1a211af2d0d71757f25f4c162aff6c62460d5c735acf1cb5dd789399fa30a297"
+      },
+      "source_sha256": "3670a913effde3927eb539a5d8dd8bd2129889f4953436dc2736d176951d14e7",
+      "runtime_sha256": "0190f01783487a5188f03d4af3543671fa2d25f604633a93d3fc04f2befafcc6",
+      "observations": [
+        {
+          "step": "duo_before_arrival",
+          "players": {
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        },
+        {
+          "step": "third_joined",
+          "players": {
+            "inventory-new-third": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "inventory-new-third",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        },
+        {
+          "step": "third_restored",
+          "players": {
+            "inventory-new-third": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "inventory-new-third",
+              "ready": false,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "inventory-late-third-b",
+      "pass": false,
+      "scope": "Second ENet guest with unused canonical identity joins a live two-person saved world. Check shared entitlements, finite ammo, original party and complete three-person save/restore.",
+      "processes": {
+        "host": 23540,
+        "guest": 39476,
+        "third": 47088
+      },
+      "slot_input": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "result_sha256": "5008acc19618b26acd418e7f911d56a4bf107400cf5cfa8f0f9029d098a5f0e1",
+      "logs": {
+        "host": "c094e7527d8eb38a878f1b097a565845c8ec84eabb3da5c307a263a5eb2f5d33",
+        "guest": "c779d354209bfdb5b991994ec836ff222cde9b40b35f1eb59f89ab8cdf66a5c2",
+        "third": "2f8f5894d408e050d6b33c61a8e574ff8caa2079461b0d3f57c932cac8e6e786"
+      },
+      "source_sha256": "4d43fae581396436fe4f7b833b415f4324dabf461aaf10da29fb6b5f18054027",
+      "runtime_sha256": "8d45183f3765ec1b08a2842b44748e01ed35eebe706edee42154836a79ef24cc",
+      "observations": [
+        {
+          "step": "duo_before_arrival",
+          "players": {
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        },
+        {
+          "step": "third_joined",
+          "players": {
+            "inventory-new-third": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "inventory-new-third",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        },
+        {
+          "step": "third_restored",
+          "players": {
+            "inventory-new-third": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "inventory-new-third",
+              "ready": false,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "g17": 1,
+              "gauze": 0,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "inventory-late-third-d",
+      "pass": true,
+      "scope": "Second ENet guest with unused canonical identity joins a live two-person saved world. Check shared entitlements, finite ammo, original party and complete three-person save/restore.",
+      "processes": {
+        "host": 41144,
+        "guest": 44612,
+        "third": 10104
+      },
+      "slot_input": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+        }
+      ],
+      "result_sha256": "aeeeeed290d8d0b9fe08b35b325ab5dd8c51d42ebf194ec44a324a0608ee7855",
+      "logs": {
+        "host": "13e46a37ac7e4ab3ce2f54fc3087440e5ad17ffc0a95c823fe2e32ed221e31e6",
+        "guest": "07d3e902a68f540dce08af306024a5e2ccddc31870e52192149e6a165be5792b",
+        "third": "5bd6b21faa3f718e8593191e54f701888ee340d1905f5a5343b25e11eee284de"
+      },
+      "source_sha256": "2ac0d49f953db0d3fe35b4746736beb91a0436e06c69ba61610f20c5e48607d0",
+      "runtime_sha256": "b4f0608d1f04cbc90e13bede1b5a2f43c93f354338e4872c25c392cfc20cde53",
+      "observations": [
+        {
+          "step": "duo_before_arrival",
+          "players": {
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "frozen": false,
+              "g17": 1,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn",
+              "world_ready": true
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "frozen": false,
+              "g17": 1,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn",
+              "world_ready": true
+            }
+          }
+        },
+        {
+          "step": "third_joined",
+          "players": {
+            "inventory-new-third": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "frozen": false,
+              "g17": 1,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "inventory-new-third",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn",
+              "world_ready": true
+            },
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "frozen": false,
+              "g17": 1,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn",
+              "world_ready": true
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "frozen": false,
+              "g17": 1,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn",
+              "world_ready": true
+            }
+          }
+        },
+        {
+          "step": "third_restored",
+          "players": {
+            "inventory-new-third": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "frozen": false,
+              "g17": 1,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "inventory-new-third",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn",
+              "world_ready": true
+            },
+            "migration-guest": {
+              "alive": true,
+              "ammo": 16,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "frozen": false,
+              "g17": 1,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-guest",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn",
+              "world_ready": true
+            },
+            "migration-host": {
+              "alive": true,
+              "ammo": 0,
+              "can_fit": true,
+              "coins": 1,
+              "flashlight": 1,
+              "frozen": false,
+              "g17": 1,
+              "gauze": 0,
+              "grid_height": 6,
+              "grid_width": 8,
+              "hp": 100.0,
+              "invitation": 1,
+              "knife": 0,
+              "notice": false,
+              "owed": false,
+              "pid": "migration-host",
+              "reading": false,
+              "ready": true,
+              "receipts": {
+                "campaign_id": "8547593-6a57c34e",
+                "items": {
+                  "utility_flashlight": true,
+                  "weapon_g17": true,
+                  "weapon_revolver": true
+                },
+                "version": 1
+              },
+              "revolver": 1,
+              "rows": 0,
+              "scene": "res://scenes/owl_room/owl_room.tscn",
+              "world_ready": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

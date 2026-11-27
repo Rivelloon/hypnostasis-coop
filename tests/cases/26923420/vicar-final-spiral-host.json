@@ -1,0 +1,54 @@
+{
+  "label": "vicar-final-spiral-host",
+  "scope": "Mirrored native encounter observation: vicar / spiral",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-slot=3",
+    "--contact-map=res://scenes/sulfur_pit/sulfur_pit2.tscn",
+    "--contact-source=res://scenes/sulfur_pit/sulfur_pit2.tscn",
+    "--three-encounters",
+    "--contact-jobs=vicar:spiral",
+    "--gap-host",
+    "--vicar-open-line",
+    "--vicar-intercept"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "room-key-two-e-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save2.save",
+          "sha256": "f3607c7d991fc5020adfe6163245e77b227848088147781221cd64843737af16"
+        },
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "e86b67768502191e78c988dc5bd0518f330416d79462eceeace15ce2d7a958ef"
+        }
+      ],
+      "profile_input": "sulfur-full-health-26923420:host"
+    },
+    {
+      "role": "guest",
+      "identity": "room-key-two-e-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "sulfur-full-health-26923420:guest"
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR:"
+  ],
+  "driver_resources": [
+    "scripts/coop/three_encounter_checks.gd"
+  ],
+  "port": 34803,
+  "timeout": 135
+}

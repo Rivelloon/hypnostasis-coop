@@ -1,0 +1,1473 @@
+{
+  "build": 26923420,
+  "scope": "本机无窗口双端。原地图、隔离其他 NPC、换位；主教分组用原发射函数与三种原参数，不测试抽招概率。白天旅馆与补充站位的前置、采集结束、机制结论分别记录。",
+  "rows": {
+    "abomination": {
+      "status": "本机通过",
+      "observation": "60 Hz 换人当帧分别转 +16.773°、−0.122°。以实际导航方向核对原版 lerp_angle（每帧剩余角差乘 delta × rotation_speed），未见瞬转。"
+    },
+    "vicar": {
+      "status": "复现异常",
+      "observation": "三种普通法术都交换首选并对齐同编号。虫群各追本地玩家；火弹在目标机撞人，另一端撞墙；黑螺旋在目标机撞人，另一端继续飞到寿命结束。控制前置、先前尖叫与地火通过结果独立。"
+    },
+    "dolores_haunt": {
+      "status": "本机通过",
+      "observation": "礼拜堂已宣判且旅馆未交唱片。危险窗口内，房主与队友轮流注视后被冻结，约三秒后各受一次 9999。另一人两次移动输入均在同一旅馆产生实际位移。"
+    }
+  },
+  "counts": {
+    "本机通过": 52,
+    "实测规则": 1,
+    "原版规则": 3,
+    "复现异常": 1,
+    "入口未定位": 2
+  },
+  "seeds": {
+    "early-run-10-slot0": {
+      "slot": 0,
+      "source": ".local/early-run-10",
+      "files": {
+        "起点/early-run-10-slot0/host/Roaming/HypnostasisCoop/mp_save0.save": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc"
+      }
+    },
+    "continuous-venue-invited-02-slot2": {
+      "slot": 2,
+      "source": ".local/continuous-venue-invited-02",
+      "files": {
+        "起点/continuous-venue-invited-02-slot2/host/Roaming/HypnostasisCoop/mp_save2.save": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b"
+      }
+    },
+    "sulfur-full-health-source-slot3": {
+      "slot": 3,
+      "source": ".local/sulfur-full-health-source",
+      "files": {
+        "起点/sulfur-full-health-source-slot3/host/Roaming/HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5",
+        "起点/sulfur-full-health-source-slot3/host/Roaming/HypnostasisCoop/mp_save2.save": "f3607c7d991fc5020adfe6163245e77b227848088147781221cd64843737af16",
+        "起点/sulfur-full-health-source-slot3/host/Roaming/HypnostasisCoop/mp_save3.save": "e86b67768502191e78c988dc5bd0518f330416d79462eceeace15ce2d7a958ef",
+        "起点/sulfur-full-health-source-slot3/guest/Roaming/HypnostasisCoop/global.save": "f1c2a10949a0cb8fff8c8b4bce4e7bfce2aa5f047c22a5095c26baa72ead62f5"
+      }
+    },
+    "continuous-venue-eligible-02-slot2": {
+      "slot": 2,
+      "source": ".local/continuous-venue-eligible-02",
+      "files": {
+        "起点/continuous-venue-eligible-02-slot2/host/Roaming/HypnostasisCoop/mp_save2.save": "3e174e63bbf0d7187a66f91fc06f931078b80a0ff3543567b5ad421c50bddeaf"
+      }
+    }
+  },
+  "runs": {
+    "three-abomination-rush-guest": {
+      "kind": "abomination",
+      "scene": "parking_lot3",
+      "start": "early-run-10-slot0",
+      "spec_sha256": "1595de501480f91a4190c08423f8eb6b4c235593bd796f3ce6a39a02320b19f4",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "c78ef3ae6b279c9d7a57935cc70adcad68ce3def35b2d6caf80a117518a25016",
+          "blocks": [],
+          "exchange_frame": 707,
+          "target_before": 183356974,
+          "target_after": 1,
+          "delta": 0.0166666666666667,
+          "degrees_on_exchange": 16.773281450488412,
+          "max_abs_degrees_within_three_frames": 16.773281450488412,
+          "max_interpolation_error_degrees": 1.6954186696227502e-06
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "1a82c179970955d0ff676fd4ecb48ba0279b6b6a989e25b9ceb73480a9558f9e",
+          "blocks": []
+        }
+      }
+    },
+    "three-abomination-rush-host": {
+      "kind": "abomination",
+      "scene": "parking_lot3",
+      "start": "early-run-10-slot0",
+      "spec_sha256": "7c38b4e8f5b2e1d77a918c212118ab20bb540d8eaaa929e2bfcb5bf53959d216",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "0dad5a06bbdffb68efb24826aa14227cfbf203895abb09cb3171b4ee576d4e2a",
+          "blocks": [],
+          "exchange_frame": 717,
+          "target_before": 1,
+          "target_after": 1634330959,
+          "delta": 0.0166666666666667,
+          "degrees_on_exchange": -0.12211353707609206,
+          "max_abs_degrees_within_three_frames": 15.646771520489033,
+          "max_interpolation_error_degrees": 3.562772971477113e-06
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "2b841997bda0f7fe97d56de897941f88167e50296886503b07bf809ecfe17a2c",
+          "blocks": []
+        }
+      }
+    },
+    "three-dolores-haunt-gaze-guest": {
+      "kind": "dolores_haunt",
+      "scene": "venue1_hotel2",
+      "start": "continuous-venue-invited-02-slot2",
+      "spec_sha256": "a009eace1947db3d42b8c961410192fb985d9b1d6879bf20078d60a95bffa347",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "a61949ffa720e4dfe9366b780e2e0c1d3304b4bb9e9cf6e4f354df1040fde417",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [
+            [
+              1795782663.534,
+              [
+                true,
+                false,
+                0.00203913496807218,
+                "(36.69189, 0.002702, -1.720163)",
+                "(36.69189, 0.004741, -1.720163)"
+              ]
+            ]
+          ],
+          "entry": [
+            [
+              1795782632.672,
+              [
+                "NPCs/Abnormal/dolores",
+                true,
+                false,
+                false,
+                {
+                  "1": true,
+                  "1741756460": true
+                }
+              ]
+            ]
+          ]
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "63228088bcfac5ef0b9e5551a16ad32e86dede5db04d7bad0902c9c9af2a7b8c",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [],
+          "entry": []
+        }
+      }
+    },
+    "three-dolores-haunt-gaze-host": {
+      "kind": "dolores_haunt",
+      "scene": "venue1_hotel2",
+      "start": "continuous-venue-invited-02-slot2",
+      "spec_sha256": "468cf4e84c76df301b3f31d580d6c220e17f47fc01a2d6d6da720778af987d94",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "7166c3c0406d5a15355ebe59da56884c18b048b68eef5d34e185cf0de853b644",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [],
+          "entry": [
+            [
+              1795782659.824,
+              [
+                "NPCs/Abnormal/dolores",
+                true,
+                false,
+                false,
+                {
+                  "1": true,
+                  "1193013791": true
+                }
+              ]
+            ]
+          ]
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "596f72020239bf6e768ee7128f55e0814d654ee7a832bee749a6eaba614d731e",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [
+            [
+              1795782690.72,
+              [
+                true,
+                false,
+                1.50507128238678,
+                "(35.12402, 0.000936, -1.070728)",
+                "(34.98027, 0.000936, 0.427463)"
+              ]
+            ]
+          ],
+          "entry": []
+        }
+      }
+    },
+    "three-vicar-swarm-guest": {
+      "kind": "vicar",
+      "scene": "sulfur_pit2",
+      "start": "sulfur-full-health-source-slot3",
+      "spec_sha256": "729069b7028d07a70685682672da16dea00321f5aab7b6ba11fb401bb8215e58",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "room-key-two-e-host",
+          "log_sha256": "2f47cb6e61516973d6c4d98050c578c976541e72aa8f23e8e4bf70d206961f98",
+          "blocks": [],
+          "birth": [
+            [
+              1795782661.453,
+              [
+                "r2",
+                "projectile_cultist_swarm.tscn",
+                1886649709,
+                "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782663.593,
+              [
+                "r2",
+                "(9.785743, 2.942781, 34.86085)",
+                "/root/World/ViewportContainer/Viewport/Player",
+                true
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782663.593,
+              [
+                "r2",
+                "(9.785743, 2.942781, 34.86085)",
+                68.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [
+            [
+              1795782663.593,
+              10.0,
+              3,
+              1,
+              88.0,
+              78.0
+            ],
+            [
+              1795782663.593,
+              10.0,
+              4,
+              1,
+              78.0,
+              68.0
+            ]
+          ],
+          "cast_phase_start": 1795782659.436
+        },
+        "guest": {
+          "identity": "room-key-two-e-guest",
+          "log_sha256": "82dda32b7582ff1ee3a074b09012c389ee958a18a4d948c9b5fdb93813d980a5",
+          "blocks": [],
+          "birth": [
+            [
+              1795782661.484,
+              [
+                "r2",
+                "projectile_cultist_swarm.tscn",
+                1886649709,
+                "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782662.398,
+              [
+                "r2",
+                "(3.512178, 1.166323, 35.35714)",
+                "/root/World/ViewportContainer/Viewport/NavigationRegion3D/sulfur_pit2/Cube_149/StaticBody3D",
+                false
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782662.399,
+              [
+                "r2",
+                "(3.512178, 1.166323, 35.35714)",
+                100.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [],
+          "cast_phase_start": 1795782659.45
+        }
+      }
+    },
+    "three-vicar-swarm-host": {
+      "kind": "vicar",
+      "scene": "sulfur_pit2",
+      "start": "sulfur-full-health-source-slot3",
+      "spec_sha256": "ffb8e2332ad6a5e4669b4b63caeac23ad8d55e5c4f4f3c0ee9da91fa5e190cbc",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "room-key-two-e-host",
+          "log_sha256": "039089ed01898d667e75d3162dba3c04c6dcb2f4b6a04c4397ceea245ed28264",
+          "blocks": [],
+          "birth": [
+            [
+              1795782691.974,
+              [
+                "r2",
+                "projectile_cultist_swarm.tscn",
+                1,
+                "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782692.888,
+              [
+                "r2",
+                "(1.075063, 2.114665, 35.99273)",
+                "/root/World/ViewportContainer/Viewport/Player",
+                true
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782692.889,
+              [
+                "r2",
+                "(1.075063, 2.114665, 35.99273)",
+                80.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [
+            [
+              1795782692.888,
+              10.0,
+              3,
+              1,
+              100.0,
+              90.0
+            ],
+            [
+              1795782692.888,
+              10.0,
+              4,
+              1,
+              90.0,
+              80.0
+            ]
+          ],
+          "cast_phase_start": 1795782689.961
+        },
+        "guest": {
+          "identity": "room-key-two-e-guest",
+          "log_sha256": "c238e6f4b79d17b6c230a07bf2a94ed2b506c925850c20cde096f4ebe92a7863",
+          "blocks": [],
+          "birth": [
+            [
+              1795782691.989,
+              [
+                "r2",
+                "projectile_cultist_swarm.tscn",
+                1,
+                "res://scripts/npc/projectile/projectile_cultist_swarm.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782693.638,
+              [
+                "r2",
+                "(7.111351, 3.972209, 35.86869)",
+                "/root/World/ViewportContainer/Viewport/Player",
+                true
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782693.639,
+              [
+                "r2",
+                "(7.111351, 3.972209, 35.86869)",
+                80.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [
+            [
+              1795782693.638,
+              10.0,
+              3,
+              1,
+              100.0,
+              90.0
+            ],
+            [
+              1795782693.638,
+              10.0,
+              4,
+              1,
+              90.0,
+              80.0
+            ]
+          ],
+          "cast_phase_start": 1795782689.974
+        }
+      }
+    },
+    "three-vicar-spiral-guest": {
+      "kind": "vicar",
+      "scene": "sulfur_pit2",
+      "start": "sulfur-full-health-source-slot3",
+      "spec_sha256": "28f099f776336c6b9cdbb14e8d5ee4b930668f3b8072b0e5df13ee02337a9de5",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "room-key-two-e-host",
+          "log_sha256": "ae23597f77389bb9638447d59561d251fddb071cc18a8903ae9ebf1f1c258bf3",
+          "blocks": [],
+          "birth": [
+            [
+              1795782697.743,
+              [
+                "r2",
+                "projectile_cultist_black_spiral.tscn",
+                1770147009,
+                "res://scripts/npc/projectile/projectile_base.gd"
+              ]
+            ]
+          ],
+          "first_contact": [],
+          "end": [
+            [
+              1795782703.758,
+              [
+                "r2",
+                "(3.157265, 2.284902, 33.33375)",
+                77.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [],
+          "cast_phase_start": 1795782695.727
+        },
+        "guest": {
+          "identity": "room-key-two-e-guest",
+          "log_sha256": "02bb30544ccf6b84f4fcc311eb7b6e7b4a7ce50aef457ae13ffbf1e70e21be80",
+          "blocks": [],
+          "birth": [
+            [
+              1795782697.759,
+              [
+                "r2",
+                "projectile_cultist_black_spiral.tscn",
+                1770147009,
+                "res://scripts/npc/projectile/projectile_base.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782698.61,
+              [
+                "r2",
+                "(-1.13891, 1.814452, 37.73046)",
+                "/root/World/ViewportContainer/Viewport/Player",
+                true
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782698.611,
+              [
+                "r2",
+                "(-1.13891, 1.814452, 37.73046)",
+                99.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [
+            [
+              1795782698.61,
+              1.0,
+              10,
+              1,
+              100.0,
+              99.0
+            ]
+          ],
+          "cast_phase_start": 1795782695.741
+        }
+      }
+    },
+    "three-vicar-spiral-host": {
+      "kind": "vicar",
+      "scene": "sulfur_pit2",
+      "start": "sulfur-full-health-source-slot3",
+      "spec_sha256": "cf554f92ae3eae0d24bd3aafa27e1e9300d8e84d8ce8f2d5bfa7dcd82706946a",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "room-key-two-e-host",
+          "log_sha256": "f2fef8e661aadd4a730f906f537335f4441570595527289396fa835028288805",
+          "blocks": [],
+          "birth": [
+            [
+              1795782719.709,
+              [
+                "r2",
+                "projectile_cultist_black_spiral.tscn",
+                1,
+                "res://scripts/npc/projectile/projectile_base.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782720.19,
+              [
+                "r2",
+                "(1.481836, 1.835208, 39.49998)",
+                "/root/World/ViewportContainer/Viewport/Player",
+                true
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782720.191,
+              [
+                "r2",
+                "(1.481836, 1.835208, 39.49998)",
+                97.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [
+            [
+              1795782720.19,
+              1.0,
+              10,
+              1,
+              98.0,
+              97.0
+            ]
+          ],
+          "cast_phase_start": 1795782717.7
+        },
+        "guest": {
+          "identity": "room-key-two-e-guest",
+          "log_sha256": "f77f6ec711a995a12cab9c7ca94aa64961adf303dd11d5891af3c61d723b12eb",
+          "blocks": [],
+          "birth": [
+            [
+              1795782719.721,
+              [
+                "r2",
+                "projectile_cultist_black_spiral.tscn",
+                1,
+                "res://scripts/npc/projectile/projectile_base.gd"
+              ]
+            ]
+          ],
+          "first_contact": [],
+          "end": [
+            [
+              1795782725.716,
+              [
+                "r2",
+                "(2.325157, 2.890277, 32.88791)",
+                92.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [],
+          "cast_phase_start": 1795782717.714
+        }
+      }
+    },
+    "three-vicar-flame-guest": {
+      "kind": "vicar",
+      "scene": "sulfur_pit2",
+      "start": "sulfur-full-health-source-slot3",
+      "spec_sha256": "43053dbc5ffddd9454d3ee03ba9a1638e70966ecda896ce2d416bfcb34c2a51a",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "room-key-two-e-host",
+          "log_sha256": "bac5778ef19af0aa00c33389d7831861f1757e1ec51be59421104121e9738fa0",
+          "blocks": [],
+          "birth": [
+            [
+              1795782727.799,
+              [
+                "r2",
+                "projectile_cultist_flame.tscn",
+                519623222,
+                "res://scripts/npc/projectile/projectile_base.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782729.548,
+              [
+                "r2",
+                "(2.728738, 4.893988, 26.21015)",
+                "/root/World/ViewportContainer/Viewport/NavigationRegion3D/sulfur_pit2/Cube_137/StaticBody3D",
+                false
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782730.529,
+              [
+                "r2",
+                "(2.728738, 4.893988, 26.21015)",
+                100.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [],
+          "cast_phase_start": 1795782725.779
+        },
+        "guest": {
+          "identity": "room-key-two-e-guest",
+          "log_sha256": "2b813c3a0e1b36f1dc57967df949163f70cfafb822ab1b250a20f8eb9f70f28e",
+          "blocks": [],
+          "birth": [
+            [
+              1795782727.812,
+              [
+                "r2",
+                "projectile_cultist_flame.tscn",
+                519623222,
+                "res://scripts/npc/projectile/projectile_base.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782728.12,
+              [
+                "r2",
+                "(1.767643, 2.842296, 37.77441)",
+                "/root/World/ViewportContainer/Viewport/Player",
+                true
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782729.105,
+              [
+                "r2",
+                "(1.767643, 2.842296, 37.77441)",
+                64.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [
+            [
+              1795782728.12,
+              28.0,
+              9,
+              1,
+              100.0,
+              72.0
+            ],
+            [
+              1795782728.405,
+              2.0,
+              9,
+              1,
+              71.0,
+              69.0
+            ],
+            [
+              1795782728.697,
+              2.0,
+              9,
+              1,
+              68.0,
+              66.0
+            ],
+            [
+              1795782728.978,
+              2.0,
+              9,
+              1,
+              66.0,
+              64.0
+            ],
+            [
+              1795782729.256,
+              2.0,
+              9,
+              1,
+              63.0,
+              61.0
+            ],
+            [
+              1795782729.538,
+              2.0,
+              9,
+              1,
+              61.0,
+              59.0
+            ],
+            [
+              1795782729.83,
+              2.0,
+              9,
+              1,
+              58.0,
+              56.0
+            ],
+            [
+              1795782730.11,
+              2.0,
+              9,
+              1,
+              56.0,
+              54.0
+            ],
+            [
+              1795782730.39,
+              2.0,
+              9,
+              1,
+              53.0,
+              51.0
+            ],
+            [
+              1795782730.672,
+              2.0,
+              9,
+              1,
+              51.0,
+              49.0
+            ],
+            [
+              1795782730.967,
+              2.0,
+              9,
+              1,
+              48.0,
+              46.0
+            ]
+          ],
+          "cast_phase_start": 1795782725.793
+        }
+      }
+    },
+    "three-vicar-flame-host": {
+      "kind": "vicar",
+      "scene": "sulfur_pit2",
+      "start": "sulfur-full-health-source-slot3",
+      "spec_sha256": "858255830085d515b3c4779fbc83f9fc6f632a3f465c937894b87de7fd96986e",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "room-key-two-e-host",
+          "log_sha256": "e3fd8a8218ab9faf9f02b4d30fb95361145b32300160c3e164b0a2377ada6b10",
+          "blocks": [],
+          "birth": [
+            [
+              1795782733.096,
+              [
+                "r2",
+                "projectile_cultist_flame.tscn",
+                1,
+                "res://scripts/npc/projectile/projectile_base.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782733.403,
+              [
+                "r2",
+                "(-1.267568, 2.848424, 35.63137)",
+                "/root/World/ViewportContainer/Viewport/Player",
+                true
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782734.4,
+              [
+                "r2",
+                "(-1.267568, 2.848424, 35.63137)",
+                60.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [
+            [
+              1795782733.403,
+              28.0,
+              9,
+              1,
+              98.0,
+              70.0
+            ],
+            [
+              1795782733.686,
+              2.0,
+              9,
+              1,
+              69.0,
+              67.0
+            ],
+            [
+              1795782733.982,
+              2.0,
+              9,
+              1,
+              64.0,
+              62.0
+            ],
+            [
+              1795782734.26,
+              2.0,
+              9,
+              1,
+              62.0,
+              60.0
+            ],
+            [
+              1795782734.538,
+              2.0,
+              9,
+              1,
+              59.0,
+              57.0
+            ],
+            [
+              1795782734.821,
+              2.0,
+              9,
+              1,
+              57.0,
+              55.0
+            ],
+            [
+              1795782735.115,
+              2.0,
+              9,
+              1,
+              54.0,
+              52.0
+            ],
+            [
+              1795782735.394,
+              2.0,
+              9,
+              1,
+              52.0,
+              50.0
+            ],
+            [
+              1795782735.675,
+              2.0,
+              9,
+              1,
+              49.0,
+              47.0
+            ],
+            [
+              1795782735.957,
+              2.0,
+              9,
+              1,
+              45.0,
+              43.0
+            ],
+            [
+              1795782736.236,
+              2.0,
+              9,
+              1,
+              42.0,
+              40.0
+            ]
+          ],
+          "cast_phase_start": 1795782731.074
+        },
+        "guest": {
+          "identity": "room-key-two-e-guest",
+          "log_sha256": "0191f5e239dfacd41f1e6cf84d0835cb034bb878d535b7b446340c88e93df306",
+          "blocks": [],
+          "birth": [
+            [
+              1795782733.109,
+              [
+                "r2",
+                "projectile_cultist_flame.tscn",
+                1,
+                "res://scripts/npc/projectile/projectile_base.gd"
+              ]
+            ]
+          ],
+          "first_contact": [
+            [
+              1795782734.74,
+              [
+                "r2",
+                "(3.767012, 4.947111, 26.20131)",
+                "/root/World/ViewportContainer/Viewport/NavigationRegion3D/sulfur_pit2/Cube_137/StaticBody3D",
+                false
+              ]
+            ]
+          ],
+          "end": [
+            [
+              1795782735.724,
+              [
+                "r2",
+                "(3.767012, 4.947111, 26.20131)",
+                96.0
+              ]
+            ]
+          ],
+          "direct_enemy_damage": [],
+          "cast_phase_start": 1795782731.088
+        }
+      }
+    },
+    "three-dolores-night-guest": {
+      "kind": "dolores_haunt",
+      "scene": "venue1_hotel2",
+      "start": "continuous-venue-eligible-02-slot2",
+      "spec_sha256": "bf0f9d446382dcf20eff5a30b2c0bfa59d23b177a7f5771dbd5df58b1e1efb65",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "7a32674709b66d386d75647eb15cf67eb806f9b96533db68bdb8b02c55383a97",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [
+            [
+              1795783346.768,
+              [
+                true,
+                false,
+                1.56301403045654,
+                "(1.072243, -38.16094, 11.35)",
+                "(1.072243, -38.16094, 12.91301)"
+              ]
+            ]
+          ],
+          "entry": [
+            [
+              1795783316.421,
+              [
+                "NPCs/Abnormal/dolores",
+                true,
+                true,
+                false,
+                {
+                  "1": true,
+                  "842068917": true
+                }
+              ]
+            ]
+          ]
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "ebef63e9c2b2f32cf20fa4d255d7a2de1deb3636de7a98ac04a3652c0cefcc61",
+          "blocks": [],
+          "freeze": [
+            [
+              1795783317.845,
+              [
+                [
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false,
+                  true,
+                  true,
+                  true,
+                  true,
+                  false,
+                  false
+                ],
+                0.216666666666667,
+                0.2,
+                6.52093986938795,
+                "(-16.80981, 0.000937, -8.460785)"
+              ]
+            ]
+          ],
+          "lethal_hit": [
+            [
+              1795783320.827,
+              9999.0,
+              0,
+              0,
+              60.0,
+              0.0
+            ]
+          ],
+          "movement": [],
+          "entry": []
+        }
+      }
+    },
+    "three-dolores-night-host": {
+      "kind": "dolores_haunt",
+      "scene": "venue1_hotel2",
+      "start": "continuous-venue-eligible-02-slot2",
+      "spec_sha256": "a7ab3a3630052358c654a7a6cf826ba3d4ae452cc120835000e55629acfe1606",
+      "pck_sha256": "1885bf118e1e51213c4d108edf01cf7583904b69ee66ddea01c1f5038ca97f3b",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "0d87b249df393f9d102ff29c1c12048d6df71588bb6e3839e8e41ccf3546b99f",
+          "blocks": [],
+          "freeze": [
+            [
+              1795783319.243,
+              [
+                [
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false,
+                  true,
+                  true,
+                  true,
+                  true,
+                  false,
+                  false
+                ],
+                0.216666666666667,
+                0.2,
+                6.16643910710369,
+                "(-17.7655, 0.004134, -8.568669)"
+              ]
+            ]
+          ],
+          "lethal_hit": [
+            [
+              1795783322.239,
+              9999.0,
+              0,
+              0,
+              50.0,
+              0.0
+            ]
+          ],
+          "movement": [],
+          "entry": [
+            [
+              1795783316.482,
+              [
+                "NPCs/Abnormal/dolores",
+                true,
+                true,
+                false,
+                {
+                  "1": true,
+                  "853703654": true
+                }
+              ]
+            ]
+          ]
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "00b81399278807426b0c9e9c1b61b4bdbede42217ab67571bd6ddb022ae17a6c",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [
+            [
+              1795783347.044,
+              [
+                true,
+                false,
+                1.56300640106201,
+                "(0.040244, -38.16058, 12.14207)",
+                "(0.040244, -38.16058, 13.70508)"
+              ]
+            ]
+          ],
+          "entry": []
+        }
+      }
+    },
+    "three-dolores-observer-guest": {
+      "kind": "dolores_haunt",
+      "scene": "venue1_hotel2",
+      "start": "continuous-venue-eligible-02-slot2",
+      "spec_sha256": "a13b4a93b3cd8906ea073a944742c4bce0675f155476c878e6e9622f32b96977",
+      "pck_sha256": "23600df574b92488a278f60b522e928bd32abe61db5e21ea8bc2cf108545587a",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "c6426f768b4e165a88f3d76db992216451618c30252788924ebbfd3d6ca8f382",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [
+            [
+              1795783686.526,
+              [
+                true,
+                false,
+                1.34723746776581,
+                "(-17.80981, 0.000937, -13.46078)",
+                "(-16.46265, 0.003857, -13.47453)",
+                "res://scenes/venue/venue1_hotel2.scn"
+              ]
+            ],
+            [
+              1795783690.36,
+              [
+                true,
+                false,
+                0.0103178024291992,
+                "(-16.46264, 0.004634, -13.51591)",
+                "(-16.46264, 0.004634, -13.52623)",
+                "res://scenes/venue/venue1_hotel2.scn"
+              ]
+            ]
+          ],
+          "entry": [
+            [
+              1795783677.135,
+              [
+                "NPCs/Abnormal/dolores",
+                true,
+                true,
+                false,
+                {
+                  "1": true,
+                  "264868690": true
+                }
+              ]
+            ]
+          ]
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "60873babec08412f6ed32d76d107a9633d1b4de241603ea5063c19d6d5bcd94e",
+          "blocks": [],
+          "freeze": [
+            [
+              1795783685.995,
+              [
+                [
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false,
+                  true,
+                  true,
+                  true,
+                  true,
+                  false,
+                  false
+                ],
+                0.216666666666667,
+                0.2,
+                12.0223084027733,
+                "(-17.80981, 2.04, -13.46078)"
+              ]
+            ]
+          ],
+          "lethal_hit": [
+            [
+              1795783688.982,
+              9999.0,
+              0,
+              0,
+              40.0,
+              0.0
+            ]
+          ],
+          "movement": [],
+          "entry": []
+        }
+      }
+    },
+    "three-dolores-observer-host": {
+      "kind": "dolores_haunt",
+      "scene": "venue1_hotel2",
+      "start": "continuous-venue-eligible-02-slot2",
+      "spec_sha256": "75f192f1f75b6f6fda269f1e3da1cb6aa66f4302c5b42d4c6e616bd2cf167366",
+      "pck_sha256": "23600df574b92488a278f60b522e928bd32abe61db5e21ea8bc2cf108545587a",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "0840cad6a05c57fd3bd2153f78a4dddd71925fe0dafa571c3d43b8823caf6db5",
+          "blocks": [
+            [
+              "dolores_haunt:gaze:host",
+              "dangerous contact not observed"
+            ]
+          ],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [],
+          "entry": [
+            [
+              1795783670.644,
+              [
+                "NPCs/Abnormal/dolores",
+                true,
+                true,
+                false,
+                {
+                  "1": true,
+                  "1304438297": true
+                }
+              ]
+            ]
+          ]
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "80c10b892015752cccc1f30f6ff0a446e6c57eeb6b8d10de92ffbc6b04cf68f8",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [],
+          "entry": []
+        }
+      }
+    },
+    "three-dolores-entry-guest": {
+      "kind": "dolores_haunt",
+      "scene": "venue1_hotel2",
+      "start": "continuous-venue-eligible-02-slot2",
+      "spec_sha256": "d169eaea966bb289722d3db7fcc6c6c0832176b4e22185f82fce7d22308f3708",
+      "pck_sha256": "aaf5408cc180c4bbac663f7e1aa44683021ff359f2716e9283c9da3f550f9a8d",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "640f6f8eccbebce4b36cdca7f9d5dbe70182e9340389def056137a51800e6f5c",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [
+            [
+              1795783992.237,
+              [
+                true,
+                false,
+                1.53596687316895,
+                "(-17.7655, 0.004134, -8.568669)",
+                "(-16.22953, 0.004134, -8.568669)",
+                "res://scenes/venue/venue1_hotel2.scn"
+              ]
+            ],
+            [
+              1795783996.075,
+              [
+                true,
+                false,
+                1.31672966480255,
+                "(-15.96814, 0.004134, -8.568669)",
+                "(-17.28483, 0.00467, -8.577912)",
+                "res://scenes/venue/venue1_hotel2.scn"
+              ]
+            ]
+          ],
+          "entry": [
+            [
+              1795783987.187,
+              [
+                "NPCs/Abnormal/dolores",
+                true,
+                true,
+                false,
+                {
+                  "1": true,
+                  "789477900": true
+                }
+              ]
+            ]
+          ]
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "ee3ca93430f8bb6b0ce5714bb39f4488f0dccd6fa9a7b735fa097c08b5be0f8e",
+          "blocks": [],
+          "freeze": [
+            [
+              1795783991.691,
+              [
+                [
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false,
+                  true,
+                  true,
+                  true,
+                  true,
+                  false,
+                  false
+                ],
+                0.216666666666667,
+                0.2,
+                9.11327992181991,
+                "(-16.80125, 0.004256, -8.476964)"
+              ]
+            ]
+          ],
+          "lethal_hit": [
+            [
+              1795783994.672,
+              9999.0,
+              0,
+              0,
+              50.0,
+              0.0
+            ]
+          ],
+          "movement": [],
+          "entry": []
+        }
+      }
+    },
+    "three-dolores-entry-host": {
+      "kind": "dolores_haunt",
+      "scene": "venue1_hotel2",
+      "start": "continuous-venue-eligible-02-slot2",
+      "spec_sha256": "b48fe3b83d7f895fd618bd67f638002243fe755ccafef8af7643d664244c5232",
+      "pck_sha256": "aaf5408cc180c4bbac663f7e1aa44683021ff359f2716e9283c9da3f550f9a8d",
+      "roles": {
+        "host": {
+          "identity": "migration-host",
+          "log_sha256": "2f003360fe45d16dd6ed329e2fa7c1e41c42434f24726b2b80cb8eae8f3cc1d8",
+          "blocks": [],
+          "freeze": [
+            [
+              1795783994.968,
+              [
+                [
+                  true,
+                  true,
+                  false,
+                  false,
+                  false,
+                  false,
+                  true,
+                  true,
+                  true,
+                  true,
+                  false,
+                  false
+                ],
+                0.216658,
+                0.2,
+                10.7171981184346,
+                "(-17.70634, 0.00406, -8.71272)"
+              ]
+            ]
+          ],
+          "lethal_hit": [
+            [
+              1795783997.95,
+              9999.0,
+              0,
+              0,
+              40.0,
+              0.0
+            ]
+          ],
+          "movement": [],
+          "entry": [
+            [
+              1795783986.583,
+              [
+                "NPCs/Abnormal/dolores",
+                true,
+                true,
+                false,
+                {
+                  "1": true,
+                  "1925556071": true
+                }
+              ]
+            ]
+          ]
+        },
+        "guest": {
+          "identity": "migration-guest",
+          "log_sha256": "730793ada661284f5e37926bd19322091f35e9c4a981778343a07afe4a09d9d9",
+          "blocks": [],
+          "freeze": [],
+          "lethal_hit": [],
+          "movement": [
+            [
+              1795783995.532,
+              [
+                true,
+                false,
+                0.764262199401855,
+                "(-16.72914, 0.004665, -8.613189)",
+                "(-15.96488, 0.004665, -8.613189)",
+                "res://scenes/venue/venue1_hotel2.scn"
+              ]
+            ],
+            [
+              1795783998.841,
+              [
+                true,
+                false,
+                1.56099033355713,
+                "(-15.96488, 0.004665, -8.613189)",
+                "(-17.52587, 0.004665, -8.613189)",
+                "res://scenes/venue/venue1_hotel2.scn"
+              ]
+            ]
+          ],
+          "entry": []
+        }
+      }
+    }
+  },
+  "archive": "三项复核-冲刺法术与旅馆.zip"
+}

@@ -1,0 +1,59 @@
+{
+  "label": "monster-party-jester-3",
+  "scope": "party-jester native original actors, 3 real ENet endpoints on local PC, copied team checkpoint.",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-source=res://scenes/abyss/abyss1.tscn",
+    "--contact-slot=3",
+    "--contact-map=res://scenes/abyss/abyss1.tscn",
+    "--targeting",
+    "--target-fields",
+    "--contact-jobs=",
+    "--monster-party",
+    "--target-suite=party-jester",
+    "--target-count=3"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+        }
+      ],
+      "profile_input": "field-abyss-roster-26923420:host"
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ],
+      "profile_input": "field-abyss-roster-26923420:guest"
+    },
+    {
+      "role": "third",
+      "identity": "inventory-new-third",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=38"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR"
+  ],
+  "driver_resources": [
+    "scripts/coop/monster_party_case.gd"
+  ],
+  "port": 30701,
+  "timeout": 200
+}

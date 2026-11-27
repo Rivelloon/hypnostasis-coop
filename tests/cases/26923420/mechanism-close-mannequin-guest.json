@@ -1,0 +1,79 @@
+{
+  "label": "mechanism-close-mannequin-guest",
+  "scope": "Three participants in original room, active physics and separate observer",
+  "launch_enabled": true,
+  "mute_audio": true,
+  "args": [
+    "--contact-source=res://scenes/abyss/abyss1.tscn",
+    "--contact-slot=3",
+    "--contact-map=res://scenes/abyss/abyss1.tscn",
+    "--targeting",
+    "--target-fields",
+    "--contact-jobs=",
+    "--monster-party",
+    "--target-suite=party-mannequin",
+    "--target-count=3",
+    "--mannequin-door-control",
+    "--audit-room-ready",
+    "--audit-guest-watches",
+    "--audit-original-trip"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "migration-host",
+      "gpu": false,
+      "checkpoint_checks": [
+        {
+          "path": "HypnostasisCoop/mp_save3.save",
+          "sha256": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "identity": "migration-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    },
+    {
+      "role": "third",
+      "identity": "inventory-new-third",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=38"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CONTACT_COLLECTION_FINISHED"
+  ],
+  "failure_markers": [
+    "SCRIPT ERROR"
+  ],
+  "driver_resources": [
+    "scripts/coop/mannequin_door_control.gd"
+  ],
+  "port": 33511,
+  "timeout": 145,
+  "resume_case": "monster-final-mannequin",
+  "resume_result_sha256": "b7c7144c14b30a2123562f99cc9cfbd2772b5ee0b96bcbf7c66d852a48afb678",
+  "resume_previous_products": {
+    "scripts/mp/npc/anemone_hand_coop.gd": null,
+    "scripts/mp/npc/hollow_orb_target_coop.gd": null,
+    "scripts/mp/npc/blood_eye_target_coop.gd": null,
+    "scripts/mp/npc/abomination_tentacles_coop.gd": null,
+    "scripts/mp/npc/hanged_ambush_coop.gd": null,
+    "scripts/mp/npc/direct_spit_coop.gd": null,
+    "scripts/mp/world/stasis_trap_coop.gd": null,
+    "scripts/mp/npc/torcher_coop.gd": null,
+    "scripts/mp/npc/negative2_coop.gd": null,
+    "scripts/mp/npc/frog_spit_coop.gd": null,
+    "project.godot": "81f6104033e6e046ce8140a139dff720f88996637582473a901e163b5c33f8dd",
+    "scripts/player/player.gd": "cf1fc201a5c119c292e4046aa903c738ec60428451a6df900a44338f5d9dddd1",
+    "scripts/mp/npc/npc_net.gd": "4e96c2a6f36283f910d154e15beba1e0ed6037c7605c220923aac2c9b0b0f419",
+    "scripts/mp/session/level_injector.gd": "610baeb372c0698f38bbe4c9bff26a9bebe240dfb0b77ec5795cccdada0a2c4b"
+  }
+}

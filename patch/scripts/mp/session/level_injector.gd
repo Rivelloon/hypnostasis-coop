@@ -19,6 +19,13 @@ const SYNC_NODES: = {
 }
 
 const SWAPS: = {
+	"res://scripts/npc/anemone.gd": "res://scripts/mp/npc/anemone_hand_coop.gd",
+	"res://scripts/npc/hanged.gd": "res://scripts/mp/npc/hanged_ambush_coop.gd",
+	"res://scripts/npc/abomination.gd": "res://scripts/mp/npc/abomination_tentacles_coop.gd",
+	"res://scripts/npc/cultist_blood_eye.gd": "res://scripts/mp/npc/blood_eye_target_coop.gd",
+	"res://scripts/npc/projectile/projectile_hollow_orb.gd": "res://scripts/mp/npc/hollow_orb_target_coop.gd",
+	"res://entities/npc/negative2.gd": "res://scripts/mp/npc/negative2_coop.gd",
+	"res://scripts/npc/torcher.gd": "res://scripts/mp/npc/torcher_coop.gd",
 	"res://scripts/npc/froggy.gd": "res://scripts/mp/npc/froggy_coop.gd",
 	"res://scripts/npc/projectile/projectile_rupture_spit.gd": "res://scripts/mp/npc/projectile_rupture_spit_coop.gd",
 	"res://scripts/npc/giant.gd": "res://scripts/mp/npc/giant_coop.gd",
@@ -64,7 +71,7 @@ const SWAPS: = {
 	"res://scripts/props/prop_membrane_block_core.gd": "res://scripts/mp/world/prop_membrane_block_core_mp.gd", 
 
 	"res://scripts/npc/stasis.gd": "res://scripts/mp/world/stasis_mp.gd", 
-	"res://scripts/npc/stasis_trap.gd": "res://scripts/mp/world/stasis_trap_mp.gd", 
+	"res://scripts/npc/stasis_trap.gd": "res://scripts/mp/world/stasis_trap_coop.gd",
 
 	"res://scripts/props/prop_offering_altar.gd": "res://scripts/mp/world/prop_offering_altar_mp.gd", 
 
@@ -158,6 +165,18 @@ func _on_node_added(n: Node) -> void :
 
 func _mp_script_for(n: Node) -> Script:
 	var s: Script = n.get_script()
+	if n.has_meta("mp_id") and n.has_meta("mp_net"):
+		var source = n.get_meta("mp_net")
+		if source.online() and source.npc.get_script().resource_path == "res://scripts/mp/npc/vicar_mp.gd":
+			match n.scene_file_path:
+				"res://entities/npc/projectile/projectile_cultist_swarm.tscn":
+					return preload("res://scripts/mp/npc/vicar_swarm_coop.gd")
+				"res://entities/npc/projectile/projectile_cultist_flame.tscn", "res://entities/npc/projectile/projectile_cultist_black_spiral.tscn":
+					return preload("res://scripts/mp/npc/vicar_bolt_coop.gd")
+	if n.has_meta("mp_net") and n.scene_file_path in ["res://entities/npc/projectile/projectile_dysmorphia_spit.tscn", "res://entities/npc/projectile/projectile_stasis_spit.tscn"]:
+		return load("res://scripts/mp/npc/direct_spit_coop.gd")
+	if n.scene_file_path == "res://entities/npc/projectile/projectile_frog_spit_large.tscn" and n.has_meta("mp_net"):
+		return load("res://scripts/mp/npc/frog_spit_coop.gd")
 	# Only the authored cave1 introduction. EventProperties adds its plain
 	# targets to Persist at ready time, so handle those before the null guard.
 	if _level.scene_file_path == "res://scenes/cave/cave1.tscn":

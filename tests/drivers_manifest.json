@@ -1,6 +1,21 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/encounter_controls.gd": "2d620b9a66660a63c2fedecccd13f71b4acdb078f03ecc97d381e3fc16a56c7a",
+    "scripts/coop/encounter_followup.gd": "78c975f7e4a257c8c7d009f71ec7a74bbb7b0ec08f29831ba8bcf840b286a60e",
+    "scripts/coop/monster_recheck_case.gd": "4b9678cff1d736968250525e47a6370273b455a505f48224fba321e600c9bb20",
+    "scripts/coop/monster_cast_case.gd": "439cc3adaad195c9892932e0b82bc48d3103343ec212fc3f4b7aaf78d3c96069",
+    "scripts/coop/monster_trigger_case.gd": "d1f4306fdf6b439f2ba32e1179ec036e43f049f55b2bb3607c784c219bd43f3a",
+    "scripts/coop/monster_condition_case.gd": "1fae5f81027a74001da0e445d78c761fb4a7a75a679de7f804dec839250afbdc",
+    "scripts/coop/monster_window_case.gd": "a26e1a68a12c82758cef6de37276fbd84eac8ab93815dfccb745cefa5cc1a772",
+    "scripts/coop/monster_party_case.gd": "0166d8d30cdf7578bb3cddf39ec997050961dbc1dd3f270dc8c703e0763d548c",
+    "scripts/coop/monster_gap_case.gd": "e7ee8b0d7b4127e6bb27f74340132eb2b9caf4aed1a7eedf3a9f0444ee06c361",
+    "scripts/coop/monster_event_case.gd": "d5631894840222edf9599eb7543930b660518c24fcb30c4c2fd57eb5b04da2c3",
+    "scripts/coop/monster_state_case.gd": "7183d56a7687707a1600f0ec72f121fe0d9aa16348ead23640f3e7bc6097ac57",
+    "scripts/coop/monster_recheck_extra.gd": "c2dcdf3833529afb2e8ad7245d2a47ef09521b97c23af21056ab96837aae8a75",
+    "scripts/coop/mannequin_door_control.gd": "683591745b713f32d090680f247e94a87f5ffbf94161448e885bf06e1b45e9a3",
+    "scripts/coop/encounter_mechanisms.gd": "1a44538134e723d13a7394eae25af4e813c1ab1eee5cff90be3bca697efc3bea",
+    "scripts/coop/three_encounter_checks.gd": "2fadbd2465ae8b9f23c504a7b26a5296c84febb8f579ed6cbdcebc6ad6c08e38",
     "scripts/coop/room_capacity_case.gd": "6bdae60016de6a76b23e2ea0497e584215ff3f70ee197c80a246b6ef817cb2d2",
     "scripts/coop/personal_abilities_case.gd": "0a55aa94bf1bf5162862ff38cc7096ac234a97c6cba5a84c2660df04f295add7",
     "scripts/coop/altar_revival_case.gd": "4bb5bea6b6b2453bd03c3994b73aac9821decfac1393a123c239a8ff04749d2b",
@@ -16,7 +31,7 @@
     "scripts/coop/contact_detail.gd": "a8cfdae6e959bc377a1d0478e688a2b8d77aeca3d752feb20bea98bfac615b21",
     "scripts/coop/contact_boundary.gd": "53e658d40427edb9ba5c44991f52acfc6c58a8ec78766e33109e3f9711730c1b",
     "scripts/coop/contact_isolation.gd": "6fd73c556099e2364092623dda20b13013271f429a596df220e75b709e52d1d2",
-    "scripts/coop/contact_matrix.gd": "baf5b408572d099c89c278adde2e335dfe600b075f54e26d52861e5d09e11897",
+    "scripts/coop/contact_matrix.gd": "7cf6a625593cd4a84e255ab9c46d7e6d0d899af233f70d1f823a41f3d2335da4",
     "scripts/coop/attack_window_case.gd": "fe7db0764669fe537a4413f59edd8c0047cde7d444130e149dfd8f9ec8007860",
     "scripts/coop/party_inventory_case.gd": "f05e2b4a3a594f42f3e54361b343a81eeb223b8d417d2cbbf29346c70573384e",
     "scripts/coop/party_risk_case.gd": "70170ab61c629d3120855f7aafe51eb2195cb4da4fc51fe104d7b60600fdabb2",
@@ -52,7 +67,7 @@
     "scripts/coop/sulfur_campaign_case.gd": "4de758dc3fdf9add2a920145c2dc82d5f5443dad6be5e46b9d96c9434a0eeb57",
     "scripts/coop/qualified_endings_case.gd": "fa0b7e4c9bf346af5af459cfdc5a43cf85331e8dc6194368a555d8d9833f39bd",
     "scripts/coop/early_campaign_case.gd": "fade1f420c716a8ea6fdcd74daeedfd590b9f427730206908cae4a5194cefd61",
-    "scripts/coop/sewer_slot3_case.gd": "372e6f6cd0961b2c3aa1cb63deae0816387a49d61f95445d9d8cc7c80e71c2fa"
+    "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
     "RoomCapacityCase": "res://scripts/coop/room_capacity_case.gd",

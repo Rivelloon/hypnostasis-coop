@@ -1,0 +1,2332 @@
+{
+  "game_build": 26923420,
+  "base_commit": "0cf03d0631ad1bee0c109502a168a04c86fe2621",
+  "scope": "59 项索敌与特殊触发审查。本轮只重审 36 项。103 组采集完成状态和各机制验收状态分别统计。",
+  "counts": {
+    "部分": 13,
+    "本机通过": 37,
+    "原版规则": 3,
+    "待复核": 2,
+    "受阻": 1,
+    "实测规则": 1,
+    "入口未定位": 2
+  },
+  "rows": {
+    "abomination": {
+      "name": "畸变 Abomination",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "停车场双方在奔跑中换人，均接到冲刺后攻击，接手者各受 25 点。两轮随后都自然出脚下触手。",
+      "remaining": "冲刺最大转角和触手每段受害者仍缺同帧记录。",
+      "runs": [
+        "encounter-followup-14-guest",
+        "encounter-followup-14-host"
+      ]
+    },
+    "vicar": {
+      "name": "主教 Vicar",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "指定首选后记录施法预警与真实生成。两端均见虫群、黑螺旋，另一组还见火焰与地火。",
+      "remaining": "不同法术的个人落点、离开地面效果后的停伤，以及低血量分支仍待逐一配对。",
+      "runs": [
+        "encounter-followup-20-guest",
+        "encounter-followup-20-host",
+        "encounter-final-03-guest",
+        "encounter-final-03-host"
+      ]
+    },
+    "surgeon": {
+      "name": "外科医生 Surgeon",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "社区原图的控制器实例在起点已隐藏、停用且 sleep 为假。沿用此前游荡个体的双向实伤。",
+      "remaining": "需要首次手术演出前的原始触发档，观察原控制器启用瞬间。",
+      "runs": [
+        "encounter-followup-09-guest",
+        "encounter-followup-09-host",
+        "encounter-control-03-guest",
+        "encounter-control-03-host"
+      ]
+    },
+    "butcher_rabbit": {
+      "name": "兔子 Rabbit",
+      "previous_status": "受阻",
+      "status": "本机通过",
+      "observation": "屠宰场三人组原图确认两名玩家都可受伤，指定玩家被电锯起手锁定。队友退出或房主倒地后，接手者被后续攻击锁定。",
+      "remaining": "覆盖电锯起手后的失效交接；其他两名 Boss 的数据单列。",
+      "runs": [
+        "encounter-followup-07-guest",
+        "encounter-followup-07-host",
+        "encounter-control-02-guest",
+        "encounter-control-02-host"
+      ]
+    },
+    "butcher_bear": {
+      "name": "熊 Bear",
+      "previous_status": "受阻",
+      "status": "原版规则",
+      "observation": "两次在原竞技场按实例路径核对。通用屠夫脚本命中的就是熊本身。普通屠夫与熊的场景资源共同引用仅见测试场和全局脚本。",
+      "remaining": "当前战役没有定位到两者同场的双仇恨样本。",
+      "runs": [
+        "encounter-followup-07-guest",
+        "encounter-followup-07-host",
+        "encounter-control-02-guest",
+        "encounter-control-02-host"
+      ]
+    },
+    "butcher_frog": {
+      "name": "青蛙 Frog",
+      "previous_status": "待复核",
+      "status": "本机通过",
+      "observation": "修正大吐弹落地毒区的同步。原落地回调后两端产生同一处毒区，房客轮流进出，各在圈内连续受 2 点毒伤。",
+      "remaining": "本项覆盖落地后的地面效果。未做人眼特效和跨网延迟评价。",
+      "runs": [
+        "encounter-followup-07-guest",
+        "encounter-followup-07-host",
+        "encounter-control-02-guest",
+        "encounter-control-02-host",
+        "encounter-final-11-guest",
+        "encounter-final-11-host"
+      ]
+    },
+    "dark_beast": {
+      "name": "Dark Beast",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "原公路将 Boss 从 4500 打到 2115，确认低于半血仍活着。原版允许概率连续出波。单独从房主端触发波时两轮均只有房主受 20 点。",
+      "remaining": "需从两端共同播放的原生起手追到波前，核对队友伤害。单端触发无法判定这一点。",
+      "runs": [
+        "encounter-followup-15-guest",
+        "encounter-followup-15-host",
+        "encounter-final-06-guest",
+        "encounter-final-06-host"
+      ]
+    },
+    "ghoul_female": {
+      "name": "Ghoul Female",
+      "previous_status": "受阻",
+      "status": "本机通过",
+      "observation": "原停车场的女性个体先追指定玩家，失效后两向均转向存活者，后续女性挥击有 9 点实伤记录。",
+      "remaining": "覆盖本机接手及下一轮挥击。",
+      "runs": [
+        "encounter-followup-06-guest",
+        "encounter-followup-06-host"
+      ]
+    },
+    "infested": {
+      "name": "Infested",
+      "previous_status": "部分",
+      "status": "原版规则",
+      "observation": "原脚本以场景配置选形态，在该脚本中未找到战斗中改写 variant。持械起手后原目标失效的双向换人已有实测。",
+      "remaining": "若出现可使同一活体变形的战役事件，再测切换帧。",
+      "runs": [
+        "encounter-followup-05-guest",
+        "encounter-followup-05-host"
+      ]
+    },
+    "folded": {
+      "name": "Folded",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "原队友退出后有一次自然改追房主并命中。隔离的反向站位没有形成连续自然发现。",
+      "remaining": "需反向首选和接手者都实际通过原生侦测的地图站位。",
+      "runs": [
+        "encounter-followup-04-guest",
+        "encounter-followup-04-host",
+        "encounter-final-03-guest",
+        "encounter-final-03-host"
+      ]
+    },
+    "mishap": {
+      "name": "Mishap",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "原图多个实例脚底到地面的距离在 0.007 米内、速度为零，is_on_floor 仍为假。旧观察不能据此判断悬空。",
+      "remaining": "当前分支缺两只有效活动个体同时落地后的首选记录。",
+      "runs": [
+        "encounter-followup-12-guest",
+        "encounter-followup-12-host",
+        "encounter-final-09-guest",
+        "encounter-final-09-host"
+      ]
+    },
+    "creation": {
+      "name": "Creation",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "记录到同一起手的 0.52、0.75 秒两次判定，客机接手后同一轮各受 10 点。另一向也记录到双窗口，实际命中混在后续不同动作。",
+      "remaining": "缺房主接手后同一轮两个窗口均命中的镜像。",
+      "runs": [
+        "encounter-followup-04-guest",
+        "encounter-followup-04-host",
+        "encounter-final-04-guest",
+        "encounter-final-04-host"
+      ]
+    },
+    "rotten": {
+      "name": "Rotten",
+      "previous_status": "部分",
+      "status": "本机通过",
+      "observation": "两人进原伏击区，落地后靠到双方都能被发现的位置。两次首选均为房主，房主受 15 点直伤。",
+      "remaining": "结果限此入口和到达次序。",
+      "runs": [
+        "encounter-followup-01-guest",
+        "encounter-followup-01-host"
+      ]
+    },
+    "cure": {
+      "name": "Cure",
+      "previous_status": "部分",
+      "status": "本机通过",
+      "observation": "同一起手逐次记录 0.82、1.64、2.93 秒三个窗口。原目标失效后后两段没有转打旁人；房主先承受的第一段为 20 点。",
+      "remaining": "队友退出和房主倒地两个方向均已记录，后续新起手单列。",
+      "runs": [
+        "encounter-followup-05-guest",
+        "encounter-followup-05-host",
+        "encounter-final-04-guest",
+        "encounter-final-04-host"
+      ]
+    },
+    "butcher": {
+      "name": "Butcher 普通屠夫",
+      "previous_status": "受阻",
+      "status": "本机通过",
+      "observation": "隔离档用原状态接口给首选玩家施加流血，再让原怪出手。两向均从带流血者转向接手者，20、30 点直接伤害与状态跳伤分开记录。",
+      "remaining": "本项覆盖带伤换人，首次出血由对照设置。",
+      "runs": [
+        "encounter-followup-08-guest",
+        "encounter-followup-08-host"
+      ]
+    },
+    "hatred": {
+      "name": "Hatred",
+      "previous_status": "部分",
+      "status": "本机通过",
+      "observation": "旧目标失效后，逐击记录下一招与实际受害者。换位后的存活房主受 26 点，存活队友受 32 点。",
+      "remaining": "覆盖两种换位的下一击，跨机画面时差另验。",
+      "runs": [
+        "encounter-followup-04-guest",
+        "encounter-followup-04-host",
+        "encounter-final-04-guest",
+        "encounter-final-04-host"
+      ]
+    },
+    "writhe": {
+      "name": "Writhe",
+      "previous_status": "受阻",
+      "status": "原版规则",
+      "observation": "两向均起跳并结束，抱持标志始终为假。本构建 Writhe 原脚本只声明该标志，跃扑按身体碰撞结算，未找到持续抱人的入口。",
+      "remaining": "若后续构建增加抱持状态，再排抱持中退出。",
+      "runs": [
+        "encounter-followup-09-guest",
+        "encounter-followup-09-host",
+        "encounter-final-07-guest",
+        "encounter-final-07-host"
+      ]
+    },
+    "alcoholic": {
+      "name": "Alcoholic",
+      "previous_status": "部分",
+      "status": "本机通过",
+      "observation": "停车场选原本拿砖的实例，两端取得同编号砖块的飞行记录；房、客换位，承伤方各有 5 点直伤。",
+      "remaining": "瓶与砖分别取证。",
+      "runs": [
+        "encounter-followup-10-guest",
+        "encounter-followup-10-host",
+        "encounter-control-05-guest",
+        "encounter-control-05-host"
+      ]
+    },
+    "cultist": {
+      "name": "Cultist 教徒及血眼",
+      "previous_status": "待复核",
+      "status": "部分",
+      "observation": "施法者节点实际移除后，血眼仍在，当前接触者每跳受 3 点，换位后伤害归属随之改变。掉线后血眼可回退追存活者。",
+      "remaining": "残留目标编号的清理和血眼最终消失时刻仍待核对。",
+      "runs": [
+        "encounter-followup-19-guest",
+        "encounter-followup-19-host"
+      ]
+    },
+    "duality": {
+      "name": "Duality",
+      "previous_status": "部分",
+      "status": "本机通过",
+      "observation": "两种站位均先记录 r1 离手，再交换目标，最后才记录该球消失。双端有跨过换位时刻的轨迹。原恐惧球沿发射方向飞行。",
+      "remaining": "覆盖已离手短距离弹；不要求出现原版没有的制导转弯。",
+      "runs": [
+        "encounter-followup-18-guest",
+        "encounter-followup-18-host"
+      ]
+    },
+    "dysmorphia": {
+      "name": "Dysmorphia",
+      "previous_status": "复现异常",
+      "status": "本机通过",
+      "observation": "修复同弹双扣。房主与队友轮流挡在前排，单发只令前排 100→90，后排两次均无直伤。",
+      "remaining": "覆盖双人单发首碰与双端消失。",
+      "runs": [
+        "encounter-followup-01-guest",
+        "encounter-followup-01-host",
+        "encounter-control-01-guest",
+        "encounter-control-01-host",
+        "encounter-final-01-guest",
+        "encounter-final-01-host",
+        "encounter-final-16-guest",
+        "encounter-final-16-host"
+      ]
+    },
+    "hanged": {
+      "name": "Hanged",
+      "previous_status": "受阻",
+      "status": "部分",
+      "observation": "定位到社区的原悬吊触发组。通过原 drop 回调，两端确认落点相同，交换站位可分别锁住房主或队友。",
+      "remaining": "还缺双方分别从入口步入触发区激活整条链。",
+      "runs": [
+        "encounter-followup-10-guest",
+        "encounter-followup-10-host",
+        "encounter-control-03-guest",
+        "encounter-control-03-host"
+      ]
+    },
+    "hollow": {
+      "name": "Hollow",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "两向均等 r1 真正离手后再让目标失效，本体随后换人。该弹只再存活约 0.16 秒，各取得一次换位后的轨迹点。",
+      "remaining": "缺远处无遮挡的飞行段，以判定存量球是否持续追踪接手者。",
+      "runs": [
+        "encounter-followup-18-guest",
+        "encounter-followup-18-host"
+      ]
+    },
+    "rupture": {
+      "name": "Rupture",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "队友退出后，由 r1、r2 生成的两只 Mishap 均选中房主。反向一轮三只新生体中有两只采样时仍无目标。",
+      "remaining": "缺反向所有已落地子体的首次有效选人。前排拦弹仍沿用已通过记录。",
+      "runs": [
+        "encounter-followup-13-guest",
+        "encounter-followup-13-host"
+      ]
+    },
+    "negative": {
+      "name": "Negative",
+      "previous_status": "部分",
+      "status": "部分",
+      "observation": "原生长矛与毒球分别有生成记录，长矛采到 3 点。火焰方法仅见于原脚本与多人脚本，未查到原动画或原选招调用。",
+      "remaining": "仍缺毒球同编号首碰与受害者逐笔配对。",
+      "runs": [
+        "encounter-followup-03-guest",
+        "encounter-followup-03-host",
+        "encounter-final-08-guest",
+        "encounter-final-08-host"
+      ]
+    },
+    "negative2": {
+      "name": "Negative 2",
+      "previous_status": "待复核",
+      "status": "本机通过",
+      "observation": "接入房主统一选人后，两端一致记录先房后客、先客后房。左右臂分别对房主和队友的四格实测，各有 25 点斩击。",
+      "remaining": "覆盖困难森林此变体的选人与双臂。",
+      "runs": [
+        "encounter-followup-03-guest",
+        "encounter-followup-03-host",
+        "encounter-control-13-guest",
+        "encounter-control-13-host",
+        "encounter-final-13-guest",
+        "encounter-final-13-host"
+      ]
+    },
+    "torcher": {
+      "name": "Torcher",
+      "previous_status": "复现异常",
+      "status": "本机通过",
+      "observation": "修正硬直时客机继续喷火。真实头部命中打断后，两次至下一轮点火约 2.8 秒，未出现 10 点直接火伤。下一轮仍能正常烧伤。",
+      "remaining": "直接火伤与原有 1 点余烧分别判定。",
+      "runs": [
+        "encounter-followup-02-guest",
+        "encounter-followup-02-host",
+        "encounter-control-12-guest",
+        "encounter-control-12-host",
+        "encounter-final-12-guest",
+        "encounter-final-12-host",
+        "encounter-final-14-guest",
+        "encounter-final-14-host"
+      ]
+    },
+    "anemone": {
+      "name": "Anemone",
+      "previous_status": "待复核",
+      "status": "待复核",
+      "observation": "两向都曾锁定第二人；在两端执行原攻击回调后，地手仍在第一处附近升起。记录还显示出招代数没有稳定进入下一轮。",
+      "remaining": "需要第二次自然起手和实际攻击代数同时成立，区分旧手收尾与第二次打错人。",
+      "runs": [
+        "encounter-followup-19-guest",
+        "encounter-followup-19-host",
+        "encounter-control-10-guest",
+        "encounter-control-10-host",
+        "encounter-final-10-guest",
+        "encounter-final-10-host"
+      ]
+    },
+    "froggy": {
+      "name": "Froggy",
+      "previous_status": "受阻",
+      "status": "待复核",
+      "observation": "原屠宰场两位玩家分别用手枪瞄到玩偶的实际碰撞体，开枪后玩偶从场景移除。没有取得射手在爆炸视线内的个人毒伤记录。",
+      "remaining": "需要从爆心到射手的反向视线与伤害同帧；保留此前独立爆炸换位通过记录。",
+      "runs": [
+        "encounter-followup-08-guest",
+        "encounter-followup-08-host",
+        "encounter-control-04-guest",
+        "encounter-control-04-host",
+        "encounter-final-05-guest",
+        "encounter-final-05-host"
+      ]
+    },
+    "cradle": {
+      "name": "Cradle",
+      "previous_status": "部分",
+      "status": "本机通过",
+      "observation": "原洞穴换位时对头部造成真实伤害，头部血量到 −15。两向均从走路切入 burst 再进入爆开后行走，两端目标随站位交换。",
+      "remaining": "此次由原受伤条件触发爆开。",
+      "runs": [
+        "encounter-followup-11-guest",
+        "encounter-followup-11-host",
+        "encounter-control-10-guest",
+        "encounter-control-10-host"
+      ]
+    },
+    "stasis_trap": {
+      "name": "Stasis Trap",
+      "previous_status": "部分",
+      "status": "本机通过",
+      "observation": "洞穴原枪口显式发射一枚带编号的吐弹。房客轮流挡前排，各受一笔 10 点直伤，后排无对应扣血；另外的自然发射和状态跳伤分别记录。",
+      "remaining": "覆盖同一发首碰，两种前排身份均已验证。",
+      "runs": [
+        "encounter-followup-11-guest",
+        "encounter-followup-11-host",
+        "encounter-final-02-guest",
+        "encounter-final-02-host",
+        "encounter-final-15-guest",
+        "encounter-final-15-host",
+        "encounter-final-17-guest",
+        "encounter-final-17-host"
+      ]
+    },
+    "dolores_haunt": {
+      "name": "Dolores Haunt",
+      "previous_status": "受阻",
+      "status": "受阻",
+      "observation": "原旅馆已选非被动实例，并对准眼部。原危险窗口与可抓条件未同时成立，附近的 10 点命中可追到 Reflection 呕吐弹。",
+      "remaining": "需要危险事件已开启、允许抓取的旅馆档。",
+      "runs": [
+        "encounter-followup-16-guest",
+        "encounter-followup-16-host",
+        "encounter-control-06-guest",
+        "encounter-control-06-host"
+      ]
+    },
+    "mannequin7": {
+      "name": "Mannequin 7",
+      "previous_status": "受阻",
+      "status": "部分",
+      "observation": "三人原房间触发门后，两名近处背对者各自走完七秒并被抓。远处观察的房主仍存活，但其场景树已暂停、计时停在七秒。",
+      "remaining": "缺房主也正常处理物理时的三人对照；双人原图抓取已有独立证据。",
+      "runs": [
+        "encounter-followup-21-guest",
+        "encounter-followup-21-host",
+        "encounter-control-11-guest",
+        "encounter-control-11-host",
+        "encounter-final-mannequin-three"
+      ]
+    },
+    "masked": {
+      "name": "Masked 赌局 NPC",
+      "previous_status": "待复核",
+      "status": "本机通过",
+      "observation": "在会场主厅找到对话 19 的原赌客。交换开局顺序，两人均完成自己的对话与赌局，记录到独立胜负、砸瓶次数及每笔 10 点扣血。",
+      "remaining": "覆盖两人同时参与各自赌局。",
+      "runs": [
+        "encounter-followup-17-guest",
+        "encounter-followup-17-host",
+        "encounter-control-07-guest",
+        "encounter-control-07-host",
+        "encounter-control-08-guest",
+        "encounter-control-08-host",
+        "encounter-control-09-guest",
+        "encounter-control-09-host"
+      ]
+    },
+    "amalgam": {
+      "name": "Amalgam",
+      "previous_status": "入口未定位",
+      "status": "入口未定位",
+      "observation": "按原资源名、场景路径和二进制 UID 复查。能找到原实体和脚本，没有找到引用该怪物场景的战役资源。",
+      "remaining": "仍需正式地图触发条件或出场存档。",
+      "runs": []
+    },
+    "devourer": {
+      "name": "Devourer",
+      "previous_status": "入口未定位",
+      "status": "入口未定位",
+      "observation": "UID 缓存含怪物场景名，已导出的游戏包未定位对应怪物场景。资源关键词命中的是戒指及模型。",
+      "remaining": "仍需包含真实敌人的版本或正式入口。",
+      "runs": []
+    }
+  },
+  "runs": {
+    "encounter-followup-01-guest": {
+      "seed": "continuous-bc-01-slot0",
+      "map": "sewer2a",
+      "jobs": "dysmorphia:cast:attack;rotten:gate",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "34f762cbb7bb9587dc62781b3f6052d332a4f27a748099e8f59bb5dd7c21b1a6",
+      "logs_sha256": {
+        "host": "2c6acf23c1dbce41b49da85438467898fa1e4ab0aad97c9848019aa5af1404b3",
+        "guest": "1a464173caf8d3b36193633a137b3358ae64f6d89fd7f7bc998003917a27d3be"
+      }
+    },
+    "encounter-followup-01-host": {
+      "seed": "continuous-bc-01-slot0",
+      "map": "sewer2a",
+      "jobs": "dysmorphia:cast:attack;rotten:gate",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "1b998b055074548b8a0e5bd2d8a3ce2da3b43dbac4959479bf22f1c3d24c9e28",
+      "logs_sha256": {
+        "host": "7c18fd6e70c857e64e79f7fcdb26353387bf2fec06db4495ddac287bbf6e3ece",
+        "guest": "1cbb434e867b0247d2baa48a8b7f0dc2879be342e7045693e141240f5f3fdcaa"
+      }
+    },
+    "encounter-followup-02-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "torcher:native",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "191c073da4b3c908856ef8bea70fae028ff358f8174f38132995939379ad1552",
+      "logs_sha256": {
+        "host": "2808e8cca1beeb1001d1d6ba19cdd2a103185d41cf8583cf476211065d790cbb",
+        "guest": "543b7cbe47cef3e200e2aeb327ef8167837f38d342dc0d8f25298bdca9bc4913"
+      }
+    },
+    "encounter-followup-02-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "torcher:native",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "18ab4da21d41b26b6711d1a91b74ac69eaeb73193272190b513df036e2e102ab",
+      "logs_sha256": {
+        "host": "0e81e57a1449dcc2994110f8e8ddcb25a48b698501a3a804488a42056414693a",
+        "guest": "4de2c73b29c36d40f6c3cb61000bb425578250144bff241ae0f0b2c1a72741f0"
+      }
+    },
+    "encounter-followup-03-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "deep_forest1-hard",
+      "jobs": "negative2:armR;negative2:armL;negative2:choice;negative:tracks",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "c1529628905f8c238e9206d1435353932bf45d7645c56660b2f50399a7649741",
+      "logs_sha256": {
+        "host": "4f7369374dd7ae515766561dc08b2e030b7aa1e92c99eede8e3ecbb9396c2ffa",
+        "guest": "06feead821981fb21b0a9d13640f4a0bfe748a8ea378a92cb274db3395c76529"
+      }
+    },
+    "encounter-followup-03-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "deep_forest1-hard",
+      "jobs": "negative2:armR;negative2:armL;negative2:choice;negative:tracks",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "13096faea8d3d0b19041222e5228aef278c0f3dc7c21556857b88c375886f922",
+      "logs_sha256": {
+        "host": "e9e373bbe6e6d898ee52dec6f975b98c8c1c9781f019922ffdc10ab60bfa07c0",
+        "guest": "2f8fd737414ad10ae0996595feab1342dbd414a7f80a22d87b9d3be13c41f9e8"
+      }
+    },
+    "encounter-followup-04-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "creation:exchange;hatred:exchange;folded:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "af007610d21adadd770102e891c767c3ec5d02ef0a823cc9ef37d15314774fae",
+      "logs_sha256": {
+        "host": "4d0ed5afcea874d4486804d88c70604b911011f04818b3ab9d8f18ffd4d28543",
+        "guest": "8a1815ee70425dc642d53f0dead4814b788cd202925c43b2781ccd558c23c4aa"
+      }
+    },
+    "encounter-followup-04-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "creation:exchange;hatred:exchange;folded:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "23171bec71e82732edf426896b81860b6267c49d1711bb0be242f7e19aae299b",
+      "logs_sha256": {
+        "host": "8eada179a5122dd155b16db40a0ea55973fb0c5a81505fc3c20531b2183fe005",
+        "guest": "b2d2e198deba3da7581bb86d111fc03a3d6576debf597cb40dd153caa56c0e24"
+      }
+    },
+    "encounter-followup-05-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "infested:loss:attack_weapon1;cure:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "9df0d4b86e44759e15c16518dc030a010e67eb73d5ccd1238a6dcf219b87a0f7",
+      "logs_sha256": {
+        "host": "265c9087cf44e4f378b5f561d8bae33c29ad763de6a939b0a0ab6b6474faeeb1",
+        "guest": "fe9c78424900dc3e34686895db4ed6f8ffb2c7508eaf8d1ed0d299c22b1d1388"
+      }
+    },
+    "encounter-followup-05-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "infested:loss:attack_weapon1;cure:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "beb7165ff42239e237e23652e1d529589acd28c959aa6991950d2f67f87c8d63",
+      "logs_sha256": {
+        "host": "20ba5b623077bf8e0cb40ec0e634ae1ec52fcc8785a82e40b2048e98514da8d6",
+        "guest": "77b9bf1310fa014585ae96015540135f6c385735e6a909bc0902733d6247cecf"
+      }
+    },
+    "encounter-followup-06-guest": {
+      "seed": "early-run-05-slot3",
+      "map": "parking_lot1",
+      "jobs": "ghoul_female:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "3cc65f4201c2320d6967ca087141124af4f4e0b0ee48a6a1a32dcaff20733e39",
+      "logs_sha256": {
+        "host": "d472e4e02ef56cd7e4dff40377fe6fb8b749f5086f91a15e362ac6f3801f8a47",
+        "guest": "a1852140962bddcb42583b1dfd3bd09184da840bec298c7bce5658ed915ed15d"
+      }
+    },
+    "encounter-followup-06-host": {
+      "seed": "early-run-05-slot3",
+      "map": "parking_lot1",
+      "jobs": "ghoul_female:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "f9a5bb6fc68e934d49f19f1089fe7319b674c786ad945641e006c395dcf40772",
+      "logs_sha256": {
+        "host": "52ae0a328593308b897f2c25818581bc9c26b30a145b85918499309c9910aab7",
+        "guest": "57027acbfefbf51c4d5602431cb5cf58c2e9ca3dfb8e5756256619ee5c646707"
+      }
+    },
+    "encounter-followup-07-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "arena_guilt",
+      "jobs": "butcher_bear:roster;butcher_frog:spill;butcher_rabbit:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "50937383540cceca27d2523dd170e0dc1e1df15b1f292a057bcb2aa3d2dc281a",
+      "logs_sha256": {
+        "host": "3da331598621b244f12d431a9540dcc501630c9589c5e72d1649b9220af6f564",
+        "guest": "7382e76508055d1e6d653f7ddce4a835e71a646ddd17897bec23230974f095da"
+      }
+    },
+    "encounter-followup-07-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "arena_guilt",
+      "jobs": "butcher_bear:roster;butcher_frog:spill;butcher_rabbit:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "6a75d6805b27541f3adc659c460a0446ae643c8b958f65f1b64504492c60512b",
+      "logs_sha256": {
+        "host": "3ba02d5e7ae6402bc785e75f6d990efbcc1f1b0a9ce48c3c90cb69a33aa48698",
+        "guest": "0280e47058443adb1f38bd6ac218f18d5e0819a830d3498f0629a0e2a81b9f01"
+      }
+    },
+    "encounter-followup-08-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "slaughterhouse3a",
+      "jobs": "butcher:bleed;froggy:shot",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "36a2c397da7c4c8846bf19aca794f3a7784e9f6ffb390b022af2c9e4011ef7a1",
+      "logs_sha256": {
+        "host": "4012727e2bf26bebe14c006a05ef5a0063ec58ec079812f58694dcab8e4c875c",
+        "guest": "bfb9f9d0a71a61980343ab2240f269729653c07a0557e6cf28083ff1fc91f42d"
+      }
+    },
+    "encounter-followup-08-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "slaughterhouse3a",
+      "jobs": "butcher:bleed;froggy:shot",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "3214f00e31a44a44ba4b621d332a7fe5b23960a00525e49ab6bcdfdc2eae4bcc",
+      "logs_sha256": {
+        "host": "627f2f2d4dac04a53297172127c7b732c3014ddb32c80bb49afe4284e0b2e834",
+        "guest": "bb9882a3979a39efbe4dc347318d5d2903b6bee0382fc6ffb782edb6a6bed60f"
+      }
+    },
+    "encounter-followup-09-guest": {
+      "seed": "early-run-09-slot1",
+      "map": "community_center1",
+      "jobs": "surgeon:waking;writhe:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "c22ce1f5a8a31eb0468c88555c49238d2ab7c02dbdc133c5aea4ad6378d1f8d4",
+      "logs_sha256": {
+        "host": "224703e76fcb5258fe41b276336327744777633bdf4185e66d8b88401853af3f",
+        "guest": "e10060437f0931d8848b71e13f3ac3b4e3fad861d0f2b6059f1dd4859f908066"
+      }
+    },
+    "encounter-followup-09-host": {
+      "seed": "early-run-09-slot1",
+      "map": "community_center1",
+      "jobs": "surgeon:waking;writhe:exchange",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "49ef4f6ee4e12ed5e7a9b1f5c7b0cb4e18d3b7f7424992da9dec89eb3e6af003",
+      "logs_sha256": {
+        "host": "17aa14e18b67b31ea7cb6dbaa43a915ccc29fa15af5b2d1ccdcb039b2b056d42",
+        "guest": "569a11300e903204fdc40d05cb6bd832fd8d8166d384e6fe1a4dabd7c1f0219d"
+      }
+    },
+    "encounter-followup-10-guest": {
+      "seed": "early-run-03-slot0",
+      "map": "garden1",
+      "jobs": "hanged:drop;alcoholic:brick",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "ef7a4e01b20eb78223218cfc2e4a74a6667226897993ec4923f9850a1a7fdc77",
+      "logs_sha256": {
+        "host": "b741fb761923256d04c49993fb64558daa6c367c2c1d225c51eead5c076ad7f1",
+        "guest": "c941d58b25fb99637e6f20ecb315f318c7b61dd0b5451525d5a22174aaef1e49"
+      }
+    },
+    "encounter-followup-10-host": {
+      "seed": "early-run-03-slot0",
+      "map": "garden1",
+      "jobs": "hanged:drop;alcoholic:brick",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "b0f8abee3e97a9a415584afcf527ad4e3cec2f26b3daffe1c05e43fcc37f9c8d",
+      "logs_sha256": {
+        "host": "2840bf84dded72acc070140064a12f5e2296d73a8d7c2d8fbe7aa5aa57ea5c24",
+        "guest": "33a4a2b7840c7214d66faea0d279e948f98814220ef250028d29410dd290cdc7"
+      }
+    },
+    "encounter-followup-11-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave1",
+      "jobs": "stasis_trap:single;cradle:burst",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "16651a479a2b6b3caea67095da1e79ca20627c2e4e78bbbaf164d0a2b1e9ce90",
+      "logs_sha256": {
+        "host": "c8a4dc1595487e49464927d2c58e93fa9f2c97ad0bd0866cadb4608739c5e761",
+        "guest": "a4cce6f32fd2829e08732fc1a44f6d33b9974011010f85f208a66b8445fddf02"
+      }
+    },
+    "encounter-followup-11-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave1",
+      "jobs": "stasis_trap:single;cradle:burst",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "edeacdc3da9be63e0cabe84a5f1d1526428781c72020008d5f7afe3ad4531f90",
+      "logs_sha256": {
+        "host": "58a898dd20e55e38da291a8c4f310113f212f02f3332bcd145d5bf79dd9bcfc4",
+        "guest": "1a5d3129fe4da99398d64636fc97e5b9ebacb0bc82d3bfe1e4a0542e73bdc6de"
+      }
+    },
+    "encounter-followup-12-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave3",
+      "jobs": "mishap:landing",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "7150ba56360762b0731bf91b8bc999754452ac04883f402b77a4e46069f903b7",
+      "logs_sha256": {
+        "host": "5e0589e2f6c3efe685079dda483644210e5a927faee0f87cae750cdd60d05f33",
+        "guest": "293b95d275a137e9c12b8fc2b2b9eb7b0ecea8b5875cd9fc722de9f33e2a7449"
+      }
+    },
+    "encounter-followup-12-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave3",
+      "jobs": "mishap:landing",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "f292e9d97365ec141439d760ec1101a1d9752785d4b63135aa33f07766dc88b1",
+      "logs_sha256": {
+        "host": "02dedd435932f21aed0e84305d496428d650d3e241d990264a0b1d3834354541",
+        "guest": "095788f1695334792df2e10c2f17017be99de53dc9ed7ea347fe026dbcd492a6"
+      }
+    },
+    "encounter-followup-13-guest": {
+      "seed": "monster-cave-archive-seed-slot4",
+      "map": "archive",
+      "jobs": "rupture:spawn",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "c1ff723b1a6be56db967a815d3272df7bdd4b067eb9503e99bad1bf35e222ea2",
+      "logs_sha256": {
+        "host": "d726a524ffda09db504345570c35e66dac94c550ec07db175a1e1728de1e01a6",
+        "guest": "9bde7eaa46cbecf9a6b76ccd4fe4c0b3f99063ae637de147619920ee3b0610c4"
+      }
+    },
+    "encounter-followup-13-host": {
+      "seed": "monster-cave-archive-seed-slot4",
+      "map": "archive",
+      "jobs": "rupture:spawn",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "e1418f006e64532eaa6b55aa8438010c9e34c228ac7684f47224abb28d82ada3",
+      "logs_sha256": {
+        "host": "210b4f2ae10260670edd51bd429a6af773eb687bb9359517ee1285f1849a3838",
+        "guest": "16ac023e5928e99d8219e9abdc5e127c7366be4a301bb912bbbc95bdc7bf0d49"
+      }
+    },
+    "encounter-followup-14-guest": {
+      "seed": "early-run-10-slot0",
+      "map": "parking_lot3",
+      "jobs": "abomination:turn",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "034ab8b108454c360eb8d4fa4fd3cd107934e74b3061d45d105bd1ab5a7c8a2e",
+      "logs_sha256": {
+        "host": "e91ad68a9f78157a6d8f80d4a47bf10230110d2747df788ab1a869de9ef1c69d",
+        "guest": "3a3498d6e082792dd6254dfdc8ba721945fd6c052db6afd91673fc363dd913b2"
+      }
+    },
+    "encounter-followup-14-host": {
+      "seed": "early-run-10-slot0",
+      "map": "parking_lot3",
+      "jobs": "abomination:turn",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "fa85d0842d19123065caaa31a634b69b196ef36ea5ac51463cb653667da3ad3e",
+      "logs_sha256": {
+        "host": "554ae8fbfc8e70e49d9e7ab185157510cfde6ac8a53fc466ae69398a34a9118b",
+        "guest": "5b27553450524976244e38f157b744a40943e678eac0fa4f891b3ec4369f89d2"
+      }
+    },
+    "encounter-followup-15-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "highway1",
+      "jobs": "dark_beast:stage",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "f8b8ac024e907b35a1399828bdf097f33f5d270d6582fedb8af754fe9a89af95",
+      "logs_sha256": {
+        "host": "0e280699aec874c7d1d339c4b88ec52bf2afe5f9f482fdf875994dd9321fa218",
+        "guest": "3800c2e9a67e44f1cc60261a9217545090fa180d2f412f78e9d5fb3f39ff0ae8"
+      }
+    },
+    "encounter-followup-15-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "highway1",
+      "jobs": "dark_beast:stage",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "cacf30e8ffeb9c6c02fed10ecf33961f999154a5d5f4b448bb2c44189e88bb8a",
+      "logs_sha256": {
+        "host": "bc8520097e698c0c02fa09f0586095f87f8198463eee32a6bfbf9dfcfd047aba",
+        "guest": "54e2e4f62968a9b1f5d97942cfc648eee778cf63af81877ea7aaed5628a508f2"
+      }
+    },
+    "encounter-followup-16-guest": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "measure-hotel-haunt",
+      "jobs": "dolores_haunt:gaze",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "6adc84e0e201538f1215983e54e63bea4035eb45cb2ee5decbf4a13acfb9fce5",
+      "logs_sha256": {
+        "host": "d68066ec212640d8b05b79bbf52010c4d30386a9c81a4ca28de7a5681fc30004",
+        "guest": "b0abca898c343c0079025ce992ed88aac785971cc086a649f61b98f9fd7d6b32"
+      }
+    },
+    "encounter-followup-16-host": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "measure-hotel-haunt",
+      "jobs": "dolores_haunt:gaze",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "fab65117d0d0d39ba0684ab09bf2e4f4d4579574fd4979846934359458ce51fc",
+      "logs_sha256": {
+        "host": "e0ee4f20ebfda329714823fd1d7f3aac2c1a506010521d83b5b5cdcba11111ce",
+        "guest": "d5929308edee01b932ad019e7154358705fa13ef46d419117b8b70f3386ecd98"
+      }
+    },
+    "encounter-followup-17-guest": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "venue1_library",
+      "jobs": "masked:gamble",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "5f111e9ad7e71bbd9a0a9b6e62371be840f6f15f88a2969e8aee6d3832dc974b",
+      "logs_sha256": {
+        "host": "fcaa747e36791e824a9541a29f98af1463f8ac23a58594ed2ae16d145fcb47fe",
+        "guest": "b792402e810f653a7d13605ef6799a2ca27661cc524bc6f269c81bc5ba4d7434"
+      }
+    },
+    "encounter-followup-17-host": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "venue1_library",
+      "jobs": "masked:gamble",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "fad45b165a2973a77a67169f15395284166d8917171c01fd9aea6149fcb4b35b",
+      "logs_sha256": {
+        "host": "c7667e1d47a3043f0c7e3d03d50432217ef973af26acf77875ca8e95f9637bca",
+        "guest": "845a29a90c7fe77bf3f06ff322fb91b85407b2fdde6ff71edfcce479da358ea2"
+      }
+    },
+    "encounter-followup-18-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "duality:flight;hollow:flight",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "024afbb3c07a6ae41686de9f8df274e776f9159a5ad44503e9fbabedeb1a5930",
+      "logs_sha256": {
+        "host": "799f9dedfc1acad46820695b8da6f5c2abaff9dbd784459b01599200f31aa6b5",
+        "guest": "a093c9c33953387db34fde544146d5ec829f24e1d76b217cf73715c160254c4c"
+      }
+    },
+    "encounter-followup-18-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "duality:flight;hollow:flight",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "d2e1eca84abb6ea78cc032289d3f85a926df5349069b51a77c57d00f01b58440",
+      "logs_sha256": {
+        "host": "437bb4a1bb2236a37d8343fccb22f2daa750ce956d1208ad68799f3a64e0eee9",
+        "guest": "046e94feb1f7095b19bf1e15c6165aee565656fafaa86ba6ef1bb436c09fabcd"
+      }
+    },
+    "encounter-followup-19-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "anemone:second;cultist:remove",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "cb7df40f5e4c322ac3668b662118136655f0b1a721cb7b23f644a33b39b050af",
+      "logs_sha256": {
+        "host": "40b8c6cf8c933f2c8a26a2c633bd6d1f9fffa9011ca0c40d0cbcd9501540a732",
+        "guest": "3ae66f7577c7927964b0421c6efc618f05091995768c206cac703b8509e96eeb"
+      }
+    },
+    "encounter-followup-19-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "anemone:second;cultist:remove",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "fb3204274916ff8818750d11134bb652bb9668260a5b8ff95ba34f1397158922",
+      "logs_sha256": {
+        "host": "b7c0fc1ccfa560ab3154d54661b8086b370dcd5031a97122c13cf5d3d85a9cb4",
+        "guest": "e996c65db3863322a18debe99c460296b9dc323d97d893543c78ebf60e684b46"
+      }
+    },
+    "encounter-followup-20-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "sulfur_pit2",
+      "jobs": "vicar:branches",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "aab35021e5f89a6333f1a9088e2e1c548ea336af8205d1af9084f896a7a6c954",
+      "logs_sha256": {
+        "host": "1d75fa38114de40d50b4107fe62289e653eec827641ddfbd2b822a9d991785c0",
+        "guest": "012c5ab7647eec8d26476006bd72b9d665d78a66cbc8e66f9ccbcaa1b7ebb797"
+      }
+    },
+    "encounter-followup-20-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "sulfur_pit2",
+      "jobs": "vicar:branches",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "9782fe5994303982130b3ce4c7463c6952f65f96b4da63f5461dbf74bb0a274b",
+      "logs_sha256": {
+        "host": "95b257db68be78b9c5b4e683b563a60e42b64e043ec3add32a4c917e30d463db",
+        "guest": "2357e93f02e7ebc84c495c218931426129a09694748f1efb43decc78581de022"
+      }
+    },
+    "encounter-followup-21-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "gehenna1",
+      "jobs": "mannequin7:release",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "24d748c3cc0cee8b36ce7f5e14e6ef7ec6c899a808c607760dabe8730598ef7f",
+      "logs_sha256": {
+        "host": "2bbc69ae57807d6049714357d152e56e905679d0640857e0764cc4e752ba49f5",
+        "guest": "a739f1161f7fa44e18c7353a6dbd0cfaea20a0a53af98eea5ae93ce5a07d953b"
+      }
+    },
+    "encounter-followup-21-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "gehenna1",
+      "jobs": "mannequin7:release",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "20c6b3f6d4fc2c02f2d434c046fe540c661fcbece74c02e6538c2dc834a6e0dd",
+      "spec_sha256": "f71fefa73e32425b090eab75fa4b7d063c0f75c6678543ee9aa7987db458f762",
+      "logs_sha256": {
+        "host": "a93a5906f14b30fcd80ac429671857e4657288ae00c3f8246c3acfa13e447089",
+        "guest": "297c3a52dc86395b968aa66447541bb4214968d9c6730419a3c52e401fb6b3cb"
+      }
+    },
+    "encounter-control-01-guest": {
+      "seed": "continuous-bc-01-slot0",
+      "map": "sewer2a",
+      "jobs": "dysmorphia:front",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "0c21ed5a80bcb5ba7ee0cdc183016321c5b0546e82782a5f93f37f93000eef0f",
+      "logs_sha256": {
+        "host": "d96f903cf74f2fc339e4d44257698e7b14a55b67ac680bde1de7d4c17a040f0f",
+        "guest": "d791d42bd41fdba2540d750c3ae0c6fad9aa6f3c45471802fee78ce09bba8f38"
+      }
+    },
+    "encounter-control-01-host": {
+      "seed": "continuous-bc-01-slot0",
+      "map": "sewer2a",
+      "jobs": "dysmorphia:front",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "9086ac2f974fd793ad02fdf646874ff6dc0065a1ea8335dfbf7f631c8eb07e73",
+      "logs_sha256": {
+        "host": "5572a1911e3dff4d619a50696b4baf09bf700774c0c5b76d77a43ad11fee1348",
+        "guest": "38bbbaeb4c3a7198b3769da2d592b6bb6ab5b3367eb67fb024091627548e9b7c"
+      }
+    },
+    "encounter-control-02-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "arena_guilt",
+      "jobs": "butcher_frog:ground;butcher_bear:entity;butcher_rabbit:saw",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "2f487d11a62e125ab2de7cc3ef3986fd35bda636bd01fab82fa5ce1fa81b4729",
+      "logs_sha256": {
+        "host": "885a06c2dcfe3513330e084aceec354d647d0d765dd3239fc34b6512bd2f3dd3",
+        "guest": "1e2b47dde562d151ea2b893a607d5dd8ff54e6a1128c22a317fa3427041e39a4"
+      }
+    },
+    "encounter-control-02-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "arena_guilt",
+      "jobs": "butcher_frog:ground;butcher_bear:entity;butcher_rabbit:saw",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "5dbba7c313a571aee1b420e260155e3b2de6da6629997819d7170fbcbb820dbf",
+      "logs_sha256": {
+        "host": "9868b02e549800e7a5f58fc6f4fdd8f503b3dcb2dd45c6f1a16b622965dc8d60",
+        "guest": "f7ccf7cea587cd90c914ff6a90ee1b3d6349265d51ca5aabf86cd1dbbe5857c3"
+      }
+    },
+    "encounter-control-03-guest": {
+      "seed": "early-run-09-slot1",
+      "map": "community_center1",
+      "jobs": "hanged:setup;surgeon:first",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "1b89ae72eb91695835649792dcf0950444ef90b069a2b37a72d7e059f76fe2f5",
+      "logs_sha256": {
+        "host": "87faa360825746c092408967b849a95294d4d5991971ec03b9262b1095f9e5c2",
+        "guest": "aabdecde0ed3f4f330ad9a25959ce1b1b03ee92bade5db4194e38a99ba47f4d8"
+      }
+    },
+    "encounter-control-03-host": {
+      "seed": "early-run-09-slot1",
+      "map": "community_center1",
+      "jobs": "hanged:setup;surgeon:first",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "3bc16ecd9e0a3b7bc8cbfe327c51de68692ef07c7bd710fa02ee309b04a8653c",
+      "logs_sha256": {
+        "host": "77b9a09957f2444b2e6b5182e48d62cfc570636abdc01ab60565b6bfa689ee70",
+        "guest": "c6a76768c699a3b0ab88dddb2285fefbcd2703132e090e2a5ea974679fedb82b"
+      }
+    },
+    "encounter-control-04-guest": {
+      "seed": "continuous-venue-c-01-slot2",
+      "map": "measure-armed-original",
+      "jobs": "froggy:armed",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "b87c75fda23078f5cea5410574c8bcbf9d56796cc161126e0a0019b15c8fe2b3",
+      "logs_sha256": {
+        "host": "6ff1a3bf6cfa45764ab58bc8c801c1111cbe5318017af57593828c4950ca5995",
+        "guest": "4cfc6b5e5dfcdee8f7261e500e5e506cf16356e97d47fbc43dd8abc6dfcc542f"
+      }
+    },
+    "encounter-control-04-host": {
+      "seed": "continuous-venue-c-01-slot2",
+      "map": "measure-armed-original",
+      "jobs": "froggy:armed",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "e44eed4f8e92f5b8090d96a8138625bcbf3888659f82071e2699e52173fb751d",
+      "logs_sha256": {
+        "host": "ef75143652b63aad12289d5936e3a823682577f8227c9a8038f92f7c39a7e9dc",
+        "guest": "21e8e32e7b034c3a053116ad8728fa341b394b5a4d2118f3f0d7b8019894b9d0"
+      }
+    },
+    "encounter-control-05-guest": {
+      "seed": "early-run-03-slot0",
+      "map": "garden1",
+      "jobs": "alcoholic:brick",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "bfb3db04ce1b33edc290222e02543c8120ed46e5ed71a075bc8a34f2e0593782",
+      "logs_sha256": {
+        "host": "e8ba93880e3516aa6805831fc384eab89dcaac8e71664f23bae9a2836ead4aa4",
+        "guest": "bea77c7e4d722d030a0a16860feb0db989f370d2e16b5dcb631e29738ab62eae"
+      }
+    },
+    "encounter-control-05-host": {
+      "seed": "early-run-03-slot0",
+      "map": "garden1",
+      "jobs": "alcoholic:brick",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "cb8acaac40440b0cee7ad63f73f6d66533d48a65dce3bb9ded0adbf2d7d78ab7",
+      "logs_sha256": {
+        "host": "5a53b1c0c69eaf6bc10db27040c7df1ad3f809401c7c6690451f6c010f765b3f",
+        "guest": "204c463f061615021be8625155abb2e2931f376b98019bec9ec70a8c820e591d"
+      }
+    },
+    "encounter-control-06-guest": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "measure-hotel-haunt",
+      "jobs": "dolores_haunt:control",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "d40f2a351fb6a7840e8824fe88433dedc2e115d0946a663d87a2d84efddbb722",
+      "logs_sha256": {
+        "host": "bbe9426ef19f65fb714d1b438d7c25ba901cbd4e9298e3cd5fb15127d9451574",
+        "guest": "acf53c83e0a8ea7126bd96311e7b6ee4ced407f0eb2dfec40448d8fb3977d397"
+      }
+    },
+    "encounter-control-06-host": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "measure-hotel-haunt",
+      "jobs": "dolores_haunt:control",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "824a5acad6d11df9d43b3fb34a23dc23124023a7daf1aacf946cd31fe4633297",
+      "logs_sha256": {
+        "host": "4a9a4c927c93813ce8a3e9b885923c52fe0d060658dd947795dbbe904615141d",
+        "guest": "43127c84fe8e925d4ce214feee385939190a317be1f237bd8993ca86c44e6ee5"
+      }
+    },
+    "encounter-control-07-guest": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "venue1_library",
+      "jobs": "masked:choices",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "fc76937359754df9301596be659b033510357d7b675fcd4c424cfd19512df50b",
+      "logs_sha256": {
+        "host": "2d20f9a7ce62c67288cef8b7f392011aff1ea9b6d7f68ef7614e8a4927c4f492",
+        "guest": "a87bbe206f7ee9ae95d45f65b0a29a0bec2277c96b533c46e13e0f12287934d7"
+      }
+    },
+    "encounter-control-07-host": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "venue1_library",
+      "jobs": "masked:choices",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "d5dba4334dae1763b5a678e81f91bec52987423b96cdc575f5371181a8164662",
+      "logs_sha256": {
+        "host": "194bf07d68d46b65b38cf62c79f60850838fa8eb5c37e04fcd137e36b9f6850f",
+        "guest": "5fb531e7527d2ce78dc132adab0e5266e0cadb9a31816bc6ca744e27703f9e41"
+      }
+    },
+    "encounter-control-08-guest": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "lounge",
+      "jobs": "masked:choices",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "2a7c4ff49aff998641e1ee3519449e315195170c51a79bff160e9608ab07b091",
+      "logs_sha256": {
+        "host": "daff34c7a7e696239d4e3702eb48d914997416447cf5ad09c525a273070bae1d",
+        "guest": "9cb4d8bbc4f76e8421fa277c603db898301d82dd19e0c5c61ff5f2effad3c57f"
+      }
+    },
+    "encounter-control-08-host": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "lounge",
+      "jobs": "masked:choices",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "ca5c20f3ff4941d61348dea58ba16d1654c2e8bfedc9fab7f2b6676cf28a46d8",
+      "logs_sha256": {
+        "host": "4e025a799832b8161c8c847ce85053e91485e11089807122aefc119d2f807ae5",
+        "guest": "39e6d04a6cd5788a6ff23dc38b8c00e27c3c942002bb53205ba7eaa50e791763"
+      }
+    },
+    "encounter-control-09-guest": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "venue",
+      "jobs": "masked:choices",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "4fed09043b6dd7ff8a2d71838b6775006392752d363e8016b80ad256af08edb6",
+      "logs_sha256": {
+        "host": "99f4d449823709c5b5d6b84316710063b9f0e364f2b62f00b36e41fc73e669ad",
+        "guest": "4b42af7f4676b854b2b3e5624a3ada668ec6af361a6c0aa5dcc0a3abf3ce107a"
+      }
+    },
+    "encounter-control-09-host": {
+      "seed": "continuous-venue-invited-02-slot2",
+      "map": "venue",
+      "jobs": "masked:choices",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "d840273b112834465c2e5099ef5ee9652cf818c858f224f6afb487beab71b43a",
+      "logs_sha256": {
+        "host": "c87de1ad4375748e16fd1f456449890907a5d6675e6475f3f7fd1a422cbf303a",
+        "guest": "5abeda5c393cb013c4f6f8ba6e3e7dcf90ee70437b16c1899f2762bb54462887"
+      }
+    },
+    "encounter-control-10-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave3",
+      "jobs": "cradle:head;anemone:hand",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "316eeb13815e14c6e6928cf09f37c1c30802462ace54d5dd5650bbdd0e429120",
+      "logs_sha256": {
+        "host": "58c173c931df73ad3adcfaade1425179360aab22a22f0aa68f2973260d193f6f",
+        "guest": "d452766cf354daa7ebb93d921fa6187536748bcb32e1e21e6b303fd08e98cd62"
+      }
+    },
+    "encounter-control-10-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave3",
+      "jobs": "cradle:head;anemone:hand",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "a63f7a6621332cb5be4baf191ea1086ebb83503297abb67708bb9d04283ce7e3",
+      "logs_sha256": {
+        "host": "a92a56009d2e3605483dd9471ed94724ec9632fa4a255925d6c0211fbdcb67c6",
+        "guest": "7e9c74aaa096843ab6fa9f0ac06c323e65727bc80feac364f98c698ed0bca001"
+      }
+    },
+    "encounter-control-11-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "gehenna1",
+      "jobs": "mannequin7:door",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "d6df0ad34d10cac2da48277265edaf9ff3e82fbcc575be431cd55d3494cb1cb5",
+      "logs_sha256": {
+        "host": "be5365815a67409dceaab0ae074f254df38528e5521c66b63f767ee3e96f48c2",
+        "guest": "5589f6123847b843d16f345eb9558a70348c4c508aacf5fda9755c120cf4b37c"
+      }
+    },
+    "encounter-control-11-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "gehenna1",
+      "jobs": "mannequin7:door",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "cb514bd3ba3dafccf605512a24f069017678b3eb096be1b6713af7af0b969748",
+      "logs_sha256": {
+        "host": "0e04c3c1571854b99acdd33d61b4620e0bd6192c25f1fa601d4efe7915235a9a",
+        "guest": "d6e9365c0b4adebd6b7fec9de319824b3e90b9b89a37e4fb816f7515a1947e5a"
+      }
+    },
+    "encounter-control-12-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "torcher:native",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "66a6f3ef578351d04a5c79a2b21c27a86a807a937046bfa8bde0ec37025b7eb4",
+      "logs_sha256": {
+        "host": "a6295ad8813b8ecf9df3aa6e1f05e95df219c41231be66b14f00b6c4f8789ab6",
+        "guest": "34e45eccbdcf6a3837881681dc28670015a3abfdb3fbfbcf2977ed9179cb1280"
+      }
+    },
+    "encounter-control-12-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "torcher:native",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "6cb80668b5d0d17c7f7c67efceb86fcfceb6d9a82a5f45b96afe746c1379937d",
+      "logs_sha256": {
+        "host": "b5164cb9414f4323b760f1e311a362a06de8699e98c8901fa0bc24515dba566f",
+        "guest": "fc381b7fce7aacd52cb2889fc4eb475c5191aa0e0c21378d83d9b34fee55a66c"
+      }
+    },
+    "encounter-control-13-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "deep_forest1-hard",
+      "jobs": "negative2:choice",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "3b6e79a54fdac2c75b6c6eb8fc9936e697f64a0abf7ee81df884c70e185db83c",
+      "logs_sha256": {
+        "host": "15049ce41da032fba25897d13ddab777347a4140a059450fe464c9c1e291a94a",
+        "guest": "1f9b069cc0c03eea9607cfb8902d8f53c6b8740db8ca919ae1ea9c5cab30f72f"
+      }
+    },
+    "encounter-control-13-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "deep_forest1-hard",
+      "jobs": "negative2:choice",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "0d51038418ce5384a5e7fda640cf5cc755e525d9981c9a6d321a1cc7e4da3f87",
+      "spec_sha256": "ff86372324ce6d40b3a2122dd125a663aa6816e5a5b0d505972d094274e72801",
+      "logs_sha256": {
+        "host": "33ffd57fa50521631511b4ab23b7ff7e01b7386194e5b169c0169d530889309e",
+        "guest": "2fd7aa150db2d4008f5ae0b308047280ebbe2da8ee2e9f14204b8183de5198a5"
+      }
+    },
+    "encounter-final-01-guest": {
+      "seed": "continuous-bc-01-slot0",
+      "map": "sewer2a",
+      "jobs": "dysmorphia:clear",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "4ad721e694518255b826cc150628541b3e03db791775a8cfd4102a1fff5c402c",
+      "logs_sha256": {
+        "host": "fda265f992ca81a4211cdaa1552a5027c48147fa464ffc2ad8f415661eb0ab06",
+        "guest": "247251087b642db699c410841e17996155e538ece9a65303c8a05de3f1b5ef65"
+      }
+    },
+    "encounter-final-01-host": {
+      "seed": "continuous-bc-01-slot0",
+      "map": "sewer2a",
+      "jobs": "dysmorphia:clear",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "7765610fb34ed4a0f139b23a3d2febfa088ff3c95eb2991e2d3213cf24f17784",
+      "logs_sha256": {
+        "host": "dfcf7c96752f4d739cde21bedc8c653439351eaec8a74f9ca5a76c130457f252",
+        "guest": "e492f6b7832126707c7a4ad552fbeffb2f7ee2661f6ae3ded0ad824cf388e704"
+      }
+    },
+    "encounter-final-02-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave1",
+      "jobs": "stasis_trap:identified",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "ae1d2998755b8f6488a7024d199c7c246193014784e41a53b5b271b69dbd1a9d",
+      "logs_sha256": {
+        "host": "2c4fce0b912982a02611e01c5f2417947077bc920cff70e389d680ba5caf5e1e",
+        "guest": "e952838ce45fbf0faffdb595eec2b506f77f1669516a5faf1f8e5812d583d901"
+      }
+    },
+    "encounter-final-02-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave1",
+      "jobs": "stasis_trap:identified",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "ce1bea6d92d2233397cb0463a65985b38c3579c28306f0fbc03f0bb7b9244b92",
+      "logs_sha256": {
+        "host": "274cdf1a28d7eda7647ff684782046b74b047af0bb6edf781dcd6ee34f5a358c",
+        "guest": "4a63b76f89fee5f893a3afbbba0883438ad48ccc4a78b8713ebf2d4c3abbd625"
+      }
+    },
+    "encounter-final-03-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "vicar:precast;folded:detect",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "9179ada05b9f6845839d731de144f6ed858808c10a79b30dcb2109d902342217",
+      "logs_sha256": {
+        "host": "b5d3dbac05edb0fef2ab1930da39f749d05fda495a64b12610d3a91779093a8b",
+        "guest": "35196ae8cfd6ddf4896730e4e8f61c1e05b1e70d78fff902477fe5b31a602742"
+      }
+    },
+    "encounter-final-03-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "vicar:precast;folded:detect",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "aafe278cef67ca468ea1095b3f16efc6462182f0ca9ee6171a856e10040fb6d1",
+      "logs_sha256": {
+        "host": "1fb1052215d71ead75db7569ddabd9b8a1f4574ef37cce94d1419733d53d225f",
+        "guest": "d0aed409d836fa9132432116bde0c7c1c2445412ed29d55a766f4c318e7a836e"
+      }
+    },
+    "encounter-final-04-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "creation:timed;hatred:timed;cure:timed",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "6ec0952a359a5d8d55e366836e8312e5d365132a7c1ee22b38e2c03cc7823b19",
+      "logs_sha256": {
+        "host": "cac27eba060f1bc8175d19163e8af0c06291ee3e8d42a01217ed84c96670a9fc",
+        "guest": "6efc702e49d1ef7efbd3b0f440bc9ce6cbf3b7db35f0f1e8a33547ef384b3568"
+      }
+    },
+    "encounter-final-04-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "creation:timed;hatred:timed;cure:timed",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "a220a6cd19122caca97a3aa739c7422613441802ff77c7a1ba7dbede9d49eac0",
+      "logs_sha256": {
+        "host": "07640de1ee285fc893cc6099081e926d87a5185e4231ff37c5ec0f83b4715cc7",
+        "guest": "bec665727a065bd7b74124b95378225a9f9f0369835d2b34c0a03e1e9a2367ae"
+      }
+    },
+    "encounter-final-05-guest": {
+      "seed": "continuous-venue-c-01-slot2",
+      "map": "measure-armed-original",
+      "jobs": "froggy:realgun",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "ca04ed3e2c8f3eb30bbd745da6c6528b76344e3fc97df63105bcc684f700210c",
+      "logs_sha256": {
+        "host": "37877300d9e918a7e43f80b60ec642cbef5dae6e4737517ac709563e26f7dea8",
+        "guest": "45cc2a2e117501090fe4515d67d6130f82d5cae534042eb3a0c3c40d1c86ed94"
+      }
+    },
+    "encounter-final-05-host": {
+      "seed": "continuous-venue-c-01-slot2",
+      "map": "measure-armed-original",
+      "jobs": "froggy:realgun",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "6651d5e1a0f7ab5b764f28cb83c2673f3e16f20a841257e9c676280275f40366",
+      "logs_sha256": {
+        "host": "85de8b8c075fcd45e988a58fd90f225503c52746906b3547e82542fde48f0524",
+        "guest": "01b7cb36e9d80b615c43e237ce339012913fdcc270a5418fbe6e6b58d4689dc6"
+      }
+    },
+    "encounter-final-06-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "highway1",
+      "jobs": "dark_beast:half",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "5beeb94d1729c45586364fdeadea0079bad28c0e2d34d01925d9cc95b1e63733",
+      "logs_sha256": {
+        "host": "72abc8e81ec393c58807a7bc48e676a8b8a368500d195b7a51a13fdfa1bb0cfc",
+        "guest": "d2400756012239dde04ffa858e81612d6e9e07e34f0d875d915710cb966d68cd"
+      }
+    },
+    "encounter-final-06-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "highway1",
+      "jobs": "dark_beast:half",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "2d347d1348d8efadb8a7d0990ce7a30892cef3b9494989d16dc05681f2ba83e2",
+      "logs_sha256": {
+        "host": "ecbf07aa8a9b25605045bbfd7d3819461431bc0db3c3db96e1a19d1063eea286",
+        "guest": "9148c70e858167f2244253107a18e2360b944fb4877bbe808e5001fb8bd6f936"
+      }
+    },
+    "encounter-final-07-guest": {
+      "seed": "early-run-09-slot1",
+      "map": "community_center1",
+      "jobs": "writhe:leap",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "d7f085f3097e6f632f297106bcf87645699f0d72285f89a16380a571f63f73a5",
+      "logs_sha256": {
+        "host": "c4532b92ce7d93b7ff34b60b5251691db85ca43c0a6a14ac1f7b477ac90a1b8b",
+        "guest": "1f8f0d0b0015ea3184b9f49805a7a7aea1af074fce13d67dd58bcea3a9aa160e"
+      }
+    },
+    "encounter-final-07-host": {
+      "seed": "early-run-09-slot1",
+      "map": "community_center1",
+      "jobs": "writhe:leap",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "0a82c1dff93ac66e98e03f5c2a09fef9d1de66ec57f98d0a613f35d353880be5",
+      "logs_sha256": {
+        "host": "296371ce472bdcb0c2df0d192e27480c8ca9917b6a3113da65e0c14f0a761c11",
+        "guest": "a287f3ab6a5b40f35cda955606f8ea7943efabfa02bdecd21a4c931b57e815ce"
+      }
+    },
+    "encounter-final-08-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "deep_forest1-hard",
+      "jobs": "negative:separate",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "4b41a324e1e051e4a7eef095f7dcaab112b8d1b46297c40c5e55472cee0d7761",
+      "logs_sha256": {
+        "host": "d96f06e10e6569e06d0ba68950c04c56ed7f8694ea8e147d47355058c4906212",
+        "guest": "b05f3f5ca35f0fdb7b368b85856e9d903f188501b10a96fb49d73a2e0e37bb3e"
+      }
+    },
+    "encounter-final-08-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "deep_forest1-hard",
+      "jobs": "negative:separate",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "4bc60473cc1642892cf009dfed1540a6f7eb25a2d018d6ee8a08116fc912188c",
+      "logs_sha256": {
+        "host": "4a9519f46854b3362d54f91a2dd5a207464a6dd68fc4af1a223ebb009dc6d587",
+        "guest": "f25d2496895e9ea1bbfe7c58891ece9372241a9c2e9c58ebc3b8e67ba5515f44"
+      }
+    },
+    "encounter-final-09-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave3",
+      "jobs": "mishap:ground",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "70d6dd6c3508db458d7ee5cadca76db0be0d436ad71e2a2b5518925b17838c4b",
+      "logs_sha256": {
+        "host": "95e3bc04017c3b8c18bc56038d07f3cb1c50f8c6d3ab5a2d5c1fc5d4c89ef7f2",
+        "guest": "c7114bf5cb90aec448be1d2f2e9b501238c166bca5adf46aff95e16b094b485b"
+      }
+    },
+    "encounter-final-09-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave3",
+      "jobs": "mishap:ground",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "a3469f2b388185c02f7f03d833897c2f88acc53528d1a1d26653514ca8e96702",
+      "logs_sha256": {
+        "host": "8e3c7b338c7942975df9963fde5e1c31f83d6e6c2eb8f3558364967c93ea108f",
+        "guest": "b754a219c73fe36818e4e47cfc490cc7878d72fab025bff841f0d45327851ef5"
+      }
+    },
+    "encounter-final-10-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "anemone:locked",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "95da624e7b5c614ee86423107c908d90e392d6ce9843d3d9acc7ce6efa9e1eba",
+      "logs_sha256": {
+        "host": "4a1973caa038514e85db54b66212afc081314d33c9fc9eee58ac79996f06251e",
+        "guest": "9aff57257d5b1f4614a5ad1300b3169667701a9465cc64f0dbeab8a518404f3e"
+      }
+    },
+    "encounter-final-10-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "anemone:locked",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "615bb608d693d87199f4daab90d2157e9b5337dafbde7173691cb5c6c9f58df5",
+      "logs_sha256": {
+        "host": "9995cecab85dc097e03cae0bd469308d3e19bb29ae4b39ddd021a026ee041659",
+        "guest": "c008378a6d06916c723bd23ab8be547890f21f0906c3c23663a2a8f571a9f142"
+      }
+    },
+    "encounter-final-11-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "arena_guilt",
+      "jobs": "butcher_frog:ground",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "e6817c35f2b02427d494ddd77680f98553ba05970bdb76f9f647286f355eb338",
+      "logs_sha256": {
+        "host": "f71201c8707ac12bbe5a5ea85270b51d0be4e799f8b80f4518e1f7fd3e8abfc5",
+        "guest": "3b01072cbc91b7035722301c3aefce7229ddfef9b9cccea5922ad8833174fd74"
+      }
+    },
+    "encounter-final-11-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "arena_guilt",
+      "jobs": "butcher_frog:ground",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "4e9acaa5e592318f14102fe51f0ef718a54c80cc6cc0d01ce4cf471c6de63b2c",
+      "logs_sha256": {
+        "host": "b610904bd785a536354befe90bcf8aab8f054b4b53a0bfb09b982375ef7d995f",
+        "guest": "1d859e932ba80de3d0734654b7fbafdb3e6c1dbf03b5c521228b576685ab254c"
+      }
+    },
+    "encounter-final-12-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "torcher:flinch",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "c676cd9af922d38c1f77117dca337d706595cf640f7337139c99d592f433fb7a",
+      "logs_sha256": {
+        "host": "5d417e07d37dd2afcb3bf9c87d10a3adb0ce0fb7443a7e025c2d5796b4523d4a",
+        "guest": "d0cbb47313cd8e06d7ee1bea71681d9edf641c0e698be29b153d708543163032"
+      }
+    },
+    "encounter-final-12-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "torcher:flinch",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "7f20d9ec88a650bee4d33475168decb6d91377fdcfa98f927b362d9f25cf9c70",
+      "logs_sha256": {
+        "host": "09499417a77bc1ef8509981f15a777bb88ebb325d00151be44c374fa1a7a5d43",
+        "guest": "6bc0131f85d6c3944eb6733878664b236d9cdbc408ffc5562582d6301063dc99"
+      }
+    },
+    "encounter-final-13-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "deep_forest1-hard",
+      "jobs": "negative2:choice",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "c1480566d5acd6ace59f524a72830be23b68751d8b9fc988eb78b99ad115f7dd",
+      "logs_sha256": {
+        "host": "b34e874be5de40a63d109fba12765041cd1f7c665f4eb9bd039c86663620b63a",
+        "guest": "50f1da0cd518fbc2b5bf2c62e345c0c2521c57b6534ff5184eca764ce02e8c1f"
+      }
+    },
+    "encounter-final-13-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "deep_forest1-hard",
+      "jobs": "negative2:choice",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "5bfc86dbaa8cee38b0b683319de3498fcf7cc29a676e65c7b858065cca91042b",
+      "logs_sha256": {
+        "host": "648f353bf6ba67690840c395e59216f0df62a27a4995f4671a4aa3b2118a93c7",
+        "guest": "32b82ac0fff4725eefa27840007b8c0e7ce2c2b3e2cf66cc5ba027c312a4ad1a"
+      }
+    },
+    "encounter-final-mannequin-three": {
+      "seed": "run-monster-final-mannequin-slot3",
+      "map": "gehenna1",
+      "jobs": "mannequin7:three",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest",
+        "third"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "bdfc982b0237f19aa0769745112598bc8f63aadd470df2650efa3916b161f393",
+      "logs_sha256": {
+        "host": "cb9401b7d6fcd259b5d26c4bae0f2a137e93fab28477f7f4ce437756cb19216c",
+        "guest": "f97ad2b49b0be6f843056030fec42f9315276ca32b3fd7937bcf46d0b62f9201",
+        "third": "33233e9ea991625a198255320868bdeee1cc21e20b3b8d6d36ada725471b7a3e"
+      }
+    },
+    "encounter-final-14-guest": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "torcher:native",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "0efc4d635a7de4e1662a5785fb4b3304181d7969acca1041fb8689027763d842",
+      "logs_sha256": {
+        "host": "3cb24f078b74a6bb2039d76dc3849f20bf9f707c6ebb6d0734da143cfc71712d",
+        "guest": "1f90a98b15adac0dd80f8a6a546db6138a7b07a7ec278bd7a9876766c669acff"
+      }
+    },
+    "encounter-final-14-host": {
+      "seed": "impact-seed-frog-slot2",
+      "map": "owl",
+      "jobs": "torcher:native",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "b11132b39ba18484169bcf06b5862ef782118dc937a1e4a710e52a7a6e067ffc",
+      "logs_sha256": {
+        "host": "89e530d070683a3fdfd25e29e0f48d21b615f6c37e5e1d3947a8b7d7653ba318",
+        "guest": "252f9891d94e5457972ad1bddf2bfb33ee6e79f59ce72e1b0af6e1276a2ef189"
+      }
+    },
+    "encounter-final-15-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave1",
+      "jobs": "stasis_trap:single",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "d9b7e4ff69e58fe862fa75b68d809be58296da4e19863638af40e3dda133a85d",
+      "logs_sha256": {
+        "host": "ec3649639203429f7e3c84c6973f7b0426139f06061f5c67a6fc81525cac96fb",
+        "guest": "492c39552e7375438e32e08dc8186e4c2dc7089a08dc7d12487ef87f6bcce02c"
+      }
+    },
+    "encounter-final-15-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave1",
+      "jobs": "stasis_trap:single",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "590357611487e3ad90ca5501561d0cdb453406010e16d14f27d1ba2bb47e6289",
+      "spec_sha256": "ca4411ff69958fdf06823d3707d64ab5d4bfcd273e7900b1fd7e78c105ac11ba",
+      "logs_sha256": {
+        "host": "a14114a4994633d3c2229365dd9a2e59aee51106fb1cdd58e0c10f887245f3ab",
+        "guest": "bd0b57f7a7158b81e0ba9511d7fe911397f315537d6260faee48d3742c294e9d"
+      }
+    },
+    "encounter-final-16-guest": {
+      "seed": "continuous-bc-01-slot0",
+      "map": "sewer2a",
+      "jobs": "dysmorphia:clear",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "a031aa810e7c78ba14b077b82c729de4471e82e20f4c7b810e41d298c3f3b016",
+      "spec_sha256": "ab3a35aec0a7223754cd4d7a8f9c2e93338bbc9aa76ae9a0533cbaa82eb668b1",
+      "logs_sha256": {
+        "host": "8141f83773d6db5bbd2b41f87b98f1bc9ab0812b472d98832b83507c637d6b29",
+        "guest": "d0e5881629dd3e1792c7100de8f78f42cf4c9b63591e73a5cfc7dc7c0ed5db5a"
+      }
+    },
+    "encounter-final-17-guest": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave1",
+      "jobs": "stasis_trap:identified",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "a031aa810e7c78ba14b077b82c729de4471e82e20f4c7b810e41d298c3f3b016",
+      "spec_sha256": "a334b41db5ffa43768064d8a43851ddabca13b58c0a252af940086b84317af3d",
+      "logs_sha256": {
+        "host": "157877443512ad1529444ac481dff1ddf4f284d4131582a8f8e0d26696778342",
+        "guest": "25850ea3984e9fee2d5908cd4e960df363afdbac3673f65bed7a989a246e2889"
+      }
+    },
+    "encounter-final-16-host": {
+      "seed": "continuous-bc-01-slot0",
+      "map": "sewer2a",
+      "jobs": "dysmorphia:clear",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "a031aa810e7c78ba14b077b82c729de4471e82e20f4c7b810e41d298c3f3b016",
+      "spec_sha256": "1713158fabec286f1ebbef69026c612f253c3c3234d4b6fe619b9b1d2aebc938",
+      "logs_sha256": {
+        "host": "483217d2c7af6111db4156298894425f09de1abd75db76cdf7d20c8d6f5bf6ea",
+        "guest": "89815a215df2cf96fff34aedef346c0cfcfe4a7842c76ee872ad4bb62bc49136"
+      }
+    },
+    "encounter-final-17-host": {
+      "seed": "attack-window-ghoul-a-slot3",
+      "map": "cave1",
+      "jobs": "stasis_trap:identified",
+      "collection_complete": true,
+      "roles": [
+        "host",
+        "guest"
+      ],
+      "pck_sha256": "a031aa810e7c78ba14b077b82c729de4471e82e20f4c7b810e41d298c3f3b016",
+      "spec_sha256": "727b49d6346879e2cb5301a901d39c00dffe0a95edba38f30e03f811f0416f38",
+      "logs_sha256": {
+        "host": "94b10cc96b89519440a6690b54c17be9db18f79c23d1192bc2c4986fe86e9355",
+        "guest": "7281b6bbf6967b2fa4008b34e13f6685ad4059d1577d1d9e85abc17503570d5b"
+      }
+    }
+  },
+  "seeds": {
+    "continuous-bc-01-slot0": {
+      "slot": 0,
+      "maps": [
+        "sewer2a"
+      ],
+      "source": ".local/continuous-bc-01",
+      "files": {
+        "队伍起点/continuous-bc-01-slot0/host/mp_save0.save": "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+      }
+    },
+    "impact-seed-frog-slot2": {
+      "slot": 2,
+      "maps": [
+        "owl"
+      ],
+      "source": ".local/impact-seed-frog",
+      "files": {
+        "队伍起点/impact-seed-frog-slot2/host/mp_save2.save": "32865fd3ae1f9b03fde079b35a7747f5ac430f2bc5443c95e8981f5bec6d2114"
+      }
+    },
+    "attack-window-ghoul-a-slot3": {
+      "slot": 3,
+      "maps": [
+        "deep_forest1-hard",
+        "arena_guilt",
+        "slaughterhouse3a",
+        "cave1",
+        "cave3",
+        "highway1",
+        "sulfur_pit2",
+        "gehenna1"
+      ],
+      "source": ".local/attack-window-ghoul-a",
+      "files": {
+        "队伍起点/attack-window-ghoul-a-slot3/host/mp_save3.save": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+      }
+    },
+    "early-run-05-slot3": {
+      "slot": 3,
+      "maps": [
+        "parking_lot1"
+      ],
+      "source": ".local/early-run-05",
+      "files": {
+        "队伍起点/early-run-05-slot3/host/mp_save3.save": "f9e724784e282fada535868c7b774d6fbba726ac820968889354c07bea7b0e96"
+      }
+    },
+    "early-run-09-slot1": {
+      "slot": 1,
+      "maps": [
+        "community_center1"
+      ],
+      "source": ".local/early-run-09",
+      "files": {
+        "队伍起点/early-run-09-slot1/host/mp_save1.save": "c4c91d3852716e71235c567dbd7ee16c86a72d0598b6a9ca9b5d8a55557b93ff"
+      }
+    },
+    "early-run-03-slot0": {
+      "slot": 0,
+      "maps": [
+        "garden1"
+      ],
+      "source": ".local/early-run-03",
+      "files": {
+        "队伍起点/early-run-03-slot0/host/mp_save0.save": "80843edb67209783e28e7fa7e0e53c47df7c23d34369953b3b4efc1be2c5bf1e"
+      }
+    },
+    "monster-cave-archive-seed-slot4": {
+      "slot": 4,
+      "maps": [
+        "archive"
+      ],
+      "source": ".local/monster-cave-archive-seed",
+      "files": {
+        "队伍起点/monster-cave-archive-seed-slot4/host/mp_save4.save": "04f865e34dfb9ff648cc2ebf6d75f38c8019705be13b5023011275f4c9d80dc8"
+      }
+    },
+    "early-run-10-slot0": {
+      "slot": 0,
+      "maps": [
+        "parking_lot3"
+      ],
+      "source": ".local/early-run-10",
+      "files": {
+        "队伍起点/early-run-10-slot0/host/mp_save0.save": "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc"
+      }
+    },
+    "continuous-venue-invited-02-slot2": {
+      "slot": 2,
+      "maps": [
+        "measure-hotel-haunt",
+        "venue1_library",
+        "lounge",
+        "venue"
+      ],
+      "source": ".local/continuous-venue-invited-02",
+      "files": {
+        "队伍起点/continuous-venue-invited-02-slot2/host/mp_save2.save": "452af9bc176d6d4f372ba65412b481c10ef5f35cb3b367086cd0e1965223fa1b"
+      }
+    },
+    "continuous-venue-c-01-slot2": {
+      "slot": 2,
+      "maps": [
+        "measure-armed-original"
+      ],
+      "source": ".local/continuous-venue-c-01",
+      "files": {
+        "队伍起点/continuous-venue-c-01-slot2/host/mp_save2.save": "32865fd3ae1f9b03fde079b35a7747f5ac430f2bc5443c95e8981f5bec6d2114"
+      }
+    },
+    "run-monster-final-mannequin-slot3": {
+      "slot": 3,
+      "maps": [
+        "gehenna1"
+      ],
+      "source": ".local/run-monster-final-mannequin",
+      "files": {
+        "队伍起点/run-monster-final-mannequin-slot3/host/mp_save3.save": "c78bcd329fe1f2222168a8dad153ea29146d264731e0cb6421e46352415f9d12"
+      }
+    }
+  },
+  "reference_scan": {
+    "uids": {
+      "res://entities/npc/amalgam.tscn": 5559074902850964761,
+      "res://entities/npc/devourer.tscn": 5545684197191540084,
+      "res://scripts/mp/npc/amalgam_mp.gd": 1550645120361272442,
+      "res://scripts/npc/amalgam.gd": 5477272376780077448,
+      "res://scripts/npc/devourer.gd": 7855493549224745542
+    },
+    "files": {
+      "res": 703,
+      "scn": 2993,
+      "gdc": 678,
+      "gdextension": 2,
+      "gdshader": 69,
+      "json": 2,
+      "gd": 4
+    },
+    "hits": {
+      "res://scripts/npc/amalgam.gd": [
+        ".godot/exported/1028060487/export-0e7af1bcf8bcb4f118443ca772afb956-amalgam.scn",
+        "scripts/mp/npc/amalgam_mp.gdc"
+      ],
+      "amalgam": [
+        ".godot/exported/1028060487/export-0e7af1bcf8bcb4f118443ca772afb956-amalgam.scn",
+        ".godot/imported/amalgam.glb-fec9fc854a83446110cd342fcaa9b45d.scn",
+        "scripts/mp/npc/amalgam_mp.gdc"
+      ],
+      "butcher.tscn": [
+        ".godot/exported/1028060487/export-3e87b03a343c923f7bac1de4e7106081-abyss2.scn",
+        ".godot/exported/1028060487/export-a8ffa8455ee75708b6c34cd8d7888dc7-test.scn",
+        "scenes/slaughterhouse/slaughterhouse1.scn",
+        "scenes/slaughterhouse/slaughterhouse2.scn",
+        "scenes/slaughterhouse/slaughterhouse2a.scn",
+        "scenes/slaughterhouse/slaughterhouse3_base.scn",
+        "scenes/slaughterhouse/slaughterhouse3a.scn",
+        "scripts/global.gdc"
+      ],
+      "hanged_trigger_setup": [
+        ".godot/exported/1028060487/export-5df2c153a4e9383815e25eaef93b23f4-cave1_demo.scn",
+        ".godot/exported/1028060487/export-ac6e50448e1d39e54674d05c1e52ce6b-community_center1.scn",
+        "scenes/parking_lot/parking_lot2.scn",
+        "scenes/slaughterhouse/slaughterhouse1.scn"
+      ],
+      "butcher_bear.tscn": [
+        ".godot/exported/1028060487/export-84bcdf2bef26f04ab49cde48f25ab859-arena_guilt.scn",
+        ".godot/exported/1028060487/export-a8ffa8455ee75708b6c34cd8d7888dc7-test.scn",
+        "scripts/global.gdc"
+      ],
+      "devourer": [
+        ".godot/exported/1028060487/export-865dfae5fab3566d7f5e3a814cf99998-accessory_ring_of_devouring.scn",
+        ".godot/exported/1028060487/export-d94ebf5db8b01488b8721d1bcb479d5e-ring_ref.scn",
+        ".godot/imported/accessory_ring_of_devouring.glb-463f3ef5e1a44aa5e17998c6b722c3da.scn"
+      ],
+      "drop_reference": [
+        "entities/npc/hanged_trigger_setup.scn",
+        "scripts/npc/hanged.gdc"
+      ],
+      "_spawn_flame": [
+        "scripts/mp/npc/negative_mp.gdc",
+        "scripts/npc/negative.gdc"
+      ],
+      "_grabbed_player": [
+        "scripts/npc/ghoul.gdc",
+        "scripts/npc/writhe.gdc"
+      ],
+      "projectile_negative_flame_throw": [
+        "scripts/npc/negative.gdc"
+      ],
+      "_do_blast": [
+        "scripts/npc/negative.gdc"
+      ],
+      "_release_mannequins": [
+        "scripts/scenes/scene_gehenna.gdc"
+      ]
+    }
+  },
+  "external_archive": "剩余敌人机制-换位与三人原始记录.zip"
+}

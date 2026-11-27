@@ -105,7 +105,7 @@ func restore_branch() -> bool:
 		print("CONTACT_BRANCH_SAVE ",destination," ",await save_slot(4))
 	var trigger=""
 	if destination.ends_with("parking_lot3.scn"): trigger="TriggerAreaBossFight"
-	elif destination.ends_with("arena_surgery_room.tscn"): trigger="TriggerArea"
+	elif destination.ends_with("arena_surgery_room.tscn") and "--encounter-mechanisms" not in OS.get_cmdline_user_args(): trigger="TriggerArea"
 	elif destination.ends_with("arena_guilt.tscn"): trigger="ViewportContainer/Viewport/NavigationRegion3D/TriggerArea"
 	if trigger!="":
 		var area=Util.World().get_node_or_null(trigger)

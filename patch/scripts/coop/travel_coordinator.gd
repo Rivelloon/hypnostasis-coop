@@ -89,7 +89,7 @@ func is_busy() -> bool:
 ## Recheck this immediately before an approved door commits its scene change.
 func transition_block_reason(check_all_players: bool = false, narrative_transition: bool = false) -> String:
 	var player: Node = Util.Player()
-	if (not is_instance_valid(player) and not narrative_transition) or (is_instance_valid(player) and bool(player.get("_dead"))):
+	if (not is_instance_valid(player) and not narrative_transition) or (is_instance_valid(player) and bool(player.get("_dead")) and not _session().get_node("PartyLife").is_dead(multiplayer.get_unique_id())):
 		return "down"
 	var saves: Node = _session().get_node_or_null("MPSaves")
 	if saves != null and saves.has_method("saving") and saves.saving():
@@ -121,7 +121,7 @@ func transition_block_reason(check_all_players: bool = false, narrative_transiti
 			var remote: Node = remotes.get(peer)
 			if not is_instance_valid(remote):
 				return "loading"
-			if remote.is_dead():
+			if remote.is_dead() and not _session().get_node("PartyLife").is_dead(peer):
 				return "down"
 	return ""
 
@@ -190,6 +190,9 @@ func request(source: Node, on_yes: Callable, destination_hint: String = "") -> v
 	if not _online():
 		if on_yes.is_valid():
 			on_yes.call()
+		return
+	if Util.Player() == null or Util.Player()._dead:
+		_notice("down")
 		return
 	if is_busy():
 		_notice("busy")
@@ -260,6 +263,11 @@ func _host_request(sender: int, token: int, scene: String, path: String, destina
 	if sender not in participants or scene == "" or scene != _scene() or token <= 0 or path.length() > 2048:
 		_reject(sender, token, "invalid")
 		return
+	var actor = _session().get_node("PartyLife").player_for(sender)
+	var actor_down: bool = actor == null or (bool(actor._dead) if sender == multiplayer.get_unique_id() else actor.is_dead())
+	if actor_down:
+		_reject(sender, token, "down")
+		return
 	var world: Node = _world()
 	var source: Node = world.get_node_or_null(NodePath(path))
 	if source == null or not world.is_ancestor_of(source) or not _source_is_allowed(source):
@@ -303,6 +311,8 @@ func _receive_offer(proposal_id: int, scene: String) -> void:
 	if _scene() != scene or transition_block_reason() != "":
 		vote(false)
 		return
+	if _session().get_node("PartyLife").is_dead(multiplayer.get_unique_id()):
+		vote.call_deferred(true)
 	_update_ui()
 
 ## Explicit local input only. The initiator must vote too.

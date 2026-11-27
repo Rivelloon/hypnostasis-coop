@@ -1,0 +1,49 @@
+{
+  "label": "altar-travel-26923420-a",
+  "scope": "Timed death and Verdigris revival: travel. Original engine headless muted, real scene/circle/save UI with declared item/death/position stimuli and private fault shims. Not earned campaign or human/Steam acceptance.",
+  "port": 26103,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--altar-case=travel",
+    "--altar-players=3"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "altar-travel-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "altar-travel-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "altar-travel-26923420-a-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/altar_revival_case.gd"
+  ]
+}

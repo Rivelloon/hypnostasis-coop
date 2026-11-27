@@ -59,6 +59,8 @@ func world_ready(world: Node) -> void:
 	_started_ms = Time.get_ticks_msec()
 	var saves = _session().get_node_or_null("MPSaves")
 	var loading_checkpoint: bool = saves != null and saves.loading()
+	if not loading_checkpoint:
+		_session().get_node("PartyLife").restore_travel_death()
 	var gate: Node = _session()._coop_transition_gate()
 	_local_preserve = gate != null and gate.take_personal_return(_scene)
 	_local_preserve = _local_preserve or loading_checkpoint

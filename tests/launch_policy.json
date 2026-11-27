@@ -1,13 +1,15 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-27 user authorized item 5 recovery closure: rescue, death, save/load failures and roster changes. Headless muted original-engine tests only; AI/Boss and cross-PC network excluded.",
+  "reason": "2026-11-27 user authorized timed downed death and Verdigris save revival at 50% max health, including dead travel, host death and atomic recovery. Headless muted original-engine tests.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/party-recovery-closure-26923420.json",
+  "accepted_increment": "metadata/altar-revival-26923420.json",
   "allowed_production_sources": {
+    "scripts/mp/world/transformation_circle_mp.gd": "4bdaeb5cd1fa12792732908c7a1e11503f58a21b2b3439579012b240ae9abd12",
+    "scripts/coop/party_life.gd": "fd68b96e67ea0f79318405a99f3f70dbbbbb1e40a7d5b7dcea7ecb7d2e22f39f",
     "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
     "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
 
-    "scripts/mp/ui/save_slot_mp.gd": "760b0db5baea2fcee7c9ac274b342f87c5b21feb9ed8d70424c737cbf8b1c0e0",
+    "scripts/mp/ui/save_slot_mp.gd": "5319ef74b912255a37e448c4fd533a5edf2b1724fbb294df003e59fdb01542c9",
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
     "scripts/coop/team_chat.gd": "5034c2d9e2df48489630bd69dae7cf4daa3a027d61742870c73794771a90f246",
@@ -24,14 +26,14 @@
     "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
     "scripts/steamworks.gd": "dd846ce02dd3a289cfe4da1bae3d228bbbce06aa766040a842030bb46042b285",
     "scripts/transformation_circle.gd": "2675f8998ddd2344501fe5a4463f73a51f39dd39b1746dc3cb2226a08d02dd3f",
-    "scripts/util.gd": "4d365ca21db54a3a5f74569fd0b656d191d2ab5c7b4df85821c9f78be7ab37d6",
+    "scripts/util.gd": "564e4f61ec0b0b86df81c3bb4c81b24d95599216f9ecf98f87bdbe09fcac0d69",
     "scripts/coop/abyss_truth_sequence.gd": "6ceade1d20b45698bdc4f54f857daa4da8c1db3681bc961591d2ab39b3f57d48",
     "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
     "scripts/coop/acolyte_red_elixir_transactions.gd": "8814452f13f6e6c59a71094e8d3fdb26866767e1beb47fd85843482f2282bd08",
     "scripts/coop/afflicted_elixir_transactions.gd": "2a6a69387d12165b322ba952deb35fc1c6e9f4375eecb0944b477d8409e2bee2",
     "scripts/coop/alchemy_install_transactions.gd": "aa6ea7c2c6847881ab4d0873da6e15e420be69d58514e8dc68bd6e49d0341632",
     "scripts/coop/apartment_party_phase.gd": "e993eaea19e7e2900b3c2bf9215c5ab866715fdf2aa5d3c098f35151daf718af",
-    "scripts/coop/bootstrap.gd": "a843977908423f2dc352ce007b6bbcdd70c8f6a890f1625da1c2ef07b9f2cd0e",
+    "scripts/coop/bootstrap.gd": "9f01f761a3687834db81fe7f001ade1ea38b457bc6b82e99ab7e5157af7ee191",
     "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
     "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
     "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
@@ -52,19 +54,19 @@
     "scripts/coop/prototype_body.gd": "cd4a70922b967988420e85ea07d28e1c0949684f8a08e77d4f2f5dc14ce6480c",
     "scripts/coop/purchase_coordinator.gd": "236f6778be51a7f558ae8710832f4d8629a1e55cb879b6dde70c304e66afc558",
     "scripts/coop/quest_consumption.gd": "ac1dc8d5878e1d57d8bc5e66d4e72e53add247d8933eeaa12039b7e486be79a3",
-    "scripts/coop/recovery_panel.gd": "e27fa71ec60857dd0d46815934204cb914d23107757a8ae0d24f7fee97cc471f",
-    "scripts/coop/rescue_coordinator.gd": "7f4a8f7e2e222312f30007933d56348a1330a608be20175ce946cf7e06ed9b26",
+    "scripts/coop/recovery_panel.gd": "75099439b69194b64ad78390cf8e83aaf2e239d8ddfef233a88e5aae8b05ca79",
+    "scripts/coop/rescue_coordinator.gd": "0e9a893e170d42d6593f34ee8b62b51d2b248baff30e2c52e8bacefeb417c014",
     "scripts/coop/reward_ledger.gd": "6de367c9b7a8ae4b7afd3db1b7fb049a078b382c97e2354fcfcd207f0a693433",
     "scripts/coop/room_sequence.gd": "c29cd1f2e88d0828260c9ecabda160f91603bf7dce70cfac59f9653671190724",
     "scripts/coop/rope_consumption.gd": "623a3bb12b06b352f54bcb1d81e58807919af1903135fe31c01f92e35cbc5511",
-    "scripts/coop/scene_barrier.gd": "dd694c8fe44d3fb828d53116f81da5b1f7aff39494c941dcbc427e852ad02e91",
+    "scripts/coop/scene_barrier.gd": "fd86bdb4e0f592f2825f6ee5758fb111616ae780e9348508d3ba4cc4f55c209f",
     "scripts/coop/shop_hud.gd": "655178d62f468f4953b39c9c82fde739b32b8f2c1b2512ee90aa933e6d9bc385",
     "scripts/coop/spawn_placement.gd": "b930eaccb38d8456ab3db40eaec91b23ea173d47b651f39d818e36aaacb7f433",
     "scripts/coop/story_transition_policy.gd": "1ef56c4cdf6cddac96ea742daa546f25f1f98a34728bdd825980f965581aeafe",
     "scripts/coop/survivor_rig.gd": "10623a7011b69a04c51f824b6571cda26bd152be5d14842d86188edfb15b9c29",
     "scripts/coop/team_wallet.gd": "5825a39e93d0162f841b118d64d7d252c3818339b15a5bdc418c631cde2a55c6",
-    "scripts/coop/transition_gate.gd": "f7276bb78e26dfc045f150cdda7e3bdcb3fdc1da0807a0408a5b558b1c65c86f",
-    "scripts/coop/travel_coordinator.gd": "06117817b237fe58aa18e7d88d2a104e6ab0eba2bf613d7f73e15ae36c03fea3",
+    "scripts/coop/transition_gate.gd": "6176c45e28ea6ac7ac9157e5dae54150e119ff7c3d5bc86fda8ec2df23af85df",
+    "scripts/coop/travel_coordinator.gd": "522692d5b1548770b969734701c5b0c5a98f3480c8b8d61c2cd33372bdbba5b1",
     "scripts/coop/valve_transactions.gd": "0aa3a6f8d035b6a5738b16e2e91b52dcb9f8f3d8b50081ded91743a75960a5e9",
     "scripts/coop/wallet_corpse_loot.gd": "bf8a68d19cfa71682129d9c1fe426b2e1d81ea469f9d3faeac090879b018e324",
     "scripts/coop/wallet_event_item.gd": "2dc8dd25115e7407ce83e67fa7bfade97fd3c9ccbf90b78a74f6083c113c8489",
@@ -103,9 +105,9 @@
     "scripts/mp/session/item_gifts.gd": "05de63be7f4445bb0563b49bdd6b4f7f6aaf695d023d087cefffd83c086569af",
     "scripts/mp/session/level_injector.gd": "610baeb372c0698f38bbe4c9bff26a9bebe240dfb0b77ec5795cccdada0a2c4b",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "d80d92da10abafe1d83ac80841973c86055fc4f7e73d81e2d84265f91c61293a",
-    "scripts/mp/session/mp_session.gd": "2fc4ed814a5907798f98d7cdc3941e5a1a86c63381462d81ce99b1903a1efb88",
-    "scripts/mp/session/remote_player.gd": "83dc8581cff2a766b357a6352e09b2bb0b879b1e874b65d97f7a376ba69a3d14",
+    "scripts/mp/session/mp_saves.gd": "d7c188f72c88623e2ff96b77fec881136ed39a56b769c617d214555295c75c66",
+    "scripts/mp/session/mp_session.gd": "e2ec7d77242033519b1b820b310c16fc7eb77850cc6d50c33fc15096e854ac87",
+    "scripts/mp/session/remote_player.gd": "2eef1a7b80a4ddb9b6dba81a4743ae71c3853a6b3a6b98542c5d50ff0b40797f",
     "scripts/mp/session/revive_trigger.gd": "0038cb507005666f2675ce2c441095eb1aa99c8ea347a17f9417feb9ecc90d72",
     "scripts/mp/session/scoreboard.gd": "bb3bfc34065ff315defd295efeb873d102dd13ce0a5f1df384556fa596f6464c",
     "scripts/mp/session/shared_items.gd": "9395337c1e7e2e3b370f05fcd6c297ba17d135dcc8de0d766b72d71eea0a4b7a",
@@ -169,6 +171,31 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "altar-timer-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "5281abb3419047d31959a446e17dd60d2c7aad4dd9c6354a018161818634c5b3"
+    },
+    "altar-altar-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "34f7a115ae9bdea6d843e51260d14743906618da925ac175093fb069271c1d26"
+    },
+    "altar-failure-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "6b1d3915ae8548ba184f8272cf244be9df17246ee7261ee430f8c84ca8916221"
+    },
+    "altar-travel-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "381ff1c4991c1cd40781a55ac5b11f8db1e374302c3d9d330a7f11204171ccc0"
+    },
+    "altar-source-audit-26923420-a": {
+      "authorized_on": "2026-11-27",
+      "game_build": "26923420",
+      "spec_sha256": "c90547c9ef6700886a5090e0f332ee15a17bd03003985aba504915ebe30e08c6"
+    },
     "recovery-opening-26923420-a": {
       "authorized_on": "2026-11-27",
       "game_build": "26923420",

@@ -12,6 +12,10 @@ func _freeze_for_save(gid: int,scene: String) -> void:
 	if drop("freeze"): return
 	super(gid,scene)
 @rpc("authority","call_remote","reliable")
+func _freeze_for_altar_save(gid: int,scene: String) -> void:
+	if drop("freeze"): return
+	super(gid,scene)
+@rpc("authority","call_remote","reliable")
 func _req_part(gid: int) -> void:
 	if drop("part"): return
 	if drop("bad_part"):

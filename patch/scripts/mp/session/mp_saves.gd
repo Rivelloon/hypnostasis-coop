@@ -70,6 +70,7 @@ var _release_deadline := 0
 
 
 const GATHER_TIMEOUT: = 5.0
+var _altar_source: WeakRef
 const LOAD_TIMEOUT_MS := 180000
 var _load_deadline := 0
 const ID_PATH: = "user://mp_player_id.txt"
@@ -204,9 +205,19 @@ func _headers_reply(h: Array) -> void :
 
 
 
-func save(slot: int, done: Callable) -> void :
+func set_altar_source(circle: Node) -> void:
+	_altar_source = weakref(circle)
+
+func altar_source_path() -> String:
+	var circle = _altar_source.get_ref() if _altar_source != null else null
+	if circle == null or Util.World() == null or not Util.World().is_ancestor_of(circle): return ""
+	return str(Util.World().get_path_to(circle))
+
+func _life() -> Node: return _session.get_node("PartyLife")
+
+func save(slot: int, done: Callable, altar: String = "") -> void :
 	if _is_host():
-		_host_save(slot, done)
+		_host_save(slot, done, altar, multiplayer.get_unique_id() if _session.is_online() else 1)
 		return
 	if not _session.host_in_my_scene():
 		done.call("", "arriving")
@@ -217,7 +228,7 @@ func save(slot: int, done: Callable) -> void :
 	_save_ticket += 1
 	var ticket: = _save_ticket
 	_save_done = done
-	_session.host_rpc(self, "_req_save", [slot, ticket])
+	_session.host_rpc(self, "_req_save", [slot, ticket, altar])
 	get_tree().create_timer(GATHER_TIMEOUT + 5.0).timeout.connect( func():
 		if _save_ticket == ticket and _save_done.is_valid():
 			print("MPSaves: the host never answered the save")
@@ -227,14 +238,14 @@ func save(slot: int, done: Callable) -> void :
 	)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _req_save(slot: int, ticket: int) -> void :
+func _req_save(slot: int, ticket: int, altar: String = "") -> void :
 	if not multiplayer.is_server():
 		return
 	var from: = multiplayer.get_remote_sender_id()
 	print("MPSaves: peer %d asks to save in slot %d" % [from, slot])
 	_host_save(slot, func(header: String, error: String):
 		if from in multiplayer.get_peers(): _save_reply.rpc_id(from, ticket, header, error)
-	)
+	, altar, from)
 
 @rpc("authority", "call_remote", "reliable")
 func _save_reply(ticket: int, header: String, error: String) -> void :
@@ -245,7 +256,7 @@ func _save_reply(ticket: int, header: String, error: String) -> void :
 		_save_done = Callable()
 		d.call(header, error)
 
-func _host_save(slot: int, done: Callable) -> void:
+func _host_save(slot: int, done: Callable, altar: String = "", actor: int = 1) -> void:
 	if slot != CHECKPOINT_SLOT and (slot < 0 or slot >= G.NUM_SAVE_SLOTS):
 		done.call("", "invalid_slot")
 		return
@@ -258,7 +269,13 @@ func _host_save(slot: int, done: Callable) -> void:
 	if not missing_members().is_empty():
 		done.call("", "member_absent")
 		return
-	if _anyone_down() or Util.World() == null:
+	var altar_context: Dictionary = {}
+	if not altar.is_empty():
+		altar_context = _life().altar_context(actor, altar)
+		if altar_context.is_empty():
+			done.call("", "altar_unavailable")
+			return
+	if (_anyone_down() and altar_context.get("revivals", {}).is_empty()) or Util.World() == null:
 		done.call("", "down")
 		return
 	# The author intentionally omits scene state for unfinished areas.
@@ -284,10 +301,13 @@ func _host_save(slot: int, done: Callable) -> void:
 	_next_gather += 1
 	_gathers[gid] = {"slot": slot, "parts": {}, "waiting": peers.duplicate(),
 		"asked": peers.duplicate(), "roster": roster, "done": done,
-		"world": Util.World(), "scene": Util.World().scene_file_path, "phase": "freeze"}
+		"world": Util.World(), "scene": Util.World().scene_file_path, "phase": "freeze", "altar": altar_context}
 	_hold_begin(gid)
 	for peer in peers:
-		_freeze_for_save.rpc_id(peer, gid, Util.World().scene_file_path)
+		if not altar_context.get("revivals", {}).is_empty():
+			_freeze_for_altar_save.rpc_id(peer, gid, Util.World().scene_file_path)
+		else:
+			_freeze_for_save.rpc_id(peer, gid, Util.World().scene_file_path)
 	get_tree().create_timer(GATHER_TIMEOUT, true).timeout.connect(func():
 		if _gathers.has(gid): _abort_save(gid, "timeout")
 	)
@@ -399,7 +419,14 @@ func _finish_save(gid: int) -> void:
 	if not g.waiting.is_empty() or g.phase != "capture":
 		_abort_save(gid, "incomplete_snapshot")
 		return
-	if not is_instance_valid(g.world) or g.world != Util.World() or _anyone_arriving() or _anyone_down():
+	var altar: Dictionary = g.get("altar", {})
+	var reviving: bool = not altar.get("revivals", {}).is_empty()
+	if reviving:
+		var current = _life().altar_context(int(altar.actor), str(altar.path))
+		if current.is_empty() or current.revivals.keys() != altar.revivals.keys():
+			_abort_save(gid, "altar_unavailable")
+			return
+	if not is_instance_valid(g.world) or g.world != Util.World() or _anyone_arriving() or (_anyone_down() and not reviving):
 		_abort_save(gid, "world_changed")
 		return
 	if _session.is_online() and multiplayer.get_peers().size() != g.roster.size():
@@ -412,6 +439,11 @@ func _finish_save(gid: int) -> void:
 		return
 	var players: Dictionary = g.parts.duplicate(true)
 	players[player_id] = host_part
+	if reviving and not _life().prepare_saved_revivals(players, altar):
+		_abort_save(gid, "invalid_player_part")
+		return
+	if reviving:
+		files.data = _data_with_player(files.data, Util.get_simple_filename(Util.World()), str(Util.Player().get_path()), players[player_id], false)
 	var lines: PackedStringArray = files.data.split("\n")
 	var body: Dictionary = {"schema": SAVE_SCHEMA, "game_version": FS.get_version_tag(),
 		"header": lines[1], "snapshot_id": "%s-%d-%d" % [player_id, Time.get_ticks_usec(), gid],
@@ -430,7 +462,22 @@ func _finish_save(gid: int) -> void:
 	var done: Callable = g.done
 	_release_gather(gid)
 	headers_changed.emit()
+	if reviving:
+		# Commit the revived snapshot first. No live revival exists on a failed write.
+		# Loading uses the existing all-member prepare/commit/release protocol.
+		_revival_committed.rpc()
+		if not load_slot(int(g.slot)):
+			hold_failed_world()
+			done.call("", "revival_restore")
+			return
 	done.call(FS.FormatSaveHeader(lines[1]), "")
+
+@rpc("authority", "call_local", "reliable")
+func _revival_committed() -> void:
+	# Durable revived snapshot now owns recovery, even if load preparation fails.
+	# Mark every peer before sending its load payload so no client resumes alone.
+	_failed_load = true
+	hold_failed_world()
 
 func _stock_save() -> Dictionary:
 	var prev: int = FS.current_save_slot
@@ -457,7 +504,7 @@ func _player_part(files: Dictionary = {}) -> Dictionary:
 	var node: Dictionary = {}
 	p.save_vars(node)
 	FS.save_default(p, node)
-	return {"player": _parse_json(JSON.stringify(node)),
+	return {"player": _parse_json(JSON.stringify(node)), "max_health": float(p.MAX_HEALTH),
 		"files": inventory_files, "difficulty": int(Util.difficulty()),
 		"scene": Util.World().scene_file_path,
 		"receipts": _shared().export_player_receipts(),
@@ -711,6 +758,7 @@ func reset_campaign(campaign: String, preserve_admission: bool = false) -> void:
 	if admission != null and not preserve_admission: admission.reset_campaign()
 
 func _process(delta: float) -> void:
+	if Util.Player() == null or not Util.Player().hud.save_screen.visible: _altar_source = null
 	if _failed_load and _load_id.is_empty(): hold_failed_world()
 	if _is_host() and not _load_id.is_empty() and not _load_preparing and _load_deadline > 0 and Time.get_ticks_msec() >= _load_deadline:
 		_fail_group_load("Timed out waiting for the complete restored party. Restore the checkpoint again.")
@@ -847,9 +895,16 @@ func _hold_end(gid: int) -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func _freeze_for_save(gid: int, scene: String) -> void:
+	_freeze_save(gid, scene, false)
+
+@rpc("authority", "call_remote", "reliable")
+func _freeze_for_altar_save(gid: int, scene: String) -> void:
+	_freeze_save(gid, scene, true)
+
+func _freeze_save(gid: int, scene: String, altar: bool) -> void:
 	var player = Util.Player()
 	var valid: bool = not saving() and _load_id.is_empty() and not _travel_busy() and not _inventory_busy() and _shared().ready_for_checkpoint() \
-		and player != null and not player._dead and Util.World() != null and Util.World().scene_file_path == scene
+		and player != null and (not player._dead or (altar and _life().is_dead(multiplayer.get_unique_id()))) and Util.World() != null and Util.World().scene_file_path == scene
 	if valid:
 		_hold_begin(gid)
 	_frozen_ack.rpc_id(1, gid, valid)

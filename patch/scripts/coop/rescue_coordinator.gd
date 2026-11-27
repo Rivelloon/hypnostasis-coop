@@ -142,12 +142,17 @@ func _gauze_count(player: Node) -> int:
 	return count
 
 func _pair_valid(rescuer: int, target: int) -> bool:
+	var life = _session().get_node_or_null("PartyLife")
+	if life != null and not life.can_rescue(target): return false
 	var actor: Node3D = _player(rescuer)
 	var victim: Node3D = _player(target)
 	return rescuer != target and is_instance_valid(actor) and is_instance_valid(victim) \
 		and not _dead(actor) and _dead(victim) and actor.global_position.distance_to(victim.global_position) <= RANGE
 
 func request(target: int) -> void:
+	if _session().get_node("PartyLife").is_dead(target):
+		_notice("dead")
+		return
 	if not _online() or _request_pending or not _local.is_empty():
 		return
 	var player: Node = Util.Player()
@@ -341,7 +346,7 @@ func _apply_revive(id: String, rescuer: int, scene: String) -> void:
 	var ok: bool = _revived.has(id)
 	if not ok:
 		var player: Node = Util.Player()
-		if not _blocked() and scene == _scene() and is_instance_valid(player) and _dead(player):
+		if not _blocked() and scene == _scene() and is_instance_valid(player) and _dead(player) and not _session().get_node("PartyLife").is_dead(multiplayer.get_unique_id()):
 			_revived[id] = true
 			_session()._revive_local(player)
 			player.set_health(10)
@@ -473,6 +478,8 @@ func _chinese() -> bool:
 func _notice(reason: String) -> void:
 	var chinese: Dictionary = {"blocked": "暂时不能救援，请靠近倒地队友并等待存档/换场结束。", "item": "救援需要随身背包内的 1 份纱布。", "occupied": "已有队友正在救援此人。", "cancelled": "救援中断，未消耗纱布（已扣除的会退回）。", "success": "救援成功，消耗 1 份纱布。", "refund": "纱布等待退回，请腾出 2 格背包空间。"}
 	var english: Dictionary = {"blocked": "Move close to a downed teammate; wait for saves/travel to finish.", "item": "Rescue requires 1 gauze in your carried inventory.", "occupied": "A teammate is already rescuing this player.", "cancelled": "Rescue cancelled. Any debited gauze is returned.", "success": "Rescue complete. Used 1 gauze.", "refund": "Gauze refund waiting: make two inventory slots available."}
+	chinese["dead"] = "队友已死亡，纱布无法救起。请由存活队友在铜绿法阵存档归队。"
+	english["dead"] = "This teammate has died. A survivor must save at a Verdigris circle to revive them."
 	chinese["checkpoint"] = "救援结果尚未确认。请由房主让全队读取同一合作检查点；纱布与队友状态将一起恢复。"
 	english["checkpoint"] = "Rescue outcome is unknown. The host must restore a shared checkpoint to recover items and player states together."
 	_label.text = str((chinese if _chinese() else english).get(reason, reason))

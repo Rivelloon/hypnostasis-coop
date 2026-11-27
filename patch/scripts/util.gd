@@ -1150,6 +1150,7 @@ func change_to_scene(destination_scene: String, destination_scene_door_path: Str
 	# Defer before saving, pausing, or freeing the source world. The host
 	# approves a vote ticket or a known original narrative edge first.
 	var coop_session: Node = get_node_or_null("/root/MPSession")
+	var dead_party_follower := false
 	if coop_session != null and coop_session.is_online() and not skip_scene_save and not bool(coop_session.get("_group_reloading")) and destination_scene != "res://scenes/root.tscn" and not (is_in_main_menu() and bool(coop_session.get("_coop_leaving_menu"))):
 		var decision: int = coop_session.coop_prepare_transition(destination_scene, destination_scene_door_path)
 		if decision <= 0:
@@ -1162,12 +1163,11 @@ func change_to_scene(destination_scene: String, destination_scene_door_path: Str
 					if not coop_player._dead:
 						coop_player.unfreeze()
 			return
+		# Only the accepted group-transition envelope can carry final-dead spectators.
+		var life = coop_session.get_node_or_null("PartyLife")
+		dead_party_follower = life != null and life.is_dead(multiplayer.get_unique_id())
 
-
-
-
-
-	if not skip_scene_save and destination_scene != "res://scenes/root.tscn" and Util.Player() and Util.Player()._dead:
+	if not skip_scene_save and not dead_party_follower and destination_scene != "res://scenes/root.tscn" and Util.Player() and Util.Player()._dead:
 		if Util.Player().hud:
 			Util.Player().hud.clear_transition_fade()
 		return

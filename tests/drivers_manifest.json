@@ -1,6 +1,8 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/economy_fault_claims.gd": "46c88265fbb4ddf67e3b31418742ba519110ba80528bdb4584dc1ffab4b7ae19",
+    "scripts/coop/economy_case.gd": "f59c599abe033c6c3fbdaeffec848cc30becca5bc62f29158a57f896897827bb",
     "scripts/coop/lesson_source_audit.gd": "d9cebcb21640599e00871e7a0a620b2813014e52aefce493751a65cfc6689b33",
     "scripts/coop/spectator_interaction_case.gd": "b3b995df66fc4ce9c34164c615e9a851fb1a26b2b20b0497c96d2ba7b9251bf4",
     "scripts/coop/party_feedback_case.gd": "383e61ae9fc2d1c5a5fc852c23482c35ebd9e02426f9d220140363bb22cbefe7",
@@ -74,6 +76,7 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "CoopEconomyCase": "res://scripts/coop/economy_case.gd",
     "LessonSourceAudit": "res://scripts/coop/lesson_source_audit.gd",
     "SpectatorInteractionCase": "res://scripts/coop/spectator_interaction_case.gd",
     "RemoteWalkCase": "res://scripts/coop/remote_walk_case.gd",

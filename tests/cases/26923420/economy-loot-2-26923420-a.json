@@ -1,0 +1,38 @@
+{
+  "label": "economy-loot-2-26923420-a",
+  "scope": "Original vending machine and three-roll brute corpse entity fixtures, declared placement and test death; not natural combat or campaign.",
+  "port": 26832,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--economy-case=loot",
+    "--economy-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "economy-loot-2-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "economy-loot-2-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/economy_case.gd"
+  ]
+}

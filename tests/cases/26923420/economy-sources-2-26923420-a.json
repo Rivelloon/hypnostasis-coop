@@ -1,0 +1,38 @@
+{
+  "label": "economy-sources-2-26923420-a",
+  "scope": "Declared original EventItem, transfer pickup and equipment cached-loot fixtures; validates source semantics without natural reward or boss-kill claim.",
+  "port": 26852,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--economy-case=sources",
+    "--economy-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "economy-sources-2-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "economy-sources-2-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/economy_case.gd"
+  ]
+}

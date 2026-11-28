@@ -165,3 +165,12 @@ python -B tests/tools/run_case.py --spec tests/cases/26923420/altar-travel-26923
 新增 `spectator-spectator-4-26923420-a`（无窗口四端）和 `spectator-spectator-2-26923420-a`（双端 GPU 静音）。复用一个 runtime；前者验证物理键/备用键、目标死亡与退出、只读视图和生命周期；后者在完成渲染帧后确认截图保存，防止下一条测试命令先关闭画面。纸条使用原 Inspection，电脑房以显式玩家相机起点验证真实笔记本聚焦锚点，不声称原开场已完整播放。
 
 `spectator-audit-1-26923420-a` 只读遍历 PackedScene 属性，不实例化地图玩法；输出 `lesson_sources.json` 保留本地，仓库仅存去除原文后的入口索引。它不证明剧情或地图走通。当前字段/状态和证据见 `metadata/party-observer-26923420.json` 与 `docs/game/旁观交互与后续介绍-2026-11-27.md`。
+
+
+## 独立构筑经济验收（26923420）
+
+用 `economy-core-2/3/4-26923420-a.json` 覆盖逐人领取、钱包、符号和满包待领；`economy-shops-*` 覆盖个人资格和公共库存；`economy-personal-2` 覆盖真实炼金台及声明的原实体夹具；`economy-loot-2` 覆盖多轮搜刮；`economy-sources-2` 验证脚本发奖、玩家转移和装备尸体的交叉去重。`economy-fault-2` 仅私有驱动丢弃交付回执，`economy-legacy-2` 构造有校验和的旧版本整队档测试迁移。
+
+每次产品/驱动输入不变时共用一个 overlay/runtime，证据目录各自新建。冷读使用 `economy-cold-4-26923420-a.json --resume-from <已通过的四人 core 证据目录>`，复制原整队 profile、沿用所有身份后由新进程读取槽 3；不能重新开局代替冷读。该用例包含经审查的 G→H 两项产品兼容指纹，不可直接用于任意修改后的版本。
+
+数量断言使用原库存语义：非堆叠纱布的一个资源不等于两份独立物品；有数量的发奖用原生可堆叠弹药验证。满包需确认一格物品也放不下，不能仅用两格物品填到失败。上述夹具错误的旧日志保留在验收记录中。

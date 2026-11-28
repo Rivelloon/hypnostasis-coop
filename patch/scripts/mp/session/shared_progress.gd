@@ -17,6 +17,7 @@ extends Node
 var _session: Node
 var _baseline_player: Node
 var _symbols: = {}
+var _levels: Dictionary = {}
 var _notes: = {}
 var _recipes: = {}
 var _keychain: = {}
@@ -93,6 +94,12 @@ func _read_symbols(p: Node) -> Dictionary:
 		out[int(s)] = true
 	return out
 
+func _read_levels(p: Node) -> Dictionary:
+	var out := {}
+	for symbol in p.alchemy_symbols:
+		if p.get_symbol_level(symbol) >= 2: out[int(symbol)] = 2
+	return out
+
 func _read_notes(p: Node) -> Dictionary:
 	var out: = {}
 	for n in p.notes:
@@ -110,12 +117,13 @@ func _read_recipes() -> Dictionary:
 func _read_keychain(p: Node) -> Dictionary:
 	var out: = {}
 	for it in p.inventory_data.keychain_item_datas:
-		if it.unique_name == "silver_coin": continue
+		if it.unique_name in ["silver_coin","scarab","sin"]: continue
 		out[it.unique_name] = out.get(it.unique_name, 0) + (it.quantity if it.is_stackable else 1)
 	return out
 
 func _rebaseline(p: Node) -> void :
 	_symbols = _read_symbols(p)
+	_levels = _read_levels(p)
 	_notes = _read_notes(p)
 	_recipes = _read_recipes()
 	_keychain = _read_keychain(p)
@@ -126,6 +134,7 @@ func _flush_local(p: Node) -> void :
 	if _restore_blocked(): return
 	_adopt_player(p)
 	var symbols: = _read_symbols(p)
+	var levels := _read_levels(p)
 	var notes: = _read_notes(p)
 	var recipes: = _read_recipes()
 	var keys: = _read_keychain(p)
@@ -134,6 +143,8 @@ func _flush_local(p: Node) -> void :
 			if not _symbols.has(s):
 				print("SharedProgress: learned symbol %d, sharing" % s)
 				_net_symbol.rpc(s, _restore_cohort)
+		for symbol in levels:
+			if not _levels.has(symbol): _net_symbol_level.rpc(int(symbol), _restore_cohort)
 		for n in notes:
 			if not _notes.has(n) and notes[n] != "":
 				print("SharedProgress: found note %s, sharing" % n)
@@ -148,6 +159,7 @@ func _flush_local(p: Node) -> void :
 				print("SharedProgress: keychain %s %+d, sharing" % [k, d])
 				_net_keychain.rpc(k, d, _restore_cohort)
 	_symbols = symbols
+	_levels = levels
 	_notes = notes
 	_recipes = recipes
 	_keychain = keys
@@ -181,6 +193,16 @@ func _net_symbol(s: int, cohort: String) -> void :
 	)
 
 @rpc("any_peer", "call_remote", "reliable")
+func _net_symbol_level(symbol: int, cohort: String) -> void:
+	if not _accept_cohort(cohort) or symbol <= 0 or symbol >= TransformationCircle.Symbol.size(): return
+	_queue(func(p):
+		if not p.alchemy_symbols.has(symbol): p.add_symbol(symbol)
+		if p.get_symbol_level(symbol) < 2:
+			p.set_symbol_level(symbol, 2)
+			Util.simple_message("队伍已共同解锁二级符号；当前生效符号仍由你自己选择。")
+	)
+
+@rpc("any_peer", "call_remote", "reliable")
 func _net_note(path: String, cohort: String) -> void :
 	if not _accept_cohort(cohort): return
 	_queue( func(p): _apply_note(p, path))
@@ -195,7 +217,12 @@ func _apply_note(p: Node, path: String) -> void :
 	p.add_note(data)
 
 	if data.is_recipe:
-		Items.unlock_crafting_recipe(path.get_file().get_basename())
+		_learn_recipe(path.get_file().get_basename())
+
+func _learn_recipe(recipe: String) -> void:
+	if Items.crafting_recipe_notes.get(recipe,false): return
+	Items.unlock_crafting_recipe(recipe)
+	_session.get_node("TutorialPresenter").learned_recipe(recipe)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _net_recipe(r: String, cohort: String) -> void :
@@ -203,7 +230,7 @@ func _net_recipe(r: String, cohort: String) -> void :
 	_queue( func(_p):
 		if not Items.crafting_recipe_notes.get(r, false):
 			print("SharedProgress: recipe %s from a teammate" % r)
-			Items.unlock_crafting_recipe(r)
+			_learn_recipe(r)
 	)
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -212,7 +239,7 @@ func _net_keychain(k: String, d: int, cohort: String) -> void :
 	_queue( func(p): _apply_keychain(p, k, d))
 
 func _apply_keychain(p: Node, k: String, d: int) -> void :
-	if k == "silver_coin" or d == 0 or not Items.item_table.has(k):
+	if k in ["silver_coin","scarab","sin"] or d == 0 or not Items.item_table.has(k):
 		return
 	var proto: InventoryItemData = Items.item_table[k]
 	print("SharedProgress: keychain %s %+d from a teammate" % [k, d])
@@ -286,10 +313,10 @@ func _send_full(id: int, p: Node) -> void :
 		var d: Resource = p.notes[n]
 		if d and d.resource_path != "":
 			note_paths.append(d.resource_path)
-	_net_full.rpc_id(id, _read_symbols(p).keys(), note_paths, _read_recipes().keys(), _read_keychain(p), _restore_cohort)
+	_net_full.rpc_id(id, _read_symbols(p).keys(), note_paths, _read_recipes().keys(), _read_keychain(p), _restore_cohort, _read_levels(p))
 
 @rpc("any_peer", "call_remote", "reliable")
-func _net_full(symbols: Array, note_paths: Array, recipes: Array, keychain: Dictionary, cohort: String) -> void :
+func _net_full(symbols: Array, note_paths: Array, recipes: Array, keychain: Dictionary, cohort: String, levels: Dictionary = {}) -> void :
 	# A fresh member learns the host's retained cohort only from its first full.
 	# A committed rewind sets it locally from MPSaves; peer snapshots cannot
 	# replace it, including delayed snapshots from the abandoned timeline.
@@ -304,11 +331,14 @@ func _net_full(symbols: Array, note_paths: Array, recipes: Array, keychain: Dict
 		for s in symbols:
 			if not p.alchemy_symbols.has(s):
 				p.add_symbol(int(s) as TransformationCircle.Symbol)
+		for symbol in levels:
+			var value := int(symbol)
+			if value > 0 and value < TransformationCircle.Symbol.size() and p.get_symbol_level(value) < 2: p.set_symbol_level(value, 2)
 		for path in note_paths:
 			_apply_note(p, path)
 		for r in recipes:
 			if not Items.crafting_recipe_notes.get(r, false):
-				Items.unlock_crafting_recipe(r)
+				_learn_recipe(r)
 		var mine: = _read_keychain(p)
 		for k in keychain:
 			var extra: int = int(keychain[k]) - int(mine.get(k, 0))

@@ -1,0 +1,1564 @@
+{
+  "game_build": "26923420",
+  "scope": "Static original item categories and direct granting callsites; runtime evidence is separate. No game assets included.",
+  "items": [
+    {
+      "id": "accessory_amber_amulet",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_amber_amulet.tres",
+      "sha256": "46dcecea42385e9339f65bb2fc949da79c8a016980784464c3f86d3373de2178",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_amethyst_amulet",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_amethyst_amulet.tres",
+      "sha256": "a3b1d49246b2d99ad9f7c39e65f36839004cfb2338a23a51ab4914055069c2c6",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_basalt_ring",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_basalt_ring.tres",
+      "sha256": "536f04f965353814ca88aea1b88e09bc8a7819567090c9f8c01acad145f2da71",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_mantis_brooch",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_beetle_brooch.tres",
+      "sha256": "898fee6c86beeef9afaddd09230770a380bff7ae0c5192f4a2a44fd569fbafac",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_cracked_skull_ring",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_cracked_skull_ring.tres",
+      "sha256": "e499b8fcf4b7634bbf58ca59e3b7a7548d3fe2a3b76e35b6cf3ba81a6bd32e53",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_dark_feather_ring",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_dark_feather_ring.tres",
+      "sha256": "4c00a5c047b0500d5463560ff4d0b6b863765c875bab10102d05b15e3faa9dec",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_iron_ring",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_iron_ring.tres",
+      "sha256": "624f1b454ca83e13e9f2744a71835372979bacd0b669ebdb52bebf774cbb6088",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_jade_amulet",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_jade_amulet.tres",
+      "sha256": "8b7271f332365816ecf903441676bb8808d3087b3555c2fe49ac64d0b9622cc1",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_mantis_brooch",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_mantis_brooch.tres",
+      "sha256": "0090d855adcd2de09c570a144f2d79de26bfa16e6fb1f4971868c60167213171",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_onyx_amulet",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_onyx_amulet.tres",
+      "sha256": "43180c5ec848f0092a1ada63498ec1d283e26fc55b49bebd61571988da537656",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_ring_of_devouring",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_ring_of_devouring.tres",
+      "sha256": "f448021a0c9dc6e12a6f45bb1ee4eff230254c1856c780487d19b7fa9ac09498",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_ring_of_mercury",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_ring_of_mercury.tres",
+      "sha256": "e04721a76c12b657b0db8c330f50085f106b10a1b3ad05a894d9d4324d762274",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_ring_of_salt",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_ring_of_salt.tres",
+      "sha256": "aaea6af3f280e3725594d4ab548fa6446ff9d62f7abc472d6245f678c3762ac0",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_ring_of_sulfur",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_ring_of_sulfur.tres",
+      "sha256": "d38c68b3e4fb1a0205a1b441789287e0077ff0acfcf7cfbf1a363481eff730c4",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_ring_of_thorns",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_ring_of_thorns.tres",
+      "sha256": "588a8ef289cdc9836ccc887b0f3830b4036a13286c4946cec4f89c8f3761b0ef",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_ruby_amulet",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_ruby_amulet.tres",
+      "sha256": "3edd6d705dc65f627669196434066091096806302de18dde52c60fca3c054561",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_sapphire_amulet",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_sapphire_amulet.tres",
+      "sha256": "afcf66f81a1ccd613eefd447246bc121108fd9e88d0cbad1bb7edbcaa66f2e38",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_snake_ring",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_snake_ring.tres",
+      "sha256": "9efcbe2c1ec39254beaa0779a2addbd657c9db88b5f6168fde24862daf473355",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_spider_brooch",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_spider_brooch.tres",
+      "sha256": "f543a09f80445aff4560f814e5b424c405a50dcb3a67f0645b6c8a59db68b010",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_void_ring",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_void_ring.tres",
+      "sha256": "2d1b5708f922598d3e4bf1de011bfb5381bda9da4ff9e1b821d1dac9c3a9887f",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "accessory_white_feather_ring",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/accessory_white_feather_ring.tres",
+      "sha256": "e57ef5a3da6f7ed2a49746f5caf84ca8413330e210177492d7968e3ff856e370",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "alchemy_ingredient_blood",
+      "category": 5,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/alchemy_ingredient_blood.tres",
+      "sha256": "28488b731373ca52e2ae519b9aa282b428b8d465c223cd8ce24d00ae4c2d4082",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "alchemy_ingredient_gold",
+      "category": 5,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/alchemy_ingredient_gold.tres",
+      "sha256": "8afbe49752ac71331450a10f545181f7cd3fea60eba8303a406392fb7cefa4bb",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "alchemy_ingredient_mercury",
+      "category": 5,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/alchemy_ingredient_mercury.tres",
+      "sha256": "28e056dddf31c88c7a77fadd44620c414bdacce47f97efab27bd4ad95fa1def4",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "alchemy_ingredient_sulfur",
+      "category": 5,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/alchemy_ingredient_sulfur.tres",
+      "sha256": "c79d35e54733c260af879b00564f86b9932ecbbce48054c9f635ee3d3a1d2409",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "ammo_12gauge",
+      "category": 2,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/ammo_12gauge.tres",
+      "sha256": "69c6ae21b1ec6d7d800a711bd2f768d3c5895fef8aeb4a6d0c4101edc6f4fcdc",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "ammo_44mag",
+      "category": 2,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/ammo_44mag.tres",
+      "sha256": "bf1dc94851d74cc3cfd063f1ed43bfe5d9928d2e9d4ec6788e14defe298ec0ec",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "ammo_7_62x51mm",
+      "category": 2,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/ammo_7_62x51mm.tres",
+      "sha256": "c5ab885653e0602dea45b48511c1a994a8fab0ab3788ac83f55c742af1ab76a3",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "ammo_9mm",
+      "category": 2,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/ammo_9mm.tres",
+      "sha256": "f04de60cda0fdcd76fb0eda92fbe50faa19b08365e16fe1216ad11ed380fd9ab",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "ammo_dragon_breath",
+      "category": 2,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/ammo_dragon_breath.tres",
+      "sha256": "35ca7bb499a0cb4b69af64ed1984dc92cb0fe6c35186c3cf8dbf83811be7804e",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "antibiotics",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/antibiotics.tres",
+      "sha256": "67c7c835305f297ebfcf541e845a708dabbdd66b54584308096c250bee0fb9e9",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "antiemetics",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/antiemetics.tres",
+      "sha256": "1803e491bc18b831816531c823e40cf9495060c60312b13510f0f16479737217",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "antique_chest_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/antique_chest_key.tres",
+      "sha256": "c4369cc2ea5e2e47e6ebebf234337ede67f58a926b5724456bbb088fc6c1281b",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "attachment_acog_1_5x",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_acog_1_5x.tres",
+      "sha256": "a953e6372cb09220883caeeadea8993cc05fb29c28202611df368139b02b659c",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_armor_piercing",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_armor_piercing.tres",
+      "sha256": "14c7e238362614a567313f7db975eca8cb504cb95473e5cd50f80fe8bdc1f836",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_bayonet",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_bayonet.tres",
+      "sha256": "ab6a44b398211b9530b3438ddd6b5b45dea527053a863a3f93c8c6ffd9029104",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_burst_fire",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_burst_fire.tres",
+      "sha256": "2232af10a823d6d9cf6b8c5c19945d0b6c3cb7e0a0a0bc6fc30833d8f61ecdee",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_double_shot",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_double_shot.tres",
+      "sha256": "98d3ecd29ed32e1cbcdf7176e4f6a8f51319c4409d48891915341baa23aa6931",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_holo_1x",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_holo_1x.tres",
+      "sha256": "f59228bd256310c6fb6a9ae8c0ce189d97a317b4fa58eee9ff723b2040ad492c",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_kobra_1x",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_kobra_1x.tres",
+      "sha256": "8ff7662b58564af175b0401ccac5985f83ab107d5176d8babaf9834f65295cd9",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_laser_sight",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_laser_sight.tres",
+      "sha256": "1cba2701fc35ec1e0e3eb75a6e0f9a649a684b16d420572e719f689e246da6f5",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_magazine_extension",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_magazine_extension.tres",
+      "sha256": "1c1d3c186d02d663b693efa123400dcc7fbdb8cc91bde1dcc239deeaab44b505",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_mini_stock",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_mini_stock.tres",
+      "sha256": "80434b183f3fa0f6423516915bc0d8dfddd2d3d30f1a95bfe97904f493d951d2",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_muzzle_booster",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_muzzle_booster.tres",
+      "sha256": "74557e53a926c6eb2c577b045afb0195739b408b700cb1b3bb246551819e3dc9",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_muzzle_brake",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_muzzle_brake.tres",
+      "sha256": "09f916ae475a687854f6a244c716004a1587a256b9dec8b4f16da73f313dc005",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_precision",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_precision.tres",
+      "sha256": "2179fe57475a9116499097fc98232cccb979aaefa00c3d709dfbc4f1acc5efbc",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_rds_1x",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_rds_1x.tres",
+      "sha256": "e37c3d4d4a4b7ee7936464bd4e25b194d185b39499deb988bfe91c7fde77d064",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_rifle_suppressor",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_rifle_suppressor.tres",
+      "sha256": "172e9f1abe58755bd61882ace188c857a225ae2069b1dbca13d3647a3feb0117",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_spectre_2x",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_spectre_2x.tres",
+      "sha256": "c33414899bae5ddc095a58999de95a68ef6b73db9be20d59cb3f93f9a2e671a7",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_suppressor",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_suppressor.tres",
+      "sha256": "3441eaa085e961d80b39d1e557e7fa017bbde78dc0f8bdf7fe43b2045ba8a4b7",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_tactical_light",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_tactical_light.tres",
+      "sha256": "2c8b359ba27cf08eb55d3ef980382897d675921272e6cd74903b68a422184112",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "attachment_tight_choke",
+      "category": 7,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/attachment_tight_choke.tres",
+      "sha256": "ecb03da7a60da3449e1a8111a52fed64a92d60d17347ff2b44bc7c57ae2288cf",
+      "resource_class": "InventoryItemDataAttachment"
+    },
+    {
+      "id": "body_butcher_apron",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_butcher_apron.tres",
+      "sha256": "fa279144f5bcdf0e6c5e9a7af758c410097dbafa625f3af366dc9449b741ff55",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "body_crimson_cloak",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_crimson_cloak.tres",
+      "sha256": "d8c94e2d7198fa513a45c4246ea348e3f07bdf30c0be7946bb493b22a17d439f",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "body_hazmat_suit",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_hazmat_suit.tres",
+      "sha256": "82ce15b6ae7156a45a8f96704cce49574b074cf3dcc344ac155d0c6ff740b5b2",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "body_jacket",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_jacket.tres",
+      "sha256": "af5255aee2e50fe956d715c5873327b9ab72c932e0a93dc3f0fb01b3c929752d",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "body_kevlar_vest",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_kevlar_vest.tres",
+      "sha256": "7164041c77f6e5d0ac8bf42026c9c2d60b279fdc0985ce2198cde6f45b203f07",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "body_medical_gown",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_medical_gown.tres",
+      "sha256": "83033fc25e89993bf46de47217b77190317109a886f810fa5f7529c1ef4c1b47",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "body_tactical_vest",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_tactical_vest.tres",
+      "sha256": "040f51f406b172ed325517b5f22c91b94f27e293b9a8849652a66324ec7c3f59",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "body_track_suit",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_track_suit.tres",
+      "sha256": "821c0da0eeb3a864cdb6cb2dfda808f7cf44c5fac70cb72ed93108011408b7d7",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "body_tuxedo",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/body_tuxedo.tres",
+      "sha256": "cb651d716a7d19b8006a836af2df37b85f971b8a273c4c38b3e4c7b599640e62",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "community_center_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/community_center_key.tres",
+      "sha256": "2e4fde5a057e6b5e4486c6b3073a6381e9770e3d75f0a55d5e4a715e2d871bcf",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "community_center_master_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/community_center_master_key.tres",
+      "sha256": "0d66e874c91c2a08420672d41f41de0605f793855d1ff00e8945dbb9de357c73",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "cooling_gel",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/cooling_gel.tres",
+      "sha256": "b2ccac7c5751fe2e65d34557ec3984d3abd3164a2afc348cb9f9b8a301d9c885",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "corvid_eyeball",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/corvid_eyeball.tres",
+      "sha256": "64f775069457616cad6e0b710303072e8ff541cb938fddf3eaf974a292ac26e3",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "dark_room_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/dark_room_key.tres",
+      "sha256": "9c3ba94611a72e83bae22522521a50fdf8ffaaaa27668779e6bb325af0bb1de8",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "dried_roots",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/dried_roots.tres",
+      "sha256": "8ed2cdb010c664c147b087e53713644ae02d1694a2f2dbb7dc9ff3700d2cb082",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "effigy_embryo",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/effigy_embryo.tres",
+      "sha256": "a277e1250673cd29dddecd9af426fbd1a1ad9a4fa27ac67c77a355ac480a96b7",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "effigy_limbs",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/effigy_limbs.tres",
+      "sha256": "5415917d14f4831a111ce013e38c954dbf543a611f9ed2e1173716c40cfa53ac",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "effigy_toy",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/effigy_toy.tres",
+      "sha256": "20c78ebe3d799cea767c07569f8070244070176332cf83aa7c1093541babff61",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "elixir_green",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/elixir_green.tres",
+      "sha256": "46b502fb1b9fda2735410cd4f70683f6dff888abee41bdfff7a3e610061510ca",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "elixir_red",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/elixir_red.tres",
+      "sha256": "2ecefc0caac290afe0fa54f6a186fb61c680f775b6d92607a07cb371d965d30d",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "epinephrine",
+      "category": 0,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/epinephrine.tres",
+      "sha256": "91c3f9a6a7db51e20611d97b66031c4d5acd14734ae812cc565485aadb537b66",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "first_aid_kit",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/first_aid_kit.tres",
+      "sha256": "a60d38b9b1c103fb276ef26105ff8fa2419cb2bbd619d9f04bdbe2127695e5c9",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "flower_brooch",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/flower_brooch.tres",
+      "sha256": "57ddd3e73591b5318271ae11ed26d47d51c27ae4aef1513cf8497133cfbc95da",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "fluid_pack",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/fluid_pack.tres",
+      "sha256": "9d98aac55dc2f87e35bacb85058d0e7a78114d810ccce80f72638d9e18c40a75",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "garden_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/garden_key.tres",
+      "sha256": "e781bd1ab93f5ee00db64ce63f9a37574620812248bcf849c296debac71cf199",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "gas_canister",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/gas_canister.tres",
+      "sha256": "b15959c1ec8fc89de8e096914b69d9abf2b8a074a20e55bf01796eb3b05bf8e1",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "gauze",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/gauze.tres",
+      "sha256": "10fd970d152828ae7a6c3625af13cad32786fd63a9e501007c7e85a509e38569",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "generator_battery",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/generator_battery.tres",
+      "sha256": "97e6d14325e82beeca091d6ee190c049bfe51e3da41971c838b9d7171aedc26d",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "glowing_moss",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/glowing_moss.tres",
+      "sha256": "8ca91786d90a2963361f890f8bd5d035faea7a185d950ccff291d06b3bdbbba1",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "gold_nugget",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/gold_nugget.tres",
+      "sha256": "532968d0519a122444e51842caaaf37c1041ae81fb5cb04189c63a82d261016b",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "guest_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/guest_key.tres",
+      "sha256": "caabf522687ff28a29a2cd6a6a3fa2809b560575f41000b5e86131287274000d",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "head_beanie",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_beanie.tres",
+      "sha256": "2620d0d149a3219c42ac26e63dc964d770401628ecba5c827ba6a3ef3125f19b",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "head_beret",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_beret.tres",
+      "sha256": "b0db7426201d65aae8c5a6a3bc6c1d0fe2cec9fb71ff15f875b0d713136064f0",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "head_biker_helmet",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_biker_helmet.tres",
+      "sha256": "345563ee075a17404475757e4762c29aa34e95f05e64a8db5299d6b42dd8685e",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "head_birch_crown",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_birch_crown.tres",
+      "sha256": "105bcef90bd349cebf0600044eeb6923f75ac75b769cec9cf045cbd8a2494c61",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "head_butcher_mask",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_butcher_mask.tres",
+      "sha256": "0458ab3231cb63a0a914e2b607fdfa2b698e4755f5ed45cdbd1fc3eb6f8e71b8",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "head_hollowed_crown",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_hollowed_crown.tres",
+      "sha256": "3f40658eab1cf742f45e697ceee704f86bca35dbc6452e3925570334c584d2c9",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "head_noise_control_headset",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_noise_control_headset.tres",
+      "sha256": "d7aa18d1a98a22080323875abb5986e72bd66ac8d9f09115f7d27549a5fedc67",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "head_oxygen_mask",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_oxygen_mask.tres",
+      "sha256": "05a1c707c4a9d454beb64e592658ad5902e1a9232a66ade979563dc29d7df662",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "head_volto",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/head_volto.tres",
+      "sha256": "872509f6642b08758fa3e8b8e13fa180fbac111777e905dc70fe76d2432b718e",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "helix_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/helix_key.tres",
+      "sha256": "e2d5beac1b10be4bad2e353689df12f46872649b129a265468c3f1ccf5f49a13",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "homunculus1",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/homunculus1.tres",
+      "sha256": "004d12d68823b777246fda451591fa1ca57a8c07e5aadf6f44c70a0d66884ff4",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "homunculus2",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/homunculus2.tres",
+      "sha256": "188d017383c7c56506d996db10da3842590e2db3f36ee9bd690c90441cb1a0df",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "homunculus3",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/homunculus3.tres",
+      "sha256": "bb6fcb0748eaf5351cf4e0d1b77962c1bc6326a9eeddb5ca5713b84766a7a7a8",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "infused_gauze",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/infused_gauze.tres",
+      "sha256": "62ce66d709df14622fa2eba50ecc27ad42b405b4e30031ca0fd336809c66a253",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "inhaler",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/inhaler.tres",
+      "sha256": "4aa1472c3a0f033e63b0aa138bb929d6757f1133fdacccef11ae415aa612fa4e",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "invitation",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/invitation.tres",
+      "sha256": "674d33e294486290eec7be55c4b19502df0b7de135841efc16081e4e4996f7eb",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "jailor_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/jailor_key.tres",
+      "sha256": "b89a42527ee39b31f4d9526f560fc50e123b1bb9ae7dbc9792993791cd1fbb44",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "laptop_charger",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/laptop_charger.tres",
+      "sha256": "fa3132962e4616a07bdf961eecb518a0bcdcf2330bf60b39e686f26864412f82",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "mandrake_roots",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/mandrake_roots.tres",
+      "sha256": "25a7a932443881057410da62deb498249fec9008bdc48f0758a409d45d6fe592",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "syringe",
+      "category": 0,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/med_syringe_empty.tres",
+      "sha256": "9290480fc61ae9ff25ed0f5a3a142201e614145e356840448f2c664f3dce8036",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "morphine",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/morphine.tres",
+      "sha256": "0a00c39f9645885c8e723513e38f522407fd05eb2e00fd7fddb6f2c7f699fbd3",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "nootropics",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/nootropics.tres",
+      "sha256": "3840de8fa0aa338c45dcb8db705f128a8b78fa37d28f14d77a3103c8ae56499e",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "painkiller",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/painkiller.tres",
+      "sha256": "e3088e33a80d18eb96013c28a044a9c2acdf80d7170e68d142e72238eb0549ec",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "parking_entrance_key",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/parking_entrance_key.tres",
+      "sha256": "5ae46b7a907ebbe1b0c81cd3affc789c8b3cac286b5e2a938bcd1bf92d948af3",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "powder_black",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/powder_black.tres",
+      "sha256": "ff1c52537c38a763d5405061439bea27e7f4ba5f0ca5892c94fccd5bc065cbb1",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "powder_crimson",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/powder_crimson.tres",
+      "sha256": "46c9e2fde99b2a23091e59a96450d18675a40c68bdda8e2a24ab71af4e3b6667",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "powder_green",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/powder_green.tres",
+      "sha256": "aaf4ce3790adaf9b64122951b7ab86168c1c3ea4a169612372847cfbfcfa335f",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "powder_tobacco",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/powder_tobacco.tres",
+      "sha256": "d38ada9aa18d6f9e9b3edca653000d34393b597b1aa69fae5e2afb62506427e1",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "powder_white",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/powder_white.tres",
+      "sha256": "f12016eae770ca057c2d9ec775e52951ea3b9ca49ff873cb2d176e1e78923660",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "record_disc",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/record_disc.tres",
+      "sha256": "6913177c19267e5a4da3e59823b535c00cf0de6ab3cdeeda5a0b65e8fc37f365",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "refreshment_beer",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_beer.tres",
+      "sha256": "97cb7eced278e2f85adcc701d33e96d3d088193c4681bfb268eb6b0674de1259",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_beer2",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_beer2.tres",
+      "sha256": "7fd54b03dd163819c256a927e357a238ada65c5fd2a57bd9a9c5165f5af63249",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_brown_mushroom",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_brown_mushroom.tres",
+      "sha256": "113af2000eca20395beeba6af1bed17a2bf8e2c693374a5ed8b6a71ea8106f2a",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_burger",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_burger.tres",
+      "sha256": "91c252b643e127c95b3a25763344a03e16c07da10927ccd773ef47e4c61f8695",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_capocollo",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_capocollo.tres",
+      "sha256": "f335c4f588deb64ec28b3c4bbc944c69ba11b2c69073ab1db749c61ef33f67c4",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_champagne",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_champagne.tres",
+      "sha256": "d76fd8e2063cf26ea235ba7ca48573d1f7799040a16e6554f209894f81cc6032",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_chips",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_chips.tres",
+      "sha256": "f2aff250823195b73d739a0200a58fc28b16113e659ff9253d859596593a618a",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_chocolate_bar",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_chocolate_bar.tres",
+      "sha256": "5857b915eb160ce6dc05a497a71def7a3c4ee5015f4c3195f3854647e98e251b",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_energy_drink",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_energy_drink.tres",
+      "sha256": "26f2b09c86d4a0ebd3881cf013f8b379aa173a541cda74fab6b4950be69f45ba",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_ham",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_ham.tres",
+      "sha256": "b586ba057a87b312560dfc3e4d1dbee613093c1330b5d9417e29926dfe87585d",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_herbal_spirit",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_herbal_spirit.tres",
+      "sha256": "1e822f679551083baee93cc2664aff88515d1cad7e725d579dd006d578926eda",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_meat_jerky",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_meat_jerky.tres",
+      "sha256": "bf8334ea8482474a293e6fcf863d17e0127acf75278d6a96af77b09442449bd7",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_pizza_slice",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_pizza_slice.tres",
+      "sha256": "ed5a334c8f4b55e77af822f905ee484ca4abae23cd9659ff4b436e90567e8cd9",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_spotted_mushroom",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_spotted_mushroom.tres",
+      "sha256": "beb717ec7d801a1e7347f4ef722972871cc25955c28bffe0d777ea5dc3087c03",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_vodka",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_vodka.tres",
+      "sha256": "b068cd77ee134b4b6f1ba4025ee069bfe55e7ca3008a2346981938c6ea4a3203",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_whiskey",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_whiskey.tres",
+      "sha256": "b435d52c296bde8b39251fc3608979d87679af2b84da1b5386d21800a751191a",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_white_mushroom",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_white_mushroom.tres",
+      "sha256": "28e324376e3cc65c54a6018fa997babd03a1b428e512bf59ae2d9db298a0ad62",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_wine",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_wine.tres",
+      "sha256": "9663e8f8fa169e5916695311271faa11bedb6720f2c9c879737550cb42f59edf",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_wrinkly_mushroom",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_wrinkly_mushroom.tres",
+      "sha256": "a26d07f752d1f81e680c31dc3ba71f91f7d6e2b875ec8ca5bc37cfefa0ae47c4",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "refreshment_yellow_mushroom",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/refreshment_yellow_mushroom.tres",
+      "sha256": "b47526809ce4929f3efdbf766e3e3ab64eb1719767e5b7452f129d141c31ac0d",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "sin",
+      "category": 6,
+      "policy": "personal_orb_burden",
+      "resource": "resources/items/salvation.tres",
+      "sha256": "fdf8b3fa76e3f9cc48a3028eea7a2a0c7e5bb9367cf2057ca17d6e4b23e616c4",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "scarab",
+      "category": 6,
+      "policy": "personal_currency_world_income_once",
+      "resource": "resources/items/scarab.tres",
+      "sha256": "4bc1b54e17b90c4a94230d33b0046ae12dea020ea79e186d65c38d84e90ddd87",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "scrap_metal",
+      "category": 4,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/scrap_metal.tres",
+      "sha256": "7dd937b3d7a71ba47fe4ccbffb927e66633a69104f4e29e8adb17ec7f57d69fa",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "security_keycard_lv1",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/security_keycard_lv1.tres",
+      "sha256": "35dfed9964add5c71d2fcdb3589f5187a6f77aee4bc4d5be89a6ff8405e198d8",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "security_keycard_lv2",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/security_keycard_lv2.tres",
+      "sha256": "c75266e18a31f0b96dbb98cbfebd52c278b2bfd4aa48a90e988c58f3a390f0d8",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "security_keycard_lv3",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/security_keycard_lv3.tres",
+      "sha256": "aca8996989136884817ae37a9af0dde6e89c47c7cfc2494698a73bb714bde035",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "sedative",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/sedative.tres",
+      "sha256": "1900ca54af5600c0f2a737840152564e6b08ba0e5612f03b5d6fcb4722e8c77e",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "silver_coin",
+      "category": 6,
+      "policy": "personal_currency_world_income_once",
+      "resource": "resources/items/silver_coin.tres",
+      "sha256": "cbbe6bdbc5560a02716ba320ce97e275df5032ef91a6ca088e8b846d6a7122ba",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "sin",
+      "category": 6,
+      "policy": "personal_orb_burden",
+      "resource": "resources/items/sin.tres",
+      "sha256": "50e18a986f7eadb5488bc5ffe14e765567e7a569698d339b1e47fc56315fd216",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "small_tablet_bear",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/small_tablet_bear.tres",
+      "sha256": "2df9efcc3cc3e8019d6e7c50dbf08c6ca709ab10daffd99fecd31edaeddc61b1",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "small_tablet_corvid",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/small_tablet_corvid.tres",
+      "sha256": "a996eedbfc342484dcd3826ce104a2737478743c32c3af4fdf0bece3733c4410",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "small_tablet_rabbit",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/small_tablet_rabbit.tres",
+      "sha256": "de883b159af51cdcaabf247e7e52b7841ae0dd7eb4a7131dd7efe0be4f84be6a",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "solution_medical",
+      "category": 0,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/solution_medical.tres",
+      "sha256": "dabe60ce0959304f6a08efbf7b4fab9ac796cf62ef1adb818cbe976e0b7542c8",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "stimulant",
+      "category": 3,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/stimulant.tres",
+      "sha256": "3a02b1735c51670aa007b87d4923093caa252b4dc73d3bdc35474da2a690d5e8",
+      "resource_class": "InventoryItemDataConsumable"
+    },
+    {
+      "id": "throwable_bottle",
+      "category": 8,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_bottle.tres",
+      "sha256": "26e978b1886e3cd0c476513de827529821c6a2806e0589e4c5f5a78da78655cc",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "throwable_brick",
+      "category": 8,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_brick.tres",
+      "sha256": "175eeb60df6971d25030eb66f1be0d73da27207b30b2818f0b4735bc325373c3",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "throwable_caustic_vial",
+      "category": 8,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_caustic_vial.tres",
+      "sha256": "13a1d7871a10094add821d63e477e42c062238e51ee3c7932ceae361403e5e75",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "throwable_firecracker",
+      "category": 8,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_firecracker.tres",
+      "sha256": "eacbf942f6f0e10c07e98a19dc37ee30140bfc5e5802917838cf22df0d344e4c",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "throwable_glass_shards",
+      "category": 0,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_glass_shards.tres",
+      "sha256": "4313f9c5a1a9570609d69534f850ac988a1f6b1041c2186810ce6627e09c2176",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "throwable_molotov",
+      "category": 8,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_molotov.tres",
+      "sha256": "fa3a3b7dd24241037009e8f7ebb08d537eddaf67925762cc16b0854e1f5c3ba9",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "throwable_nail_bomb",
+      "category": 8,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_nail_bomb.tres",
+      "sha256": "3164374aa4c4ce228734d0ff02ee74b35990e451b86f6532877b3d76884c102c",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "throwable_pipe_bomb",
+      "category": 8,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_pipe_bomb.tres",
+      "sha256": "bf764461d6fbd3d7ebaf758d2017f64aa775a596469e4b7b476eae66971bacfe",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "throwable_thermite",
+      "category": 8,
+      "policy": "supply_per_member_source",
+      "resource": "resources/items/throwable_thermite.tres",
+      "sha256": "6322f80bb145a27667d2166dbf9a302a6898c05f7df6bdcda307197921ae4cfc",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "token_owl",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/token_owl.tres",
+      "sha256": "60d749cbca06031ec646be71ab6b4ae37e5b6ccdda50a358e5c32bef14c92313",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "tool_mechanical_lever",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/tool_mechanical_lever.tres",
+      "sha256": "d3cb569608fe864f2e70d723498001f626d2d1799e859819a64a7b986bdad587",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "tool_rope",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/tool_rope.tres",
+      "sha256": "772fe70d0f1df5cb02dbc6dfc1c70053c47387ee1a2f953fee6d2e6c13060432",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "tool_valve",
+      "category": 5,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/tool_valve.tres",
+      "sha256": "3faaf3beadc78bf7293a8977f3aeab5c70743924a9e2860051296d02eab8d795",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "unsettling_seed",
+      "category": 6,
+      "policy": "world_unique_or_special",
+      "resource": "resources/items/unsettling_seed.tres",
+      "sha256": "d46d8f1a70493df6980bff93401807ee492e65570ae0f6e585ec2945ada9260c",
+      "resource_class": "InventoryItemData"
+    },
+    {
+      "id": "utility_compact_flashlight",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/utility_compact_flashlight.tres",
+      "sha256": "8ac429af428f2517abadb724f0bfed899597c72d1f8acd3bd632104c2f51b452",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "utility_flashlight",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/utility_flashlight.tres",
+      "sha256": "016d8610a6daf8431c04ab2807f007f03b9f8883cedd21bf9e12d1ef39a38d4b",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "utility_gas_lamp",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/utility_gas_lamp.tres",
+      "sha256": "e6f2961b465a50200f57502d1d57372362a2a1a157f4a5d84d34a820c5c9850a",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "utility_led_lamp",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/utility_led_lamp.tres",
+      "sha256": "83cf668f7202bf98c59abcac28564997e6c3db09cf096a20097a65ebf981422e",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "utility_wide_beam_flashlight",
+      "category": 0,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/utility_wide_beam_flashlight.tres",
+      "sha256": "3b8862156f8b7d8281d0bf22c0e77c7a1b0dfe68e876797d010b08634bb84de2",
+      "resource_class": "InventoryItemDataEquipment"
+    },
+    {
+      "id": "weapon_deagle",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_deagle.tres",
+      "sha256": "ed7a5157c9f2b68b2df2bf6c16bdc4ca33425a11d6bf69a30341cacf54eccc18",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_fireaxe",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_fireaxe.tres",
+      "sha256": "4669087c0e072ff71c3eacf3471d53b435bb0842298dd44e154cccda2a42ed75",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_g17",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_g17.tres",
+      "sha256": "4894189332a9530b51d9dcf1097ab51f9d53a38c10c9f0c922f15cb998eba4e1",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_hunting_shotgun",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_hunting_shotgun.tres",
+      "sha256": "15fbe7f73b937579df75aa4bcfd7f7f56078c38e2ee1cc03a3f81cbff9b86d98",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_knife",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_knife.tres",
+      "sha256": "e9414a033cd4b1047e08c3bd157c020e28a029333b21a8ddafe81b4f1ec428b4",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_lar",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_lar.tres",
+      "sha256": "82dae0c1491d2ce710d401e016439e25aec36802eb4752bfb87df25320abe0f4",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_mallet",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_mallet.tres",
+      "sha256": "e428f03537a10286377f0e658b6dca593bfa644af50a80227722fc7b37d72827",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_metal_pipe",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_metal_pipe.tres",
+      "sha256": "384ef2e990e0adeac23d92182e3c93ce83187014914490280d01f5c4498ad0e3",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_pump_shotgun",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_pump_shotgun.tres",
+      "sha256": "a2c5a0291cb07d49b1589684b57dd1cd10e7227bcc3052c8210924829a04d326",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_revolver",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_revolver.tres",
+      "sha256": "85996702feae0a8ec43e4412e14512c981cc9a44ad5e7c7bd53bd75f8049f467",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_smg",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_smg.tres",
+      "sha256": "9ef307db467a7fa7280f30e73461b6df1ac3b7ee492cd122163686e814fa51f5",
+      "resource_class": "InventoryItemDataWeapon"
+    },
+    {
+      "id": "weapon_sniper_rifle",
+      "category": 1,
+      "policy": "equipment_first_team",
+      "resource": "resources/items/weapon_sniper_rifle.tres",
+      "sha256": "7b0216cd6d0af0b3b53987e33ab071a96d86a0be253c5b4ccf5123000fe2361b",
+      "resource_class": "InventoryItemDataWeapon"
+    }
+  ],
+  "direct_grants": [
+    {
+      "script": "scripts/card_upgrade_machine.gd",
+      "line": 59,
+      "call": "Util.Player().give_item(\"security_keycard_lv2\")"
+    },
+    {
+      "script": "scripts/card_upgrade_machine.gd",
+      "line": 62,
+      "call": "Util.Player().give_item(\"security_keycard_lv3\")"
+    },
+    {
+      "script": "scripts/events/event_item.gd",
+      "line": 17,
+      "call": "Util.Player().give_item_data(item)"
+    },
+    {
+      "script": "scripts/events/event_loot.gd",
+      "line": 56,
+      "call": "Util.Player().inventory_data.pick_up_item_data(item_data)"
+    },
+    {
+      "script": "scripts/npc/abomination.gd",
+      "line": 305,
+      "call": "Util.Player().inventory_data.pick_up_item_data(loot_item_data)"
+    },
+    {
+      "script": "scripts/npc/mannequin.gd",
+      "line": 149,
+      "call": "if not player.give_item(TRADE_REWARD):"
+    },
+    {
+      "script": "scripts/npc/mannequin.gd",
+      "line": 151,
+      "call": "player.give_item(item)"
+    },
+    {
+      "script": "scripts/npc/mannequin.gd",
+      "line": 203,
+      "call": "if not Util.Player().give_item(GIFT_ITEM):"
+    },
+    {
+      "script": "scripts/npc/masked.gd",
+      "line": 387,
+      "call": "Util.Player().give_item(\"scarab\")"
+    },
+    {
+      "script": "scripts/npc/masked.gd",
+      "line": 457,
+      "call": "Util.Player().give_item(\"scarab\")"
+    },
+    {
+      "script": "scripts/npc/masked_servant.gd",
+      "line": 204,
+      "call": "if Util.Player().give_item(\"refreshment_beer\"):"
+    },
+    {
+      "script": "scripts/npc/masked_servant.gd",
+      "line": 207,
+      "call": "if Util.Player().give_item(\"refreshment_wine\"):"
+    },
+    {
+      "script": "scripts/npc/masked_servant.gd",
+      "line": 211,
+      "call": "if Util.Player().give_item(\"refreshment_champagne\"):"
+    },
+    {
+      "script": "scripts/npc/owlman.gd",
+      "line": 214,
+      "call": "Util.Player().give_item(\"invitation\")"
+    },
+    {
+      "script": "scripts/npc/owlman.gd",
+      "line": 217,
+      "call": "if _pending_effigy != \"\" and Util.Player().give_item(EFFIGY_REWARD):"
+    },
+    {
+      "script": "scripts/npc/surgeon.gd",
+      "line": 239,
+      "call": "Util.Player().give_item(\"flower_brooch\")"
+    },
+    {
+      "script": "scripts/pickup.gd",
+      "line": 58,
+      "call": "var picked_up = Util.Player().give_item_data(item_data_dup)"
+    },
+    {
+      "script": "scripts/props/prop_alchemy_altar.gd",
+      "line": 139,
+      "call": "Util.Player().give_item(recipe.reward_item)"
+    },
+    {
+      "script": "scripts/props/prop_alchemy_resource.gd",
+      "line": 30,
+      "call": "Util.Player().give_item(\"alchemy_ingredient_mercury\")"
+    },
+    {
+      "script": "scripts/props/prop_alchemy_resource.gd",
+      "line": 35,
+      "call": "Util.Player().give_item(\"alchemy_ingredient_gold\")"
+    },
+    {
+      "script": "scripts/props/prop_alchemy_resource.gd",
+      "line": 40,
+      "call": "Util.Player().give_item(\"alchemy_ingredient_sulfur\")"
+    },
+    {
+      "script": "scripts/props/prop_dark_altar.gd",
+      "line": 90,
+      "call": "if not Util.Player().give_item(\"effigy_limbs\"):"
+    },
+    {
+      "script": "scripts/props/prop_dark_altar.gd",
+      "line": 103,
+      "call": "if not Util.Player().give_item(\"effigy_embryo\"):"
+    },
+    {
+      "script": "scripts/props/prop_dark_altar.gd",
+      "line": 118,
+      "call": "if not Util.Player().give_item(\"effigy_toy\"):"
+    },
+    {
+      "script": "scripts/props/prop_pickaxe.gd",
+      "line": 13,
+      "call": "Util.Player().give_item(\"alchemy_ingredient_sulfur\")"
+    },
+    {
+      "script": "scripts/props/prop_sacrificial_altar.gd",
+      "line": 24,
+      "call": "Util.Player().give_item(\"alchemy_ingredient_blood\")"
+    }
+  ],
+  "resource_entry_count": 178,
+  "unique_id_count": 176
+}

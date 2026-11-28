@@ -15,6 +15,7 @@ const PUBLIC_MESSAGE_CODES := [
 const PUBLIC_NPCS := [
 	"anima", "corvid_male", "butcher_friendly", "cultist_acolyte",
 	"masked_sorrow", "masked_fear", "masked_joy", "masked_servant", "owlman",
+	"mannequin", "masked", "masked_jester", "prophet", "sage", "toy_friendly", "visage", "butcher_gatekeeper", "psilocybin", "afflicted", "dark_beast", "abomination",
 ]
 
 var _shared: Dictionary = {}
@@ -33,6 +34,9 @@ var _notice: Label
 var _notice_time := 0.0
 var _page := 0
 var _open := false
+var _live_message: Object
+var _live_lines: Dictionary = {}
+var _live_serial := 0
 
 static func install(tree: SceneTree) -> Node:
 	var existing := tree.root.get_node_or_null(NODE_NAME)
@@ -112,6 +116,15 @@ func _sample_hud() -> void:
 	var id: String = entry.id
 	if hud.simple_message.visible_ratio >= 1.0:
 		_read[id] = true
+	if msg != _live_message:
+		_live_message = msg
+		_live_lines.clear()
+		_live_serial += 1
+	if entry.kind == "npc" and not _live_lines.has(index):
+		_live_lines[index] = true
+		if _online():
+			if multiplayer.is_server(): _relay_npc(1,entry,_live_serial)
+			else: _submit_npc.rpc_id(1,entry,_live_serial)
 	if _observed.has(id):
 		return
 	_observed[id] = true
@@ -375,6 +388,7 @@ func restore_campaign(data: Dictionary) -> void:
 	if is_instance_valid(_panel):
 		_panel.hide()
 	_shared.clear()
+	_npc_seen.clear()
 	_timeline = _timeline.filter(func(id): return _private.has(id))
 	_observed.clear()
 	_campaign_id = str(data.get("campaign_id", ""))
@@ -405,6 +419,7 @@ func reset_campaign(campaign_id: String = "") -> void:
 		_tutorials().restore_campaign({})
 		_tutorials().restore_player({})
 	_shared.clear()
+	_npc_seen.clear()
 	_private.clear()
 	_read.clear()
 	_observed.clear()
@@ -430,6 +445,7 @@ func _send_snapshot(peer: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _snapshot_begin(campaign_id: String, sequence: int) -> void:
 	_shared.clear()
+	_npc_seen.clear()
 	_timeline = _timeline.filter(func(id): return _private.has(id))
 	_campaign_id = campaign_id
 	_sequence = sequence
@@ -439,3 +455,36 @@ func _snapshot_chunk(entries: Array) -> void:
 	for entry in entries:
 		if entry is Dictionary:
 			_commit(entry, false)
+
+var _npc_seen: Dictionary = {}
+
+@rpc("any_peer","call_remote","reliable")
+func _submit_npc(entry: Dictionary, serial: int) -> void:
+	if multiplayer.is_server(): _relay_npc(multiplayer.get_remote_sender_id(),entry,serial)
+
+func _relay_npc(peer: int,entry: Dictionary,serial: int) -> void:
+	if entry.get("kind") != "npc" or not _validate_source(entry,peer): return
+	var token := "%s:%d:%d:%s" % [_campaign_id,peer,serial,str(entry.get("id",""))]
+	if _npc_seen.has(token): return
+	_npc_seen[token] = true
+	var source := get_node_or_null(NodePath(str(entry.source)))
+	var name := _npc_name(source)
+	var clean := _clean_entry(entry)
+	# Live relay is separate from saved F8 entries: re-reading a conversation
+	# is visible again, while reconnect/history restore never floods chat.
+	_npc_chat.rpc(name,_display_line(clean))
+
+@rpc("authority","call_local","reliable")
+func _npc_chat(npc_name: String,line: String) -> void:
+	var chat = _session().get_node_or_null("Chat")
+	if chat != null: chat.npc_line(npc_name,line)
+
+func _npc_name(node: Node) -> String:
+	var names := {"anima":"阿尼玛","owlman":"猫头鹰人","mannequin":"人偶","corvid_male":"渡鸦","butcher_friendly":"屠夫","butcher_gatekeeper":"看门屠夫","cultist_acolyte":"信徒","masked_sorrow":"悲伤面具","masked_fear":"恐惧面具","masked_joy":"喜悦面具","masked_servant":"侍者","masked":"面具客人","masked_jester":"小丑","prophet":"先知","sage":"贤者","toy_friendly":"玩具","visage":"面容","psilocybin":"迷幻者","afflicted":"受难者","dark_beast":"黑暗野兽","abomination":"畸变"}
+	if node == null: return "NPC"
+	var script: Script = node.get_script()
+	while script != null:
+		var key := script.resource_path.get_file().get_basename()
+		if names.has(key): return str(names[key]) if _zh() else key.capitalize()
+		script = script.get_base_script()
+	return str(node.name)

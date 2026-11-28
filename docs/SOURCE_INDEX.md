@@ -149,3 +149,15 @@
 | [scripts/vgui/esc_panel.gd](../patch/scripts/vgui/esc_panel.gd) | 原路径覆盖 |
 | [scripts/vgui/loading.gd](../patch/scripts/vgui/loading.gd) | 原路径覆盖 |
 | [scripts/vgui/menu/button_menu_resume.gd](../patch/scripts/vgui/menu/button_menu_resume.gd) | 原路径覆盖 |
+
+## 2026-11-28 独立构筑经济新增入口
+
+- `coop/item_policy.gd`：按真实资源类区分首次装备、逐人物资、货币和特殊世界物品，避免原资源缺省类别误判。
+- `coop/campaign_items.gd`：来源/固定随机结果/逐人领取/暗球/脚本奖励/回执故障恢复；世界与个人快照接口。
+- `coop/team_wallet.gd`、`purchase_coordinator.gd`：v2 个人双货币、商店资格/库存、旧余额迁移和转账。
+- `coop/personal_dark_orb.gd`、`personal_alchemy_resource.gd`、`personal_servant.gd`、`personal_vending*.gd`：个人成长/资源与原场景交互接线。
+- `mp/world/prop_alchemy_altar_mp.gd`：工作台材料安装与制作个人化。
+- `mp/world/pickup_mp.gd`、`net_pickups.gd`、`loot_table.gd`、`wallet_event_item.gd`、`wallet_corpse_loot.gd`：固定、随机、脚本、尸体及玩家转移来源隔离。
+- `shared_items.gd` / `shared_progress.gd`：装备首次资格与满包待领；知识、二级符号和共享关键物同步，排除货币及个人暗球负担。
+- `tutorial_presenter.gd` / `narrative_journal.gd` / `team_chat.gd`：本人领取介绍、共享知识介绍、NPC 实时文字与赠币命令。
+- `tests/drivers/scripts/coop/economy_case.gd`：私有原引擎验收，必须与产品发布隔离。规则/已测范围见 [专题](game/独立构筑经济收尾.md)。

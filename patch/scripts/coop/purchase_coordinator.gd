@@ -1,9 +1,11 @@
 extends Node
 const Wallet = preload("res://scripts/coop/team_wallet.gd")
 const MPScripts = preload("res://scripts/mp/session/mp_scripts.gd")
+const Policy = preload("res://scripts/coop/item_policy.gd")
 const COIN := "silver_coin"
 const TIMEOUT := 8.0
 const SWAPS := {
+	"res://scripts/npc/masked_servant.gd":"res://scripts/coop/personal_servant.gd",
 	"res://scripts/vgui/hud.gd": "res://scripts/coop/shop_hud.gd",
 	"res://scripts/npc/mannequin.gd": "res://scripts/coop/wallet_mannequin.gd",
 	"res://scripts/npc/owlman.gd": "res://scripts/coop/wallet_owlman.gd",
@@ -21,6 +23,7 @@ var _retired_epochs: Dictionary = {}
 var _accept_epoch_change := true
 var _sequence := -1
 var _balance := 0
+var _scarabs := 0
 var _nonce := 0
 var _active: Dictionary = {}
 var _local_receipts: Dictionary = {}
@@ -34,6 +37,7 @@ var _ready_player: Node
 var _effects := 0
 var _seen_world: Node
 var _scan_accum := 0.0
+var _refreshing_shop := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -52,6 +56,18 @@ func _host() -> bool:
 func _pid(peer: int) -> String:
 	var saves := _session.get_node_or_null("MPSaves")
 	return saves.player_id_for_peer(peer) if saves != null else ""
+
+func _enroll_members() -> void:
+	if not _host(): return
+	account.owner_id = _pid(1)
+	var saves = _session.get_node("MPSaves")
+	for pid in saves._campaign_members: account.enroll(str(pid))
+	account.enroll(account.owner_id)
+	for peer in _session.get_node("SharedItems")._approved:
+		account.enroll(_pid(int(peer)))
+
+func personal_balance(peer: int) -> int:
+	return account.funds(_pid(peer))
 
 func _world() -> Node:
 	return Util.World()
@@ -116,31 +132,41 @@ func on_player_state_restored(peer: int = 0) -> void:
 			if not _epoch.is_empty(): _retired_epochs[_epoch] = true
 			_epoch = "%d-%d" % [Time.get_ticks_usec(), randi()]
 		if _host() and not _initialized:
+			account.owner_id = _pid(mine)
 			account.balance = _ready_player.get_item_count(COIN)
+			account.scarab_opening = _ready_player.get_item_count("scarab")
 			_initialized = true
 		if _host():
+			_enroll_members()
+			account.opening_balance = 0
+			account.scarab_opening = 0
 			var pid := _pid(mine)
 			if not pid.is_empty(): account.levels[pid] = int(_ready_player.inventory_extra_rows)
 		if _host(): _broadcast_balance()
 		elif _session.is_online(): _sync_request.rpc_id(1)
 	elif _host() and _session.is_online() and _initialized and is_instance_valid(_ready_player) and _ready_player == Util.Player():
-		_balance_state.rpc_id(peer, _epoch, account.sequence, account.balance)
+		_enroll_members()
+		_balance_state.rpc_id(peer, _epoch, account.sequence, personal_balance(peer), account.funds(_pid(peer),"scarab"))
 
 @rpc("any_peer", "call_remote", "reliable")
 func _sync_request() -> void:
 	if _host() and _initialized and is_instance_valid(_ready_player) and _ready_player == Util.Player():
-		_balance_state.rpc_id(multiplayer.get_remote_sender_id(), _epoch, account.sequence, account.balance)
+		_enroll_members()
+		_balance_state.rpc_id(multiplayer.get_remote_sender_id(), _epoch, account.sequence, personal_balance(multiplayer.get_remote_sender_id()),account.funds(_pid(multiplayer.get_remote_sender_id()),"scarab"))
 
 func _project_balance() -> void:
+	_project_currency(COIN,account.balance if _host() else _balance)
+	_project_currency("scarab",account.funds(_pid(1),"scarab") if _host() else _scarabs)
+
+func _project_currency(currency: String,target: int) -> void:
 	var p = Util.Player()
 	if p == null or p != _ready_player: return
-	var target: int = account.balance if _host() else _balance
-	var current: int = p.get_item_count(COIN)
+	var current: int = p.get_item_count(currency)
 	if current == target: return
 	if current > target:
-		p.inventory_data.subtract_any_item_data(COIN, true, current - target)
+		p.inventory_data.subtract_any_item_data(currency, true, current - target)
 	else:
-		var item: Resource = Items.item_table[COIN].duplicate()
+		var item: Resource = Items.item_table[currency].duplicate()
 		item.quantity = target - current
 		p.inventory_data.pick_up_item_data(item)
 
@@ -148,10 +174,12 @@ func _broadcast_balance() -> void:
 	_balance = account.balance
 	_sequence = account.sequence
 	_project_balance()
-	if _session.is_online() and _host(): _balance_state.rpc(_epoch, account.sequence, account.balance)
+	if _session.is_online() and _host():
+		_enroll_members()
+		for peer in multiplayer.get_peers(): _balance_state.rpc_id(peer, _epoch, account.sequence, personal_balance(peer), account.funds(_pid(peer),"scarab"))
 
 @rpc("authority", "call_remote", "reliable")
-func _balance_state(epoch: String, seq: int, balance: int) -> void:
+func _balance_state(epoch: String, seq: int, balance: int, scarabs: int = -1) -> void:
 	if balance < 0 or balance > Wallet.MAX_BALANCE: return
 	if _retired_epochs.has(epoch): return
 	if epoch != _epoch and not _accept_epoch_change: return
@@ -164,15 +192,17 @@ func _balance_state(epoch: String, seq: int, balance: int) -> void:
 	_accept_epoch_change = false
 	_sequence = seq
 	_balance = balance
+	if scarabs>=0: _scarabs=scarabs
 	_initialized = true
 	_project_balance()
 
 func host_record_pickup(pickup: Node, path: String, _peer: int) -> void:
-	if not _host() or pickup.item_data.unique_name != COIN: return
-	if account.credit(_source("pickup", path), int(pickup.item_data.quantity)):
+	if not _host() or pickup.item_data.unique_name not in [COIN,"scarab"]: return
+	_enroll_members()
+	if account.credit(_source("pickup", path), int(pickup.item_data.quantity),pickup.item_data.unique_name):
 		_broadcast_balance()
 	if _peer == (multiplayer.get_unique_id() if _session.is_online() else 1): _pickup_confirmed(_epoch, _source("pickup", path), account.sequence, account.balance)
-	else: _pickup_confirmed.rpc_id(_peer, _epoch, _source("pickup", path), account.sequence, account.balance)
+	else: _pickup_confirmed.rpc_id(_peer, _epoch, _source("pickup", path), account.sequence, personal_balance(_peer))
 
 func local_pickup_started(path: String) -> void:
 	_pickup_waiting[_source("pickup", path)] = Time.get_ticks_msec() + int(TIMEOUT * 1000)
@@ -276,17 +306,21 @@ static func _script_has(owner: Node, base: String) -> bool:
 	return false
 
 func manages_shop(owner: Node) -> bool:
-	return is_instance_valid(owner) and (_script_has(owner, "res://scripts/npc/anima.gd") or _script_has(owner, "res://scripts/npc/owlman.gd") or _script_has(owner, "res://scripts/npc/mannequin.gd"))
+	return is_instance_valid(owner) and (_script_has(owner, "res://scripts/npc/anima.gd") or _script_has(owner, "res://scripts/npc/owlman.gd") or _script_has(owner, "res://scripts/npc/mannequin.gd") or _script_has(owner,"res://scripts/npc/masked_servant.gd"))
+
+func _shop_items(owner: Node) -> Dictionary:
+	return owner._shop_items_receptionist if _script_has(owner,"res://scripts/npc/masked_servant.gd") else owner._shop_items
 
 func _offer(owner: Node, kind: String, item: String, peer: int) -> Dictionary:
+	_enroll_members()
 	var path := _path(owner)
 	var source := _source(kind, path, item)
-	var row := {"cost": 0, "source": source, "lock": source, "input": "", "credit": 0}
+	var row := {"currency":"scarab" if _script_has(owner,"res://scripts/npc/masked_servant.gd") else "silver_coin","cost": 0, "source": source, "lock": source, "input": "", "credit": 0}
 	match kind:
 		"shop":
-			if not manages_shop(owner) or not owner._shop_items.has(item): return {}
+			if not manages_shop(owner) or not _shop_items(owner).has(item): return {}
 			if _script_has(owner, "res://scripts/npc/mannequin.gd") and int(owner.dialogue) != 2: return {}
-			var entry: Dictionary = owner._shop_items[item]
+			var entry: Dictionary = _shop_items(owner)[item]
 			if item == "backpack_expansion":
 				var level := int(account.levels.get(_pid(peer), 0))
 				if level >= 2: return {}
@@ -294,7 +328,9 @@ func _offer(owner: Node, kind: String, item: String, peer: int) -> Dictionary:
 				row["level"] = level
 				row.lock += "|" + _pid(peer)
 			else:
-				if int(entry.limit) <= 0: return {}
+				var stock := _stock(owner,item)
+				if _remaining(stock,item,_pid(peer)) <= 0: return {}
+				if Policy.personal_shop(item): row.lock += "|" + _pid(peer)
 				if not Items.item_table.has(item) and item not in ["transformation_circle", "unknown_symbol_luna"]: return {}
 				row.cost = int(entry.price)
 		"secret":
@@ -302,10 +338,11 @@ func _offer(owner: Node, kind: String, item: String, peer: int) -> Dictionary:
 			if int(owner.dialogue) != 5: return {}
 			row.cost = 1
 		"trade":
-			if not _script_has(owner, "res://scripts/npc/mannequin.gd") or not owner.TRADES.has(owner.dialogue) or owner._trades_done >= owner.TRADE_MAX: return {}
+			if not _script_has(owner, "res://scripts/npc/mannequin.gd") or not owner.TRADES.has(owner.dialogue) or _trade_count(owner,_pid(peer)) >= owner.TRADE_MAX: return {}
 			row.input = owner.TRADES[owner.dialogue].item
 			row.credit = 1
-			row.source += "|%d" % owner._trades_done
+			row.source += "|%s|%d" % [_pid(peer),_trade_count(owner,_pid(peer))]
+			row.lock += "|"+_pid(peer)
 		"greed":
 			if not _script_has(owner, "res://scripts/door_greed.gd") or not owner.is_locked or owner._is_drinking: return {}
 			row.cost = 3
@@ -357,7 +394,7 @@ func _deliver_local(row: Dictionary) -> bool:
 			p.buy_inventory_extra_row()
 		elif Items.item_table.has(row.item):
 			var proto: Resource = Items.item_table[row.item].duplicate()
-			if not p.inventory_data.can_pick_up_item_data(proto): return false
+			if proto.item_category != G.ItemCategory.KEY_ITEM_KEYCHAIN and not p.inventory_data.can_pick_up_item_data(proto): return false
 			return p.give_item(row.item)
 	return true
 
@@ -387,7 +424,9 @@ func _accept_delivery(peer: int, id: String, ok: bool) -> void:
 			_uncertain("The world changed during a purchase. Restore a group checkpoint.")
 			return
 		_commit_world(owner, row)
-		if int(row.credit) > 0: account.credit(row.source, int(row.credit))
+		if int(row.credit) > 0:
+			if row.kind == "trade": account.credit_personal(row.source,row.pid,int(row.credit))
+			else: account.credit(row.source, int(row.credit))
 	account.finish(id, ok)
 	_active[id].phase = "settled"
 	_broadcast_balance()
@@ -398,17 +437,141 @@ func _commit_world(owner: Node, row: Dictionary) -> void:
 		"shop":
 			if row.item == "backpack_expansion": account.levels[row.pid] = int(row.level) + 1
 			else:
-				owner.update_shop(row.item, maxi(0, int(owner._shop_items[row.item].limit) - 1))
+				var stock := _stock(owner,str(row.item))
+				if Policy.personal_shop(str(row.item)): stock.bought[row.pid] = int(stock.bought.get(row.pid,0)) + 1
+				else: stock.remaining = maxi(0,int(stock.remaining)-1)
 				if row.item == "transformation_circle": owner.on_buy_shop_item(row.item)
 				if row.item == "unknown_symbol_luna": Util.Player().add_symbol(TransformationCircle.Symbol.LUNA)
 		"secret": owner._secret_bought = true
-		"trade": owner._trades_done += 1
+		"trade":
+			var stock := _trade_stock(owner)
+			stock.bought[row.pid] = _trade_count(owner,row.pid)+1
+			owner._trades_done = _trade_count(owner,_pid(1))
 		"effigy": owner._rewarded_effigies.append(row.item)
 		"corpse_coin": owner.looted_once()
 		"greed": _animate_greed(owner)
 	var state := _managed_state(owner)
+	if manages_shop(owner): _apply_shop_limits(owner,1)
 	if not state.is_empty() and _session.is_online():
-		for peer in _session.peers_in_scene(): _world_state.rpc_id(peer, _epoch, row.scene, row.path, state)
+		for peer in _session.peers_in_scene():
+			var personalized := state.duplicate(true)
+			if _script_has(owner,"res://scripts/npc/mannequin.gd"): personalized["_blood_trades_done"] = _trade_count(owner,_pid(peer))
+			if manages_shop(owner): personalized["limits"] = _shop_limits(owner,peer)
+			_world_state.rpc_id(peer, _epoch, row.scene, row.path, personalized)
+
+func _trade_stock(owner: Node) -> Dictionary:
+	var source := _source("trade-count",_path(owner))
+	if not account.stocks.has(source):
+		account.stocks[source] = {"base":int(owner._trades_done),"members":1,"remaining":0,"bought":{}}
+	return account.stocks[source]
+
+func _trade_count(owner: Node,pid: String) -> int:
+	var stock := _trade_stock(owner)
+	return int(stock.bought.get(pid,stock.base))
+
+func _stock(owner: Node,item: String) -> Dictionary:
+	var key := _source("shop",_path(owner),item)
+	if not account.stocks.has(key):
+		_enroll_members()
+		var count := clampi(account.balances.size(),1,4)
+		var base := maxi(0,int(_shop_items(owner)[item].limit))
+		var bought := {}
+		if Policy.personal_shop(item):
+			# Legacy world shop limits describe everybody's remaining stock. The
+			# original per-person offer plus old payer receipts recover eligibility.
+			if _script_has(owner,"res://scripts/npc/owlman.gd"): base=int(owner._default_shop_items[item].limit)
+			elif _script_has(owner,"res://scripts/npc/mannequin.gd"): base=int(owner.SHOP_ITEMS[item].limit)
+			elif _script_has(owner,"res://scripts/npc/masked_servant.gd"): base=1
+			for receipt in account.receipts.values():
+				if receipt.get("delivered",false) and receipt.get("kind","")=="shop" and receipt.get("source","")==key:
+					bought[receipt.pid]=int(bought.get(receipt.pid,0))+1
+		account.stocks[key] = {"base":base,"members":count,"remaining":base * count if Policy.supplies(item) else base,"bought":bought}
+	return account.stocks[key]
+
+func _remaining(stock: Dictionary,item: String,pid: String) -> int:
+	return maxi(0,int(stock.base)-int(stock.bought.get(pid,0))) if Policy.personal_shop(item) else int(stock.remaining)
+
+func _shop_limits(owner: Node,peer: int) -> Dictionary:
+	var limits := {}
+	for item in _shop_items(owner):
+		if item != "backpack_expansion": limits[item] = _remaining(_stock(owner,item),item,_pid(peer))
+	return limits
+
+func _apply_shop_limits(owner: Node,peer: int) -> void:
+	for item in _shop_limits(owner,peer): owner.update_shop(item,_remaining(_stock(owner,item),item,_pid(peer)))
+
+func refresh_shop(owner: Node) -> void:
+	if not manages_shop(owner) or not _initialized: return
+	if _host():
+		_apply_shop_limits(owner,1)
+	else: _request_shop_state.rpc_id(1,_epoch,_path(owner))
+
+@rpc("any_peer","call_remote","reliable")
+func _request_shop_state(epoch: String,path: String) -> void:
+	if not _host() or epoch != _epoch or _world()==null: return
+	var peer := multiplayer.get_remote_sender_id()
+	var owner = _world().get_node_or_null(path)
+	if not manages_shop(owner) or not _peer_near(peer,owner): return
+	var state := _managed_state(owner)
+	state["limits"] = _shop_limits(owner,peer)
+	if _script_has(owner,"res://scripts/npc/mannequin.gd"): state["_blood_trades_done"] = _trade_count(owner,_pid(peer))
+	_world_state.rpc_id(peer,_epoch,_world().scene_file_path,path,state)
+
+func request_trade_dialogue(owner: Node) -> void:
+	if not _initialized or _external_busy() or is_busy(): return
+	if _host(): owner.show_personal_trade(_trade_count(owner,_pid(1)))
+	else: _request_trade_dialogue.rpc_id(1,_epoch,_path(owner))
+
+@rpc("any_peer","call_remote","reliable")
+func _request_trade_dialogue(epoch: String,path: String) -> void:
+	if not _host() or epoch!=_epoch or _world()==null: return
+	var peer:=multiplayer.get_remote_sender_id()
+	var owner=_world().get_node_or_null(path)
+	if owner==null or not _script_has(owner,"res://scripts/npc/mannequin.gd") or not _peer_near(peer,owner): return
+	_show_trade_dialogue.rpc_id(peer,_epoch,_world().scene_file_path,path,_trade_count(owner,_pid(peer)))
+
+@rpc("authority","call_remote","reliable")
+func _show_trade_dialogue(epoch: String,scene: String,path: String,count: int) -> void:
+	if epoch!=_epoch or _world()==null or scene!=_world().scene_file_path: return
+	var owner=_world().get_node_or_null(path)
+	if owner!=null and owner.has_method("show_personal_trade") and _peer_near(multiplayer.get_unique_id(),owner): owner.show_personal_trade(count)
+
+func gift_currency(to: int,amount: int,currency: String = "silver_coin") -> void:
+	if currency not in [COIN,"scarab"]: return
+	if not _initialized or amount<=0: return
+	_nonce += 1
+	var id := "%s:gift:%s:%d" % [_epoch,_pid(multiplayer.get_unique_id()),_nonce]
+	if _host(): _gift(1,_epoch,id,to,amount,currency)
+	else: _gift_request.rpc_id(1,_epoch,id,to,amount,currency)
+
+@rpc("any_peer","call_remote","reliable")
+func _gift_request(epoch: String,id: String,to: int,amount: int,currency: String = "silver_coin") -> void:
+	if _host(): _gift(multiplayer.get_remote_sender_id(),epoch,id,to,amount,currency)
+
+func _gift(from: int,epoch: String,id: String,to: int,amount: int,currency: String = "silver_coin") -> void:
+	if currency not in [COIN,"scarab"] or epoch!=_epoch or id.length()>200: return
+	if _external_busy() or is_busy(): _gift_failed_to(from,"当前正在存读档或处理物品，请稍后再赠送。"); return
+	if to!=1 and to not in _session.peers_in_scene(): _gift_failed_to(from,"接收队友已离开当前场景。"); return
+	if from!=1 and from not in _session.peers_in_scene(): return
+	_enroll_members()
+	if account.receipts.has(id): return
+	if account.transfer(id,_pid(from),_pid(to),amount,currency):
+		_broadcast_balance()
+		_gift_notice.rpc(from,to,amount,currency)
+	else: _gift_failed_to(from,"赠送未完成：请检查余额、数量和接收队友。")
+
+func _gift_failed_to(peer: int,message: String) -> void:
+	if peer==multiplayer.get_unique_id(): _gift_failed(message)
+	else: _gift_failed.rpc_id(peer,message)
+
+@rpc("authority","call_remote","reliable")
+func _gift_failed(message: String) -> void:
+	_session.get_node("Chat").notice(message)
+
+@rpc("authority","call_local","reliable")
+func _gift_notice(from: int,to: int,amount: int,currency: String = "silver_coin") -> void:
+	var gifts = _session.get_node("ItemGifts")
+	_session.get_node("Chat").notice("%s 向 %s 赠送了 %d %s。" % [gifts.player_name(from),gifts.player_name(to),amount,"圣甲虫" if currency=="scarab" else "银币"])
 
 func _animate_greed(owner: Node) -> void:
 	owner._is_drinking = true
@@ -426,17 +589,18 @@ func _managed_state(owner: Node) -> Dictionary:
 	var state := {}
 	if manages_shop(owner):
 		var limits := {}
-		for item in owner._shop_items:
-			if item != "backpack_expansion": limits[item] = int(owner._shop_items[item].limit)
+		for item in _shop_items(owner):
+			if item != "backpack_expansion": limits[item] = int(_shop_items(owner)[item].limit)
 		state["limits"] = limits
 	for key in protected_state_keys(owner):
 		if key == "_blood_trades_done": state[key] = owner._trades_done
-		elif key != "_shop_limits" and key != "_shop_items": state[key] = owner.get(key)
+		elif key not in ["_shop_limits","_shop_items","_shop_limits_receptionist","_shop_items_receptionist"]: state[key] = owner.get(key)
 	return state
 
 func protected_state_keys(owner: Node) -> Array:
 	if _script_has(owner, "res://scripts/npc/mannequin.gd"): return ["_blood_trades_done", "_secret_bought", "_shop_limits", "_shop_items"]
 	if _script_has(owner, "res://scripts/npc/owlman.gd"): return ["_rewarded_effigies", "_shop_limits", "_shop_items"]
+	if _script_has(owner,"res://scripts/npc/masked_servant.gd"): return ["_shop_limits_receptionist","_shop_items_receptionist"]
 	if _script_has(owner, "res://scripts/npc/anima.gd"): return ["_has_purchased_extra_transformation_circle", "_shop_limits", "_shop_items"]
 	return []
 
@@ -447,17 +611,19 @@ func _world_state(epoch: String, scene: String, path: String, state: Dictionary)
 	if owner == null: return
 	if manages_shop(owner):
 		for item in state.get("limits", {}):
-			if item != "backpack_expansion" and owner._shop_items.has(item): owner.update_shop(item, int(state.limits[item]))
+			if item != "backpack_expansion" and _shop_items(owner).has(item): owner.update_shop(item, int(state.limits[item]))
 	for key in protected_state_keys(owner):
 		if not state.has(key): continue
 		if key == "_blood_trades_done": owner._trades_done = int(state[key])
 		elif key == "_rewarded_effigies": owner._rewarded_effigies.assign(state[key])
-		elif key not in ["_shop_limits", "_shop_items"]: owner.set(key, state[key])
+		elif key not in ["_shop_limits", "_shop_items","_shop_limits_receptionist","_shop_items_receptionist"]: owner.set(key, state[key])
 	if state.get("_has_purchased_extra_transformation_circle", false): Util.enable(owner.extra_transformation_circle)
 	var hud = Util.HUD()
 	if hud != null and hud.is_shop_open() and hud._shop_owner == owner:
+		_refreshing_shop = true
 		hud.toggle_shop()
 		hud.toggle_shop()
+		_refreshing_shop = false
 
 func _send_settled(peer: int, id: String, ok: bool, message: String) -> void:
 	if peer == (multiplayer.get_unique_id() if _session.is_online() else 1): _settled(_epoch, id, ok, message)
@@ -474,7 +640,7 @@ func _settled(epoch: String, id: String, ok: bool, message: String) -> void:
 		if owner != null:
 			if row.kind == "secret": owner._tell_secret()
 			elif row.kind == "shop" and row.item == "unknown_symbol_luna": owner.on_buy_shop_item(row.item)
-			elif int(row.credit) > 0: Util.simple_message("Silver coins added to the shared wallet: %d" % int(row.credit))
+			elif int(row.credit) > 0: Util.simple_message(("兑换所得银币已存入你的钱包：%d" if row.kind == "trade" else "每位战役成员各获得银币：%d") % int(row.credit))
 	if not message.is_empty(): Util.simple_message(message)
 	if _host(): _finish_ack(multiplayer.get_unique_id() if _session.is_online() else 1, id)
 	else: _settled_ack.rpc_id(1, epoch, id)

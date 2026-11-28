@@ -1,6 +1,6 @@
 # 构建、安装和回退
 
-这是开发候选，存在已知推进/存档问题，不是已完成通关验收的朋友开玩版。每台电脑须有自己的正版游戏和正常 Steam 环境。当前只接受 `metadata/game-version.json` 记录的 build **26923420**，不是“兼容任何最新版”；Steam 更新后哈希不符必须先审更新，不能删校验继续装。
+这是开发候选；已通过记录的本机原引擎专项，真人跨网和最终合作通关仍需验收。每台电脑须有自己的正版游戏和正常 Steam 环境。当前只接受 `metadata/game-version.json` 记录的 build **26923420**，不是“兼容任何最新版”；Steam 更新后哈希不符必须先审更新，不能删校验继续装。
 
 仓库包含完整 Mod 覆盖源码和装配工具，**不包含原游戏 EXE、PCK、DLL、贴图、声音、原个人存档或解包密钥**。本机工具从自己的游戏只读复制资源，在另一个新目录生成运行版。未修改的原代码和资产由这份游戏提供，因此不能直接把 `patch/` 当完整 Godot 项目运行，也不能用普通下载的 Godot 替代作者自定义引擎。
 
@@ -11,7 +11,7 @@
 两人各自登录自己的 Steam 账号并互加好友，准备 Windows x64、Python 3.11+ 和正式版 Hypnostasis build **26923420**。两台电脑都执行下面的命令。把 `--game` 后的路径换成本机游戏 EXE。已有仓库且有本地开发改动时，可在另一目录克隆这份候选。
 
 ~~~powershell
-git clone --branch playtest/26923420-two-pc https://github.com/Rivelloon/hypnostasis-coop.git hypnostasis-two-pc
+git clone --branch main https://github.com/Rivelloon/hypnostasis-coop.git hypnostasis-two-pc
 cd hypnostasis-two-pc
 git rev-parse --short HEAD
 python tools/build_local.py --game "D:\SteamLibrary\steamapps\common\Hypnostasis\hypnostasis\hypnostasis.exe" --runtime .local/two-pc
@@ -19,7 +19,7 @@ python tools/build_local.py --game "D:\SteamLibrary\steamapps\common\Hypnostasis
 python tools/run_local.py --runtime .local/two-pc --profile steam-playtest
 ~~~
 
-两端的提交号应相同。本候选从 `patch/` 构建的补丁 SHA-256 为 `f7ee299bbbe8e630e4881cdcec3bfc28e5ff968fcb66f8f8f289c441d8ac3f2a`。每台电脑的 `steam-playtest` 都是本机独立的存档目录。再次测试同一提交可直接执行最后一行。
+两端的提交号应相同。按上面命令读取各自 `build.json` 中的 `patch_sha256`，两端应一致。旧测试分支不包含最新经济规则。每台电脑的 `steam-playtest` 都是本机独立的存档目录。再次测试同一提交可直接执行最后一行。
 
 1. 两人都停在主菜单的合作面板，选择「Steam 好友房间」。房主点 **Host**，然后点 **Invite friends**。队友接受邀请，或在好友房间列表点 **Join**。
 2. 等双方的房间名单都出现两人。房主点 **Start** 开普通难度新档。两端进入可操作场景后，各自走几步，确认对方能看到自己的移动。

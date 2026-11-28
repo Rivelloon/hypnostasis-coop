@@ -1016,7 +1016,8 @@ func _valid_part(part: Dictionary, scene: String) -> bool:
 	return part.get("player") is Dictionary and part.get("files") is Dictionary \
 		and part.get("receipts") is Dictionary and str(part.get("scene", "")) == scene \
 		and _valid_files(part.files, false) and _valid_journal(part.get("narrative", {}), false) \
-		and PurchaseCoordinator.valid_player(part.get("wallet_receipts", {}))
+		and PurchaseCoordinator.valid_player(part.get("wallet_receipts", {})) \
+		and preload("res://scripts/coop/campaign_items.gd").valid(part.get("receipts",{}).get("economy",{}),false)
 
 func _valid_body(body: Dictionary) -> bool:
 	if int(body.get("schema", 0)) != SAVE_SCHEMA or body.get("game_version", "") != FS.get_version_tag(): return false
@@ -1027,6 +1028,7 @@ func _valid_body(body: Dictionary) -> bool:
 	if not body.get("reward_ledger") is Dictionary or int(body.reward_ledger.get("version", 0)) != 1: return false
 	if not body.reward_ledger.get("campaign_id") is String or str(body.reward_ledger.campaign_id).is_empty(): return false
 	if not body.reward_ledger.get("unlocks") is Dictionary or not body.reward_ledger.get("receipts") is Dictionary: return false
+	if not preload("res://scripts/coop/campaign_items.gd").valid(body.reward_ledger.get("economy",{}),true): return false
 	if not _valid_journal(body.get("narrative_campaign", {}), true): return false
 	if not body.get("owl_return", {}) is Dictionary: return false
 	if not TeamWallet.valid(body.get("team_wallet", {})): return false
@@ -1097,6 +1099,16 @@ func _commit_group_load() -> void:
 	if not _wallet().restore_campaign(_restore_body.team_wallet):
 		_fail_group_load("Invalid shared wallet in checkpoint.")
 		return
+	# Copy a legacy shared remainder only to identities actually in that save.
+	for saved_pid in _restore_body.players:
+		_wallet().account.enroll(str(saved_pid))
+		if not _restore_body.team_wallet.has("scarabs"):
+			var count := 0
+			for line in str(_restore_body.players[saved_pid].files.get("inventory","")).split("\n",false):
+				var row=JSON.parse_string(line)
+				if row is Dictionary and row.get("filename","")=="scarab" and row.get("is_keychain_item",false): count+=int(row.get("quantity",1))
+			_wallet().account.scarabs[str(saved_pid)]=count
+	_wallet().account.opening_balance = 0
 	if _journal() != null: _journal().restore_campaign(_restore_body.get("narrative_campaign", {}))
 	_load_preparing = false
 	_load_deadline = Time.get_ticks_msec() + LOAD_TIMEOUT_MS

@@ -53,6 +53,8 @@ func _ready() -> void:
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
 
 func reset_campaign() -> void:
+	var economy = get_node_or_null("../CampaignItems")
+	if economy != null: economy.reset_campaign()
 	var id := "%d-%08x" % [Time.get_ticks_usec(), randi()]
 	_ledger.reset(id)
 	_campaign = id if _host() else ""
@@ -113,18 +115,22 @@ func _announce_local() -> void:
 		_ready_request.rpc_id(1, export_player_receipts(), context, _ready_nonce)
 
 func serialize_ledger() -> Dictionary:
-	return _ledger.serialize() if _host() else {}
+	var data:Dictionary = _ledger.serialize() if _host() else {}
+	if _host(): data["economy"] = get_node("../CampaignItems").serialize_campaign()
+	return data
 
 func restore_ledger(data: Dictionary) -> bool:
 	if not _host() or not _ledger.restore(data):
 		return false
 	_campaign = _ledger.campaign_id
+	get_node("../CampaignItems").restore_campaign(data.get("economy",{}))
 	_retired_tutorial_world = null
 	_reset_delivery()
 	return true
 
 func export_player_receipts() -> Dictionary:
-	return {"version": 1, "campaign_id": _campaign, "items": _local_receipts.duplicate(true)}
+	var economy = get_node_or_null("../CampaignItems")
+	return {"version": 1, "campaign_id": _campaign, "items": _local_receipts.duplicate(true), "economy":economy.serialize_player() if economy!=null else {}}
 
 ## peer_id > 0: host reconciles the ledger with that player's SAVED inventory.
 ## peer_id == 0: this process restores its own saved inventory receipts.
@@ -141,6 +147,7 @@ func restore_player_receipts(data: Dictionary, peer_id: int = 0) -> void:
 	_local_ready = false
 	_ready_player = null
 	_local_begin.clear()
+	get_node("../CampaignItems").restore_player(data.get("economy",{}))
 	_ready_nonce = "%d-%08x" % [Time.get_ticks_usec(), randi()]
 	_local_owed.clear()
 	_local_receipts.clear()
@@ -265,9 +272,7 @@ func _begin_local(campaign: String, token: String, receipts: Dictionary) -> void
 	_no_room_notified.clear()
 
 func _eligible(item: String) -> bool:
-	if not Items.item_table.has(item):
-		return false
-	return item == "utility_flashlight" or Items.item_table[item] is InventoryItemDataWeapon
+	return preload("res://scripts/coop/item_policy.gd").equipment(item)
 
 ## Called only by host NetPickups AFTER the collector reports successful insertion
 ## and the host verifies the outstanding claim, before the world pickup is removed.
@@ -333,7 +338,7 @@ func _give_owed() -> void:
 		return
 	var p = Util.Player()
 	var saves: Node = _saves()
-	if p == null or p != _ready_player or not p.is_inside_tree() or p._dead or get_tree().paused:
+	if p == null or p != _ready_player or not p.is_inside_tree() or get_tree().paused:
 		return
 	if saves != null and saves.part_pending():
 		return
@@ -341,7 +346,7 @@ func _give_owed() -> void:
 		return
 	for name in _local_owed.keys():
 		var item: String = str(name)
-		if not _local_receipts.has(item) and not p.has_item_anywhere(item):
+		if not _local_receipts.has(item):
 			var data: InventoryItemData = Items.item_table[item].duplicate(true)
 			data.quantity = 1
 			if not p.inventory_data.can_pick_up_item_data(data):

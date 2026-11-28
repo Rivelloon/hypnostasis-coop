@@ -239,6 +239,10 @@ func _mark_still(n: Node, data: Dictionary) -> void :
 
 func _settled_state(n: Node) -> Dictionary:
 	var data: = _read_state(n)
+	var wallet = _session.get_node_or_null("PurchaseCoordinator")
+	if wallet != null:
+		for key in wallet.protected_state_keys(n): data.erase(key)
+	if _script_named(n,["masked_servant"]): data.erase("_num_drinks_given")
 	if _in_motion(n, data):
 		_keep_base_motion(n, data)
 	return data

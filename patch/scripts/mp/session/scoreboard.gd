@@ -29,6 +29,8 @@ var _ping_accum: = 0.0
 var _send_accum: = 0.0
 var _was_dead: = false
 var _hello_sent: = false
+var _sent_name := ""
+var _name_accum := 0.0
 var _log: = (OS.get_cmdline_user_args() + OS.get_cmdline_args()).has("--mp-test-scoreboard")
 var _logged: = ""
 
@@ -63,12 +65,18 @@ func _process(delta: float) -> void :
 			_was_dead = false
 			rows_changed.emit()
 		return
-	if not _hello_sent:
+	_name_accum += delta
+	var name_now := _sent_name
+	if not _hello_sent or _name_accum >= 2.0:
+		_name_accum = 0.0
+		name_now = _my_name()
+	if not _hello_sent or (not name_now.is_empty() and name_now != _sent_name):
+		_sent_name = name_now
 		_hello_sent = true
 		if multiplayer.is_server():
-			_register(1, _my_name())
+			_register(1, name_now)
 		else:
-			_net_hello.rpc_id(1, _my_name())
+			_net_hello.rpc_id(1, name_now)
 	_watch_local_down()
 	if not multiplayer.is_server():
 		return
@@ -88,10 +96,12 @@ func _process(delta: float) -> void :
 
 func _my_name() -> String:
 	var l: = _session().get_node_or_null("SteamLobby")
-	if l != null and l._steam != null and l.in_lobby():
+	if l != null and l._steam != null:
 		var n: String = l._steam.getPersonaName()
 		if n.strip_edges() != "":
 			return n
+	if Steamworks._steam != null:
+		return str(Steamworks._steam.getPersonaName()).strip_edges()
 	return ""
 
 

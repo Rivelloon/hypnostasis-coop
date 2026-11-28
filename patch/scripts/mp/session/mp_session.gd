@@ -243,6 +243,9 @@ func _ready() -> void :
 	var shared_items: Node = (load("res://scripts/mp/session/shared_items.gd") as GDScript).new()
 	shared_items.name = "SharedItems"
 	add_child(shared_items)
+	var campaign_items = preload("res://scripts/coop/campaign_items.gd").new()
+	campaign_items.name = "CampaignItems"
+	add_child(campaign_items)
 	var item_gifts: Node = (load("res://scripts/mp/session/item_gifts.gd") as GDScript).new()
 	item_gifts.name = "ItemGifts"
 	add_child(item_gifts)

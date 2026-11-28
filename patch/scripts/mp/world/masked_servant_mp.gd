@@ -1,4 +1,4 @@
-extends "res://scripts/npc/masked_servant.gd"
+extends "res://scripts/coop/personal_servant.gd"
 ## Preserve each visitor's original invitation/contraband check and direction.
 ## Only bind the half-second gate callback to its original World and Player.
 var _crossing := false

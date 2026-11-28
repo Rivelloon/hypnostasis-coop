@@ -1,66 +1,63 @@
 extends "res://scripts/props/prop_alchemy_altar.gd"
-const Transactions=preload("res://scripts/coop/alchemy_install_transactions.gd")
-var _coop_service:Node
-var _coop_revision:=0
+## Installed ingredients and mixing belong to the local campaign character.
+var _brewing := false
+var _legacy_available: Array = [false,false,true,false,false]
 
-func _ready()->void:
+func _claims() -> Node: return get_node_or_null("/root/MPSession/CampaignItems")
+func mp_syncs_itself() -> bool: return true
+
+func _ready() -> void:
 	super()
-	var session=get_node_or_null("/root/MPSession")
-	if session!=null and session.is_online():
-		focus_point.add_to_group("CoopPersonalRecipeFocus")
-		_coop_service=Transactions.install(session)
-		_coop_service.bind_source.call_deferred(self)
+	if _claims()!=null and _claims().online(): focus_point.add_to_group("CoopPersonalRecipeFocus"); add_to_group("CoopInventoryTransactions")
 
-func mp_syncs_itself()->bool:return true
-
-func handle_interaction()->void:
-	if _coop_service==null or not _coop_service._online():
-		super()
-		return
-	# Only installing a personal material into the shared table is a party
-	# transaction. Focus, mixing buttons and resulting personal inventory are
-	# still the author's local interaction; they do not lock other players.
-	var player=Util.Player()
-	for kind in INGREDIENT_DATA:
-		if _ingredient_availability[kind]:continue
-		for item in player.inventory_data.item_datas.values():
-			if item.unique_name==INGREDIENT_DATA[kind].id:
-				_coop_service.request(int(kind))
-				return
-	var all_present=true
-	for available in _ingredient_availability:
-		if not available:all_present=false;break
-	if not all_present:Util.multiple_messages([L10n.tr_prop("prop_alchemy_workshop_0"),L10n.tr_prop("prop_alchemy_workshop_1")])
-	reset_visuals()
-	player.focus(focus_point)
-
-func coop_state()->Dictionary:
-	return {"version":1,"available":_ingredient_availability.duplicate(),"revision":_coop_revision}
-
-func coop_valid(state:Dictionary)->bool:return Transactions.valid_state(state)
-
-func coop_next_state(kind:int)->Dictionary:
-	var state=coop_state()
-	state.available[kind]=true
-	state.revision+=1
-	return state
-
-func coop_commit(state:Dictionary)->void:coop_apply(state)
-
-func coop_apply(state:Dictionary)->void:
-	if not coop_valid(state):return
-	_ingredient_availability=state.available.duplicate()
-	_coop_revision=int(state.revision)
+func _adopt_personal() -> void:
+	var claims=_claims()
+	var source: String=claims.key(self)+"|alchemy"
+	if not claims.personal.has(source): claims.personal[source]=_legacy_available.duplicate()
+	_ingredient_availability=claims.personal[source].duplicate()
 	check_ingredients()
 
-func save_vars(data:Dictionary)->void:
-	super(data)
-	data["_coop_alchemy_installation"]=coop_state()
+func handle_interaction() -> void:
+	var claims=_claims()
+	if claims==null or not claims.online(): super(); return
+	if claims.is_busy() or claims.saves().has_active_transactions(): return
+	_adopt_personal()
+	super()
+	claims.personal[claims.key(self)+"|alchemy"]=_ingredient_availability.duplicate()
 
-func load_vars(data:Dictionary)->void:
+func interact(button_id: int) -> void:
+	var claims=_claims()
+	if claims==null or not claims.online(): super(button_id); return
+	if _brewing: return
+	if button_id<0 or button_id>=Ingredient.size() or not _ingredient_availability[button_id] or claims.is_busy() or claims.saves().has_active_transactions(): return
+	if _pressed_ingredients.size()!=2: super(button_id); return
+	_pressed_ingredients.append(button_id)
+	var recipe := get_recipe_result()
+	if not recipe.match or not recipe.is_complete: mixture.hide(); mixture_mixed.show(); return
+	var player=Util.Player()
+	if player.has_item(recipe.reward_item):
+		Util.multiple_messages([L10n.tr_prop("prop_alchemy_already_have_elixir")]); reset_visuals(); return
+	# The original installed catalysts are reusable. Failed insertion consumes
+	# nothing, and mixing can immediately be attempted again after making room.
+	_brewing=true
+	mixture.set_surface_override_material(0,recipe.final_mat)
+	Util.timer(self,1.0,func():
+		if is_instance_valid(player) and player==Util.Player():
+			if not player.give_item(recipe.reward_item): reset_visuals()
+		mixture.hide()
+		_brewing=false
+	)
+
+func load_vars(data: Dictionary) -> void:
 	super(data)
-	var state=data.get("_coop_alchemy_installation",{})
-	if state is Dictionary and coop_valid(state):coop_apply(state)
-	else:
-		_coop_revision=0
-		check_ingredients()
+	_legacy_available=([false,false,true,false,false] if data.get("_coop_personal",false) else data.get("_ingredient_availability",[false,false,true,false,false])).duplicate()
+	if _claims()!=null and _claims().online(): _adopt_personal()
+
+func save_vars(data: Dictionary) -> void:
+	super(data)
+	if _claims()!=null and _claims().online(): data["_coop_personal"]=true
+
+func is_busy() -> bool: return _brewing
+func requires_checkpoint() -> bool: return false
+func can_restore_checkpoint() -> bool: return not _brewing
+func on_checkpoint_restored() -> void: _brewing=false

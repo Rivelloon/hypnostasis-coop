@@ -19,6 +19,9 @@ const SYNC_NODES: = {
 }
 
 const SWAPS: = {
+	"res://scripts/props/prop_vending_machine.gd":"res://scripts/coop/personal_vending.gd",
+	"res://scripts/props/prop_alchemy_resource.gd":"res://scripts/coop/personal_alchemy_resource.gd",
+	"res://scripts/dark_orb.gd": "res://scripts/coop/personal_dark_orb.gd",
 	"res://scripts/npc/anemone.gd": "res://scripts/mp/npc/anemone_hand_coop.gd",
 	"res://scripts/npc/hanged.gd": "res://scripts/mp/npc/hanged_ambush_coop.gd",
 	"res://scripts/npc/abomination.gd": "res://scripts/mp/npc/abomination_tentacles_coop.gd",

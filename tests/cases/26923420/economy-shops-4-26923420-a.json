@@ -1,0 +1,54 @@
+{
+  "label": "economy-shops-4-26923420-a",
+  "scope": "Original engine economy methods and complete party save; declared placement/income stimuli, not natural route or cross-PC.",
+  "port": 26814,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--economy-case=shops",
+    "--economy-players=4"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "economy-shops-4-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "economy-shops-4-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "economy-shops-4-26923420-a-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "economy-shops-4-26923420-a-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/economy_case.gd"
+  ]
+}

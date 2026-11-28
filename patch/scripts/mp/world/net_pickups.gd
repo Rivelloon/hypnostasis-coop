@@ -230,7 +230,7 @@ func _on_local_drop(p: Node3D) -> void :
 	if not is_instance_valid(p) or not p.is_inside_tree():
 		return
 	_drop_counter += 1
-	var n: = "NetDrop_%d_%d" % [_drop_prefix, _drop_counter]
+	var n: = ("NetLoot_%d_%d" if p.get_meta("coop_world_reward",false) else "NetDrop_%d_%d") % [_drop_prefix, _drop_counter]
 	var old: = String(p.name)
 	p.name = n
 	_owned_moving[n] = SETTLE_TIMEOUT
@@ -349,7 +349,7 @@ func _on_local_pickup(n: String) -> void :
 	print("NetPickups: picked up ", n)
 	var item_node: Node = _world.get_node_or_null(NodePath(n))
 	var wallet: Node = _session.get_node_or_null("PurchaseCoordinator")
-	if item_node != null and item_node.item_data.unique_name == "silver_coin" and wallet != null:
+	if item_node != null and item_node.item_data.unique_name in ["silver_coin","scarab"] and wallet != null:
 		wallet.local_pickup_started(n)
 	_taken_by_me[n] = true
 	if not _online():
@@ -380,7 +380,7 @@ func _host_remove(n: String, by_peer: int) -> void :
 		return
 	var pickup: Node = _world.get_node_or_null(NodePath(n))
 	var shared: Node = _session.get_node_or_null("SharedItems")
-	if pickup != null and shared != null and shared.has_method("host_confirm_pickup"):
+	if pickup != null and shared != null and shared.has_method("host_confirm_pickup") and not n.begins_with("NetDrop_"):
 		shared.host_confirm_pickup(pickup.item_data, by_peer)
 	var wallet: Node = _session.get_node_or_null("PurchaseCoordinator")
 	if pickup != null and wallet != null:

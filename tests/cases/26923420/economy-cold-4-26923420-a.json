@@ -1,0 +1,60 @@
+{
+  "label": "economy-cold-4-26923420-a",
+  "scope": "Fresh processes restore exact previous four-person economy slot 3 including full bag pending reward; no item or map injection.",
+  "port": 26843,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--economy-case=cold",
+    "--economy-players=4"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "economy-core-4-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "economy-core-4-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "economy-core-4-26923420-a-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "economy-core-4-26923420-a-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/economy_case.gd"
+  ],
+  "resume_case": "economy-core-4-26923420-a",
+  "resume_previous_products": {
+    "scripts/coop/campaign_items.gd": "7c0964d2b62ec0127c133ef00fdb7a106aa25988c8a1249b40aa239d999d47a4",
+    "scripts/mp/world/pickup_mp.gd": "4dff61afb23f5f853956cba0948014587ba0238a7eeec70a3ce59849ae9303bf"
+  },
+  "resume_input_review": "G to H: dropped-owned-weapon rejection and equipment-corpse source de-duplication only; save schema and cold fixture unchanged."
+}

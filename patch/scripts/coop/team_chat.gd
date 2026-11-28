@@ -35,3 +35,24 @@ func _process(delta: float) -> void:
 		_hint_shown = true
 		var key := OS.get_keycode_string(get_node("Panel")._chat_key())
 		notice(("按 %s 打开队伍聊天，回车发送，Esc 取消" if TranslationServer.get_locale().begins_with("zh") else "Press %s for team chat. Enter sends, Esc cancels.") % key)
+
+func _command(text: String) -> void:
+	var parts := text.split(" ",false)
+	if not parts.is_empty() and parts[0] in ["/赠币","/coins","/赠甲虫"]:
+		var members: Array = _session().get_node("ItemGifts").teammates()
+		members.sort_custom(func(a,b): return int(a.id)<int(b.id))
+		if parts.size()==3 and str(parts[1]).trim_prefix("#").is_valid_int() and str(parts[2]).is_valid_int():
+			var slot := str(parts[1]).trim_prefix("#").to_int()-1
+			if slot>=0 and slot<members.size() and str(parts[2]).to_int()>0:
+				_session().get_node("PurchaseCoordinator").gift_currency(int(members[slot].id),str(parts[2]).to_int(),"scarab" if parts[0]=="/赠甲虫" else "silver_coin")
+				return
+		notice("用法：/赠币 队友编号 数量。先输入 /赠币 查看当前编号。")
+		for i in members.size(): notice("#%d %s" % [i+1,members[i].name])
+		return
+	super(text)
+	if text in ["/help","/?"]: notice("/赠币：查看接收银币的队友编号；/赠币 编号 数量：转账。")
+
+func npc_line(npc_name: String,text: String) -> void:
+	# Local rendering of a host-validated transcript; never a player identity.
+	for start in range(0,text.length(),120):
+		_add(Kind.SAY,0,npc_name+" · NPC",text.substr(start,120),false)

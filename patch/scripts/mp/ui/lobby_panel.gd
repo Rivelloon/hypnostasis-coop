@@ -398,7 +398,12 @@ func _refresh(force: bool) -> void :
 	_address_input.editable = not online and not connecting
 	if not server or (steam and not l.in_lobby()):
 		_choosing = false
-	var sig: = JSON.stringify([steam, l.status if l else "", l.in_lobby() if l else false, l.busy() if l else false, 
+	var lan_names: Array = []
+	if online and not steam:
+		var board = s.get_node("Scoreboard")
+		lan_names.append(board.display_name(s.multiplayer.get_unique_id()))
+		for id in s.multiplayer.get_peers(): lan_names.append(board.display_name(id))
+	var sig: = JSON.stringify([steam, lan_names, l.status if l else "", l.in_lobby() if l else false, l.busy() if l else false,
 		s.get_role() if s != null else "",
 		online, server, connecting, Array(s.multiplayer.get_peers()) if online else [], 
 		members.map( func(m): return [m.id, m.name, l.avatar(m.id) != null]), 
@@ -482,9 +487,9 @@ func _fill_lan(s: Node, online: bool, server: bool, connecting: bool) -> void :
 				addresses.append(address)
 		_status.text += "\n" + ", ".join(addresses)
 	if online:
-		_players.add_child(_person_row(0, _tr("玩家 %d", "Player %d") % s.multiplayer.get_unique_id(), "(you)"))
+		_players.add_child(_person_row(0, s.get_node("Scoreboard").display_name(s.multiplayer.get_unique_id()), "(you)"))
 		for id in s.multiplayer.get_peers():
-			var row: = _person_row(0, _tr("玩家 %d", "Player %d") % id, "(host)" if id == 1 else "")
+			var row: = _person_row(0, s.get_node("Scoreboard").display_name(id), "(host)" if id == 1 else "")
 			if server:
 				_add_moderation_buttons(row, id)
 			_players.add_child(row)

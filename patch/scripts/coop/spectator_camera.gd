@@ -4,6 +4,10 @@ const CoopUI = preload("res://scripts/coop/ui_input_guard.gd")
 var session: Node
 var player: Node
 var target_id := 0
+var orbit_yaw := 0.0
+var orbit_pitch := 0.16
+var orbit_distance := 2.85
+var orbit_target := 0
 var _caption: Label
 var _hid_death_screen := false
 
@@ -74,7 +78,8 @@ func _physics_process(_delta: float) -> void:
 		_hid_death_screen = true
 		player.hud.screen_die.hide()
 	var zh := TranslationServer.get_locale().begins_with("zh")
-	var hint := ("   [ / ] 或 PageUp / PageDown 切换" if zh else "   [ / ] or PageUp / PageDown to switch") if ids.size() > 1 else ""
+	var hint := "   移动鼠标旋转 · 滚轮缩放" if zh else "   Mouse to orbit · Scroll to zoom"
+	if ids.size() > 1: hint += " · 鼠标左右键切换队友" if zh else " · Click left/right to switch"
 	_caption.text = ("旁观 · " if zh else "Spectating · ") + actor._short_name() + hint
 	_caption.visible = not player.hud.esc_menu.visible and interaction.is_empty()
 
@@ -82,7 +87,11 @@ func _follow_third_person(actor: Node3D) -> void:
 	fov = player.cam.fov
 	var height := clampf(actor.eye_position.y - actor._feet_target.y, 0.7, 2.1)
 	var pivot: Vector3 = actor.global_position + Vector3.UP * height
-	var arm: Vector3 = actor.global_basis.z.normalized() * 2.8 + Vector3.UP * 0.45
+	if orbit_target != target_id:
+		orbit_target = target_id
+		orbit_yaw = actor.global_rotation.y
+	var direction := Vector3(sin(orbit_yaw) * cos(orbit_pitch), sin(orbit_pitch), cos(orbit_yaw) * cos(orbit_pitch))
+	var arm := direction * orbit_distance
 	var query := PhysicsRayQueryParameters3D.create(pivot, pivot + arm, 32769)
 	query.exclude = [player.get_rid()]
 	var hit: Dictionary = player.get_world_3d().direct_space_state.intersect_ray(query)
@@ -90,15 +99,32 @@ func _follow_third_person(actor: Node3D) -> void:
 	if not hit.is_empty():
 		distance = maxf(0.0, pivot.distance_to(hit.position) - 0.18)
 	global_position = pivot + arm.normalized() * distance
-	look_at(pivot - actor.global_basis.z, Vector3.UP)
+	look_at(global_position - direction, Vector3.UP)
 
 func handle_switch(event: InputEvent) -> bool:
-	if not current or get_tree().paused or player.hud.esc_menu.visible or not event is InputEventKey or not event.pressed or event.echo:
+	if not current or get_tree().paused or player.hud.esc_menu.visible:
 		return false
 	var feed = session.get_node_or_null("SpectatorFeed")
 	if CoopUI.text_entry_active(get_tree()) or (feed != null and not feed.local_view_allowed(player)): return false
-	var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-	var direction := 1 if code in [KEY_BRACKETRIGHT, KEY_PAGEDOWN] else (-1 if code in [KEY_BRACKETLEFT, KEY_PAGEUP] else 0)
+	var direction := 0
+	if event is InputEventKey and event.pressed and not event.echo:
+		var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		if code in [KEY_BRACKETRIGHT, KEY_PAGEDOWN]: direction = 1
+		elif code in [KEY_BRACKETLEFT, KEY_PAGEUP]: direction = -1
+	elif event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_LEFT: direction = 1
+			MOUSE_BUTTON_RIGHT: direction = -1
+			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
+				if feed != null and not feed.interaction_view(target_id).is_empty(): return false
+				var steps := maxf(0.1, event.factor)
+				orbit_distance = clampf(orbit_distance + (0.5 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -0.5) * steps, 0.6, 6.0)
+				return true
+	elif event is InputEventMouseMotion:
+		if feed != null and not feed.interaction_view(target_id).is_empty(): return false
+		orbit_yaw -= event.relative.x * 0.004
+		orbit_pitch = clampf(orbit_pitch + event.relative.y * 0.004, -1.2, 1.35)
+		return true
 	if direction == 0: return false
 	var ids := _eligible()
 	if ids.size() < 2:
@@ -113,6 +139,7 @@ func release_view() -> void:
 		player.hud.screen_die.show()
 	_hid_death_screen = false
 	target_id = 0
+	orbit_target = 0
 	if is_instance_valid(_caption):
 		_caption.hide()
 

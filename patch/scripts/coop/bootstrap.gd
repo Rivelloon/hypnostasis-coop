@@ -80,6 +80,13 @@ func _add_menu_button(scene: Node) -> void:
 	b.text = "合作战役 · 2–4 人" if TranslationServer.get_locale().begins_with("zh") else "Co-op campaign · 2–4 players"
 	b.pressed.connect(func(): load("res://scripts/mp/ui/lobby_panel.gd").open(get_tree()))
 	container.add_child(b)
+	# Match the authored New Game control after this menu instance is localized.
+	var reference := container.get_child(0) as Control
+	if reference != null:
+		b.add_theme_font_override("font", reference.get_theme_font("font"))
+		b.add_theme_font_size_override("font_size", reference.get_theme_font_size("font_size"))
+		b.flat = true
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	container.move_child(b, 1)
 
 func start_campaign(entry: String = INTRO) -> bool:

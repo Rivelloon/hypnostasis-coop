@@ -65,12 +65,15 @@ func _process(delta: float) -> void :
 			_was_dead = false
 			rows_changed.emit()
 		return
+	if not multiplayer.is_server() and 1 not in multiplayer.get_peers():
+		return
 	_name_accum += delta
 	var name_now := _sent_name
+	var retry := _name_accum >= 2.0 and not rows.has(my_id())
 	if not _hello_sent or _name_accum >= 2.0:
 		_name_accum = 0.0
 		name_now = _my_name()
-	if not _hello_sent or (not name_now.is_empty() and name_now != _sent_name):
+	if not _hello_sent or retry or (not name_now.is_empty() and name_now != _sent_name):
 		_sent_name = name_now
 		_hello_sent = true
 		if multiplayer.is_server():
@@ -105,6 +108,21 @@ func _my_name() -> String:
 	return ""
 
 
+
+func display_name(id: int) -> String:
+	var row: Dictionary = rows.get(id, {})
+	if not str(row.get("name", "")).is_empty():
+		return row.name
+	if id == my_id():
+		var local_name := _my_name()
+		if not local_name.is_empty(): return local_name
+	var peer := multiplayer.multiplayer_peer
+	if peer != null and id in multiplayer.get_peers() and peer.has_method("get_steam_id_for_peer_id") and Steamworks._steam != null:
+		var steam_id: int = peer.get_steam_id_for_peer_id(id)
+		if steam_id != 0:
+			var persona: String = Steamworks._steam.getFriendPersonaName(steam_id)
+			if not persona.strip_edges().is_empty(): return persona
+	return tr("队友") if TranslationServer.get_locale().begins_with("zh") else "Teammate"
 
 func _register(id: int, player_name: String) -> void :
 	player_name = player_name.replace("\n", " ").replace("\r", " ").replace("\t", " ").strip_edges().left(NAME_MAX)

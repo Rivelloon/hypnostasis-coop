@@ -540,17 +540,7 @@ func teammates() -> Array[Dictionary]:
 	return out
 
 func player_name(id: int) -> String:
-	var board: = _session().get_node_or_null("Scoreboard")
-	if board != null and board.rows.has(id):
-		return board.rows[id].name
-	var peer: = multiplayer.multiplayer_peer
-	if peer != null and peer.has_method("get_steam_id_for_peer_id") and Steamworks._steam != null:
-		var steam_id: int = peer.get_steam_id_for_peer_id(id)
-		if steam_id != 0:
-			var n: String = Steamworks._steam.getFriendPersonaName(steam_id)
-			if n != "":
-				return n
-	return "Player %d" % id
+	return _session().get_node("Scoreboard").display_name(id)
 
 func _take_off(item_data: InventoryItemData, p: Player) -> void :
 	if item_data is InventoryItemDataWeapon and item_data.equip_slot>0:

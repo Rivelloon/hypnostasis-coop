@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-27 spectator switching and read-only interaction view, death/restore and later lesson audit authorized; scoped muted engine tests with GPU view evidence.",
+  "reason": "2026-11-27 active downed and final-dead Verdigris party-save revival authorized; scoped muted headless engine acceptance.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/party-observer-26923420.json",
+  "accepted_increment": "metadata/downed-altar-26923420.json",
   "allowed_production_sources": {
     "scripts/coop/spectator_feed.gd": "0970528c0fa5c5a67d7f2737ab10188b94a2c5f0a346613020c46c89b49d8862",
     "scripts/coop/presentation_view.gd": "97d5d3d6eb99d7ee1005f07adce6c30fb63313d0add15c061b4c92ed7059770b",
@@ -25,11 +25,11 @@
     "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
     "scripts/coop/player_effect_state.gd": "c5f78e1533072345b63ed4c82b97fc6c73350b826da309fc784d81a051666fee",
     "scripts/mp/world/transformation_circle_mp.gd": "4bdaeb5cd1fa12792732908c7a1e11503f58a21b2b3439579012b240ae9abd12",
-    "scripts/coop/party_life.gd": "10055486a4fb5301ba7693eb4df87f3fb82c43cbe4d64d402836d933d7cbea4a",
+    "scripts/coop/party_life.gd": "3acac717c1f5c0bf17ee9ed702d5f21a6121593a403f48e22438c15b777953f0",
     "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
     "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
 
-    "scripts/mp/ui/save_slot_mp.gd": "5319ef74b912255a37e448c4fd533a5edf2b1724fbb294df003e59fdb01542c9",
+    "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
     "scripts/coop/team_chat.gd": "5034c2d9e2df48489630bd69dae7cf4daa3a027d61742870c73794771a90f246",
@@ -125,7 +125,7 @@
     "scripts/mp/session/item_gifts.gd": "05de63be7f4445bb0563b49bdd6b4f7f6aaf695d023d087cefffd83c086569af",
     "scripts/mp/session/level_injector.gd": "7b57765d212adb7d01fa5201fd7ade31622269dddc35708dc0cce63ad682168d",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "112903fb9977cea6ab1a31d1c9e58f4ecc866172e3a5f643f19afd8a146e043e",
+    "scripts/mp/session/mp_saves.gd": "56f305b6689e60718c8e947000abd11660125236ab3ec44f0613f4f0109e56b4",
     "scripts/mp/session/mp_session.gd": "e789880dd2528f9148fb0635b57bca99f99db36499e74abe83350993382fd756",
     "scripts/mp/session/remote_player.gd": "2eef1a7b80a4ddb9b6dba81a4743ae71c3853a6b3a6b98542c5d50ff0b40797f",
     "scripts/mp/session/revive_trigger.gd": "0038cb507005666f2675ce2c441095eb1aa99c8ea347a17f9417feb9ecc90d72",
@@ -191,6 +191,8 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "altar-downed-26923420-a": {"game_build": "26923420", "spec_sha256": "5c86af96f05d7235f6869b6629e58be98d7186328a34e926eb9b255036f4c9f2", "authorized_on": "2026-11-27"},
+    "altar-downed_failure-26923420-a": {"game_build": "26923420", "spec_sha256": "a96ad6aefbec2c096586d2421c07723034589e641d2e71b7d2a79de67cab1659", "authorized_on": "2026-11-27"},
     "spectator-audit-1-26923420-a": {"game_build": "26923420", "spec_sha256": "c0287db9d5088acc137f3b84aecf2ac9d3b5e7eb2972a64163cac80c65c0413a", "authorized_on": "2026-11-27"},
     "spectator-spectator-2-26923420-a": {"game_build": "26923420", "spec_sha256": "005e5ad165ac778008a61cef52efdbd40760a56b31b56ee55cb1af7a7d8e2f73", "authorized_on": "2026-11-27"},
     "spectator-spectator-4-26923420-a": {"game_build": "26923420", "spec_sha256": "01a7a4d4f0012e5c802cf69d92d1a152c345018abbd3790f509f1dd9ce7f783e", "authorized_on": "2026-11-27"},

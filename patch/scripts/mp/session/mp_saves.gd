@@ -904,7 +904,7 @@ func _freeze_for_altar_save(gid: int, scene: String) -> void:
 func _freeze_save(gid: int, scene: String, altar: bool) -> void:
 	var player = Util.Player()
 	var valid: bool = not saving() and _load_id.is_empty() and not _travel_busy() and not _inventory_busy() and _shared().ready_for_checkpoint() \
-		and player != null and (not player._dead or (altar and _life().is_dead(multiplayer.get_unique_id()))) and Util.World() != null and Util.World().scene_file_path == scene
+		and player != null and (not player._dead or altar) and Util.World() != null and Util.World().scene_file_path == scene
 	if valid:
 		_hold_begin(gid)
 	_frozen_ack.rpc_id(1, gid, valid)

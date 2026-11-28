@@ -1,8 +1,12 @@
 # 如何运行、解释和继续测试
 
+## 2026-11-27 倒地法阵复活扩展
+
+`altar-downed-26923420-a.json` 四端覆盖混合倒地/死亡、不同生命上限、倒地房主由客机发起及重复读档；`altar-downed_failure-26923420-a.json` 双端注入写盘失败、冻结确认和个人快照丢失，检查不复活、不重置倒计时、旧档不变，再验证成功存档。另复用 `altar-failure-26923420-a.json` 回归彻底死亡与提交后恢复失败，及 `feedback-source-audit-1-26923420-a.json` 加载全部脚本。产品代码相同的 B/C 包分别记账，最终保留 `.local/downed-runtime-c` / `.local/downed-overlay-c`，其他电脑按当前源码重建，不需要本机 profile。夹具显式指定场景、死亡和位置，不代表自然通关或跨电脑验收。版本化记录见 [本轮证据](../metadata/downed-altar-26923420.json)。
+
 ## 2026-11-27 真人反馈专项
 
-入口 `tests/cases/26923420/feedback-*.json`，同一修订构建一次，逐用例复用同一 runtime/overlay，默认静音无窗口。最终包本机位置 `.local/feedback-runtime-m` / `.local/feedback-overlay-m`；其他机器按 `build_overlay.py` 用自己的合法安装重建。使用原流程的隔离起点，具体范围、失败诊断和跨修订证据见 [专题](../docs/game/实测反馈与修复-2026-11-27.md) 与 [指纹汇总](../metadata/party-feedback-26923420.json)。第 3 项切换旁观目标不在本轮修复/验收中。F／G／H 的换区诊断副本仅保留在本地历史证据，最终验收使用默认产品脚本。
+入口 `tests/cases/26923420/feedback-*.json`，同一修订构建一次，逐用例复用同一 runtime/overlay，默认静音无窗口。历史最终包为 `.local/feedback-runtime-m` / `.local/feedback-overlay-m`（M 完整运行包已被后续验收包替代并清理，日志、指纹和存档保留）；其他机器按 `build_overlay.py` 用自己的合法安装重建。使用原流程的隔离起点，具体范围、失败诊断和跨修订证据见 [专题](../docs/game/实测反馈与修复-2026-11-27.md) 与 [指纹汇总](../metadata/party-feedback-26923420.json)。第 3 项切换旁观目标不在本轮修复/验收中。F／G／H 的换区诊断副本仅保留在本地历史证据，最终验收使用默认产品脚本。
 
 ## 26923420 第 6 项个人能力
 

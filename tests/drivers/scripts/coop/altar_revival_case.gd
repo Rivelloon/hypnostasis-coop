@@ -137,7 +137,7 @@ func run() -> void:
 	if not check(await until(settled,60),"declared dark-room ready"):finish(false);return
 	command.rpc("setup");await delay(.5)
 	if not await setup_circle():finish(false);return
-	if case_name=="altar":ctrl(roster.back(),"upgrade");await delay(.4)
+	if case_name in ["altar","downed"]:ctrl(roster.back(),"upgrade");await delay(.4)
 	control.rpc("hp",73);await delay(.4)
 	if not await save_now(1):finish(false);return
 	baseline=await snap("altar_baseline")
@@ -146,7 +146,57 @@ func run() -> void:
 		"altar":await altar_case()
 		"failure":await failure_case()
 		"travel":await travel_case()
+		"downed":await downed_case()
+		"downed_failure":await downed_failure_case()
 	finish(not failed)
+
+func down(peers: Array) -> bool:
+	for peer in peers:
+		ctrl(peer,"hp",0)
+		send(peer,"die")
+	return check(await until(func():
+		for peer in peers:
+			if life().states.get(life().pid(peer), {}).get("phase", "") != "down" or not life().can_rescue(peer):return false
+		return true,5),"countdown running and still rescuable")
+
+func downed_case() -> void:
+	var original=await measure()
+	# One final-dead and two actively downed guests, including upgraded max HP.
+	if not await expire([guest]):return
+	if not await down(roster.slice(2)):return
+	var reply: Array=[];saves().save(2,func(h,e):reply.assign([h,e]))
+	check(not reply.is_empty() and reply[1]=="down","ordinary save still rejects downed party")
+	if not await ui_revive(1):return
+	await verify_revived(baseline,roster.slice(1),original)
+	var saved=await snap("mixed_revival_saved")
+	if await restore_now(2):same(saved,await snap("mixed_revival_reloaded"))
+	# Reverse authority: downed host and upgraded guest, living guest operates UI.
+	original=await measure()
+	var before=await snap("guest_initiated_before")
+	if not await down([1,roster.back()]):return
+	ctrl(guest,"near",circle_path);await delay(.4)
+	if await ui_revive(guest):await verify_revived(before,[1,roster.back()],original)
+
+func downed_failure_case() -> void:
+	var original=await measure()
+	if not await down([guest]):return
+	await delay(3)
+	var path=saves().mp_path(1);var digest=FileAccess.get_sha256(path)
+	for fault in ["write","freeze","part"]:
+		var left=float(life().states[life().pid(guest)].left)
+		if fault=="write":DirAccess.make_dir_absolute(path+".tmp")
+		else:send(guest,"save_fault",{fault:1});await delay(.1)
+		var reply: Array=[];saves().save(1,func(h,e):reply.assign([h,e]),circle_path)
+		check(await until(func():return not reply.is_empty(),12) and not str(reply[1]).is_empty(),"downed save fault rejected "+fault)
+		if fault=="write":DirAccess.remove_absolute(path+".tmp")
+		command.rpc("clear_faults");await delay(.1)
+		check(FileAccess.get_sha256(path)==digest and life().can_rescue(guest),"failed save keeps old checkpoint and downed phase "+fault)
+		check(float(life().states[life().pid(guest)].left)<=left,"failed save never resets countdown "+fault)
+		var rows=await measure();check(rows[guest].dead and rows[guest].hp==0,"failed save never grants live HP "+fault)
+	var left=float(life().states[life().pid(guest)].left)
+	await delay(1)
+	check(float(life().states[life().pid(guest)].left)<left,"countdown resumes after failed save")
+	if await ui_revive(1):await verify_revived(baseline,[guest],original)
 
 func timer_case() -> void:
 	await place_rescuers();send(guest,"die");await delay(.6)

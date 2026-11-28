@@ -22,7 +22,7 @@
     "scripts/coop/three_encounter_checks.gd": "2fadbd2465ae8b9f23c504a7b26a5296c84febb8f579ed6cbdcebc6ad6c08e38",
     "scripts/coop/room_capacity_case.gd": "6bdae60016de6a76b23e2ea0497e584215ff3f70ee197c80a246b6ef817cb2d2",
     "scripts/coop/personal_abilities_case.gd": "0a55aa94bf1bf5162862ff38cc7096ac234a97c6cba5a84c2660df04f295add7",
-    "scripts/coop/altar_revival_case.gd": "4bb5bea6b6b2453bd03c3994b73aac9821decfac1393a123c239a8ff04749d2b",
+    "scripts/coop/altar_revival_case.gd": "9519286ff1df30be251dadc1e2fc0b073330ef860abb9fa7951e7d50429d9604",
     "scripts/coop/party_recovery_closure.gd": "8891d8ceb0358dc83b5b1e23f441fd24b37d809d51af001cff38b8fd4ec271fc",
     "scripts/coop/recovery_fault_rescue.gd": "787a49cfc2f102e93feac8dea803404dc52b1b8e51a34c9ae46115a3a0d459f6",
     "scripts/coop/recovery_fault_saves.gd": "a9739c19224deee2f2c89232705760e9091aa72f198ce2f2ea1d4b0390e15569",

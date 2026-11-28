@@ -1,0 +1,41 @@
+{
+  "label": "altar-downed_failure-26923420-a",
+  "scope": "Downed Verdigris revival: actual original circle save UI and coherent party restoration; declared death/placement/upgrade stimuli and private failure injection. Headless muted, not natural playthrough or cross-PC.",
+  "port": 26711,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--altar-case=downed_failure",
+    "--altar-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "altar-downed_failure-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "altar-downed_failure-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/altar_revival_case.gd"
+  ]
+}

@@ -129,10 +129,10 @@ func status_text() -> String:
 		return UI.text("你已死亡，纱布无法再救援。\n等待存活队友在铜绿法阵存档，以 50% 生命归队。", "You have died; gauze cannot revive you.\nA survivor can save at a Verdigris circle to bring you back at 50% health.")
 	var state: Dictionary = states.get(pid(me), {})
 	if state.get("phase", "") == "down":
-		return UI.text("你已倒地，剩余 %d 秒可用纱布救援。\n超时死亡后，等待队友在铜绿法阵存档归队。", "Downed: %d seconds left for gauze rescue.\nAfter death, wait for a survivor to save at a Verdigris circle.") % ceili(float(state.left))
+		return UI.text("你已倒地，剩余 %d 秒可用纱布救援。\n也可由队友在铜绿法阵成功存档，以 50%% 生命归队。", "Downed: %d seconds left for gauze rescue.\nA survivor can also save at a Verdigris circle to revive you at 50%% health.") % ceili(float(state.left))
 	if any_dead():
-		return UI.text("有队员死亡。到铜绿法阵存档，可让死亡队友半血归队并保存全队。", "A teammate has died. Save at a Verdigris circle to revive them at half health and save the party.")
-	return UI.text("有队员倒地，60 秒内靠近并用 1 份纱布救援。", "A teammate is down. Rescue within 60 seconds using 1 gauze.")
+		return UI.text("有队员死亡。铜绿法阵成功存档后，倒地和死亡队友都会半血归队。", "A teammate has died. Successfully save at a Verdigris circle to revive downed and dead teammates at half health.")
+	return UI.text("有队员倒地，60 秒内可用 1 份纱布救援，也可在铜绿法阵成功存档使其半血归队。", "A teammate is down. Use 1 gauze within 60 seconds, or successfully save at a Verdigris circle to revive them at half health.")
 
 func altar_context(actor: int, path: String) -> Dictionary:
 	var world = Util.World()
@@ -153,7 +153,8 @@ func altar_context(actor: int, path: String) -> Dictionary:
 		var member = player_for(peer)
 		if member == null: return {}
 		var down: bool = bool(member._dead) if peer == multiplayer.get_unique_id() else member.is_dead()
-		if down and not is_dead(peer): return {} # A rescue window is still open.
+		# Both the rescue window and final death are eligible; only a committed
+		# party checkpoint grants revival, never opening the circle UI.
 		origins[peer] = p.global_position if down else member.global_position
 		if down: dead[peer] = pid(peer)
 	if dead.is_empty(): return {"path":path, "actor":actor, "revivals":{}}

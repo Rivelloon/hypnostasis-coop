@@ -10,6 +10,7 @@ const LOCAL_TIMEOUT_MS := 45000
 static var _retained_recovery := false
 var _pending: Dictionary = {}
 var _owed: Array[InventoryItemData] = []
+var _owed_slots: Dictionary = {}
 var _tx: Dictionary = {}
 var _received: Dictionary = {}
 var _settled: Dictionary = {}
@@ -26,6 +27,11 @@ var _accum := 0.0
 var _hello_accum := 0.0
 var _retry_accum := 0.0
 var _local_call_depth := 0
+var _corpse_permits: Dictionary = {}
+var _corpse_rows: Array = []
+var _corpse_target := 0
+var _corpse_events: Array[Event] = []
+var _corpse_opened := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -76,9 +82,11 @@ func can_restore_checkpoint() -> bool: return _recovery and not has_active_trans
 
 func on_checkpoint_restored() -> void:
 	_pending.clear();_owed.clear();_tx.clear();_received.clear();_settled.clear()
+	_owed_slots.clear()
 	_incoming.clear();_finalizing.clear();_completed.clear();_ready_peers.clear()
 	_recovery=false;_retained_recovery=false
 	_world=null;_generation="";_scene="";_nonce=""
+	_corpse_permits.clear(); _corpse_rows.clear(); _corpse_target=0; _corpse_opened=false
 
 func reset_campaign() -> void:
 	on_checkpoint_restored()
@@ -113,9 +121,9 @@ func _blocked() -> bool:
 		if other!=null and other.has_method("is_busy") and other.is_busy():return true
 	return false
 
-func give(item_data: InventoryItemData, inventory_data: InventoryData, uuid: int, to: int) -> void:
+func give(item_data: InventoryItemData, inventory_data: InventoryData, uuid: int, to: int, corpse_ticket: String = "") -> void:
 	var p=Util.Player()
-	if not can_give(item_data) or not Util.is_valid(p) or inventory_data!=p.inventory_data:return
+	if not (can_give(item_data) if corpse_ticket.is_empty() else can_search(item_data)) or not Util.is_valid(p) or inventory_data!=p.inventory_data:return
 	if _blocked() or not _pending.is_empty() or not _incoming.is_empty() or not _finalizing.is_empty() or not _owed.is_empty():
 		Util.simple_message("Please finish the current co-op action before giving an item.");return
 	if to not in _session().peers_in_scene():return
@@ -123,15 +131,17 @@ func give(item_data: InventoryItemData, inventory_data: InventoryData, uuid: int
 	var ticket="%s#%d#%08x" % [_local_id(),Time.get_ticks_usec(),randi()]
 	var token=_generation+"/"+ticket
 	_pending[token]={"to":to,"item":item_data,"uuid":uuid,"name":player_name(to),"data":data,"hash":_hash(data),"ticket":ticket,"generation":_generation,"phase":"request","held":false,"at":Time.get_ticks_msec()}
+	_pending[token].corpse_ticket=corpse_ticket
+	_pending[token].equip_slot=int(item_data.equip_slot)
 	_propose(token)
 
 func _propose(token: String) -> void:
 	if not _pending.has(token):return
 	var g: Dictionary=_pending[token]
-	_send(1,"_request",[g.ticket,g.generation,g.to,g.data])
+	_send(1,"_request",[g.ticket,g.generation,g.to,g.data,g.get("corpse_ticket","")])
 
 @rpc("any_peer","call_remote","reliable")
-func _request(ticket: String, generation: String, to: int, data: Dictionary) -> void:
+func _request(ticket: String, generation: String, to: int, data: Dictionary, corpse_ticket: String = "") -> void:
 	if not multiplayer.is_server():return
 	var from: int=_sender()
 	if from==0:from=1
@@ -147,11 +157,17 @@ func _request(ticket: String, generation: String, to: int, data: Dictionary) -> 
 	if _tx.has(token):
 		if _tx[token].sender!=from or _tx[token].hash!=fingerprint:return
 		_retry(token);return
-	var valid: bool=to!=from and to in _peers() and _ready_peers.has(from) and _ready_peers.has(to) and not _blocked() and can_give(unpack(data))
+	var allowed:bool=can_give(unpack(data)) if corpse_ticket.is_empty() else can_search(unpack(data))
+	var valid: bool=to!=from and to in _peers() and _ready_peers.has(from) and _ready_peers.has(to) and not _blocked() and allowed
+	if not corpse_ticket.is_empty():
+		var permit:Dictionary=_corpse_permits.get(corpse_ticket,{})
+		valid=valid and permit.get("owner",0)==from and permit.get("actor",0)==to and permit.get("hash","")==fingerprint and int(permit.get("until",0))>=Time.get_ticks_msec() and _corpse_pair(to,from)
 	if not valid:
 		_completed[token]={"hash":fingerprint,"sender":from,"rejected":true}
 		_send(from,"_unregistered_reject",[token,generation,fingerprint]);return
 	_tx[token]={"sender":from,"receiver":to,"sender_pid":pid,"receiver_pid":_pid(to),"hash":fingerprint,"data":data,"generation":generation,"phase":"reserve","deadline":Time.get_ticks_msec()+TIMEOUT_MS,"participants":[from,to],"waiting":[]}
+	_tx[token].corpse=not corpse_ticket.is_empty()
+	_corpse_permits.erase(corpse_ticket)
 	_retry(token)
 
 @rpc("authority","call_remote","reliable")
@@ -190,7 +206,8 @@ func _reserve(token: String,generation: String,fingerprint: String) -> void:
 		if g.held:ok=true
 		elif g.phase=="request":
 			var p=Util.Player()
-			if p!=null and p.alive() and not get_tree().paused and p.inventory_data.item_datas.get(g.uuid)==g.item and _hash(pack(g.item))==fingerprint and p.inventory_control.grabbed_item_data==null:
+			var owner_available:bool=p!=null and (p.alive() if str(g.get("corpse_ticket","")).is_empty() else _corpse_pair(int(g.to),multiplayer.get_unique_id()))
+			if owner_available and not get_tree().paused and p.inventory_data.item_datas.get(g.uuid)==g.item and _hash(pack(g.item))==fingerprint and p.inventory_control.grabbed_item_data==null:
 				_take_off(g.item,p)
 				p.inventory_data.clear_item_data(g.item,g.uuid)
 				g.held=true;g.phase="reserved";g.at=Time.get_ticks_msec();ok=true
@@ -201,7 +218,9 @@ func _reserved(token: String,generation: String,fingerprint: String,ok: bool) ->
 	if not _valid_actor(token,generation,fingerprint,"sender"):return
 	var tx: Dictionary=_tx[token]
 	if tx.phase!="reserve":return
-	if ok:tx.phase="deliver"
+	if ok and tx.get("corpse",false) and not _corpse_pair(int(tx.receiver),int(tx.sender)):
+		tx.phase="settle";tx.result="busy";tx.participants=[tx.sender]
+	elif ok:tx.phase="deliver"
 	else:tx.phase="settle";tx.result="changed";tx.participants=[tx.sender]
 	tx.deadline=Time.get_ticks_msec()+TIMEOUT_MS
 	_retry(token)
@@ -214,7 +233,7 @@ func _valid_actor(token: String,generation: String,fingerprint: String,role: Str
 	return tx.hash==fingerprint and tx[role]==peer and tx[role+"_pid"]==_pid(peer)
 
 @rpc("authority","call_remote","reliable")
-func _deliver(token: String,generation: String,fingerprint: String,from: int,from_pid: String,to_pid: String,data: Dictionary) -> void:
+func _deliver(token: String,generation: String,fingerprint: String,from: int,from_pid: String,to_pid: String,data: Dictionary,corpse: bool=false) -> void:
 	if generation!=_generation or to_pid!=_local_id() or _hash(data)!=fingerprint or _recovery:return
 	if _received.has(token):
 		var receipt: Dictionary=_received[token]
@@ -222,7 +241,7 @@ func _deliver(token: String,generation: String,fingerprint: String,from: int,fro
 		return
 	var result: String="busy"
 	if _pending.is_empty() and _incoming.is_empty() and _finalizing.is_empty() and _owed.is_empty() and not _blocked():
-		result=_receive(unpack(data),from)
+		result=_receive(unpack(data),from,corpse)
 	_received[token]={"hash":fingerprint,"result":result,"from_pid":from_pid,"from_peer":from,"at":Time.get_ticks_msec()}
 	_incoming[token]=true
 	_emit_received_result(token,generation,fingerprint,result)
@@ -249,7 +268,7 @@ func _settle(token: String,generation: String,fingerprint: String,result: String
 	if not _pending.has(token) or _pending[token].hash!=fingerprint:return
 	var g: Dictionary=_pending[token]
 	if result=="" and not g.held:return
-	if result!="" and g.held:_give_back(g.item,"%s could not take the item." % g.name)
+	if result!="" and g.held:_give_back(g.item,"%s could not take the item." % g.name,int(g.get("equip_slot",0)))
 	if result=="":Util.simple_message("You gave %s to %s." % [_colored_name(g.item),g.name])
 	_pending.erase(token)
 	var refund_pending: bool=g.item in _owed
@@ -298,7 +317,7 @@ func _retry(token: String) -> void:
 	var tx: Dictionary=_tx[token]
 	match tx.phase:
 		"reserve":_send(tx.sender,"_reserve",[token,tx.generation,tx.hash])
-		"deliver":_send(tx.receiver,"_deliver",[token,tx.generation,tx.hash,tx.sender,tx.sender_pid,tx.receiver_pid,tx.data])
+		"deliver":_send(tx.receiver,"_deliver",[token,tx.generation,tx.hash,tx.sender,tx.sender_pid,tx.receiver_pid,tx.data,tx.get("corpse",false)])
 		"settle","refund":_send(tx.sender,"_settle",[token,tx.generation,tx.hash,tx.result])
 		"finalize":
 			for peer in tx.waiting.duplicate():_send(peer,"_finalize",[token,tx.generation,tx.hash])
@@ -362,6 +381,12 @@ func _host_lost() -> void:
 func _process(delta: float) -> void:
 	_swap_ready_inventory_control()
 	if not _session().is_online():return
+	if _corpse_opened and (not _corpse_pair(multiplayer.get_unique_id(),_corpse_target) or not _world_ready()):
+		_corpse_opened=false
+		if Util.Player()!=null and Util.Player().is_reading_messages(): Util.end_active_messages()
+	if multiplayer.is_server():
+		for ticket in _corpse_permits.keys():
+			if int(_corpse_permits[ticket].until)<Time.get_ticks_msec(): _corpse_permits.erase(ticket)
 	if _world_ready():_bind_world()
 	_hello_accum+=delta;_retry_accum+=delta;_accum+=delta
 	if _hello_accum>=1.0:
@@ -389,10 +414,10 @@ func _process(delta: float) -> void:
 	if _recovery or _owed.is_empty() or _accum<2.0:return
 	_accum=0.0
 	var p=Util.Player()
-	if p==null or not p.is_inside_tree() or p._dead or get_tree().paused:return
+	if p==null or not p.is_inside_tree() or get_tree().paused:return
 	for item in _owed.duplicate():
 		if p.inventory_data.can_pick_up_item_data(item) and p.inventory_data.pick_up_item_data(item):
-			_owed.erase(item);Util.simple_message("Got %s back." % _colored_name(item))
+			_owed.erase(item);_restore_equipped(item,int(_owed_slots.get(item.get_instance_id(),0)),p);_owed_slots.erase(item.get_instance_id());Util.simple_message("Got %s back." % _colored_name(item))
 	for token in _settled:
 		var receipt: Dictionary=_settled[token]
 		if receipt.get("refund_pending",false) and receipt.refund_item not in _owed:
@@ -402,6 +427,91 @@ func _process(delta: float) -> void:
 
 func _session() -> Node:
 	return get_parent()
+
+## A corpse search only transfers existing carried objects. The dead player's
+## own inventory remains the source of truth; revival never restores a copy.
+func _corpse_pair(actor: int,owner: int) -> bool:
+	if actor==owner or actor not in _peers() or owner not in _peers(): return false
+	var life=_session().get_node("PartyLife")
+	var a=life.player_for(actor); var b=life.player_for(owner)
+	if a==null or b==null or not life.is_dead(owner): return false
+	var actor_dead:bool=bool(a._dead) if actor==multiplayer.get_unique_id() else a.is_dead()
+	var owner_dead:bool=bool(b._dead) if owner==multiplayer.get_unique_id() else b.is_dead()
+	return not actor_dead and owner_dead and a.global_position.distance_to(b.global_position)<=2.4
+
+func search_corpse(owner: int) -> void:
+	if _blocked() or not _corpse_pair(multiplayer.get_unique_id(),owner): return
+	_send(1,"_corpse_open",[owner,_generation])
+
+@rpc("any_peer","call_remote","reliable")
+func _corpse_open(owner: int,generation: String) -> void:
+	if not multiplayer.is_server() or generation!=_generation or _blocked(): return
+	var actor:=_sender()
+	if _corpse_pair(actor,owner): _send(owner,"_corpse_inventory",[actor,generation])
+
+@rpc("authority","call_remote","reliable")
+func _corpse_inventory(actor: int,generation: String) -> void:
+	if generation!=_generation or _blocked() or not _corpse_pair(actor,multiplayer.get_unique_id()): return
+	var rows:Array=[]
+	var p=Util.Player()
+	for uuid in p.inventory_data.item_datas:
+		var item=p.inventory_data.item_datas[uuid]
+		if can_search(item): rows.append({"uuid":str(uuid),"hash":_hash(pack(item)),"item":item.unique_name,"count":int(item.quantity)})
+	_send(1,"_corpse_inventory_reply",[actor,generation,rows])
+
+@rpc("any_peer","call_remote","reliable")
+func _corpse_inventory_reply(actor: int,generation: String,rows: Array) -> void:
+	if not multiplayer.is_server() or generation!=_generation or rows.size()>500 or _blocked(): return
+	var owner:=_sender()
+	if _corpse_pair(actor,owner): _send(actor,"_corpse_show",[owner,generation,rows,0])
+
+@rpc("authority","call_remote","reliable")
+func _corpse_show(owner: int,generation: String,rows: Array,page: int) -> void:
+	if generation!=_generation or _blocked() or not _corpse_pair(multiplayer.get_unique_id(),owner): return
+	var p=Util.Player()
+	if p.is_reading_messages() and not _corpse_opened: return
+	_corpse_rows=rows; _corpse_target=owner; _corpse_opened=true
+	for event in _corpse_events:
+		if is_instance_valid(event): event.queue_free()
+	_corpse_events.clear()
+	var labels:Array[String]=[]
+	for i in range(page*6,mini(rows.size(),page*6+6)):
+		var row:Dictionary=rows[i]
+		if not Items.item_table.has(row.get("item","")): continue
+		labels.append("%s ×%d" % [Items.item_table[row.item].get_display_name(),int(row.count)])
+		_corpse_events.append(_corpse_event(func(): corpse_take.call_deferred(owner,str(row.uuid),str(row.hash))))
+	if page>0:
+		labels.append("上一页"); _corpse_events.append(_corpse_event(func(): _corpse_show.call_deferred(owner,generation,rows,page-1)))
+	if (page+1)*6<rows.size():
+		labels.append("下一页"); _corpse_events.append(_corpse_event(func(): _corpse_show.call_deferred(owner,generation,rows,page+1)))
+	labels.append("关闭"); _corpse_events.append(_corpse_event(func(): _corpse_opened=false))
+	Util.multiple_messages(["搜取 %s 的背包：选择一件物品或一整叠。取走后从对方背包移除；不会拿走钱包、仓库或待领奖励。" % player_name(owner)],true,_corpse_events,labels)
+
+func _corpse_event(action: Callable) -> Event:
+	var event:=Event.new(); event.persist=false; event.one_shot=true; event._callback=action
+	add_child(event); return event
+
+func corpse_take(owner: int,uuid: String,fingerprint: String) -> void:
+	_corpse_opened=false
+	if _blocked() or not _corpse_pair(multiplayer.get_unique_id(),owner): return
+	_send(1,"_corpse_take",[owner,uuid,fingerprint,_generation])
+
+@rpc("any_peer","call_remote","reliable")
+func _corpse_take(owner: int,uuid: String,fingerprint: String,generation: String) -> void:
+	if not multiplayer.is_server() or generation!=_generation or _blocked() or uuid.length()>30 or fingerprint.length()!=64: return
+	var actor:=_sender()
+	if not _corpse_pair(actor,owner): return
+	var ticket:="%s:corpse:%d:%d" % [_generation,Time.get_ticks_usec(),randi()]
+	_corpse_permits[ticket]={"actor":actor,"owner":owner,"hash":fingerprint,"until":Time.get_ticks_msec()+TIMEOUT_MS}
+	_send(owner,"_corpse_send",[actor,uuid,fingerprint,generation,ticket])
+
+@rpc("authority","call_remote","reliable")
+func _corpse_send(actor: int,uuid: String,fingerprint: String,generation: String,ticket: String) -> void:
+	if generation!=_generation or _blocked() or not _corpse_pair(actor,multiplayer.get_unique_id()): return
+	var p=Util.Player()
+	var item:InventoryItemData=p.inventory_data.item_datas.get(uuid.to_int())
+	if item==null or not can_search(item) or _hash(pack(item))!=fingerprint: return
+	give(item,p.inventory_data,uuid.to_int(),actor,ticket)
 
 func _saving() -> bool:
 	var saves: = _session().get_node_or_null("MPSaves")
@@ -417,6 +527,9 @@ static func can_give(item: InventoryItemData) -> bool:
 
 
 	return item.item_category == G.ItemCategory.KEY_ITEM or item.is_droppable()
+
+static func can_search(item: InventoryItemData) -> bool:
+	return item!=null and (can_give(item) or preload("res://scripts/coop/item_policy.gd").equipment(item.unique_name))
 
 func teammates() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -440,6 +553,16 @@ func player_name(id: int) -> String:
 	return "Player %d" % id
 
 func _take_off(item_data: InventoryItemData, p: Player) -> void :
+	if item_data is InventoryItemDataWeapon and item_data.equip_slot>0:
+		var slot:int=item_data.equip_slot
+		if slot<=p.weapon_slots_item_data.size() and p.weapon_slots_item_data[slot-1]==item_data:
+			p.unequip(slot,"InventoryItemDataWeapon")
+			# The original unequip returns early when no weapon is active (dead
+			# player or a holstered loadout). Clear that same object's slot too.
+			p.weapon_slots_item_data[slot-1]=null; p.weapon_slots[slot-1]=null
+			p.inventory.update_weapon_gui(slot,null)
+		item_data.equip_slot=0
+		return
 	if not item_data is InventoryItemDataEquipment or item_data.equip_slot <= 0:
 		return
 	var worn: InventoryItemData = p.equipment_slots_item_data[item_data.equip_slot - 1]
@@ -447,8 +570,8 @@ func _take_off(item_data: InventoryItemData, p: Player) -> void :
 		p.unequip(item_data.equip_slot, "InventoryItemDataEquipment")
 	item_data.equip_slot = 0
 
-func _receive(item: InventoryItemData, from: int) -> String:
-	if item == null or not can_give(item):
+func _receive(item: InventoryItemData, from: int,corpse: bool=false) -> String:
+	if item == null or not (can_search(item) if corpse else can_give(item)):
 		return "unknown"
 	var p: = Util.Player()
 	if p == null or not p.is_inside_tree() or p._dead or get_tree().paused:
@@ -465,14 +588,23 @@ func _receive(item: InventoryItemData, from: int) -> String:
 	Util.simple_message("%s gave you %s." % [player_name(from), _colored_name(item)])
 	return ""
 
-func _give_back(item: InventoryItemData, why: String) -> void :
+func _restore_equipped(item: InventoryItemData,slot: int,p: Player) -> void:
+	if slot<=0: return
+	if item is InventoryItemDataWeapon and slot<=p.weapon_slots_item_data.size() and p.weapon_slots_item_data[slot-1]==null:
+		p.equip_weapon(slot,item,false)
+	elif item is InventoryItemDataEquipment and slot<=p.equipment_slots_item_data.size() and p.equipment_slots_item_data[slot-1]==null:
+		p.equip_equipment(item)
+
+func _give_back(item: InventoryItemData, why: String,slot: int=0) -> void :
 	var p: = Util.Player()
 	if Util.is_valid(p) and p.is_inside_tree() and p.inventory_data.can_pick_up_item_data(item)\
 	and p.inventory_data.pick_up_item_data(item):
+		_restore_equipped(item,slot,p)
 		Util.simple_message(why)
 		return
 
 	_owed.append(item)
+	_owed_slots[item.get_instance_id()]=slot
 	Util.simple_message("%s Make room in your bag to get %s back." % [why, _colored_name(item)])
 
 func _swap_ready_inventory_control() -> void :

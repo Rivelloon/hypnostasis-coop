@@ -76,7 +76,7 @@ func control(action: String,data: Variant=null) -> void:
 		"sample":
 			for peer in session().get_remote_players():
 				var remote=session().get_remote_players()[peer]
-				if life().is_dead(peer):check(remote._label.text.ends_with("死亡") and remote._revive_body.collision_layer==0,"final death teammate label and no rescue hotspot")
+				if life().is_dead(peer):check(remote._label.text.ends_with("死亡") and remote._revive_body.collision_layer==remote.INTERACT_LAYER,"final death teammate label and corpse-search hotspot")
 			var row={"hp":p.get_health(),"cap":p.MAX_HEALTH,"dead":p._dead,"final":life().is_dead(multiplayer.get_unique_id()),"pos":p.global_position,"scene":Util.World().scene_file_path,"collision":p.collision_mask,"processing":p.is_processing(),"paused":get_tree().paused,"recovery":saves().requires_checkpoint()}
 			print("ALTAR_LIFE_SAMPLE ",JSON.stringify(row))
 			if multiplayer.is_server(): metrics[1]=row

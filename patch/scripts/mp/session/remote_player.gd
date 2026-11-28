@@ -230,8 +230,7 @@ func _update_collision() -> void :
 		b.collision_layer = NPC_BLOCKER_LAYER if visible and not _dead else 0
 	if _revive_body:
 		var life = get_parent().get_node_or_null("PartyLife")
-		var rescuable: bool = life == null or not life.is_dead(peer_id)
-		_revive_body.collision_layer = INTERACT_LAYER if visible and _dead and rescuable else 0
+		_revive_body.collision_layer = INTERACT_LAYER if visible and _dead else 0
 
 
 const LIGHT_ROOT: = "Eyes/ScreenShakeLayer/Camera3D"

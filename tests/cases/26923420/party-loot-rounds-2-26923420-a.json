@@ -1,0 +1,38 @@
+{
+  "label": "party-loot-rounds-2-26923420-a",
+  "scope": "Original engine source/claim/transfer/quest/save endpoints. Declared inventory, NPC placement, accelerated bleedout and revival fixture; no natural route or cross-PC claim.",
+  "port": 26860,
+  "timeout": 330,
+  "mute_audio": true,
+  "args": [
+    "--party-loot-case=rounds",
+    "--party-loot-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "party-loot-rounds-2-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "party-loot-rounds-2-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_loot_case.gd"
+  ]
+}

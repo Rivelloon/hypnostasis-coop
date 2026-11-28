@@ -37,6 +37,9 @@ func _process(delta: float) -> void:
 		notice(("按 %s 打开队伍聊天，回车发送，Esc 取消" if TranslationServer.get_locale().begins_with("zh") else "Press %s for team chat. Enter sends, Esc cancels.") % key)
 
 func _command(text: String) -> void:
+	if text in ["/暗球","/orbs"]:
+		_session().get_node("CampaignItems").show_pending_orb.call_deferred()
+		return
 	var parts := text.split(" ",false)
 	if not parts.is_empty() and parts[0] in ["/赠币","/coins","/赠甲虫"]:
 		var members: Array = _session().get_node("ItemGifts").teammates()

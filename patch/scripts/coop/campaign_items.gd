@@ -15,6 +15,12 @@ var script_pending: Dictionary = {}
 var _owed_notice: Dictionary = {}
 var serial := 0
 var local_deadline := 0
+var rounds: Dictionary = {}
+var _marked: Dictionary = {}
+var _mark_world: WeakRef
+var _pending_orbs: Array = []
+var _orb_events: Array[Event] = []
+var _orb_notified := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -39,6 +45,7 @@ func key(node: Node) -> String: return world().scene_file_path+"|"+str(world().g
 func reset_campaign() -> void:
 	sources.clear(); receipts.clear(); personal.clear(); pending.clear(); script_pending.clear(); _owed_notice.clear(); local_pending=""; recovery=false; host_orbs=-1
 	epoch="%d-%d" % [Time.get_ticks_usec(),randi()]
+	rounds.clear(); _marked.clear(); _pending_orbs.clear(); _orb_notified=false
 
 func members() -> Array:
 	var ids: Array=[]
@@ -61,7 +68,7 @@ func request(node: Node,kind: String,choice: String) -> void:
 	var source:=key(node)
 	if kind=="corpse": source += "|corpse:"+str(node._looted_times_remaining)
 	if kind=="vending": source += "|vending:"+str(node._num_items)
-	if receipts.has(source):
+	if kind not in ["corpse","vending"] and receipts.has(source):
 		Util.simple_message("你已经领取过这里的物品或强化。")
 		return
 	serial+=1
@@ -84,8 +91,10 @@ func _request(peer: int,id: String,scene: String,path: String,kind: String,choic
 	var identity:=pid(peer)
 	if identity.is_empty(): return
 	var source:=key(node)
-	if kind=="corpse": source += "|corpse:"+str(node._looted_times_remaining)
-	if kind=="vending": source += "|vending:"+str(node._num_items)
+	if kind in ["corpse","vending"]:
+		if (kind=="corpse" and (not node is NPCBase or node._health>0 or node._loot_hitbox==null or node._loot_hitbox.npc_name!=choice)) or (kind=="vending" and (not node is PropVendingMachine or node.inactive)): return
+		source=_next_round(node,kind,identity)
+		if source.is_empty(): _send(peer,"_rejected",[id,"你已领完这里属于自己的物资。"]); return
 	if pending.has(id): _send(peer,"_grant",[pending[id].packet]); return
 	for job in pending.values():
 		if job.packet.source==source and job.packet.pid==identity: _send(peer,"_rejected",[id,"该领取尚在处理中。"]); return
@@ -95,7 +104,11 @@ func _request(peer: int,id: String,scene: String,path: String,kind: String,choic
 		item=node.item_data.unique_name; quantity=int(node.item_data.quantity)
 	elif kind=="corpse":
 		if not node is NPCBase or node._health>0 or node.is_looted() or node._loot_hitbox==null or node._loot_hitbox.npc_name!=choice: return
-		var loot:Dictionary=node.get_or_generate_loot(choice)
+		var loot:Dictionary={"unique_name":sources[source].item,"count":sources[source].quantity} if sources.has(source) else node.get_or_generate_loot(choice)
+		# Cache the authored roll before anyone consumes it; later members use
+		# this exact result even when another member has advanced several rolls.
+		if not sources.has(source):
+			node._has_pending_loot=false; node._pending_loot={}
 		item=str(loot.get("unique_name","")); quantity=int(loot.get("count",1))
 		if item=="null" or quantity<=0: item=""; quantity=0
 		if item=="silver_coin":
@@ -103,8 +116,9 @@ func _request(peer: int,id: String,scene: String,path: String,kind: String,choic
 			wallet._enroll_members()
 			if wallet.account.credit(source+"|silver_coin",quantity):
 				wallet._broadcast_balance()
-				node.looted_once()
-				_corpse_state.rpc(scene,path,int(node._looted_times_remaining))
+			if not sources.has(source): sources[source]={"kind":kind,"item":item,"quantity":quantity,"members":rounds[key(node)].members.duplicate(),"claimed":{}}
+			for member in sources[source].members: sources[source].claimed[member]=true
+			_update_rounds(node,kind,scene,path)
 			_send(peer,"_rejected",[id,"队伍各获得了 %d 银币。" % quantity])
 			return
 	elif kind=="vending":
@@ -115,7 +129,7 @@ func _request(peer: int,id: String,scene: String,path: String,kind: String,choic
 	elif kind=="orb":
 		if not node is DarkOrb or node.visual_only or node.get("_legacy_used")==true or choice not in ["health","damage","stamina"]: return
 	else: return
-	if not sources.has(source): sources[source]={"kind":kind,"item":item,"quantity":quantity,"members":members(),"claimed":{}}
+	if not sources.has(source): sources[source]={"kind":kind,"item":item,"quantity":quantity,"members":rounds[key(node)].members.duplicate() if kind in ["corpse","vending"] else members(),"claimed":{}}
 	var row:Dictionary=sources[source]
 	item=str(row.item); quantity=int(row.quantity)
 	if identity not in row.members or row.claimed.has(identity): _send(peer,"_rejected",[id,"你已经领取过这里的物品或强化。"]); return
@@ -140,7 +154,7 @@ func _grant(packet: Dictionary) -> void:
 	var ok:=receipts.has(source)
 	if not ok:
 		var node=world().get_node_or_null(packet.path)
-		if node==null: _uncertain(); return
+		if node==null and packet.kind!="orb": _uncertain(); return
 		if packet.kind in ["pickup","corpse","vending"]:
 			var data = node.item_data.duplicate(true) if packet.kind=="pickup" else (Items.item_table[packet.item].duplicate(true) if packet.item!="" else null)
 			if packet.kind in ["corpse","vending"] and data!=null: data.quantity=int(packet.quantity)
@@ -151,6 +165,7 @@ func _grant(packet: Dictionary) -> void:
 			Util.multiple_messages([L10n.tr_prop("prop_dark_orb_"+str(packet.choice)+"_increased"),L10n.tr_prop("prop_dark_orb_burden")])
 		if ok:
 			receipts[source]=true
+			if packet.kind=="pickup": _mark_pickup(node)
 			# Trigger the original personal lesson after this person's successful
 			# insertion. Do not destroy the world source for other members.
 			if packet.kind=="pickup" and node.event!=null: session().get_node("TutorialPresenter").personal_pickup_event(node.event)
@@ -191,18 +206,58 @@ func _finish(peer: int,packet: Dictionary) -> void:
 	if not pending.has(packet.id) or pending[packet.id].peer!=peer or pending[packet.id].packet!=packet: return
 	pending.erase(packet.id)
 	var row:Dictionary=sources[packet.source]
-	if row.claimed.size()==row.members.size():
+	if row.kind in ["corpse","vending"]:
+		var node=world().get_node_or_null(packet.path)
+		if node!=null: _update_rounds(node,row.kind,packet.scene,packet.path)
+	elif row.claimed.size()==row.members.size():
 		if row.kind=="pickup": _remove.rpc(packet.scene,packet.path)
-		elif row.kind=="corpse":
-			var corpse=world().get_node_or_null(packet.path)
-			if corpse!=null:
-				corpse.looted_once()
-				_corpse_state.rpc(packet.scene,packet.path,int(corpse._looted_times_remaining))
-		elif row.kind=="vending":
-			var machine=world().get_node_or_null(packet.path)
-			if machine!=null:
-				machine._num_items=maxi(0,int(machine._num_items)-1)
-				_vending_state.rpc(packet.scene,packet.path,int(machine._num_items))
+
+func _next_round(node: Node,kind: String,identity: String) -> String:
+	var base:=key(node)
+	if not rounds.has(base):
+		var total:int=int(node._looted_times_remaining if kind=="corpse" else node._num_items)
+		if total<=0: return ""
+		rounds[base]={"kind":kind,"total":total,"members":members()}
+	var row:Dictionary=rounds[base]
+	if identity not in row.members: return ""
+	for number in range(int(row.total),0,-1):
+		var source:=base+"|"+kind+":"+str(number)
+		if not sources.has(source) or not sources[source].claimed.has(identity): return source
+	return ""
+
+func _update_rounds(node: Node,kind: String,scene: String,path: String) -> void:
+	var base:=key(node)
+	var remaining:=0
+	for number in range(int(rounds[base].total),0,-1):
+		var source:=base+"|"+kind+":"+str(number)
+		if not sources.has(source) or sources[source].claimed.size()<sources[source].members.size(): remaining+=1
+	if kind=="corpse":
+		node._looted_times_remaining=remaining; node._has_looted=true
+		_corpse_state.rpc(scene,path,remaining)
+	else:
+		node._num_items=remaining
+		_vending_state.rpc(scene,path,remaining)
+
+func _mark_pickup(node: Node) -> void:
+	if node==null or node.is_queued_for_deletion() or node.has_node("CoopClaimedLabel"): return
+	var label:=Label3D.new()
+	label.name="CoopClaimedLabel"; label.text="已领取"; label.font=preload("res://scripts/coop/ui_input_guard.gd").font()
+	label.font_size=26; label.pixel_size=.0015; label.position.y=.23
+	label.billboard=BaseMaterial3D.BILLBOARD_ENABLED; label.modulate=Color(.6,.6,.6)
+	label.visibility_range_end=4.0; label.no_depth_test=false
+	node.add_child(label)
+
+func _refresh_marks() -> void:
+	if world()==null: return
+	if _mark_world==null or _mark_world.get_ref()!=world(): _mark_world=weakref(world()); _marked.clear()
+	var prefix:String=world().scene_file_path+"|"
+	for source in receipts:
+		if _marked.has(source) or not str(source).begins_with(prefix): continue
+		if "|" in str(source).trim_prefix(prefix): continue
+		var node=world().get_node_or_null(str(source).trim_prefix(prefix))
+		if node is PickUp:
+			_mark_pickup(node)
+			_marked[source]=true
 
 @rpc("authority","call_remote","reliable")
 func _corpse_state(scene: String,path: String,remaining: int) -> void:
@@ -231,10 +286,11 @@ func _remove(scene: String,path: String) -> void:
 func _process(delta: float) -> void:
 	if not online() or recovery: return
 	_auto_accum += delta
-	if host() and _auto_accum>=1.0:
+	if _auto_accum>=1.0:
 		_auto_accum=0.0
-		_deliver_rewards()
-		if Util.Player()!=null:
+		_refresh_marks()
+		if host(): _deliver_rewards(); _offer_orbs()
+		if host() and Util.Player()!=null:
 			var p=Util.Player()
 			host_orbs=int(p._orb_health_upgrades+p._orb_damage_upgrades+p._orb_stamina_upgrades)
 			_world_facts.rpc(host_orbs,session().get_node("SharedItems")._token)
@@ -264,10 +320,11 @@ func requires_checkpoint() -> bool: return recovery
 func can_restore_checkpoint() -> bool: return recovery or (pending.is_empty() and script_pending.is_empty() and local_pending=="")
 func on_checkpoint_restored() -> void:
 	pending.clear(); script_pending.clear(); _owed_notice.clear(); local_pending=""; recovery=false; epoch="%d-%d" % [Time.get_ticks_usec(),randi()]
-func serialize_campaign() -> Dictionary: return {"version":1,"sources":sources.duplicate(true)}
+	_marked.clear(); _pending_orbs.clear(); _orb_notified=false
+func serialize_campaign() -> Dictionary: return {"version":1,"sources":sources.duplicate(true),"rounds":rounds.duplicate(true)}
 func serialize_player() -> Dictionary: return {"version":1,"receipts":receipts.duplicate(true),"personal":personal.duplicate(true)}
 func restore_campaign(data: Dictionary) -> void:
-	sources=data.get("sources",{}).duplicate(true); on_checkpoint_restored()
+	sources=data.get("sources",{}).duplicate(true); rounds=data.get("rounds",{}).duplicate(true); on_checkpoint_restored()
 func restore_player(data: Dictionary) -> void:
 	receipts=data.get("receipts",{}).duplicate(true); personal=data.get("personal",{}).duplicate(true); on_checkpoint_restored()
 
@@ -277,6 +334,16 @@ static func valid(data: Variant,campaign: bool) -> bool:
 	if data.get("version") not in [1,1.0]: return false
 	var entries=data.get("sources" if campaign else "receipts")
 	if not entries is Dictionary or entries.size()>30000: return false
+	if campaign:
+		if not data.get("rounds",{}) is Dictionary: return false
+		for source in data.get("rounds",{}):
+			var row=data.rounds[source]
+			if not source is String or not row is Dictionary or row.get("kind","") not in ["corpse","vending"] or not row.get("members") is Array: return false
+			if not row.get("total") is int and not row.get("total") is float: return false
+			if not is_finite(float(row.total)) or float(row.total)!=floor(float(row.total)) or row.total<1 or row.total>100: return false
+			if row.members.is_empty() or row.members.size()>128: return false
+			for member in row.members:
+				if not member is String or member.is_empty(): return false
 	if not campaign:
 		var states=data.get("personal",{})
 		if not states is Dictionary or states.size()>3000: return false
@@ -401,6 +468,64 @@ func take_personal(source: Node,item: String) -> bool:
 	if not Util.Player().give_item(item): return false
 	receipts[id]=true
 	return true
+
+func _offer_orbs() -> void:
+	if saves().saving() or saves().loading() or world()==null: return
+	for peer in [1]+Array(multiplayer.get_peers()):
+		var owed:Array=[]
+		var identity:=pid(peer)
+		for source in sources:
+			var row:Dictionary=sources[source]
+			if row.kind=="orb" and identity in row.members and not row.claimed.has(identity): owed.append(source)
+		_send(peer,"_orb_offers",[owed,session().get_node("SharedItems")._token])
+
+@rpc("authority","call_remote","reliable")
+func _orb_offers(owed: Array,token: String) -> void:
+	if token!=session().get_node("SharedItems")._token or saves().loading(): return
+	_pending_orbs=owed.filter(func(source): return not receipts.has(str(source)))
+	var p=Util.Player()
+	if not _pending_orbs.is_empty() and not _orb_notified and p!=null and p.alive():
+		_orb_notified=true
+		session().get_node("Chat").notice("队伍发现的暗球仍有你的强化资格；可返回原处选择，或输入 /暗球 补选。普通药品和材料仍需本人拾取。")
+	if _pending_orbs.is_empty(): _orb_notified=false
+
+func show_pending_orb() -> void:
+	var p=Util.Player()
+	if p==null or not p.alive() or p.is_reading_messages() or is_busy() or saves().has_active_transactions() or get_tree().paused: return
+	if _pending_orbs.is_empty(): Util.simple_message("没有待选择的暗球强化。"); return
+	for event in _orb_events:
+		if is_instance_valid(event): event.queue_free()
+	_orb_events.clear()
+	var source:=str(_pending_orbs[0])
+	for choice in ["health","damage","stamina",""]:
+		var event:=Event.new(); event.persist=false; event.one_shot=true
+		event._callback=func():
+			if choice!="": request_saved_orb.call_deferred(source,choice)
+		add_child(event); _orb_events.append(event)
+	Util.multiple_messages(["选择一份队伍已发现、你尚未领取的暗球强化。仍承担原版强化的个人代价；不会替队友选择。"],true,_orb_events,["提升生命","提升伤害","提升耐力","稍后再选"])
+
+func request_saved_orb(source: String,choice: String) -> void:
+	if Util.Player()==null or not Util.Player().alive() or is_busy() or saves().has_active_transactions() or source not in _pending_orbs: return
+	serial+=1; local_pending="%s:%s:orb:%d" % [saves().player_id,epoch,serial]; local_deadline=Time.get_ticks_msec()+10000
+	if host(): _saved_orb(1,local_pending,source,choice)
+	else: _saved_orb_rpc.rpc_id(1,local_pending,source,choice)
+
+@rpc("any_peer","call_remote","reliable")
+func _saved_orb_rpc(id: String,source: String,choice: String) -> void:
+	if host(): _saved_orb(multiplayer.get_remote_sender_id(),id,source,choice)
+
+func _saved_orb(peer: int,id: String,source: String,choice: String) -> void:
+	var life=session().get_node("PartyLife")
+	var actor=life.player_for(peer)
+	if recovery or world()==null or actor==null or (bool(actor._dead) if peer==1 else actor.is_dead()) or saves().saving() or saves().loading() or session().is_travel_busy(): _send(peer,"_rejected",[id,"目前不能选择强化，请稍后再试。"]); return
+	if choice not in ["health","damage","stamina"] or not sources.has(source) or id.length()>200: return
+	var row:Dictionary=sources[source]; var identity:=pid(peer)
+	if row.kind!="orb" or identity not in row.members or row.claimed.has(identity): _send(peer,"_rejected",[id,"这份强化已经领取或不属于你。"]); return
+	for job in pending.values():
+		if job.packet.source==source and job.packet.pid==identity: _send(peer,"_rejected",[id,"强化正在处理中。"]); return
+	var packet:={"id":id,"epoch":epoch,"source":source,"scene":world().scene_file_path,"path":"","pid":identity,"kind":"orb","choice":choice,"item":"","quantity":0}
+	pending[id]={"peer":peer,"packet":packet,"deadline":Time.get_ticks_msec()+10000,"phase":"grant"}
+	_send(peer,"_grant",[packet])
 
 @rpc("authority","call_remote","reliable")
 func _world_facts(orbs: int, token: String) -> void:

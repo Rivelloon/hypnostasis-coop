@@ -1,0 +1,20 @@
+{
+  "game_build": "26923420",
+  "base": "e9f0223",
+  "prior_increment": "metadata/loot-origin-26923420.json",
+  "changed_sources": {
+    "scripts/coop/bootstrap.gd": "7f54a61ea0aa1f9db53f338ba0739d8d4764c320ed3d4944d3936be5a6b5d345",
+    "scripts/coop/spectator_camera.gd": "db2e2b0c6f9ae3b835ed5277470e0047535205caabe8abaf1b58a889600a51fe",
+    "scripts/coop/travel_coordinator.gd": "b6b16a08cf5dfd7bae5f6fdadf199c4ffd60c1666a13f539efbda25d33e818eb",
+    "scripts/mp/session/item_gifts.gd": "06e5263b0fc45c8333a65326d74c27e0a64fba26fb90d22da33a821f1821cbd5",
+    "scripts/mp/session/remote_player.gd": "7a829184b1e8c352ba6eb6596fcbe1549bd38406751d9592a8f7237d9c199f2e",
+    "scripts/mp/session/scoreboard.gd": "fc85f8eda31ad696487e94413fb1cd676fc303c29073d88b79fb55c79815c8c6",
+    "scripts/mp/ui/lobby_panel.gd": "e7d9a9c102a624b1531168bc0a95e902b4d1be8801f8983f17de76d3152b9a2c"
+  },
+  "local_headless_enet_results": {
+    "loot-origin-3-26923420-a": "81282ff4cc31fef29ed2e252902fe0c89cbcfb807ca6a6c760f273d388a17f0c",
+    "recovery-host-loss-26923420-a": "b7656cdc6e1a3764f56290e353129e6336692b3ce4a9de658d0d4172f812082f",
+    "spectator-spectator-4-26923420-a": "b706716bd980f860e0508f676ed2fcab58d3c4515abe745bc90eff84e86a43fe"
+  },
+  "installer": "8 checks passed before strict boot diagnostics failed on Windows root certificate store access. Remaining 11 recovery checks passed separately. Multi-PC Steam play not revalidated."
+}

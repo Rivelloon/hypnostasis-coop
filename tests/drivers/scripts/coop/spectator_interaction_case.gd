@@ -24,6 +24,19 @@ func operation(action: String, data: Variant = null) -> void:
 			var e := InputEventKey.new(); e.physical_keycode = int(data); e.pressed = true
 			Input.parse_input_event(e)
 			await delay(.05); e = InputEventKey.new(); e.physical_keycode = int(data); Input.parse_input_event(e)
+		"orbit":
+			var motion := InputEventMouseMotion.new()
+			motion.relative = Vector2(80, -30)
+			Input.parse_input_event(motion)
+		"click":
+			var click := InputEventMouseButton.new()
+			click.button_index = int(data)
+			click.pressed = true
+			Input.parse_input_event(click)
+			await delay(.05)
+			click = click.duplicate()
+			click.pressed = false
+			Input.parse_input_event(click)
 		"inspect": p.inspect(load("res://resources/notes/note_tutorial.tres"))
 		"uninspect": p.uninspect()
 		"message":
@@ -65,6 +78,7 @@ func probe(label: String) -> void:
 	var p = Util.Player()
 	var sp = p.get_node_or_null("CoopSpectator")
 	var row := {"target":sp.target_id if sp != null else 0, "ids":sp._eligible() if sp != null else [], "current":sp != null and sp.current,
+		"yaw":sp.orbit_yaw if sp != null else 0.0, "distance":sp.orbit_distance if sp != null else 0.0, "basis":sp.global_basis.z if sp != null else Vector3.ZERO,
 		"feed":feed()._target, "active":not feed().interaction_view(feed()._target).is_empty(), "image":feed()._picture.visible, "frames":feed().frames_received, "frame_bytes":feed().last_frame_bytes,
 		"text":str(feed()._view.get("text", "")), "source_text":p.hud.simple_message.text, "inspection":p.in_inspection(), "focus":p.in_focus(), "dead":p._dead,
 		"reading":p._reading_messages, "frozen":p._frozen, "processing":p.is_processing(), "ended":ended_messages, "blur":p.cam.attributes.dof_blur_amount,
@@ -96,6 +110,14 @@ func run() -> void:
 	check(data[observer].current and data[observer].ids.size() == players - 1, "dead player sees all living peers")
 	if players == 4:
 		var ids: Array = data[observer].ids
+		var before: Dictionary = data[observer]
+		op(observer, "orbit"); op(observer, "click", MOUSE_BUTTON_WHEEL_DOWN); await delay(.4)
+		data = await sample_view("orbit_zoom")
+		check(data[observer].target == before.target and data[observer].distance > before.distance and before.basis.distance_to(data[observer].basis) > .1, "mouse orbits and zooms same survivor")
+		op(observer, "click", MOUSE_BUTTON_LEFT); await delay(.3)
+		data = await sample_view("click_next"); check(data[observer].target == ids[1], "mouse selects another client")
+		op(observer, "click", MOUSE_BUTTON_RIGHT); await delay(.3)
+		data = await sample_view("click_previous"); check(data[observer].target == ids[0], "mouse cycles back")
 		op(observer, "physical", KEY_BRACKETRIGHT); await delay(.3)
 		data = await sample_view("physical_next"); check(data[observer].target == ids[1], "physical bracket reaches root despite player SubViewport")
 		op(observer, "physical", KEY_PAGEDOWN); await delay(.3)

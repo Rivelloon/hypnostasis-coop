@@ -350,9 +350,7 @@ func _publish_waiting() -> void:
 	var board = _session().get_node_or_null("Scoreboard")
 	for peer in _proposal.participants:
 		if _proposal.yes.has(peer): continue
-		var row: Dictionary = board.rows.get(peer, {}) if board != null else {}
-		var fallback := CoopUI.text("玩家 %d", "Player %d") % peer
-		names.append(str(row.get("name", fallback)).replace("\n", " ").replace("\r", " ").left(16))
+		names.append(str(board.display_name(peer)).left(16))
 	_waiting_names = names
 	_vote_progress.rpc(int(_proposal.id), names)
 

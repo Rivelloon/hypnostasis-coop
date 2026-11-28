@@ -109,9 +109,7 @@ func set_dead(dead: bool) -> void :
 
 func _display_name() -> String:
 	var board: = get_parent().get_node_or_null("Scoreboard") if get_parent() else null
-	if board != null and board.rows.has(peer_id):
-		return board.rows[peer_id].name
-	return "Player %d" % peer_id
+	return board.display_name(peer_id) if board != null else "Teammate"
 
 func _refresh_label() -> void :
 	if _label:

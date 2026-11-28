@@ -115,7 +115,11 @@ func act(action: String, data: Variant=null) -> void:
 			await delay(1)
 			var root=get_tree().current_scene
 			check(root.get_node("Control").scale.is_equal_approx(Vector2(1.5,1.5)),"returned menu reapplies scale even unchanged resolution")
-			check(root.get_node("Control/MarginContainer/VBoxContainer").has_node("CoopButton"),"returned menu retains lobby entry")
+			var menu = root.get_node("Control/MarginContainer/VBoxContainer")
+			var ref_button = menu.get_child(0)
+			var coop_button = menu.get_node("CoopButton")
+			check(coop_button.get_theme_font_size("font_size") == ref_button.get_theme_font_size("font_size"),"returned coop button matches new game font size")
+			print("MENU_FONT ",ref_button.name," ",ref_button.get_class()," ",ref_button.get_theme_font_size("font_size")," ",ref_button.get_children())
 			print("MATERIAL_FINAL ",role," ",not failed)
 			get_tree().quit(2 if failed else 0)
 

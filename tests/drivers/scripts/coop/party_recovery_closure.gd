@@ -94,6 +94,13 @@ func command(action: String, data: Variant=null) -> void:
 			check(await until(func():return Util.is_in_main_menu() and (session()==null or not session().is_online()),35),"host loss returns client to menu")
 			check(answers.has("lost_host") and answers.lost_host[1]=="disconnected","host loss resolves outstanding save callback")
 			check(not get_tree().paused,"host-loss menu remains usable")
+			await delay(.5)
+			var menu = get_tree().current_scene.get_node("Control/MarginContainer/VBoxContainer")
+			var coop = menu.get_node("CoopButton")
+			check(coop.get_theme_font_size("font_size") == menu.get_child(0).get_theme_font_size("font_size"), "host-loss menu retains authored font size")
+			for entry in menu.get_children():
+				if entry is Control: print("MENU_ENTRY ",entry.name," ",entry.get_class()," font=",entry.get_theme_font_size("font_size")," text=",entry.get("text"))
+
 			_finish(not failed)
 		"exit_clean": finish(not failed)
 
@@ -218,6 +225,13 @@ func run() -> void:
 		"actor_drop": await actor_drop()
 		"whole_state": await whole_state()
 		"host_loss":
+			var board = session().get_node("Scoreboard")
+			var expected: String = board.display_name(guest)
+			check(board.rows.has(guest) and expected != str(guest), "guest has a registered display name")
+			# Simulate a missed registration. The next ordinary roster reports the missing row.
+			board.rows.erase(guest)
+			check(await until(func(): return board.rows.has(guest) and board.display_name(guest) == expected, 8), "lost guest registration repaired by client")
+			check(session().get_remote_players()[guest]._display_name() == expected, "remote actor displays registered nickname")
 			send(guest,"host_loss_client")
 			check(await until(func():return answers.has("loss_armed") and saves().saving(),8),"host exits with a real pending client save")
 			_finish(not failed)

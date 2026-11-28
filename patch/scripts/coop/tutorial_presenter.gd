@@ -1,4 +1,5 @@
 extends Node
+const SHARED_LESSONS := ["room_crimson_hint", "laptop_magnum_hint", "apartment_helix_hint", "parking_power_notification", "missing_person_found"]
 ## Shared, presentation-only first-use lessons. Notes, choices and upgrade
 ## callbacks stay local. Knowledge is shared; individual rune levels are not.
 var catalog: Dictionary = {}
@@ -17,16 +18,28 @@ func _ready() -> void:
 
 func _online() -> bool: return get_parent().is_online()
 
+func learned_symbol(symbol: int) -> void:
+	# Discovery also comes from Anima's Luna purchase and SharedProgress, not
+	# only a note. Each new knowledge grant queues its own presentation; the
+	# existing authoritative grant/sync still owns who actually learns it.
+	if not _online() or Util.World() == null or symbol <= TransformationCircle.Symbol.NONE or symbol >= TransformationCircle.Symbol.size(): return
+	var key := "symbol:" + str(symbol)
+	if not catalog.has(key): catalog[key] = {"symbol":symbol}
+	if not seen.has(key) and key != _active and key not in _queue: _queue.append(key)
+
 func share_event(event: Node) -> bool:
 	if not _online() or not _lesson_event(event): return false
 	_request(Util.World().scene_file_path, str(Util.World().get_path_to(event)))
 	return true
 
 func _lesson_event(event: Node) -> bool:
-	if not event is EventMessage or not event.message_code.begins_with("tutorial_") or event.event_message_end != null: return false
+	if not event is EventMessage or not _lesson_code(event.message_code) or event.event_message_end != null: return false
 	for choice in event.choice_events:
 		if choice != null: return false
 	return true
+
+static func _lesson_code(code: String) -> bool:
+	return code.begins_with("tutorial_") or code in SHARED_LESSONS
 
 func share_symbol(note: Node) -> bool:
 	if not _online() or Util.Player() == null or Util.Player().alchemy_symbols.has(note.symbol): return false
@@ -145,7 +158,7 @@ static func valid_saved(data: Variant, campaign: bool) -> bool:
 	var items = data if campaign else data.get("seen",{})
 	if not items is Dictionary or items.size() > 128: return false
 	for key in items:
-		if not key is String or key.length()>160 or not (key.begins_with("message:tutorial_") or key.begins_with("symbol:")): return false
+		if not key is String or key.length()>160 or not ((key.begins_with("message:") and _lesson_code(key.trim_prefix("message:"))) or key.begins_with("symbol:")): return false
 		if not campaign:
 			if items[key] != true: return false
 			continue

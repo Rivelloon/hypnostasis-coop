@@ -613,6 +613,7 @@ func _net_revive() -> void :
 
 func _revive_local(p: Node) -> void :
 	var screen_was_up: bool = p.hud.screen_die.visible
+	p.cancel_death_presentation()
 	p._dead = false # Releasing spectator must not bring the death cover back.
 	var spectator = p.get_node_or_null("CoopSpectator")
 	if spectator != null:

@@ -1,0 +1,31 @@
+{
+  "label": "spectator-audit-1-26923420-a",
+  "scope": "Original engine read-only spectator interaction, input and lifecycle regression; declared deaths and room focus. Audit reads exported scenes without gameplay. Not continuous campaign or cross-PC.",
+  "port": 26521,
+  "timeout": 600,
+  "mute_audio": true,
+  "args": [
+    "--lesson-source-audit"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "spectator-audit-1-26923420-a-0",
+      "gpu": false,
+      "args": [],
+      "connection": false
+    }
+  ],
+  "required_markers": [
+    "LESSON_AUDIT_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/lesson_source_audit.gd"
+  ]
+}

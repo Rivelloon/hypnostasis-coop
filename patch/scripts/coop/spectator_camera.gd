@@ -31,7 +31,7 @@ func _eligible() -> Array:
 	var ids := []
 	for id in session.get_remote_players():
 		var actor = session.get_remote_players()[id]
-		if is_instance_valid(actor) and actor.is_visible_in_tree() and not actor.is_dead():
+		if id in session.peers_in_scene() and is_instance_valid(actor) and actor._has_state and actor.is_visible_in_tree() and not actor.is_dead():
 			ids.append(id)
 	ids.sort()
 	return ids
@@ -62,6 +62,24 @@ func _physics_process(_delta: float) -> void:
 	if not ids.has(target_id):
 		target_id = ids[0]
 	var actor = session.get_remote_players()[target_id]
+	var feed = session.get_node_or_null("SpectatorFeed")
+	var interaction: Dictionary = feed.interaction_view(target_id) if feed != null and feed.local_view_allowed(player) else {}
+	if not interaction.is_empty():
+		global_transform = interaction.camera
+		fov = clampf(float(interaction.fov), 20.0, 140.0)
+	else:
+		_follow_third_person(actor)
+	make_current()
+	if player.hud.screen_die.visible:
+		_hid_death_screen = true
+		player.hud.screen_die.hide()
+	var zh := TranslationServer.get_locale().begins_with("zh")
+	var hint := ("   [ / ] 或 PageUp / PageDown 切换" if zh else "   [ / ] or PageUp / PageDown to switch") if ids.size() > 1 else ""
+	_caption.text = ("旁观 · " if zh else "Spectating · ") + actor._short_name() + hint
+	_caption.visible = not player.hud.esc_menu.visible and interaction.is_empty()
+
+func _follow_third_person(actor: Node3D) -> void:
+	fov = player.cam.fov
 	var height := clampf(actor.eye_position.y - actor._feet_target.y, 0.7, 2.1)
 	var pivot: Vector3 = actor.global_position + Vector3.UP * height
 	var arm: Vector3 = actor.global_basis.z.normalized() * 2.8 + Vector3.UP * 0.45
@@ -73,25 +91,20 @@ func _physics_process(_delta: float) -> void:
 		distance = maxf(0.0, pivot.distance_to(hit.position) - 0.18)
 	global_position = pivot + arm.normalized() * distance
 	look_at(pivot - actor.global_basis.z, Vector3.UP)
-	make_current()
-	if player.hud.screen_die.visible:
-		_hid_death_screen = true
-		player.hud.screen_die.hide()
-	var zh := TranslationServer.get_locale().begins_with("zh")
-	var hint := ("   [ / ] 切换" if zh else "   [ / ] switch") if ids.size() > 1 else ""
-	_caption.text = ("旁观 · " if zh else "Spectating · ") + actor._short_name() + hint
-	_caption.visible = not player.hud.esc_menu.visible
 
-func _input(event: InputEvent) -> void:
+func handle_switch(event: InputEvent) -> bool:
 	if not current or get_tree().paused or player.hud.esc_menu.visible or not event is InputEventKey or not event.pressed or event.echo:
-		return
-	if CoopUI.text_entry_active(get_tree()) or event.keycode not in [KEY_BRACKETLEFT, KEY_BRACKETRIGHT]:
-		return
+		return false
+	var feed = session.get_node_or_null("SpectatorFeed")
+	if CoopUI.text_entry_active(get_tree()) or (feed != null and not feed.local_view_allowed(player)): return false
+	var code: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	var direction := 1 if code in [KEY_BRACKETRIGHT, KEY_PAGEDOWN] else (-1 if code in [KEY_BRACKETLEFT, KEY_PAGEUP] else 0)
+	if direction == 0: return false
 	var ids := _eligible()
 	if ids.size() < 2:
-		return
-	target_id = ids[posmod(ids.find(target_id) + (1 if event.keycode == KEY_BRACKETRIGHT else -1), ids.size())]
-	get_viewport().set_input_as_handled()
+		return false
+	target_id = ids[posmod(maxi(0, ids.find(target_id)) + direction, ids.size())]
+	return true
 
 func release_view() -> void:
 	if current and is_instance_valid(player) and player.is_inside_tree() and is_instance_valid(player.cam) and player.cam.is_inside_tree():

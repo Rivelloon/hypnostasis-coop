@@ -1,6 +1,8 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/lesson_source_audit.gd": "d9cebcb21640599e00871e7a0a620b2813014e52aefce493751a65cfc6689b33",
+    "scripts/coop/spectator_interaction_case.gd": "b3b995df66fc4ce9c34164c615e9a851fb1a26b2b20b0497c96d2ba7b9251bf4",
     "scripts/coop/party_feedback_case.gd": "383e61ae9fc2d1c5a5fc852c23482c35ebd9e02426f9d220140363bb22cbefe7",
     "scripts/coop/remote_walk_case.gd": "33a5906d3cee85f2bdd035d024b6366f20c8f1296dc716aa76335f6ccd95f465",
     "scripts/coop/encounter_controls.gd": "2d620b9a66660a63c2fedecccd13f71b4acdb078f03ecc97d381e3fc16a56c7a",
@@ -72,6 +74,8 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "LessonSourceAudit": "res://scripts/coop/lesson_source_audit.gd",
+    "SpectatorInteractionCase": "res://scripts/coop/spectator_interaction_case.gd",
     "RemoteWalkCase": "res://scripts/coop/remote_walk_case.gd",
     "PartyFeedbackCase": "res://scripts/coop/party_feedback_case.gd",
     "RoomCapacityCase": "res://scripts/coop/room_capacity_case.gd",
@@ -112,5 +116,5 @@
       "reason": "G logging-only original-derived FS was misclassified as private in first migration; retained byte-identical only for history. Actual use requires explicit diagnostics/g overlay."
     }
   },
-  "revision": "26923420-room-capacity"
+  "revision": "26923420-spectator-interactions"
 }

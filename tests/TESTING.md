@@ -154,3 +154,10 @@ python -B tests/tools/run_case.py --spec tests/cases/26923420/altar-travel-26923
 死者仍属于全队加载与保存成员，不能为了让用例通过从名单删除。存活端与死亡端都需要样本；只见房主复活不能判定全队通过。相关证据、驱动字节与失败迭代见[法阵复活增量](../metadata/altar-revival-26923420.json)。旧救援丢回执、复杂存读及开场团灭用例在同包做定向回归；不重刷平地和常规战斗。
 
 固定网络入口：本机可建立 `.local/runner_config.json`，例如 `{"stable_executable":".local/altar-runtime-d/HypnostasisCoop.exe"}`。runner 默认使用此入口，显式 `--executable` 优先；测试包仍取 `--runtime`，EXE 和所有原生 DLL 必须与包的构建指纹完全匹配。固定入口应保留 `.keep-runtime`，不能随着旧包清理删除。Windows 已放行的路径可重复使用，减少新 EXE 路径引发的询问；这不会关闭系统防火墙或改变其他程序许可。其他机器应使用各自已允许的实际路径，配置不提交仓库。
+
+
+## 2026-11-27 旁观与后续介绍续篇
+
+新增 `spectator-spectator-4-26923420-a`（无窗口四端）和 `spectator-spectator-2-26923420-a`（双端 GPU 静音）。复用一个 runtime；前者验证物理键/备用键、目标死亡与退出、只读视图和生命周期；后者在完成渲染帧后确认截图保存，防止下一条测试命令先关闭画面。纸条使用原 Inspection，电脑房以显式玩家相机起点验证真实笔记本聚焦锚点，不声称原开场已完整播放。
+
+`spectator-audit-1-26923420-a` 只读遍历 PackedScene 属性，不实例化地图玩法；输出 `lesson_sources.json` 保留本地，仓库仅存去除原文后的入口索引。它不证明剧情或地图走通。当前字段/状态和证据见 `metadata/party-observer-26923420.json` 与 `docs/game/旁观交互与后续介绍-2026-11-27.md`。

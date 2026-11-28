@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		return
 	if not _modules_added:
 		_modules_added = true
-		for spec in [["TutorialPresenter", "tutorial_presenter"], ["SceneBarrier", "scene_barrier"], ["TravelCoordinator", "travel_coordinator"], ["PartyLife", "party_life"], ["RescueCoordinator", "rescue_coordinator"], ["RecoveryPanel", "recovery_panel"]]:
+		for spec in [["TutorialPresenter", "tutorial_presenter"], ["SceneBarrier", "scene_barrier"], ["TravelCoordinator", "travel_coordinator"], ["PartyLife", "party_life"], ["RescueCoordinator", "rescue_coordinator"], ["RecoveryPanel", "recovery_panel"], ["SpectatorFeed", "spectator_feed"]]:
 			var n: Node = load("res://scripts/coop/" + spec[1] + ".gd").new()
 			n.name = spec[0]
 			session.add_child(n)

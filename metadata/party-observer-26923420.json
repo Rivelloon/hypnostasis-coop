@@ -1,0 +1,166 @@
+{
+  "game_build": "26923420",
+  "baseline_commit": "69a3f2ecb70e289f5de0fecd6d511946b1c58d42",
+  "status": "SCOPED_LOCAL_ACCEPTANCE_PASSED",
+  "final_runtime": ".local/spectator-runtime-c",
+  "original_sha256": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
+  "engine_sha256": "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884",
+  "patch_sha256_with_private_drivers": "fdf62c7146414b847be55e3745f2350e57f5c67f3146a9a31d3577032f9ce615",
+  "production_source_count": 178,
+  "changed_production_sources": {
+    "scripts/coop/bootstrap.gd": "96405cae5a08de0f4c82d34a086cd9d013c00847255b279056c862c4ae9d8f55",
+    "scripts/coop/spectator_camera.gd": "8b299273cebec9cd07a4d0844f03c6e316c023829a5605e54f8c8a0721ec7ad9",
+    "scripts/coop/spectator_feed.gd": "0970528c0fa5c5a67d7f2737ab10188b94a2c5f0a346613020c46c89b49d8862",
+    "scripts/coop/tutorial_presenter.gd": "ecd7bb9cededee9517c17d06371ae2ffdaa89d14f45c55f8f986df84d67003a2",
+    "scripts/mp/session/mp_session.gd": "e789880dd2528f9148fb0635b57bca99f99db36499e74abe83350993382fd756",
+    "scripts/player/player.gd": "013e1f6430270f74f961f49e868bfe20e833087cc2cb93bb3bd034f12cb9d1dc"
+  },
+  "cases": [
+    {
+      "directory": ".local/spectator-source-c",
+      "pass": true,
+      "elapsed_seconds": 17.8,
+      "result_sha256": "10a345b46270454ff359a8b45ff94510a279095ff9eb1637a19631c969fc9313",
+      "pack_sha256": "fbc84269532401dd56a196be5afb84f09f47b0d98c510734d3e7361a89620c9d",
+      "members": 1,
+      "scope": "original-engine scoped local regression"
+    },
+    {
+      "directory": ".local/spectator-four-c",
+      "pass": true,
+      "elapsed_seconds": 81.2,
+      "result_sha256": "81ca608dbafd0ee41dbfda7ff3a377e1c54230285f3e8f3c8955bf793d1a3f8b",
+      "pack_sha256": "fbc84269532401dd56a196be5afb84f09f47b0d98c510734d3e7361a89620c9d",
+      "members": 4,
+      "scope": "original-engine scoped local regression"
+    },
+    {
+      "directory": ".local/spectator-gpu-c",
+      "pass": true,
+      "elapsed_seconds": 88.52,
+      "result_sha256": "43f5e599dc108547af0cdb0f305a0e541b9590b6ffcd071d6588a9e7b30779b8",
+      "pack_sha256": "fbc84269532401dd56a196be5afb84f09f47b0d98c510734d3e7361a89620c9d",
+      "members": 2,
+      "scope": "GPU local two-process rendered interactions"
+    },
+    {
+      "directory": ".local/spectator-checkpoint-c",
+      "pass": true,
+      "elapsed_seconds": 44.65,
+      "result_sha256": "46f517c86d324a0f19b3f55370394e4489673194c0c0752003534dcd42c4cbda",
+      "pack_sha256": "fbc84269532401dd56a196be5afb84f09f47b0d98c510734d3e7361a89620c9d",
+      "members": 2,
+      "scope": "original-engine scoped local regression"
+    },
+    {
+      "directory": ".local/spectator-travel-c",
+      "pass": true,
+      "elapsed_seconds": 40.64,
+      "result_sha256": "fd170960119e4034382353e151c7c2e6742e92d6694124a388e46a4091312166",
+      "pack_sha256": "fbc84269532401dd56a196be5afb84f09f47b0d98c510734d3e7361a89620c9d",
+      "members": 4,
+      "scope": "original-engine scoped local regression"
+    },
+    {
+      "directory": ".local/spectator-camera-c",
+      "pass": true,
+      "elapsed_seconds": 67.18,
+      "result_sha256": "20a03f198a43175137a4cb0ea8921680d83b3115753f4308bc8c311b2cd931f0",
+      "pack_sha256": "fbc84269532401dd56a196be5afb84f09f47b0d98c510734d3e7361a89620c9d",
+      "members": 4,
+      "scope": "original-engine scoped local regression"
+    },
+    {
+      "directory": ".local/spectator-lessons-a",
+      "pass": true,
+      "elapsed_seconds": 163.08,
+      "result_sha256": "d8f0f95ec94ea9c9cd375ff9036c10a20f5530545c8d0ed47bf7f35d9177bfdb",
+      "pack_sha256": "486e571b3a89214b6ea94864931a12f4fd1647892b9b1ffdde0fbcc594e933bc",
+      "members": 1,
+      "scope": "static scene metadata"
+    }
+  ],
+  "first_attempt": {
+    "directory": ".local/spectator-gpu-a",
+    "result": "fixture failures, retained",
+    "details": [
+      "Room entry retained authored camera; corrected declared isolated focus setup to explicitly select Player camera. Production does not override authored scenes to pass the test.",
+      "Initial screenshot raced next local-reading action; capture now waits for render and per-member capture ACK. A screenshots are not acceptance images."
+    ]
+  },
+  "intermediate": {
+    "directory": ".local/spectator-gpu-b",
+    "pass": true,
+    "superseded_by": "C: visual caption separation, recovery confirmation yield, invalid-frame clearing"
+  },
+  "rendered_evidence": [
+    {
+      "path": ".local/spectator-gpu-c/guest1/Roaming/HypnostasisCoop/spectator_machine.png",
+      "sha256": "953ca1c3a4800a7cb83af796a890c99582fd28d53f14cc01f099aba5e0fcf749",
+      "bytes": 159084
+    },
+    {
+      "path": ".local/spectator-gpu-c/guest1/Roaming/HypnostasisCoop/spectator_note.png",
+      "sha256": "425ba63f53e021154009f2f3b25eff81be3a890200494aca0cdf35bbcb8a99cd",
+      "bytes": 359512
+    },
+    {
+      "path": ".local/spectator-gpu-c/guest1/Roaming/HypnostasisCoop/spectator_received_machine.png",
+      "sha256": "85486e51959f28fe00a9ba9a8e9229748d3be09d1b8deb6e5290e62e332994de",
+      "bytes": 97122
+    },
+    {
+      "path": ".local/spectator-gpu-c/guest1/Roaming/HypnostasisCoop/spectator_received_note.png",
+      "sha256": "ce43095c890caf011ca3ab6ed55d7b9fdd624d339efd9cb2b83b7153661ffed2",
+      "bytes": 271984
+    },
+    {
+      "path": ".local/spectator-gpu-c/host/Roaming/HypnostasisCoop/spectator_machine.png",
+      "sha256": "86ed6f50b2eeb9f7ecff094b82d1c5027cd6c30d1c9d8ac8a1b02a1f1569a177",
+      "bytes": 128399
+    },
+    {
+      "path": ".local/spectator-gpu-c/host/Roaming/HypnostasisCoop/spectator_note.png",
+      "sha256": "cbed012e9106c7070ee8f77b715e6a62c7daf1d3f9968092fe1e24be97ce9c04",
+      "bytes": 558947
+    }
+  ],
+  "reviewed_engine_messages": [
+    "No GDScript script/parse errors or failed assertions in accepted cases.",
+    "Original shader custom_samplers messages during headless scene loads and rune flashes.",
+    "GPU fixture world replacement logs one renderer reflection-probe null-scenario message; both endpoints complete subsequent save/reload and render assertions.",
+    "Original extension-plugin unregister and resource-in-use messages at process shutdown."
+  ],
+  "limits": [
+    "Not a new continuous campaign completion or Steam cross-PC acceptance.",
+    "Interaction transport up to 5 fps, width 1280, bounded JPEG; real network bandwidth and packet-loss experience remain to be checked.",
+    "Room machine uses authored laptop focus with explicitly selected player camera; no charger transaction or natural room entry completion claimed.",
+    "Non-note Luna test exercises actual add_symbol and SharedProgress grant path, not purchase debit transaction.",
+    "225 metadata resources include original test maps and components, not 225 playable maps."
+  ],
+  "rules_unchanged": {
+    "load": "host initiates; no unanimous vote",
+    "save": "living host or guest can request whole checkpoint",
+    "altar_revival": "only successful committed Verdigris save; opening/closing alone does not revive",
+    "steam_install": "untouched",
+    "human_profiles": "untouched",
+    "AI_Boss": "untouched"
+  },
+  "cleanup": {
+    "released_bytes": 5218774658,
+    "retired_runtime_directories": [
+      "capacity-runtime-d",
+      "spectator-runtime-a",
+      "spectator-runtime-b"
+    ],
+    "cache_removal": "automatic approval review rejected recursive graphics-cache deletion: blocked by policy; no more specific reason returned",
+    "cache_bytes_retained": 381127392.0,
+    "cache_directories_retained": 12,
+    "retained": [
+      "current spectator-runtime-c",
+      "stable authorized altar-runtime-d executable and DLLs",
+      "previous accepted feedback-runtime-m",
+      "all logs, hashes, key saves and GPU captures"
+    ]
+  }
+}

@@ -1,0 +1,956 @@
+{
+  "game_build": "26923420",
+  "scope": "PackedScene metadata inspection, not map playthrough. Includes original developer/test scenes and nested resources. Original prose and assets excluded. Script-generated text audited separately in the documentation.",
+  "input_baseline": "69a3f2ecb70e289f5de0fecd6d511946b1c58d42",
+  "case": "spectator-audit-1-26923420-a",
+  "evidence": ".local/spectator-lessons-a",
+  "raw_report_sha256": "4dc76a504eae8dd7374d2090ebfaabb54608551d85d5d7d5658b5e3e91672dd4",
+  "top_level_scene_count": 225,
+  "raw_rows": 111,
+  "unique_rows": 101,
+  "failed": [],
+  "paths": [
+    "res://entities/notes/note2.tscn",
+    "res://entities/notes/note_apartment_desk.tscn",
+    "res://entities/notes/note_attunement.tscn",
+    "res://entities/notes/note_b2_lighting.tscn",
+    "res://entities/notes/note_be_with_her.tscn",
+    "res://entities/notes/note_cave_closure.tscn",
+    "res://entities/notes/note_combat_guide.tscn",
+    "res://entities/notes/note_combat_guide2.tscn",
+    "res://entities/notes/note_elixir_green.tscn",
+    "res://entities/notes/note_elixir_red.tscn",
+    "res://entities/notes/note_elixirs.tscn",
+    "res://entities/notes/note_find_missing_persons.tscn",
+    "res://entities/notes/note_garden_map.tscn",
+    "res://entities/notes/note_giver_her_back.tscn",
+    "res://entities/notes/note_group_therapy.tscn",
+    "res://entities/notes/note_homunculus.tscn",
+    "res://entities/notes/note_incense.tscn",
+    "res://entities/notes/note_inventory.tscn",
+    "res://entities/notes/note_keycard_machine.tscn",
+    "res://entities/notes/note_keycard_upgrade.tscn",
+    "res://entities/notes/note_lar_photo_puzzle.tscn",
+    "res://entities/notes/note_letter.tscn",
+    "res://entities/notes/note_lighthouse.tscn",
+    "res://entities/notes/note_lost_security_keycard.tscn",
+    "res://entities/notes/note_lunatic1.tscn",
+    "res://entities/notes/note_lunatic2.tscn",
+    "res://entities/notes/note_lunatic3.tscn",
+    "res://entities/notes/note_lunatic4.tscn",
+    "res://entities/notes/note_map_cave1.tscn",
+    "res://entities/notes/note_map_cave2.tscn",
+    "res://entities/notes/note_map_cave3.tscn",
+    "res://entities/notes/note_map_parking1.tscn",
+    "res://entities/notes/note_map_parking2.tscn",
+    "res://entities/notes/note_map_sewer1.tscn",
+    "res://entities/notes/note_map_sewer2.tscn",
+    "res://entities/notes/note_map_sewer2a.tscn",
+    "res://entities/notes/note_map_slaughterhouse1.tscn",
+    "res://entities/notes/note_map_slaughterhouse2.tscn",
+    "res://entities/notes/note_map_slaughterhouse3.tscn",
+    "res://entities/notes/note_newspaper_crash.tscn",
+    "res://entities/notes/note_no_keycard_access.tscn",
+    "res://entities/notes/note_no_longer_human.tscn",
+    "res://entities/notes/note_observation1.tscn",
+    "res://entities/notes/note_observation2.tscn",
+    "res://entities/notes/note_observation3.tscn",
+    "res://entities/notes/note_observation4.tscn",
+    "res://entities/notes/note_observation5.tscn",
+    "res://entities/notes/note_observation6.tscn",
+    "res://entities/notes/note_park_puzzle.tscn",
+    "res://entities/notes/note_parking_generator_manual.tscn",
+    "res://entities/notes/note_parking_generator_spare_battery.tscn",
+    "res://entities/notes/note_parking_lot_entrance.tscn",
+    "res://entities/notes/note_parking_power_source.tscn",
+    "res://entities/notes/note_poem1.tscn",
+    "res://entities/notes/note_psyche_child.tscn",
+    "res://entities/notes/note_sanity_loss.tscn",
+    "res://entities/notes/note_shadows.tscn",
+    "res://entities/notes/note_solitude.tscn",
+    "res://entities/notes/note_status1.tscn",
+    "res://entities/notes/note_status2.tscn",
+    "res://entities/notes/note_status3.tscn",
+    "res://entities/notes/note_steppenwolf.tscn",
+    "res://entities/notes/note_sulfur_mine.tscn",
+    "res://entities/notes/note_surgeon_warning.tscn",
+    "res://entities/notes/note_symbol_aether.tscn",
+    "res://entities/notes/note_symbol_salt.tscn",
+    "res://entities/notes/note_symbol_sulfur.tscn",
+    "res://entities/notes/note_symbol_verdigris.tscn",
+    "res://entities/notes/note_tent.tscn",
+    "res://entities/notes/note_tutorial.tscn",
+    "res://entities/notes/note_wear_equipment.tscn",
+    "res://entities/notes/recipe_advanced_munition.tscn",
+    "res://entities/notes/recipe_botany.scn",
+    "res://entities/notes/recipe_intravenous.scn",
+    "res://entities/notes/recipe_light_firearms1.scn",
+    "res://entities/notes/recipe_light_firearms2.scn",
+    "res://entities/notes/recipe_medicine1.scn",
+    "res://entities/notes/recipe_medicine2.scn",
+    "res://scenes/abyss/abyss1.tscn",
+    "res://scenes/abyss/abyss1_base.tscn",
+    "res://scenes/abyss/abyss2.tscn",
+    "res://scenes/abyss/abyss2_base.tscn",
+    "res://scenes/abyss/abyss3.tscn",
+    "res://scenes/abyss/abyss3_base.tscn",
+    "res://scenes/abyss/abyss4.tscn",
+    "res://scenes/abyss/abyss4_base.tscn",
+    "res://scenes/abyss/dark_room.scn",
+    "res://scenes/abyss/dark_room_base.scn",
+    "res://scenes/abyss/dark_room_base_abnormal.scn",
+    "res://scenes/apartment/apartment1.scn",
+    "res://scenes/apartment/apartment1_animation_only.scn",
+    "res://scenes/apartment/apartment1_basement.tscn",
+    "res://scenes/apartment/apartment1a.scn",
+    "res://scenes/backalley/residential1.tscn",
+    "res://scenes/backalley/residential2.tscn",
+    "res://scenes/cave/arena_descension.tscn",
+    "res://scenes/cave/arena_descension_base.tscn",
+    "res://scenes/cave/cave1.tscn",
+    "res://scenes/cave/cave1_base.tscn",
+    "res://scenes/cave/cave1_base_demo.tscn",
+    "res://scenes/cave/cave1_demo.tscn",
+    "res://scenes/cave/cave1a.tscn",
+    "res://scenes/cave/cave2.scn",
+    "res://scenes/cave/cave2a.tscn",
+    "res://scenes/cave/cave3.scn",
+    "res://scenes/cave/cave4.scn",
+    "res://scenes/cave/cave_2a_base.tscn",
+    "res://scenes/cave_test.tscn",
+    "res://scenes/community_center/community_center1.tscn",
+    "res://scenes/community_center/community_center1_alt.scn",
+    "res://scenes/crash_test.tscn",
+    "res://scenes/crash_testb.tscn",
+    "res://scenes/credits.scn",
+    "res://scenes/ending/ending1.tscn",
+    "res://scenes/ending/ending1_base.tscn",
+    "res://scenes/ending/ending2.tscn",
+    "res://scenes/ending/ending2_base.tscn",
+    "res://scenes/ending/ending3.tscn",
+    "res://scenes/ending/ending3_base.tscn",
+    "res://scenes/flower_field/flower_field.scn",
+    "res://scenes/flower_field/flower_field_base.scn",
+    "res://scenes/garden/arena_surgery_room.tscn",
+    "res://scenes/garden/deep_forest1.tscn",
+    "res://scenes/garden/deep_forest_base1.tscn",
+    "res://scenes/garden/garden1.scn",
+    "res://scenes/garden/garden3.scn",
+    "res://scenes/gehenna/gehenna1.tscn",
+    "res://scenes/gehenna/gehenna2.tscn",
+    "res://scenes/gehenna/gehenna_0.tscn",
+    "res://scenes/gehenna/gehenna_cell.tscn",
+    "res://scenes/highway/highway1.tscn",
+    "res://scenes/highway/highway1_base.tscn",
+    "res://scenes/highway/room_highway.tscn",
+    "res://scenes/jump_test.tscn",
+    "res://scenes/lighthouse/lighthouse1.tscn",
+    "res://scenes/lighthouse/lighthouse_base.tscn",
+    "res://scenes/lighthouse/lighthouse_base_inside.tscn",
+    "res://scenes/mp/player/mp_player_body.tscn",
+    "res://scenes/owl_room/owl_room.tscn",
+    "res://scenes/owl_room/owl_room_base.tscn",
+    "res://scenes/parking_lot/parking_lot0_normal.tscn",
+    "res://scenes/parking_lot/parking_lot0_normal_base.tscn",
+    "res://scenes/parking_lot/parking_lot1.scn",
+    "res://scenes/parking_lot/parking_lot1_demo.tscn",
+    "res://scenes/parking_lot/parking_lot1a.scn",
+    "res://scenes/parking_lot/parking_lot1a_demo.scn",
+    "res://scenes/parking_lot/parking_lot2.scn",
+    "res://scenes/parking_lot/parking_lot2_base.scn",
+    "res://scenes/parking_lot/parking_lot3.scn",
+    "res://scenes/parking_lot/parking_lot3_base.scn",
+    "res://scenes/parking_lot/parking_lot_0_base.tscn",
+    "res://scenes/parking_lot/parking_lot_demo_base.tscn",
+    "res://scenes/parking_lot/parking_lot_room_power.tscn",
+    "res://scenes/parking_lot/parking_lot_stair_room.tscn",
+    "res://scenes/parking_lot/parking_lot_stair_room2.tscn",
+    "res://scenes/parking_lot/parking_lot_stair_room_right.tscn",
+    "res://scenes/parking_lot/parking_seq_3.tscn",
+    "res://scenes/parking_lot/room_security.tscn",
+    "res://scenes/precompile_shaders.tscn",
+    "res://scenes/precompile_shaders_targets.scn",
+    "res://scenes/room.scn",
+    "res://scenes/root.tscn",
+    "res://scenes/root_ending2.tscn",
+    "res://scenes/root_ending3.tscn",
+    "res://scenes/sewer/sewer1.tscn",
+    "res://scenes/sewer/sewer2.tscn",
+    "res://scenes/sewer/sewer2_demo.tscn",
+    "res://scenes/sewer/sewer2a.tscn",
+    "res://scenes/sewer/sewer3.tscn",
+    "res://scenes/shooting_range/shooting_range.tscn",
+    "res://scenes/shooting_range/shooting_range_base.tscn",
+    "res://scenes/slaughterhouse/arena_guilt.tscn",
+    "res://scenes/slaughterhouse/arena_guilt_base.tscn",
+    "res://scenes/slaughterhouse/slaughterhouse1.scn",
+    "res://scenes/slaughterhouse/slaughterhouse1_base.scn",
+    "res://scenes/slaughterhouse/slaughterhouse1a.tscn",
+    "res://scenes/slaughterhouse/slaughterhouse1a_base.tscn",
+    "res://scenes/slaughterhouse/slaughterhouse2.scn",
+    "res://scenes/slaughterhouse/slaughterhouse2_base.scn",
+    "res://scenes/slaughterhouse/slaughterhouse2a.scn",
+    "res://scenes/slaughterhouse/slaughterhouse2a_base.scn",
+    "res://scenes/slaughterhouse/slaughterhouse3.scn",
+    "res://scenes/slaughterhouse/slaughterhouse3_base.scn",
+    "res://scenes/slaughterhouse/slaughterhouse3a.scn",
+    "res://scenes/slaughterhouse/slaughterhouse3a_base.scn",
+    "res://scenes/slaughterhouse/slaughterhouse4.scn",
+    "res://scenes/slaughterhouse/slaughterhouse4_base.tscn",
+    "res://scenes/step_test.tscn",
+    "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+    "res://scenes/sulfur_pit/sulfur_pit1_base.tscn",
+    "res://scenes/sulfur_pit/sulfur_pit2.tscn",
+    "res://scenes/sulfur_pit/sulfur_pit2_base.tscn",
+    "res://scenes/sulfur_pit/sulfur_pit3.tscn",
+    "res://scenes/sulfur_pit/sulfur_pit3_base.tscn",
+    "res://scenes/sulfur_pit/sulfur_pit3a.tscn",
+    "res://scenes/sulfur_pit/sulfur_pit3a_base.tscn",
+    "res://scenes/test.tscn",
+    "res://scenes/transition/loading.tscn",
+    "res://scenes/transition/transition1.tscn",
+    "res://scenes/transition/transition1_hard.tscn",
+    "res://scenes/transition/transition2.tscn",
+    "res://scenes/transition/transition3.tscn",
+    "res://scenes/transition/transition4.tscn",
+    "res://scenes/transition/transition_defeated_madness.tscn",
+    "res://scenes/transition/transition_defeated_surgeon.tscn",
+    "res://scenes/transition/transition_defeated_trio.tscn",
+    "res://scenes/transition/tutorial.tscn",
+    "res://scenes/transition/tutorial_base.tscn",
+    "res://scenes/transition/tutorial_light_group1.tscn",
+    "res://scenes/transition/tutorial_light_group2.tscn",
+    "res://scenes/use_for_trailer.tscn",
+    "res://scenes/venue/venue1.scn",
+    "res://scenes/venue/venue1_base.scn",
+    "res://scenes/venue/venue1_chapel.scn",
+    "res://scenes/venue/venue1_chapel_base.scn",
+    "res://scenes/venue/venue1_hotel.scn",
+    "res://scenes/venue/venue1_hotel2.scn",
+    "res://scenes/venue/venue1_hotel_base.scn",
+    "res://scenes/venue/venue1_library.scn",
+    "res://scenes/venue/venue1_library_base.scn",
+    "res://scenes/venue/venue1_lounge.scn",
+    "res://scenes/venue/venue1_lounge_base.tscn",
+    "res://scenes/venue/venue_1_hotel2_base.scn",
+    "res://scenes/world_clock/world_clock.tscn",
+    "res://scenes/world_clock/world_clock_base.tscn"
+  ],
+  "entries": [
+    {
+      "node": ".",
+      "scene": "res://entities/notes/note_symbol_aether.tscn",
+      "script": "res://scripts/notes/note_symbol.gd",
+      "symbol": 2
+    },
+    {
+      "node": ".",
+      "scene": "res://entities/notes/note_symbol_salt.tscn",
+      "script": "res://scripts/notes/note_symbol.gd",
+      "symbol": 5
+    },
+    {
+      "node": ".",
+      "scene": "res://entities/notes/note_symbol_sulfur.tscn",
+      "script": "res://scripts/notes/note_symbol.gd",
+      "symbol": 3
+    },
+    {
+      "node": ".",
+      "scene": "res://entities/notes/note_symbol_verdigris.tscn",
+      "script": "res://scripts/notes/note_symbol.gd",
+      "symbol": 1
+    },
+    {
+      "message_code": "pot",
+      "node": "./LightgroupAbnormal/teapot/StaticBody3D",
+      "scene": "res://scenes/abyss/abyss3_base.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "abyss3_tea",
+      "node": "./LightgroupNormal/teapot/StaticBody3D",
+      "scene": "res://scenes/abyss/abyss3_base.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "dark_room_getting_dark",
+      "node": "./NPCs/negative/StaticBody3D",
+      "scene": "res://scenes/abyss/dark_room.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 3
+    },
+    {
+      "choice_events": "[^\"EventEmit\"]",
+      "message_code": "apartment_toilet",
+      "node": "./StaticBody3D2",
+      "scene": "res://entities/props_static/toilet/toilet2.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "faucet",
+      "node": "./toilet_stuff2/faucet2/GPUParticles3D/StaticBody3D",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "pot",
+      "node": "./Counter8/teapot/StaticBody3D",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "painting",
+      "node": "./drawing_frame1/StaticBody3D/EventMessage",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "simple_message": true,
+      "message_count": 1
+    },
+    {
+      "message_code": "painting",
+      "node": "./drawing_frame3/StaticBody3D/EventMessage",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "simple_message": true,
+      "message_count": 1
+    },
+    {
+      "message_code": "painting",
+      "node": "./drawing_frame4/StaticBody3D/EventMessage",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "simple_message": true,
+      "message_count": 1
+    },
+    {
+      "message_code": "painting",
+      "node": "./drawing_frame2/StaticBody3D/EventMessage",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "simple_message": true,
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"../EventTeleport\", <null>]",
+      "message_code": "trute",
+      "node": "./DumpInteractions/TruteInteract",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "garbage_stomach",
+      "node": "./DumpInteractions/EventTeleport/EventAilment/EventMessage",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "apartment_intercom",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/misc/intercom.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "schoolbag",
+      "node": "./schoolbag/StaticBody3D",
+      "scene": "res://entities/scenes/apartment/apartment_base1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "elevator_unresponsive",
+      "node": "./Node3D/StaticBody3D",
+      "scene": "res://entities/doors/elevator_door2.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "apartment_crow_close",
+      "node": "./NPCs/crow_male/AreaGoodEnough/EventMessage",
+      "scene": "res://scenes/apartment/apartment1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "apartment_dont_belong",
+      "node": "./PuzzleRabbit/StaticBody3D",
+      "scene": "res://scenes/apartment/apartment1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"../EventInteract\"]",
+      "message_code": "extruding_book",
+      "node": "./ShelfDoor/StaticBody3D",
+      "scene": "res://scenes/apartment/apartment1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "apartment_helix_hint",
+      "node": "./TriggerArea2/EventMessage",
+      "scene": "res://scenes/apartment/apartment1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"EventVisibility\"]",
+      "message_code": "apartment_machine",
+      "node": "./washing_machine/StaticBody3D",
+      "scene": "res://scenes/apartment/apartment1_basement.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "node": "./ViewportContainer/Viewport/StaticBody3D",
+      "scene": "res://scenes/cave/cave1a.tscn",
+      "script": "res://scripts/triggers/trigger_interact_symbol_upgrade.gd",
+      "symbol": 2
+    },
+    {
+      "choice_events": "[^\"EventEmit\", <null>]",
+      "node": "./BossBattleLoot",
+      "scene": "res://entities/npc/surgeon.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"EventSceneChange\", <null>]",
+      "message_code": "cc_nightmare_entrance",
+      "node": "./ViewportContainer/Viewport/NavigationRegion3D/Doors/NightmareEntrance",
+      "scene": "res://scenes/community_center/community_center1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "elevator_select_floor",
+      "node": "./StaticBody3D2",
+      "scene": "res://entities/props_dynamic/parking/elevator_system.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "white_tree",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/foliage/unsettling_tree.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "node": "./Sphere/StaticBody3D",
+      "scene": "res://scenes/flower_field/flower_field_base.scn",
+      "script": "res://scripts/triggers/trigger_interact_symbol_upgrade.gd",
+      "symbol": 4
+    },
+    {
+      "auto_trigger_event": "EventVisibility",
+      "message_code": "corpse1",
+      "node": "./NPCs/corpse_interact1",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "auto_trigger_event": "EventVisibility",
+      "message_code": "corpse9",
+      "node": "./NPCs/corpse_interact9",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "auto_trigger_event": "EventVisibility",
+      "message_code": "corpse10",
+      "node": "./NPCs/corpse_interact10",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "gunshot_wound",
+      "node": "./NPCs/ghoul_gun_holder/StaticBody3D",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "missing_person_found",
+      "node": "./MissingPersonsPuzzle/EventPropertiesPosterReward/EventMessage",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 1
+    },
+    {
+      "auto_trigger_event": "EventFocus",
+      "message_code": "missing_person_poster",
+      "node": "./MissingPersonsPuzzle/StaticBody3D",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 3
+    },
+    {
+      "choice_events": "[<null>]",
+      "message_code": "well_rope",
+      "node": "./ViewportContainer/Viewport/NavigationRegion3D/garden_cabin_facade/Chimneynteract/StaticBody3D",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_sign_lighthouse_tunnel",
+      "node": "./cross/StaticBody3D",
+      "scene": "res://entities/scenes/garden/garden_floor.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_sign_comm_center_parking",
+      "node": "./cross2/StaticBody3D",
+      "scene": "res://entities/scenes/garden/garden_floor.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_sign_parking_entrance",
+      "node": "./cross5/StaticBody3D",
+      "scene": "res://entities/scenes/garden/garden_floor.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_sign_playground_tennis_court",
+      "node": "./cross6/StaticBody3D",
+      "scene": "res://entities/scenes/garden/garden_floor.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_sign_comm_center_tunnel",
+      "node": "./cross3/StaticBody3D",
+      "scene": "res://entities/scenes/garden/garden_floor.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_sign_entrance_lighthouse",
+      "node": "./cross4/StaticBody3D",
+      "scene": "res://entities/scenes/garden/garden_floor.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "steering_wheel",
+      "node": "./interact",
+      "scene": "res://entities/scenes/garden/garden_floor.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "odd_toy",
+      "node": "./interact2",
+      "scene": "res://entities/scenes/garden/garden_floor.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_label_tunnel",
+      "node": "./ViewportContainer/Viewport/NavigationRegion3D/garden_floor/door_3/tunnel/StaticBody3D",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"EventTransform\"]",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/outdoor/fountain_tiger.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "choice_events": "[^\"EventTransform\"]",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/outdoor/fountain_komodo_dragon.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "choice_events": "[^\"EventTransform\"]",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/outdoor/fountain_crane.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "choice_events": "[^\"EventTransform\"]",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/outdoor/fountain_tortoise.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "garden_fence_circle",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/fences/fence_circle.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "choice_events": "[^\"../EventTeleportTop\"]",
+      "message_code": "well_rope",
+      "node": "./WellInteract1/StaticBody3D",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"../EventTeleportTop\"]",
+      "message_code": "well_rope",
+      "node": "./WellInteract2/StaticBody3D",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"../EventTeleportBottom\"]",
+      "message_code": "well_rope_down",
+      "node": "./RopeInteract3/StaticBody3D",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_label_parking",
+      "node": "./parking_sign/StaticBody3D",
+      "scene": "res://scenes/garden/garden1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "auto_trigger_event": "EventSound",
+      "message_code": "garden_contraption_door",
+      "node": "./DoorAttic/StaticBody3D",
+      "scene": "res://entities/scenes/garden/garden_cabin.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "auto_trigger_event": "EventFocus",
+      "message_code": "garden_clock",
+      "node": "./Interactable",
+      "scene": "res://entities/props_static/furniture/antique_clock.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_piano",
+      "node": "./piano/StaticBody3D",
+      "scene": "res://entities/scenes/garden/garden_cabin.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "garden_mittens",
+      "node": "./NavigationRegion3D/garden_cabin/mittens/StaticBody3D",
+      "scene": "res://scenes/garden/garden3.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "highway_negative2",
+      "node": "./NPCs/negative2/StaticBody3D",
+      "scene": "res://scenes/highway/highway1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 5
+    },
+    {
+      "message_code": "lighthouse_fire",
+      "node": "./ViewportContainer/Viewport/NavigationRegion3D/lighthouse_base_inside/firepit/StaticBody3D",
+      "scene": "res://scenes/lighthouse/lighthouse1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "parking_power_notification",
+      "node": "./ViewportContainer/Viewport/TriggerAreaPowerSystemNotification/EventMessage",
+      "scene": "res://scenes/parking_lot/parking_lot1.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "parking_b1_entrance_blocked",
+      "node": "./garbage_bin7/StaticBody3D2",
+      "scene": "res://entities/scenes/parking_lot/parking_lot1_base.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "parking_ribbon",
+      "node": "./Cube/StaticBody3D",
+      "scene": "res://entities/props_static/toys/ribbon.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "parking_lock_broken",
+      "node": "./ViewportContainer/Viewport/NavigationRegion3D/Map/warehouse/door_control/reader1",
+      "scene": "res://scenes/parking_lot/parking_lot1.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"EventEmit\", <null>]",
+      "node": "./BossBattleLoot",
+      "scene": "res://entities/npc/abomination.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"EventEmit\"]",
+      "node": "./ViewportContainer/Viewport/Bed/StaticBody3D2",
+      "scene": "res://scenes/room.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "room_calendar",
+      "node": "./ViewportContainer/Viewport/calendar1/StaticBody3D",
+      "scene": "res://scenes/room.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "room_crimson_hint",
+      "node": "./Pickups/EventMessage",
+      "scene": "res://scenes/room.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "laptop_magnum_hint",
+      "node": "./Pickups/EventMessage2",
+      "scene": "res://scenes/room.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "room_clock",
+      "node": "./Area3D/clock1/StaticBody3D",
+      "scene": "res://scenes/room.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sewer_drawing_board",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/toys/drawing_board.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 3
+    },
+    {
+      "message_code": "sewer_old_radio",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/electronics/radio.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "sewer_scooter",
+      "node": "./StaticBody3D",
+      "scene": "res://entities/props_static/toys/scooter.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sewer_naltrexone",
+      "node": "./EntityCullingLower/Node3D/sewer_room_regular2/StaticBody3D",
+      "scene": "res://scenes/sewer/sewer1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "sewer_stationery",
+      "node": "./ViewportContainer/Viewport/NavigationRegion3D/sewer2_lower/pencil_case/StaticBody3D",
+      "scene": "res://scenes/sewer/sewer2a.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"EventEmit\", <null>]",
+      "node": "./BossBattleLoot",
+      "scene": "res://entities/npc/butcher_rabbit.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "node": "./statue/StaticBody3D",
+      "scene": "res://entities/props_static/statues/statue_abstract1.tscn",
+      "script": "res://scripts/triggers/trigger_interact_symbol_upgrade.gd",
+      "symbol": 5
+    },
+    {
+      "message_code": "slaughterhouse_drain_gate",
+      "node": "drain_gate_upper/StaticBody3D",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2a_base.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "slaughterhouse_drain_gate",
+      "node": "drain_gate_lower/StaticBody3D",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2a_base.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "slaughterhouse_ghost",
+      "node": "./NPCs/bear_head/StaticBody3D",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse3.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 3
+    },
+    {
+      "node": "./NPCs/butcher_praying/StaticBody3D",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse4.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "node": "./NPCs/butcher_praying2/StaticBody3D",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse4.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "node": "./NPCs/butcher_praying3/StaticBody3D",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse4.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "event_message_end": "EventTeleport",
+      "message_code": "slaughterhouse_contraption",
+      "node": "./ViewportContainer/Viewport/button_lever/EventSound/EventProperties/EventMessage",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse4.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 1
+    },
+    {
+      "event_message_end": "EventTeleport",
+      "message_code": "slaughterhouse_contraption",
+      "node": "./ViewportContainer/Viewport/button_lever2/EventProperties/EventSound/EventMessage",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse4.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 1
+    },
+    {
+      "event_message_end": "EventTeleport",
+      "message_code": "slaughterhouse_contraption",
+      "node": "./ViewportContainer/Viewport/button_lever3/EventProperties/EventSound/EventMessage",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse4.scn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sulfur_pit_blocked",
+      "node": "./NPCs/StaticBody3D/CSGSphere3D/StaticBody3D",
+      "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sulfur_pit_blocked",
+      "node": "./NPCs/StaticBody3D/CSGSphere3D6/StaticBody3D",
+      "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sulfur_pit_blocked",
+      "node": "./NPCs/StaticBody3D/CSGSphere3D4/StaticBody3D",
+      "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sulfur_pit_blocked",
+      "node": "./NPCs/StaticBody3D/CSGSphere3D5/StaticBody3D",
+      "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sulfur_pit_blocked",
+      "node": "./NPCs/StaticBody3D/CSGSphere3D2/StaticBody3D",
+      "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sulfur_pit_blocked",
+      "node": "./NPCs/StaticBody3D/CSGSphere3D3/StaticBody3D",
+      "scene": "res://scenes/sulfur_pit/sulfur_pit1.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "message_code": "sulfur_pit_entrance_blocked",
+      "node": "./NPCs/StaticBody3D",
+      "scene": "res://scenes/sulfur_pit/sulfur_pit2.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "node": "./ParticleSulfurFire/StaticBody3D",
+      "scene": "res://scenes/sulfur_pit/sulfur_pit3_base.tscn",
+      "script": "res://scripts/triggers/trigger_interact_symbol_upgrade.gd",
+      "symbol": 3
+    },
+    {
+      "node": ".",
+      "scene": "res://entities/npc/despair_corpse.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 2
+    },
+    {
+      "message_code": "tutorial_painkiller",
+      "node": "./EventMessagePainkiller",
+      "scene": "res://scenes/transition/tutorial.tscn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 3
+    },
+    {
+      "message_code": "tutorial_beer",
+      "node": "./EventMessageBeer",
+      "scene": "res://scenes/transition/tutorial.tscn",
+      "script": "res://scripts/events/event_message.gd",
+      "message_count": 2
+    },
+    {
+      "node": "./NPCs/Setup1/StaticBody3D",
+      "scene": "res://scenes/venue/venue1_chapel.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "node": "./NPCs/Setup1/victorian_sofa2/StaticBody3D",
+      "scene": "res://scenes/venue/venue1_chapel.scn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    },
+    {
+      "choice_events": "[^\"EventEmit\", <null>]",
+      "node": "./TriggerInteract",
+      "scene": "res://entities/props_dynamic/venue/iron_maiden.tscn",
+      "script": "res://scripts/triggers/trigger_interact.gd",
+      "message_count": 1
+    }
+  ]
+}

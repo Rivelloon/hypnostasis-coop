@@ -2800,7 +2800,20 @@ func take_damage(damage: float, slow_multipler = 1, damage_type = G.DamageType.N
 
 
 
+var _coop_death_epoch := 0
+var _coop_death_blur: Tween
+
+func cancel_death_presentation() -> void:
+	_coop_death_epoch += 1
+	if _coop_death_blur != null and _coop_death_blur.is_valid(): _coop_death_blur.kill()
+
 func _leave_cutscene_for_death() -> void :
+	# Inspection freezes the player separately from focus. Leaving it open on
+	# death blocks spectator controls, voting and subsequent revival movement.
+	var online_session = get_node_or_null("/root/MPSession")
+	if online_session != null and online_session.is_online():
+		if in_inspection(): uninspect()
+		hud.save_screen.hide()
 	if preload("res://scripts/coop/presentation_view.gd").active(self): return
 	var session = get_node_or_null("/root/MPSession")
 	var view = get_viewport().get_camera_3d()
@@ -2817,6 +2830,8 @@ func _leave_cutscene_for_death() -> void :
 func die():
 	if _dead:
 		return
+	cancel_death_presentation()
+	var death_epoch := _coop_death_epoch
 	_leave_cutscene_for_death()
 	if _is_inventory_open():
 		inventory_viewport.hide()
@@ -2836,12 +2851,12 @@ func die():
 	collision_standing.process_mode = Node.PROCESS_MODE_DISABLED
 	Util.timer(self, 0.5, 
 	func():
-		if not _dead or preload("res://scripts/coop/presentation_view.gd").active(self): return
-		var tween = create_tween()
-		tween.tween_property(cam.attributes, "dof_blur_amount", 0.5, 2))
+		if death_epoch != _coop_death_epoch or not _dead or preload("res://scripts/coop/presentation_view.gd").active(self): return
+		_coop_death_blur = create_tween()
+		_coop_death_blur.tween_property(cam.attributes, "dof_blur_amount", 0.5, 2))
 	Util.timer(self, 2.5, 
 	func():
-		if not _dead or preload("res://scripts/coop/presentation_view.gd").active(self): return
+		if death_epoch != _coop_death_epoch or not _dead or preload("res://scripts/coop/presentation_view.gd").active(self): return
 		hud.screen_die.show()
 		hud.animation.play("die_fade_in"))
 	animation.play("die1")
@@ -2851,6 +2866,7 @@ func die():
 	if Util.World().scene_name == "Tutorial" and not coop_online:
 		Util.timer(self, 5, 
 			func():
+				if death_epoch != _coop_death_epoch: return
 				_dead = false
 				hud.screen_die.hide()
 				hud.animation.play_backwards("die_fade_in")
@@ -2881,7 +2897,7 @@ func die():
 		return
 	Util.timer(self, 7, 
 		func():
-
+			if death_epoch != _coop_death_epoch: return
 			set_process(true)
 			var spectator = get_node_or_null("CoopSpectator")
 			if not _dead or not cam.current or preload("res://scripts/coop/presentation_view.gd").active(self) or (spectator != null and spectator.current):
@@ -2908,6 +2924,8 @@ func die():
 func die_despair():
 	if _dead:
 		return
+	cancel_death_presentation()
+	var death_epoch := _coop_death_epoch
 	_leave_cutscene_for_death()
 	if _is_inventory_open():
 		inventory_viewport.hide()
@@ -2921,14 +2939,14 @@ func die_despair():
 	set_process(false)
 	collision_standing.disabled = true
 	collision_standing.process_mode = Node.PROCESS_MODE_DISABLED
-	var tween = create_tween()
-	tween.tween_property(cam.attributes, "dof_blur_amount", 0.5, 2)
+	_coop_death_blur = create_tween()
+	_coop_death_blur.tween_property(cam.attributes, "dof_blur_amount", 0.5, 2)
 	hud.screen_die.show()
 	hud.animation.play("die_despair_fade_in")
 	Util.play_sound(sound_neck_snap)
 	Util.timer(self, 6, 
 		func():
-
+			if death_epoch != _coop_death_epoch: return
 			set_process(true)
 			var spectator = get_node_or_null("CoopSpectator")
 			if not _dead or not cam.current or preload("res://scripts/coop/presentation_view.gd").active(self) or (spectator != null and spectator.current):
@@ -3193,6 +3211,8 @@ func add_symbol(symbol: TransformationCircle.Symbol) -> void :
 	if alchemy_symbols.has(symbol):
 		return
 	alchemy_symbols[symbol] = true
+	var tutorials = get_node_or_null("/root/MPSession/TutorialPresenter")
+	if tutorials != null: tutorials.learned_symbol(int(symbol))
 
 
 

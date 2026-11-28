@@ -1,0 +1,42 @@
+{
+  "label": "spectator-spectator-2-26923420-a",
+  "scope": "Original engine read-only spectator interaction, input and lifecycle regression; declared deaths and room focus. Audit reads exported scenes without gameplay. Not continuous campaign or cross-PC.",
+  "port": 26522,
+  "timeout": 240,
+  "mute_audio": true,
+  "args": [
+    "--spectator-case=views",
+    "--spectator-players=2",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "spectator-spectator-2-26923420-a-0",
+      "gpu": true,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "spectator-spectator-2-26923420-a-1",
+      "gpu": true,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/spectator_interaction_case.gd",
+    "scripts/coop/party_feedback_case.gd",
+    "scripts/coop/full_campaign_material_fixture.gd"
+  ]
+}

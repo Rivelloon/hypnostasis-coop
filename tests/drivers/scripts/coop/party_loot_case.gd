@@ -4,6 +4,8 @@ extends "res://scripts/coop/economy_case.gd"
 var altar_reply:Array=[]
 
 func _ready() -> void:
+	if not Array(OS.get_cmdline_user_args()).any(func(arg):return str(arg).begins_with("--party-loot-case=")):
+		set_process(false);return
 	super()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--party-loot-case="): case_name=arg.get_slice("=",1)

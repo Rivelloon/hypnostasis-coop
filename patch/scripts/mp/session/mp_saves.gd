@@ -25,6 +25,7 @@ extends Node
 signal headers_changed
 signal player_state_restored(peer: int)
 const CheckpointStore = preload("res://scripts/coop/checkpoint_store.gd")
+const CheckpointValidation = preload("res://scripts/coop/checkpoint_validation.gd")
 const SAVE_SCHEMA := 3
 const TeamWallet = preload("res://scripts/coop/team_wallet.gd")
 const PurchaseCoordinator = preload("res://scripts/coop/purchase_coordinator.gd")
@@ -454,7 +455,7 @@ func _finish_save(gid: int) -> void:
 		"owl_return": _session.get_node("TravelCoordinator").owl_return_checkpoint(),
 		"team_wallet": _wallet().serialize_campaign(),
 		"narrative_campaign": _journal().serialize_campaign() if _journal() != null else {}}
-	if not _valid_body(body) or not CheckpointStore.write(mp_path(g.slot), body):
+	if not _valid_body(body) or not CheckpointStore.write(mp_path(g.slot), body, _valid_body):
 		_abort_save(gid, "write_failed")
 		return
 	_known_parts = players.duplicate(true)
@@ -481,11 +482,12 @@ func _revival_committed() -> void:
 
 func _stock_save() -> Dictionary:
 	var prev: int = FS.current_save_slot
+	_clear_temp()
 	var header: String = FS.SaveGame(temp_slot)
 	FS.current_save_slot = prev
 	var files: = _read_temp()
 	_clear_temp()
-	if header == "" or not files.has("data"):
+	if header == "" or not files.has("data") or not CheckpointValidation.captured_files(files, Util.Player()):
 		return {}
 	return files
 
@@ -740,6 +742,7 @@ func reset_campaign(campaign: String, preserve_admission: bool = false) -> void:
 	_pending_campaign_narrative.clear()
 	_pending_wallet_player.clear()
 	_pending_wallet_campaign.clear()
+	_pending_owl_return.clear()
 	_restore_body.clear()
 	_prepare_backup.clear()
 	_known_parts.clear()
@@ -1010,6 +1013,7 @@ func _valid_files(files: Dictionary, need_world: bool) -> bool:
 		var lines: PackedStringArray = files.data.split("\n")
 		if lines.size() < 4 or lines[0].get_slice(",", 1) != FS.get_version_tag(): return false
 		if not lines[2].begins_with("res://") or not _parse_json(lines[3]) is Dictionary: return false
+		if not CheckpointValidation.world(files.data): return false
 	return true
 
 func _valid_part(part: Dictionary, scene: String) -> bool:

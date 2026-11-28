@@ -1,0 +1,42 @@
+{
+  "label": "release-review-lifecycle-2-26923420-a",
+  "scope": "Release review: real checkpoint, original door/circle/rescue, distinct personal states and corruption fixture; no natural playthrough or cross-PC claim.",
+  "port": 26901,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--release-review-case=lifecycle",
+    "--release-review-players=2"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "release-review-lifecycle-2-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "release-review-lifecycle-2-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/altar_revival_case.gd",
+    "scripts/coop/release_review_case.gd"
+  ]
+}

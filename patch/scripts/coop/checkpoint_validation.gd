@@ -1,0 +1,65 @@
+extends RefCounted
+## Validate extensions before replacing a live world, including visited maps.
+const Pressure = preload("res://scripts/coop/enemy_pressure.gd")
+
+static func world(text: String) -> bool:
+	var lines := text.split("\n")
+	if lines.size()<5: return false
+	var worlds=JSON.parse_string(lines[3])
+	if not worlds is Dictionary or not JSON.parse_string(lines[4]) is Dictionary: return false
+	for scene in worlds:
+		var data=worlds[scene]
+		if not data is Dictionary or not data.get("state") is Array: return false
+		for row in data.state:
+			if not row is Dictionary: return false
+			if row.has("coop_pressure"):
+				if not row.coop_pressure is Dictionary: return false
+				var pressure:Dictionary=row.coop_pressure.duplicate(true)
+				pressure["stats"]={}
+				if not Pressure.valid(pressure): return false
+	return true
+
+static func rows(text: String) -> Array:
+	var out: Array=[]
+	for line in text.split("\n",false):
+		var row=JSON.parse_string(line)
+		if not row is Dictionary:return []
+		out.append(row)
+	return out
+
+static func same(a: Variant,b: Variant) -> bool:
+	return JSON.parse_string(JSON.stringify(a))==JSON.parse_string(JSON.stringify(b))
+
+## Original SaveGame returns a header without checking every write. Compare
+## its files to the frozen in-memory inventory, so a truncated-but-valid JSON
+## prefix cannot become a new valid co-op checkpoint. No original FS override.
+static func captured_files(files: Dictionary,p: Player) -> bool:
+	if p==null or not files.has("data") or not world(files.data):return false
+	var expected: Array=[]
+	for uuid in p.inventory_data.item_datas:
+		var item=p.inventory_data.item_datas[uuid]
+		if item.quantity<=0:continue
+		var row:Dictionary=FS._item_save_dict(uuid,item)
+		row["is_keychain_item"]=false
+		if item is InventoryItemDataWeapon:row["clip_size"]=p.get_weapon_clip_size(item.unique_name)
+		expected.append(row)
+	for item in p.inventory_data.keychain_item_datas:
+		expected.append({"res_path":item.resource_path,"filename":Items.item_name_to_filename_table[item.unique_name],"is_keychain_item":true,"quantity":item.quantity})
+	for name in p.notes:
+		var note=p.get_note(name)
+		expected.append({"res_path":note.resource_path,"is_note":true,"is_recipe":note.is_recipe,"is_keychain_item":false})
+	expected.append({"found_symbols":",".join(p.alchemy_symbols.keys())})
+	if not files.get("inventory") is String or not same(expected,rows(files.inventory)):return false
+	var stores: Array=[]
+	for i in FS.STORAGE_PAGE_SAVE_FILES:stores.append([])
+	for page in p.storage_inventory_pages.size():
+		var inventory=p.storage_inventory_pages[page]
+		if inventory==null:continue
+		for uuid in inventory.item_datas:
+			var row:Dictionary=FS._item_save_dict(uuid,inventory.item_datas[uuid])
+			if page>=FS.STORAGE_PAGE_SAVE_FILES:row["page"]=page
+			stores[page%FS.STORAGE_PAGE_SAVE_FILES].append(row)
+	for i in stores.size():
+		var key="storage%d" % i
+		if not files.get(key) is String or not same(stores[i],rows(files[key])):return false
+	return true

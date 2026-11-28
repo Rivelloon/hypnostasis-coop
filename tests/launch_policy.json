@@ -1,9 +1,10 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-28 authorized normal 2-4 player enemy pressure v1: build configuration/code together then isolated muted original-engine batch, no extra resource drops, preserve original mechanics.",
+  "reason": "2026-11-28 authorized complete pre-release review, save/load protection fixes, isolated muted original-engine regression and multiplayer differences document.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/enemy-pressure-26923420.json",
+  "accepted_increment": "metadata/release-review-26923420.json",
   "allowed_production_sources": {
+    "scripts/coop/checkpoint_validation.gd": "f32211dfa9f7a273867c361a76aaa9300cc7450b9bf7449f8268feaaca63f2be",
     "scripts/coop/enemy_pressure.gd": "c119d73510a6c86d3fc4f5afee717ac8c4cfb4a6a438ec37efdebfbe20cf2624",
     "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
     "scripts/scenes/scene_highway.gd": "c64fd6fd9518f09372e52e6c9b1a000c53975134e6497400d31446f5c0f9e3dc",
@@ -39,7 +40,7 @@
     "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
     "scripts/coop/player_effect_state.gd": "c5f78e1533072345b63ed4c82b97fc6c73350b826da309fc784d81a051666fee",
     "scripts/mp/world/transformation_circle_mp.gd": "4bdaeb5cd1fa12792732908c7a1e11503f58a21b2b3439579012b240ae9abd12",
-    "scripts/coop/party_life.gd": "3acac717c1f5c0bf17ee9ed702d5f21a6121593a403f48e22438c15b777953f0",
+    "scripts/coop/party_life.gd": "2f21b4379757ed5c2af44bf1554250157ab920530ad36ab5a8f2e1246edbb276",
     "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
     "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
 
@@ -71,7 +72,7 @@
     "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
     "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
     "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
-    "scripts/coop/checkpoint_store.gd": "c1355988db1c191c34e1ee0923d46530cc9952626dfe293071349eee603595fa",
+    "scripts/coop/checkpoint_store.gd": "f76cb72cd5ed6670a982faaaf49b2b967eb7fa696cd18c7892e6a0a80c75ebfd",
     "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
     "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
     "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
@@ -139,7 +140,7 @@
     "scripts/mp/session/item_gifts.gd": "1f26754bfbe2a63b69b69aff5fc31fa19107473d1307e66529fbedfab548326a",
     "scripts/mp/session/level_injector.gd": "4966c4213ac492f12c5e881721d1c02e068b71611c788e9693127dac0d70b1cb",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "3848fe552664740a35eec1217aff6928ba523040186126ca05e13eef4df51d5a",
+    "scripts/mp/session/mp_saves.gd": "1a52d97b872895f847869ec53d74db02aee8279b7cd7457a136bab78d31fb57d",
     "scripts/mp/session/mp_session.gd": "4a2cf0498fe78d82c2b45acfc52acb0ca6ff8e9b6c293280b32343fdac9796fb",
     "scripts/mp/session/remote_player.gd": "eb06fe70dfc08e1f32b820224d0b2272e3b7fd988a3512ae5d644b9a3326399c",
     "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
@@ -205,6 +206,9 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "release-review-lifecycle-2-26923420-a": {"game_build": "26923420", "spec_sha256": "f90ebc7f89475051f3b55c72b0e5dcd3fda969962d9b2d5003701348f6b4c24d"},
+    "release-review-full-4-26923420-a": {"game_build": "26923420", "spec_sha256": "6c0ad3073038f6152c41ac99773b7bba77e2c51f89e6ad997b19bd9ebd24444e"},
+    "release-review-cold-4-26923420-a": {"game_build": "26923420", "spec_sha256": "3f60d142883d806d3b6a0341ef19b6bec715669b9541953d55844b0d10d23ca7"},
     "pressure-boss-2-26923420-a": {"game_build": "26923420", "spec_sha256": "ea1aaf04e3127c0a09993e255b844efab1a2779efca465838e14f63cdb83fae3"},
     "pressure-boss-3-26923420-a": {"game_build": "26923420", "spec_sha256": "37891c5667abf51540c926b1e989badac0f1aaa2e2620900eb8063257e87d16b"},
     "pressure-boss-4-26923420-a": {"game_build": "26923420", "spec_sha256": "1ad685a22bc512cce044fb013b047a1a5362e3b7d88335836d9423059cb98e8e"},

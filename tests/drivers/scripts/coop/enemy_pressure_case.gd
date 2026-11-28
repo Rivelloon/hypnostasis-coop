@@ -5,6 +5,8 @@ const PressureRules = preload("res://scripts/coop/enemy_pressure_rules.gd")
 var tested_extras := 0
 
 func _ready() -> void:
+	if not Array(OS.get_cmdline_user_args()).any(func(arg):return str(arg).begins_with("--pressure-case=")):
+		set_process(false);return
 	super()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--pressure-case="): case_name=arg.get_slice("=",1)

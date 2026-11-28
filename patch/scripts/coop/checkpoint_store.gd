@@ -28,7 +28,8 @@ static func read(path: String) -> Dictionary:
 	var current := read_one(path)
 	return current if not current.is_empty() else read_one(path + ".bak")
 
-static func write(path: String, data: Dictionary) -> bool:
+static func write(path: String, data: Dictionary, validator: Callable = Callable()) -> bool:
+	if validator.is_valid() and not validator.call(data): return false
 	var payload := JSON.stringify(data)
 	var text := JSON.stringify({"format": FORMAT, "sha256": payload.sha256_text(), "payload": payload})
 	if text.to_utf8_buffer().size() > MAX_BYTES:
@@ -47,7 +48,8 @@ static func write(path: String, data: Dictionary) -> bool:
 		return false
 	# Never replace the known-good backup with a corrupt primary.
 	if FileAccess.file_exists(path):
-		if not read_one(path).is_empty():
+		var previous := read_one(path)
+		if not previous.is_empty() and (not validator.is_valid() or validator.call(previous)):
 			if FileAccess.file_exists(backup) and DirAccess.remove_absolute(backup) != OK:
 				return false
 			if DirAccess.rename_absolute(path, backup) != OK:

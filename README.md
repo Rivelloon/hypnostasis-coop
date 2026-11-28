@@ -1,5 +1,8 @@
 # Hypnostasis Coop
 
+2026-11-28 打包前复查完成：修复倒地过门再救援、法阵复活倾斜和快照/备份保护等六处边界。12 组专项通过（A/B/C 产品输入相同，私有夹具变化单列），另有 14 项工具测试。当前完整玩法请读 [单人/多人差异](docs/game/多人模式与单人模式完整差异.md)；[复查与验收范围](docs/game/发布前复查-2026-11-28.md)。Steam 安装及真人档未动，真人连续游玩与观感仍属最终验收。
+
+
 2026-11-28 普通难度敌人压力初版：按实际 2／3／4 人调整生命，仅指定安全遭遇增员，新增怪不掉资源。原攻击、伤害、AI 和 Boss 阶段保留。[规则与测试范围](docs/game/普通难度敌人压力初版.md) · [验收记录](metadata/enemy-pressure-26923420.json)。真人战斗节奏仍待试玩。
 
 
@@ -15,7 +18,7 @@
 
 把原版 Hypnostasis 适配为 **2–4 人合作一周目**的开发工程。使用原游戏场景、剧情、敌人和物品系统，房主裁决共享世界；个人装备、阅读、物品消耗和队伍存档有各自的协议。以中文端体验为当前目标。
 
-**当前双机测试候选面向游戏 build 26923420。** 两端使用 `playtest/26923420-two-pc` 的同一提交构建，按安装文档测试 Steam 好友房间。玩家与朋友已实测双机联机。各地图、结局和 Boss 的双人测试范围见玩家进度表。[双机步骤](docs/INSTALL.md#两台电脑首次联机) · [玩家进度表](docs/联机进度.md)
+**当前双机测试候选面向游戏 build 26923420。** 全队使用 `main` 的同一已验收提交构建，按安装文档测试 Steam 好友房间。玩家与朋友已实测双机联机。各地图、结局和 Boss 的双人测试范围见玩家进度表。[双机步骤](docs/INSTALL.md#两台电脑首次联机) · [玩家进度表](docs/联机进度.md)
 
 当前 `main` 的新增规则：倒地有 60 秒救援窗口；由存活队员在铜绿法阵成功存档，倒地倒计时中和已经死亡的队友都可按各自 50% 最大生命归队并集体保存，不必等待倒计时结束。两端均需使用包含该改动的同一 `main` 构建，旧双机候选分支不自动包含新规则。[死亡与恢复说明](docs/game/死亡救援与队伍恢复.md)
 
@@ -48,7 +51,7 @@
 Windows x64、Python 3.11+、自己合法安装的游戏 **build 26923420**。Steam 若已经更新到其他字节版本，先做适配审查，不要删除哈希检查。
 
 ```powershell
-git clone --branch playtest/26923420-two-pc https://github.com/Rivelloon/hypnostasis-coop.git
+git clone --branch main https://github.com/Rivelloon/hypnostasis-coop.git
 cd hypnostasis-coop
 python tools/check_repo.py --allow-product-changes
 python -m unittest discover -s tests/tools -p test_tooling.py

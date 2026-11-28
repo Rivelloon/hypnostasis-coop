@@ -30,8 +30,11 @@ if (-not $build.engine_sha256 -or $null -eq $result.pass) { throw 'Missing build
 $pack = Join-Path $runtimePath 'hypnostasis_coop.pck'
 if ((Get-FileHash -LiteralPath $pack -Algorithm SHA256).Hash.ToLowerInvariant() -ne $verified.pck_sha256) { throw 'Evidence does not describe this runtime.' }
 if ((Get-FileHash -LiteralPath (Join-Path $runtimePath 'HypnostasisCoop.exe') -Algorithm SHA256).Hash.ToLowerInvariant() -ne $build.engine_sha256) { throw 'Engine identity differs.' }
-$running = Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($runtimePath + '\', [StringComparison]::OrdinalIgnoreCase) }
-if ($running) { throw 'Runtime still has a running process.' }
+$running = Get-CimInstance Win32_Process | Where-Object {
+    ($_.ExecutablePath -and $_.ExecutablePath.StartsWith($runtimePath + '\', [StringComparison]::OrdinalIgnoreCase)) -or
+    ($_.CommandLine -and $_.CommandLine.Replace('/', '\').IndexOf($pack, [StringComparison]::OrdinalIgnoreCase) -ge 0)
+}
+if ($running) { throw 'Runtime is still used by a running process, including a stable executable with --main-pack.' }
 $files = @(Get-ChildItem -LiteralPath $runtimePath -File | Where-Object { $_.Name -in @('hypnostasis_coop.pck','HypnostasisCoop.exe') -or $_.Extension -eq '.dll' })
 foreach ($file in $files) {
     if (($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or $file.DirectoryName -ne $runtimePath) { throw 'Unsafe binary path.' }

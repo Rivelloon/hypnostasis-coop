@@ -174,3 +174,18 @@ python -B tests/tools/run_case.py --spec tests/cases/26923420/altar-travel-26923
 每次产品/驱动输入不变时共用一个 overlay/runtime，证据目录各自新建。冷读使用 `economy-cold-4-26923420-a.json --resume-from <已通过的四人 core 证据目录>`，复制原整队 profile、沿用所有身份后由新进程读取槽 3；不能重新开局代替冷读。该用例包含经审查的 G→H 两项产品兼容指纹，不可直接用于任意修改后的版本。
 
 数量断言使用原库存语义：非堆叠纱布的一个资源不等于两份独立物品；有数量的发奖用原生可堆叠弹药验证。满包需确认一格物品也放不下，不能仅用两格物品填到失败。上述夹具错误的旧日志保留在验收记录中。
+
+## 2026-11-28 发布前状态复查
+
+`release_review_case.gd` 仅响应 `--release-review-case`，不能与其他 case 参数混用。`lifecycle` 经真实猫头鹰门带倒地队员往返，房主/客机互换救援，再由原铜绿菜单保存复活并验证镜头。`full` 声明注入各人不同的构筑、药效、双货币和十页仓库内容，实际保存、改变未来状态、反复读回；验证不完整库存拒绝和逻辑坏档回退。`cold` 用新的四端进程读取 `full` 的原槽 3，无物品/地图重建夹具。
+
+```powershell
+python -B tests/tools/run_case.py --spec tests/cases/26923420/release-review-full-4-26923420-a.json --runtime .local/release-review-runtime-c --inputs .local/release-review-overlay-c --output .local/release-review-full-next --execute
+python -B tests/tools/run_case.py --spec tests/cases/26923420/release-review-cold-4-26923420-a.json --runtime .local/release-review-runtime-c --inputs .local/release-review-overlay-c --output .local/release-review-cold-next --resume-from .local/release-review-full-next --execute
+```
+
+先按本文前面的流程构建 runtime/overlay，命令中的路径只是本轮复现示例。相同输入共用一包；改变私有夹具也须更新驱动指纹并保留旧证据。冷读要求对应身份及完整 profile 副本，不能用空档重新注入物品冒充。
+
+旧 `PartyRecoveryClosure.same` 对个人钱包按完整 JSON 规范化比较，保留全部字段，避免 JSON 浮点数与原整数的类型差异导致误判。`PartyLootCase`、`EnemyPressureCase` 各自先检查自己的参数，不因继承 EconomyCase 而在经济回归中一起启动。
+
+仓库各空白页由原页签 UI 初始化；要测试非空所有页，先触发每个真实页签，再插入合法的原物品。测试异常时保留首条失败，区分夹具未满足前置与真实存读丢失，不修改产品去迁就夹具。详见 [复查记录](../docs/game/发布前复查-2026-11-28.md)。

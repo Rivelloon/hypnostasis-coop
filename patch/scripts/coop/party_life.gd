@@ -122,6 +122,9 @@ func restore_travel_death() -> void:
 	if not is_instance_valid(p) or not p.is_inside_tree() or not p.is_node_ready() or Util.World() != get_tree().current_scene: return
 	p.set_health(0)
 	if not p._dead: p.die()
+	# This flag transfers death to the newly created body once. Keeping it set
+	# would kill that body again after a successful gauze rescue.
+	_travel_downed = false
 
 func status_text() -> String:
 	var me := multiplayer.get_unique_id()
@@ -179,4 +182,8 @@ func prepare_saved_revivals(players: Dictionary, context: Dictionary) -> bool:
 		part.player["pos_y"] = pos.y
 		part.player["pos_z"] = pos.z
 		part.player["process_mode"] = Node.PROCESS_MODE_INHERIT
+		# A checkpoint revival constructs a new Player; it does not call the
+		# ordinary rescue camera reset. Do not persist the corpse's tilted pose.
+		for key in ["rot_x", "rot_z", "_eye_rot_x", "_eye_rot_z"]:
+			part.player[key] = 0.0
 	return true

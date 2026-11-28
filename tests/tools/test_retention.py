@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -61,6 +62,19 @@ class RetentionTests(unittest.TestCase):
             self.assertNotEqual(call().returncode, 0)
             pin.unlink()
             self.assertNotEqual(call(REPO).returncode, 0)
+            # The executable can live outside this runtime (fixed firewall
+            # path); its --main-pack must still prevent deleting a live pack.
+            child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)',
+                                      '--main-pack', (runtime / 'hypnostasis_coop.pck').as_posix()],
+                                     creationflags=subprocess.CREATE_NO_WINDOW,
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try:
+                blocked = call()
+                self.assertNotEqual(blocked.returncode, 0)
+                self.assertIn(b'still used', blocked.stderr)
+                self.assertTrue((runtime / 'hypnostasis_coop.pck').exists())
+            finally:
+                child.terminate(); child.wait(timeout=5)
             preview = call(apply=False)
             self.assertEqual(preview.returncode, 0, preview.stderr)
             self.assertTrue((runtime / 'hypnostasis_coop.pck').exists())

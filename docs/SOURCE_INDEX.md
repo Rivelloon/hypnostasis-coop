@@ -1,5 +1,8 @@
 # 产品源码索引
 
+2026-11-28 快照保护：[CheckpointValidation](../patch/scripts/coop/checkpoint_validation.gd) 核对原库存/仓库捕获完整性和全部已访问地图扩展；MPSaves 在写入与读档前调用，CheckpointStore 轮换备份时保留有效业务档。PartyLife 修正旅行倒地一次性应用与铜绿复活姿态。当前 193 产品输入以 [本轮证据](../metadata/release-review-26923420.json) 为准。
+
+
 2026-11-28 敌人压力入口：[EnemyPressure](../patch/scripts/coop/enemy_pressure.gd)、[Rules](../patch/scripts/coop/enemy_pressure_rules.gd)。LevelInjector 注册；SceneBarrier 初始化与到场 ACK；NpcNet 应用倍率并等待新增实体就绪；CampaignItems 拒绝新增怪资源请求。产品清单以[本轮指纹](../metadata/enemy-pressure-26923420.json)为准。
 
 

@@ -145,6 +145,11 @@ func same(before: Dictionary,after: Dictionary) -> bool:
 				b=JSON.parse_string(JSON.stringify(b))
 			elif key=="files":
 				a=canonical_files(a);b=canonical_files(b)
+			elif key=="wallet":
+				# Personal-wallet v2 dictionaries retain JSON floats on restore.
+				# Compare every persisted field with the same JSON number types,
+				# rather than treating unchanged integer balances as lost state.
+				a=JSON.parse_string(JSON.stringify(a));b=JSON.parse_string(JSON.stringify(b))
 			if a!=b:
 				print("RECOVERY_DIFFERENCE ",pid," ",key)
 				ok=false

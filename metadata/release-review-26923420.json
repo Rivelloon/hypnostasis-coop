@@ -1,0 +1,1622 @@
+{
+  "date": "2026-11-28",
+  "game_build": "26923420",
+  "base_commit": "3a0ad470f34adb684a1c022a62fcd4c33237e30b",
+  "status": "Twelve selected original-engine scoped checks passed across A/B/C with byte-identical product sources; private fixture corrections tracked separately. Human cross-PC continuous play remains final acceptance.",
+  "accepted_product_sources": {
+    "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
+    "project.godot": "a7fd75e317461af68ade9d7e68f09bd55534855ccfaf18804390d6ddb1c34764",
+    "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4",
+    "scripts/clock.gd": "3528bf3b806aeb64b55f79e12aab3039b91df414894a71bc002e3956c10693f8",
+    "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
+    "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
+    "scripts/coop/acolyte_red_elixir_transactions.gd": "8814452f13f6e6c59a71094e8d3fdb26866767e1beb47fd85843482f2282bd08",
+    "scripts/coop/afflicted_elixir_transactions.gd": "2a6a69387d12165b322ba952deb35fc1c6e9f4375eecb0944b477d8409e2bee2",
+    "scripts/coop/alchemy_install_transactions.gd": "aa6ea7c2c6847881ab4d0873da6e15e420be69d58514e8dc68bd6e49d0341632",
+    "scripts/coop/apartment_party_phase.gd": "e993eaea19e7e2900b3c2bf9215c5ab866715fdf2aa5d3c098f35151daf718af",
+    "scripts/coop/bootstrap.gd": "96405cae5a08de0f4c82d34a086cd9d013c00847255b279056c862c4ae9d8f55",
+    "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
+    "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
+    "scripts/coop/campaign_items.gd": "3c7d7d65920dd96359952bc96c695d7a31fd1114b5e047101c38b031c4cf9695",
+    "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
+    "scripts/coop/checkpoint_store.gd": "f76cb72cd5ed6670a982faaaf49b2b967eb7fa696cd18c7892e6a0a80c75ebfd",
+    "scripts/coop/checkpoint_validation.gd": "f32211dfa9f7a273867c361a76aaa9300cc7450b9bf7449f8268feaaca63f2be",
+    "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
+    "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
+    "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
+    "scripts/coop/enemy_pressure.gd": "c119d73510a6c86d3fc4f5afee717ac8c4cfb4a6a438ec37efdebfbe20cf2624",
+    "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
+    "scripts/coop/gehenna_state.gd": "8bd9b2dea169d7a37c907f7904c272639cadec3221cc42bd2e23860978f4aaf6",
+    "scripts/coop/item_policy.gd": "58c6b9898ec52fe8b19050fcaf4b1ce618f2d35f4f4006fcbab2dd9d67e878bf",
+    "scripts/coop/judgement_sequence.gd": "5ee07114c64a8d24cea4225908170ac0ea42f2e86b28d5d187bd25d0279e4fb0",
+    "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
+    "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
+    "scripts/coop/mod_version.gd": "a85ae5ea3011c36da20607e7a031ccf0662a06d26f089934257c053b9f93cbab",
+    "scripts/coop/narrative_journal.gd": "8594cd4d690a7cf3a8b978b9d3f18910ef3fdac19a8461c1e8dc9f0d0e4cac88",
+    "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
+    "scripts/coop/offering_transactions.gd": "d09196b6440302919bc3025f7ece88eede55dbd1f7fc8fb645ef93d8840ab036",
+    "scripts/coop/owl_party_phase.gd": "09ac33cfbd57e961193472b453d9451391c510e8962287ba2587e1810207d038",
+    "scripts/coop/party_life.gd": "2f21b4379757ed5c2af44bf1554250157ab920530ad36ab5a8f2e1246edbb276",
+    "scripts/coop/personal_alchemy_resource.gd": "9c61ffa178aa586cd09ab5c4cbe72dac135a5d0758598cbe450e9a54da20776e",
+    "scripts/coop/personal_dark_orb.gd": "c897467e4049945f95e8612a40f96c390be91338dd0d0e917f8cc72487090755",
+    "scripts/coop/personal_servant.gd": "7ffeaba9c878b7d6a49ba1d7689f6195f091f4e85fb38c089ccc211465a1f6c5",
+    "scripts/coop/personal_vending.gd": "66b0b697e4bc6863441946809d4ae5346ad5ab32ee6463bdf49db4ce5a27276c",
+    "scripts/coop/personal_vending_loot.gd": "d54998a25c19d5f89289a3b4249642426cdbcd3cc470948dcf07404d75344bd0",
+    "scripts/coop/player_effect_state.gd": "c5f78e1533072345b63ed4c82b97fc6c73350b826da309fc784d81a051666fee",
+    "scripts/coop/presentation_view.gd": "97d5d3d6eb99d7ee1005f07adce6c30fb63313d0add15c061b4c92ed7059770b",
+    "scripts/coop/prophecy_vision_queue.gd": "9982aa479547057990e865ec914986a84a36634a78092b283b9369d06ba5d1e9",
+    "scripts/coop/prototype_body.gd": "cd4a70922b967988420e85ea07d28e1c0949684f8a08e77d4f2f5dc14ce6480c",
+    "scripts/coop/purchase_coordinator.gd": "190696e97dc302d31ebedac75720488130de5f8715130519e8f039224c5b8e96",
+    "scripts/coop/quest_consumption.gd": "ac1dc8d5878e1d57d8bc5e66d4e72e53add247d8933eeaa12039b7e486be79a3",
+    "scripts/coop/recovery_panel.gd": "75099439b69194b64ad78390cf8e83aaf2e239d8ddfef233a88e5aae8b05ca79",
+    "scripts/coop/rescue_coordinator.gd": "0e9a893e170d42d6593f34ee8b62b51d2b248baff30e2c52e8bacefeb417c014",
+    "scripts/coop/reward_ledger.gd": "6de367c9b7a8ae4b7afd3db1b7fb049a078b382c97e2354fcfcd207f0a693433",
+    "scripts/coop/room_sequence.gd": "dbb31f8b989e4b018eaebf0583e671a6bc2aa6e2cf782ff8c35df1dbb6b6b28f",
+    "scripts/coop/rope_consumption.gd": "623a3bb12b06b352f54bcb1d81e58807919af1903135fe31c01f92e35cbc5511",
+    "scripts/coop/scene_barrier.gd": "a33dc51b2848eeaebf98b9af50952bd27f794ba36194fa8298e1d6953a74791f",
+    "scripts/coop/shop_hud.gd": "b14fc0a69d36ceefa12bc26491e73f6675ee09c4a8bed5838f8d7e5374cb6e97",
+    "scripts/coop/spawn_placement.gd": "b930eaccb38d8456ab3db40eaec91b23ea173d47b651f39d818e36aaacb7f433",
+    "scripts/coop/spectator_camera.gd": "8b299273cebec9cd07a4d0844f03c6e316c023829a5605e54f8c8a0721ec7ad9",
+    "scripts/coop/spectator_feed.gd": "0970528c0fa5c5a67d7f2737ab10188b94a2c5f0a346613020c46c89b49d8862",
+    "scripts/coop/story_transition_policy.gd": "1ef56c4cdf6cddac96ea742daa546f25f1f98a34728bdd825980f965581aeafe",
+    "scripts/coop/survivor_rig.gd": "10623a7011b69a04c51f824b6571cda26bd152be5d14842d86188edfb15b9c29",
+    "scripts/coop/team_chat.gd": "45771eda03513d83cfdf202a05949b3727465bb294bbe35333a63dfa58253778",
+    "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
+    "scripts/coop/team_wallet.gd": "0c7567d3e833fee6053415abeaa05ae31dd95ee24ec6bb4d619419bf0452a062",
+    "scripts/coop/transition_gate.gd": "e6fb2d36d9c8a4602040486929275965d6cd5ccb7883b47df613a477554795e8",
+    "scripts/coop/travel_coordinator.gd": "27b123a8b740cff338b4eb09e7079b80154cb5c498369a41c812682a6632ce9c",
+    "scripts/coop/tutorial_presenter.gd": "99b25fe566a9bce03989374090be30444b8dc53113532691755c74172839ba8a",
+    "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
+    "scripts/coop/valve_transactions.gd": "0aa3a6f8d035b6a5738b16e2e91b52dcb9f8f3d8b50081ded91743a75960a5e9",
+    "scripts/coop/wallet_corpse_loot.gd": "2a6512eb69072be942f8b9b1be0807d8ece17647b57c195caf12c93ce21fee65",
+    "scripts/coop/wallet_event_item.gd": "f4796a93d6d1763ad7b0d91490242bb845333d719220c7278acebc6456c6f01e",
+    "scripts/coop/wallet_greed.gd": "46c46d85b7e16257bd7f0448376b680abe0dcb461ab4ad1e46090e3d8a82f24b",
+    "scripts/coop/wallet_mannequin.gd": "c0ae1e79504af7e139f345107042d7225d62e467fb4e5a30504f50ccc6b95da8",
+    "scripts/coop/wallet_owlman.gd": "5ca24e087e8f9f0f83fdff605a5dc9c7f022be57b98d1ca9d0f13fca61200372",
+    "scripts/coop/water_machine_transactions.gd": "7ba3ab42773e95890ae49b07ef05fa2d8512a67671c08a81b1d5108a0d665fb7",
+    "scripts/coop/world_readiness.gd": "5c7acfa465913cacac855611abb19f72f1b00fc6b4ccf497febb00b3106a20ed",
+    "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
+    "scripts/events/event_camera.gd": "1afff8e2e7205adbec97ee351201bf0f65f1a918001afa66e5e3b3f4cd99f3a9",
+    "scripts/events/event_message.gd": "7719cc569fc22fef3dac990805853d0b5ee7bf5e90c354a564745362ccf5290c",
+    "scripts/events/event_transform.gd": "34debb8e2201a80a021cc656c60e872adf74e50bde8547106981091071983438",
+    "scripts/lock_heart.gd": "d2a9c332ac3a16b9145350ab295e6d37f7717b03205397334dc83e287c3be300",
+    "scripts/loot_table.gd": "61b3bcad0c7cd3deb1e4ce5aaca4770d2414a4bbe977bee35e8b2e54ef55df15",
+    "scripts/mp/npc/abomination_mp.gd": "a8c471791b2f6c1bdfc112faefb8938316c63e45ca458575fc679a0ab4d2e3ac",
+    "scripts/mp/npc/abomination_tentacles_coop.gd": "2cbbb662dcb4dbe065df49fd289e1b287320484264dc9cda9fdf33c65d90af0c",
+    "scripts/mp/npc/anemone_hand_coop.gd": "a62d2c93a5254b8ca996ec8e61f3408545f93d456f9cc2eca01236e63ddc0e18",
+    "scripts/mp/npc/blood_eye_target_coop.gd": "0f28177ed88dafa8b8d58019a38a91bff5072bf8d7e14845ca0b5db75ccf7dcf",
+    "scripts/mp/npc/direct_spit_coop.gd": "3ed9fb3fbf7108f230432a1160eba32ba9cb840bbc61b644b9dba2656965a6c0",
+    "scripts/mp/npc/frog_spit_coop.gd": "9bfac5c7c260ad5401c8e28def0cc3b2edee3e55b53ef353eb31ae41144e2429",
+    "scripts/mp/npc/froggy_coop.gd": "ee7703817ef2f4e6fb2db23526fd46e24c2aed17330a135e7eb1635545ea92b7",
+    "scripts/mp/npc/giant_coop.gd": "ca9c2070a4a0948721aba05bc320d3e742b3cd3d80f3b5caeb5f46925e3c9550",
+    "scripts/mp/npc/hanged_ambush_coop.gd": "e44b06ede788680732f6e763c502e15029756e1cf7576067921a2acbc9b43005",
+    "scripts/mp/npc/hollow_orb_target_coop.gd": "8ac94921944e33dfc0bdeb1e0f662c67125839181d2912e5821fecfa0da26ffa",
+    "scripts/mp/npc/holy_sword_coop.gd": "2658aa516c529c92a43497b3277c83782d77361d0cff1ec2827a4ab8fb3b0c3b",
+    "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
+    "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
+    "scripts/mp/npc/npc_net.gd": "6ec193ee62167c6020522003c6330a77c978ab4c1439986e7042632ad2e9fc4d",
+    "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
+    "scripts/mp/npc/surgeon_arena_mp.gd": "d0546e8e60e1224a20f6796369ee9fc1016d91f9fe753a71a2b1fbf6425823ac",
+    "scripts/mp/npc/torcher_coop.gd": "1688190da640e1121b5590f01699dd0a17c13f2f1cedde5fe0f67f5a78daeff1",
+    "scripts/mp/npc/vicar_bolt_coop.gd": "08e992b0f7d2d070a552775452312d6193787033e7789d89b26fba95d8290e77",
+    "scripts/mp/npc/vicar_mp.gd": "e2a153114e7ee01e62b6de71ec41f835ad44968361ae5ee74d5b4eb6e22a6084",
+    "scripts/mp/npc/vicar_swarm_coop.gd": "1fd54c392ff3f482606b2499803584f2746dce4bac2bb2022c362182a826cf02",
+    "scripts/mp/session/item_gifts.gd": "1f26754bfbe2a63b69b69aff5fc31fa19107473d1307e66529fbedfab548326a",
+    "scripts/mp/session/level_injector.gd": "4966c4213ac492f12c5e881721d1c02e068b71611c788e9693127dac0d70b1cb",
+    "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
+    "scripts/mp/session/mp_saves.gd": "1a52d97b872895f847869ec53d74db02aee8279b7cd7457a136bab78d31fb57d",
+    "scripts/mp/session/mp_session.gd": "4a2cf0498fe78d82c2b45acfc52acb0ca6ff8e9b6c293280b32343fdac9796fb",
+    "scripts/mp/session/remote_player.gd": "eb06fe70dfc08e1f32b820224d0b2272e3b7fd988a3512ae5d644b9a3326399c",
+    "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
+    "scripts/mp/session/scoreboard.gd": "1d008470edf77df59838ac97eeabfd03fd2f077c7cb4d97ae1c2f3b70ea85214",
+    "scripts/mp/session/shared_items.gd": "ba599ad88308e3722a82baf81c0576c3e288f113db209bec19713286d86eed69",
+    "scripts/mp/session/shared_progress.gd": "b21c0f6c98fca6624ae5abe138ad3ca9b27fa092bc85d6c83fc00aa24e4bf173",
+    "scripts/mp/session/steam_lobby.gd": "60e2549b7c645ab5b7da4889dbb5b4b2ef9125ca7ba574ed6006f97cdc068140",
+    "scripts/mp/session/viewmodel_arms.gd": "cabe9573f7956d67fc8365a08a931631e12de6be6c31e211f1f64f7c1cae2ee4",
+    "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
+    "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
+    "scripts/mp/ui/lobby_panel.gd": "6d879afb76b70ccb78e7e7316fa550621be60164f9400ae224c7b6d3dcd3de30",
+    "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
+    "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
+    "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
+    "scripts/mp/world/abyss_truth_area.gd": "3407327c3fb6cfa0cb06b8377aff8346df8cfe8c0e73fd08e9ba5833b70a4f68",
+    "scripts/mp/world/abyss_truth_door.gd": "ee25b4302c35334c918854ff410698e1b48444abbbc83579cb8e04e17a8ac9fd",
+    "scripts/mp/world/afflicted_mp.gd": "a24efcea187dfde8bd34e67dca682b70fe275f6fa5439614127c4c052c149f28",
+    "scripts/mp/world/cave1_intro_dolores_mp.gd": "dea20a9308a4ae787c308c1e32f7126fed7113ec23c09bd5c021db5c1f1ce69d",
+    "scripts/mp/world/cave1_intro_fall_mp.gd": "3e739279243e1e5010bfdabe48309ffc49aa37aeb26c43a6e18b44729ae660fd",
+    "scripts/mp/world/cave1_intro_spatial_mp.gd": "c60c5dfa08e456a200fbfff0aa01437fa81019d087cf87a1dd84514cc0fb427f",
+    "scripts/mp/world/cave1_intro_trigger_mp.gd": "e25915e871b7f7885a1801b91bdf731d8d7ef94d995bd099e4085cac09621ff2",
+    "scripts/mp/world/clock_mp.gd": "72eb9fec42c766c1bde8c27c95de5c9a789073dfd52af2e6e75decefe1d08c47",
+    "scripts/mp/world/cultist_acolyte_mp.gd": "527bc5682f69499ed5b3fa160723c855d0e88c64de6afc4911cf6a4b57616c45",
+    "scripts/mp/world/door_teleport_void_mp.gd": "ea513f38ae9d004e8c2c8f23647d7b2de83e088d5dc06167470b9f11d036ee9f",
+    "scripts/mp/world/elevator_mp.gd": "fe98664b8f622d70b1b756069b95e93ad61ec15ed113cbae29314d3bb76575ea",
+    "scripts/mp/world/garden_corpse_interact_mp.gd": "e746932aa62dd82ae47164a27945b9eba08847efc75a11aac5fe82d21ba6d6dc",
+    "scripts/mp/world/masked_fear_mp.gd": "f504e1fb319e56a56b0b9b65ac03365a15a987726e591e2b2ec7474229eae213",
+    "scripts/mp/world/masked_servant_mp.gd": "7d9c767bb63130a8b6b7f1842e91d1bedac3564298e36344bc0c6f9cb6b4b11b",
+    "scripts/mp/world/masked_sorrow_mp.gd": "b362def6c0fd4904cbbecbb6af0d3218ae82cf01da04eae3e9d7175033d37e81",
+    "scripts/mp/world/net_pickups.gd": "79c3b9bb61f0aaf4c62ee989fda246da5bb113b8822ae912e9af4fb760082cea",
+    "scripts/mp/world/net_world_state.gd": "726b3659dc9baa0a53e3eaa1e8c8c9567ecef4184d1506a6c20862951abac5bb",
+    "scripts/mp/world/occult_ring_mp.gd": "66ce3d83d603fbff19877986de9125783576f789e5b471ed945d8ab5c1a49153",
+    "scripts/mp/world/pickup_mp.gd": "a7448e2383584517046e3e2410830972e9b050b25113feb75082f8e032aabb8b",
+    "scripts/mp/world/prop_alchemy_altar_mp.gd": "ff8e403dd8fb9125430652932d6226ee5f8eb3f630720028c677c886cb81c09e",
+    "scripts/mp/world/prop_antique_chest_mp.gd": "030f077f4814035d115d6259334775ef53cae54311a286d7e928de122775f1a8",
+    "scripts/mp/world/prop_contraption_occult_spin_mp.gd": "a435393fa535638d6ced7fa8cc79ce10a7c348cca691e46a9309951240ccdbfc",
+    "scripts/mp/world/prop_incense_mp.gd": "ee8a44c0288061ecd87a3a1099d7a24527d7bae46b0eea4b4cfbbc053df31e61",
+    "scripts/mp/world/prop_laptop_mp.gd": "084665ee5a8752f6f78eaa980d0ac8f31f2a78c7f52407b8947acb683c9980f5",
+    "scripts/mp/world/prop_lighthouse_seed_mp.gd": "3f7c49b7d0d29c2b02f445630516d5b9923ea6b6688ae64ea9a4a0025ac3eb57",
+    "scripts/mp/world/prop_offering_altar_mp.gd": "b767dfe362e6cde900a9fe39b8b8470a195e5edff2e0bd389f05ad8981b4cb5c",
+    "scripts/mp/world/prop_parking_generator_mp.gd": "9430d0f421d9f357e52f2707f1823d75a21bf52f4ef26b42cd563b765eb31c87",
+    "scripts/mp/world/prop_pressure_plate_platform_mp.gd": "a5e2e51d12f5a8d350e2b7a5c6c484ed52c3a42382c5af9898b5de296166f3bf",
+    "scripts/mp/world/prop_puzzle_psyche_mp.gd": "b5a11d2764d61783ffbb1a858967533cb40a11662826bcb6de1dbd7a9ac1c21d",
+    "scripts/mp/world/prop_puzzle_stele_control_mp.gd": "2552a0ab1e3e2f34c1494388a3089049f044717e344fb0930d715501d463f204",
+    "scripts/mp/world/prop_puzzle_stele_mp.gd": "50162a571bb084b9bd35908b88adf293fa3af88ba0f50025464d6a2d914fc1bf",
+    "scripts/mp/world/prop_vertical_platform_mp.gd": "021df4428087c4f9b3e70acebac4fbe19a80824d217a250654ea637a4548664a",
+    "scripts/mp/world/prop_water_level_machine_mp.gd": "4f283f853bd9663b4352f1c9c4bde952a9c17bd7b1a868603973360df9111863",
+    "scripts/mp/world/puzzle_incense_mp.gd": "ac27897ab1d38f698e73c3a42ea8bd1a0326ff48405036420442f8e45923a536",
+    "scripts/mp/world/rope_access_descent_mp.gd": "ac92e34f463a1b447c7f7c3b94736f57367bd3f7af2d8d81a692df64737ea15d",
+    "scripts/mp/world/sequence_abyss_truth_mp.gd": "c5232be31305c24b307d3109b642257306a5280e95056abb163e49d917e8a97e",
+    "scripts/mp/world/sequence_blame_mp.gd": "13f10f027f4838edf5fd666933532c9f2c062bbdb7ad24a33176a3359dbb9a77",
+    "scripts/mp/world/sequence_chapel_mp.gd": "0656f4aab5b8a58137ce803a6a63fa0a235192eb21441e0ce86473a86a00fd54",
+    "scripts/mp/world/sequence_slaughter_memories_mp.gd": "df4cc29482506a2304fbb1a07c3d7299cb82bb633b14fb8dc657f3e5ba5257a8",
+    "scripts/mp/world/sewer2a_camera_adapter.gd": "5259af2860fc8a20ec11a912293e2ce6e750d8677f995874d04f110c0cd00213",
+    "scripts/mp/world/stasis_trap_coop.gd": "e768bbcd397b6a6fb5a574c2c475099c40634a2952560242af7927e512e36927",
+    "scripts/mp/world/transformation_circle_mp.gd": "4bdaeb5cd1fa12792732908c7a1e11503f58a21b2b3439579012b240ae9abd12",
+    "scripts/mp/world/travel_confirm.gd": "12c626663009e15593b44ef70eb494b6dec7661d33fc7d48327a31e7f88d7c78",
+    "scripts/mp/world/trigger_button_mp.gd": "f069acdbfa3d0737e022488abece4b0edf33d62b70a62a6da6b150ffa4d15047",
+    "scripts/mp/world/valve_control_mp.gd": "df2ec4a887259446f7d5e60e311ee285f664ecd9e6c1ffb616ae8748dfda0f57",
+    "scripts/mp/world/valve_spin_mp.gd": "c6a115fa322da6ca757a03b70266b8a42b0ddd54fc6341cb49ce2ba589ceef20",
+    "scripts/mp/world/venue_fear_trigger_mp.gd": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
+    "scripts/mp/world/venue_wrath_mp.gd": "6f05a6105ea4b3dcfa2950deaeafe42b0faac041127ef7eb5fe0739ba8f67215",
+    "scripts/notes/note_symbol.gd": "9951fffaa8bc86ab8d850aed6ed888660be04a5388e9ec95990addd9097a5df6",
+    "scripts/npc/mannequin7.gd": "93113de33ff03933adbd33e8525628ce905562efe2fdc571ad9451ce1eb5b5e8",
+    "scripts/npc/masked.gd": "d428560b05ad4d4ba50a82a367ba87c639d767fd800c0677f287b8e2ea727d48",
+    "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
+    "scripts/npc/visage.gd": "7b78792ede01c85251cafbe087522d54cc10f2dc361e5fa8d5ce4e5ec83bad04",
+    "scripts/player/player.gd": "013e1f6430270f74f961f49e868bfe20e833087cc2cb93bb3bd034f12cb9d1dc",
+    "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
+    "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
+    "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
+    "scripts/props/prop_offering_altar.gd": "81dcc2995c6e9932428d108e6e623c06b4f85beaca8a0670cc34c50c963ce9e5",
+    "scripts/props/prop_puzzle_psyche.gd": "bb94cdc8247665c98005d8fc297b6f408a5582a209de48b46fd4f497f4e66996",
+    "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
+    "scripts/scenes/scene_abyss4.gd": "e61ac256ed26d32a689b8e73c16e59101a5dd2d6f711b086b9aca8165185a83f",
+    "scripts/scenes/scene_apartment1.gd": "798fc977387e428cd9eb959fdbd7a6bc8f8346c722ec0118b328e4c239856501",
+    "scripts/scenes/scene_cave_spook.gd": "b02c790736f796b36663207cbacd756e0569a9e9c776df4ee16d1e5f71beafa9",
+    "scripts/scenes/scene_community_center.gd": "7412f4ec2b27d42e8b54ba6c7d584f1abc957eba91053574a718307e6b5be0cb",
+    "scripts/scenes/scene_ending.gd": "f6a138a831a768991d100f51487462104479024e50d97e718d3e2e1f971963f2",
+    "scripts/scenes/scene_gehenna.gd": "490771d1271627a4ac192c50f699245ce2bc7b0f89a50d6f654f32eb8efd0bf0",
+    "scripts/scenes/scene_highway.gd": "c64fd6fd9518f09372e52e6c9b1a000c53975134e6497400d31446f5c0f9e3dc",
+    "scripts/scenes/scene_owl_room.gd": "909776ad7155430d5a09dbf6d0f9dec6ea3acb88e11cc01068d0ed4a083c3615",
+    "scripts/scenes/scene_slaughterhouse4.gd": "6f0841036b30484a8aa0f8899cdd6dfaf173efe759683f67054292f91ca10671",
+    "scripts/scenes/shader_warmup.gd": "02fd00c44bee1e13a85ba0168c2044226d10a2615158d0d74d37f38da3e308f4",
+    "scripts/sequence/sequence_chapel.gd": "1b886ffe574df03284afe194e8b85fbb1b1a0bfd36e18c8ed4009317967306cc",
+    "scripts/steamworks.gd": "dd846ce02dd3a289cfe4da1bae3d228bbbce06aa766040a842030bb46042b285",
+    "scripts/transformation_circle.gd": "2675f8998ddd2344501fe5a4463f73a51f39dd39b1746dc3cb2226a08d02dd3f",
+    "scripts/triggers/trigger_area_paranormal.gd": "23f86c09ec102f87618bad0ce204cb8eb85a29f2be669c5e52603c9c03980237",
+    "scripts/util.gd": "01d59da4a10e30387534ae693ee80a7ebf3b03d785a2b18320313fc11cab06e3",
+    "scripts/vgui/esc_panel.gd": "4224d23ca829f060e8027b4a157cfa854bb18a6a70f455bda1fdf4dd51fa430f",
+    "scripts/vgui/loading.gd": "cede9ba98acc6626d40e1c6d097df18a8fd2b424e96a46e6f65ba6f6d6448c68",
+    "scripts/vgui/menu/button_menu_resume.gd": "54a2a12d5c7cfa0e05d7e3592cd35044a45868febdaf9d4181ca260b15262055"
+  },
+  "product_source_count": 193,
+  "source_load_count": 264,
+  "variants": {
+    "A": {
+      "production_sources_sha256": "1c528afef125913af5ea90319bc917a9273d563b4adf18147f0396a47c270772",
+      "packaged_sources_sha256": "d7c9a5b56abc80aeb85cded1e6c6b6af3ffec79da1719228ccf95646a19a749f",
+      "overlay_manifest_sha256": "a4e3d055c06b4c326a0197d97b299056a44dcfc96f2f903800cb05a73108db94",
+      "pck_sha256": "a4e078b433f9be04da24794107e4dbd13d056c9bec0cf2c0d9044ad2250e0753"
+    },
+    "B": {
+      "production_sources_sha256": "1c528afef125913af5ea90319bc917a9273d563b4adf18147f0396a47c270772",
+      "packaged_sources_sha256": "f665598d19d10f46776532b312a2d7dfcfe4749b378922380dea98da610b7680",
+      "overlay_manifest_sha256": "cf4d6210cad67dd7980be8796c67964fc26520808e26ec31b0908cfccbca582d",
+      "pck_sha256": "08c47dff3375865bb2aa97978488810c43c233d79f00ff4b6f1170f8d44517db"
+    },
+    "C": {
+      "production_sources_sha256": "1c528afef125913af5ea90319bc917a9273d563b4adf18147f0396a47c270772",
+      "packaged_sources_sha256": "8387578fc332d3a3f649e417f9d785a096c1b746646fc5afe8b4d7418820e607",
+      "overlay_manifest_sha256": "24ab0b992e4275018735e15e7ca07dcabf5b8290daa71b442b2c4aa7b32475ff",
+      "pck_sha256": "ad3b91f6793abb05c5ae6be3cf0f32a16d919910808487cca889b8062b29c5b9"
+    }
+  },
+  "accepted_cases": [
+    "lifecycle-a",
+    "altar-failure-a",
+    "pressure-a",
+    "save-load-b",
+    "corrupt-b",
+    "economy-b",
+    "shops-b",
+    "corpse-b",
+    "membership-b",
+    "source-c",
+    "full-c",
+    "cold-c"
+  ],
+  "attempts": [
+    {
+      "evidence_directory": ".local/release-review-altar-failure-a",
+      "case": "altar-downed_failure-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 53.87,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "fd494a1844026fb4cd49ff519300e9ba0b2516788f678e6e653c2a2a9bbf8e32",
+      "case_spec_sha256": "a96ad6aefbec2c096586d2421c07723034589e641d2e71b7d2a79de67cab1659",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "9ca5c9a04bcbe8fa4ff0af65568cf0e5e823dbad64e5c16221be9ec061e5a8b1",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 38,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 3,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "dda74e633a8d84c5b487e02e05aed0b559fb7a1cb2b67ea8d7e78e1f3eeaa010",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 1,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 3,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-cold-a",
+      "case": "release-review-cold-4-26923420-a",
+      "accepted_for_final_review": false,
+      "pass": true,
+      "elapsed_seconds": 24.13,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "c4a1ab83a7e4ff5a6f97894a26ddd3e15092a33b1379ee9b52ca069060467ca5",
+      "case_spec_sha256": "3f60d142883d806d3b6a0341ef19b6bec715669b9541953d55844b0d10d23ca7",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "da8df175edba009de5a6b50bb62ec735fd699c844f6cad961d1fac81b2d4e5f7",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 66,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 8 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "ad1afbfa4cf864ad15648e1b2fc6c4fcc28b31e50255530ebe9e5e9c8d08be4f",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 8 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "4765f370a3fdc070b682d4f278d2edaaa5f46344860734d5d1ce1a670c34910c",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 8 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "78c75490ddbe6b07aed273e6719be6a67803e902de13ec91558fe3a28c92d36e",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 8 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-cold-c",
+      "case": "release-review-cold-4-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 23.11,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "15d3acd9a348d849bb468265ad0eaa30f18cfe7e04d0d5208da11457b9baf53d",
+      "case_spec_sha256": "3f60d142883d806d3b6a0341ef19b6bec715669b9541953d55844b0d10d23ca7",
+      "packed_verification_sha256": "a8023c3744527615221ff5150925fea0e5c6780e54b38133c773ed5173ca39f7",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "ee9af9c9ef61821a2998c93630c794f3f63b5d2dbae6a9152929ce3e4f1f8d3c",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 70,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 8 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "abc93ce406eb351bae50c61f301f85b68d81a9603f05e8e3d52469039dd56fbf",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 8 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "12ef07372bf68c9326de8cbe1839ad251cf7f11d4265761661c287d200e88ce2",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 8 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "c516292fb53728818bf5d03317b8dece624d8fe66c0f607bad1057fd3fa2721d",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 8 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-corpse-b",
+      "case": "party-loot-corpse-4-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 80.44,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "b7f3093680f78c79f7ecb467f72f72c2ffc14afeec45a91ebf4cb1b44c89a5ff",
+      "case_spec_sha256": "1e9afc78d49f350f04c43853ea9b060e3b83f8ffd159afd34025a6af60c9db3f",
+      "packed_verification_sha256": "24227f4c03a542c90a234f0dedd640be49e0fab6a7abc947245b709e8ff62b05",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "34396d65f9219eacbb9d78050304f1c858a09d11eecad641963011524c5359cd",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 55,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 10 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "96fe86d11769a5171496aa6958ba181259973ce32e84d787b2ea17017209096b",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 3,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 10 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "6dfdb49d334d7784cff0088994f9e701bea077a73622880c8222b6cd609de424",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 3,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 10 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "dc796fa1089a447de6024f583887a001ee0f32ab1f33ed93639a63622564b13f",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 3,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 10 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-corrupt-a",
+      "case": "recovery-corrupt-26923420-a",
+      "accepted_for_final_review": false,
+      "pass": false,
+      "elapsed_seconds": 36.85,
+      "classification": "FAILED_OR_BLOCKED_REQUIRES_TRIAGE",
+      "result_sha256": "4f6319f5c5fb1a1b102adfe7211a5309068e6dd462c148ba313faa95cb7368b2",
+      "case_spec_sha256": "6b2cddadc53f775954ddf6464d6fe2c24e1a3d21fb8fe44f2b7cff60b424aaf1",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "8554f52be78ceafcda89cd6a6d018882cef6ab9bd06f49c470d3d7510168b7ba",
+          "errors": [],
+          "failures": [
+            "RECOVERY_CHECK FAIL host whole checkpoint matches world/identity/inventory/storage/receipts/wallet/narrative"
+          ],
+          "missing_markers": [],
+          "passed_assertion_count": 14,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 3,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "2fec5f6c410c2bd0867e7f193a6690c7efcc5d985d213fe53f4d76a480c07109",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 3,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-corrupt-b",
+      "case": "recovery-corrupt-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 35.84,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "e738486f3468258aafcd77a08ad5e456b8c1bc8cb92d9245d43f6f1b93126eec",
+      "case_spec_sha256": "6b2cddadc53f775954ddf6464d6fe2c24e1a3d21fb8fe44f2b7cff60b424aaf1",
+      "packed_verification_sha256": "24227f4c03a542c90a234f0dedd640be49e0fab6a7abc947245b709e8ff62b05",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "d9de1c8265a0e938f579362a858f11bea41f2b3ad6ab75a08839a1a0f611bf6f",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 20,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "abaf941cd11279adff05b9e39885cd2ff7336a46f33149e8332568e68379a16d",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-economy-a",
+      "case": "economy-core-4-26923420-a",
+      "accepted_for_final_review": false,
+      "pass": false,
+      "elapsed_seconds": 26.12,
+      "classification": "FAILED_OR_BLOCKED_REQUIRES_TRIAGE",
+      "result_sha256": "9602c80296282bd179c9b6491d508813960e12351c6d085fcbecec8940b6c981",
+      "case_spec_sha256": "0ae97641dec1ca06bde27cdd33c489f5762cf113dc5fa46430f8fdeb0fa7e196",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "8cda7545cf7b95a5da1dd4dec741897072c6963d7bc31ac4bb4943e11d8f72a7",
+          "errors": [],
+          "failures": [
+            "MATERIAL_CHECK FAIL host known followup case",
+            "MATERIAL_CHECK FAIL host known case"
+          ],
+          "missing_markers": [],
+          "passed_assertion_count": 26,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "f76892a4d3e94a721b8f49c0378b44350971b3d1e6bbea39448730fb9c33be97",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "758c0615b4b066624c886a9c1e6a09da15c62bf58d7a14a87dc108d56a0a1b7d",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "75923aff3e20b10070ebce7f6de5407e0bf8b837205a27943cea7976c6326dfb",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-economy-b",
+      "case": "economy-core-4-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 63.9,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "f01198624e6496d4f5d925135da712fab7bd58a31f99e5ad0ddf954f283d08b3",
+      "case_spec_sha256": "0ae97641dec1ca06bde27cdd33c489f5762cf113dc5fa46430f8fdeb0fa7e196",
+      "packed_verification_sha256": "24227f4c03a542c90a234f0dedd640be49e0fab6a7abc947245b709e8ff62b05",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "dcf2b1e9b5a170cc705a38736060b23b3dbf549a0b2acafcfc5889e6f5ae3f05",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 84,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "3455286b12992e436a355de9d66635a47efc30222edc570d62633e7c7334c735",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 2,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: ITEM_POWDER_WHITE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "92c2253939703c2d0dd48fe739568c087ce74ae3f75db48bceb8b81c92ee88be",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 2,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "fe1de7f8ada2d30d6446e5690e2b22481d02651fb8b3175e57c92c9ce82b7b88",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 2,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-full-a",
+      "case": "release-review-full-4-26923420-a",
+      "accepted_for_final_review": false,
+      "pass": true,
+      "elapsed_seconds": 48.66,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "e7ec5728639d0ea3c3bfeea83078837589fbdedb7d9c63bffdc76f7b4c7426f5",
+      "case_spec_sha256": "6c0ad3073038f6152c41ac99773b7bba77e2c51f89e6ad997b19bd9ebd24444e",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "05a4e151cd53c5d37c38a41c69491bfbd361543b21e5b41d11f4af55e48b466b",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 213,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: ITEM_GAUZE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "40fa726ca318d5a27230180f248191a03144d21549ad161f386b6c9da3c10740",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 1,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: ITEM_GAUZE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "915cb7e9df42cc45edf4faa1f1fee1917e0cb3473c9f3b642fb5ad72b996c601",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 1,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: ITEM_GAUZE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "eaaa7bc34aa048e70d989435366dc3a170b0adef4e48b5f57d847dcc351d39d3",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 1,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: ITEM_GAUZE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-full-b",
+      "case": "release-review-full-4-26923420-a",
+      "accepted_for_final_review": false,
+      "pass": false,
+      "elapsed_seconds": 49.15,
+      "classification": "FAILED_OR_BLOCKED_REQUIRES_TRIAGE",
+      "result_sha256": "7091d80c32e64e8c69facd1ce0e10591481d0523dd85216e3f9f4fd8cdf8dc40",
+      "case_spec_sha256": "6c0ad3073038f6152c41ac99773b7bba77e2c51f89e6ad997b19bd9ebd24444e",
+      "packed_verification_sha256": "24227f4c03a542c90a234f0dedd640be49e0fab6a7abc947245b709e8ff62b05",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "1c403a1aa44b032915bc44947a1e867b42cd7f5f402abfa83d646f12dc77996b",
+          "errors": [],
+          "failures": [
+            "RECOVERY_CHECK FAIL host original storage page populated 1",
+            "RECOVERY_CHECK FAIL host original storage page populated 2",
+            "RECOVERY_CHECK FAIL host original storage page populated 3",
+            "RECOVERY_CHECK FAIL host original storage page populated 4",
+            "RECOVERY_CHECK FAIL host original storage page populated 5",
+            "RECOVERY_CHECK FAIL host original storage page populated 6",
+            "RECOVERY_CHECK FAIL host original storage page populated 7",
+            "RECOVERY_CHECK FAIL host original storage page populated 8",
+            "RECOVERY_CHECK FAIL host original storage page populated 9"
+          ],
+          "missing_markers": [],
+          "passed_assertion_count": 226,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: ITEM_GAUZE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "17d3ae2620c3b8b529733bc1be64432bcac200d62868bc35e42e1c6315d02ca0",
+          "errors": [],
+          "failures": [
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 1",
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 2",
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 3",
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 4",
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 5",
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 6",
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 7",
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 8",
+            "RECOVERY_CHECK FAIL guest-643961641 original storage page populated 9"
+          ],
+          "missing_markers": [],
+          "passed_assertion_count": 1,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: ITEM_GAUZE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "5c9d5a1e95085e48e750bb935b9ab05255e6b3dc1ddffeaac3a04e588809beed",
+          "errors": [],
+          "failures": [
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 1",
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 2",
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 3",
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 4",
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 5",
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 6",
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 7",
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 8",
+            "RECOVERY_CHECK FAIL guest-598268002 original storage page populated 9"
+          ],
+          "missing_markers": [],
+          "passed_assertion_count": 1,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: ITEM_GAUZE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "bd9a54e812c4a32a2f6d5866c4d0183d5806066a8132d763917dc9f5ef45c89f",
+          "errors": [],
+          "failures": [
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 1",
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 2",
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 3",
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 4",
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 5",
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 6",
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 7",
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 8",
+            "RECOVERY_CHECK FAIL guest-834596844 original storage page populated 9"
+          ],
+          "missing_markers": [],
+          "passed_assertion_count": 1,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: ITEM_GAUZE_NAME is not stackable, setting quantity to 1": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-full-c",
+      "case": "release-review-full-4-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 46.65,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "dd07c08525d612cb9ba1a476cf980e88a020ac0e5893b7a933e7f9810f3e866f",
+      "case_spec_sha256": "6c0ad3073038f6152c41ac99773b7bba77e2c51f89e6ad997b19bd9ebd24444e",
+      "packed_verification_sha256": "a8023c3744527615221ff5150925fea0e5c6780e54b38133c773ed5173ca39f7",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "7763bb3850ffa89a55885f626c6e3f41c29b29f363cf76fbbcc50ad49fd7e4ed",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 236,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "7b4deb29138ff4c0b423bc9b9a0e3f57c1385063e06812d95ed79fa64071cb12",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 12,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "88eca209515215afbb67f59a9c0b8d8a6f7108efbd874d9495cc405e11564cf2",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 13,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "c679cf5bd793f8eb39ac53a1f240f4680a769c861de8f6036b3efd06a37bf4e1",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 14,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-lifecycle-a",
+      "case": "release-review-lifecycle-2-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 66.4,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "abb0d45046aa5f7509f16352415f27e52db57b261004220a01e7f8a9bc4c1c41",
+      "case_spec_sha256": "f90ebc7f89475051f3b55c72b0e5dcd3fda969962d9b2d5003701348f6b4c24d",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "5ee6807ad601f3841a7294735fe3ce3e6d06542a50cbdce3bf45c15e9d418f14",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 35,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 6,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "37ec08cfc8bfc7bd3f21b7f92318ce03a10fa36189c48ad067f6fb296935832f",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 3,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 6,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-membership-b",
+      "case": "recovery-membership-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 46.62,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "a5abbf7f0500006d8029365217ed82d52a65183a3fa15e03dd5d9deff409da67",
+      "case_spec_sha256": "743f4750920754d03e8e48ab73a3b0e5ceafc177e42cc7b43e612ffa98119fa1",
+      "packed_verification_sha256": "24227f4c03a542c90a234f0dedd640be49e0fab6a7abc947245b709e8ff62b05",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "fd0558b4e989c4efcd81ffde362c4722869f0bb09f93bb223a66baadac097f9b",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 18,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "78ac76ff1a4cb75fbb5d3e610e52e7f58914441a2c7fe8fefd35cc1fc7499cc1",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "8e3ae18ceaa82623f1662dd3127ac812452bf9e49c85c75a65a43b4a916d069e",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 4,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-pressure-a",
+      "case": "pressure-maps-4-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 129.31,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "d78107e720ebaeda6e3d76144e3c560f38411ffc3962f6a63ab8ededbed570f2",
+      "case_spec_sha256": "75554de43f3ff61377d9f9fea00a0dd164025c941b80e55b95dfee4a9f735a82",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "92ac3db45c2248ed01c1931272811566767413188fe70f7fdbb60735711aeab5",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 2693,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 12,
+            "ERROR: Node not found: \"World/ViewportContainer/Viewport/NavigationRegion3D/Chests/antique_chest\" (relative to \"/root\").": 3,
+            "ERROR: Parameter \"node\" is null.": 1,
+            "ERROR: Failed to get path from RPC: World/ViewportContainer/Viewport/NavigationRegion3D/Chests/antique_chest.": 1,
+            "ERROR: Invalid packet received. Requested node was not found.": 2,
+            "ERROR: Failed to get cached node from peer 1043554333 with cache ID 37.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "6a3d46de9613a82e29e118da110ebf40c2336858f4d2258fd13dbadab17e4041",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 12,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "d7bbb7c83b38c72172b1ce45b9a247a0a7ae3dddc1681db8f0356e48805c7611",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 12,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "10bd2533d889d1862e78725c36ad6057a5d13dafd170c4e7c90a130135543e64",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 12,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-save-load-a",
+      "case": "recovery-save-load-26923420-a",
+      "accepted_for_final_review": false,
+      "pass": false,
+      "elapsed_seconds": 64.7,
+      "classification": "FAILED_OR_BLOCKED_REQUIRES_TRIAGE",
+      "result_sha256": "29d3252e01d766142600271363895a85b5cb811f5ea81dc9be013aba4f58fcd2",
+      "case_spec_sha256": "8f07e04667ca03ca892555fb137fdc9e016bd43a35c2e52d0fdaaaf031eccdea",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "7b985f56189aef0fe8bf2bb88360564cc3215ce7722beb2ed674578c5875bbd3",
+          "errors": [],
+          "failures": [
+            "RECOVERY_CHECK FAIL host whole checkpoint matches world/identity/inventory/storage/receipts/wallet/narrative"
+          ],
+          "missing_markers": [],
+          "passed_assertion_count": 28,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: MPSaves: Checkpoint preparation timed out.": 1,
+            "ERROR: MPSaves: Timed out waiting for the complete restored party. Restore the checkpoint again.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "130f8884363b06dec2bab00233a41e71e819604cb4804cf82736dee44634de89",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 3,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: MPSaves: Checkpoint preparation timed out.": 1,
+            "ERROR: MPSaves: Timed out waiting for the complete restored party. Restore the checkpoint again.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "2dbad581ffc00f8b0b9f2b7c82f2eb9e5723e4074af1d1f4fdad9da2f88adcba",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: MPSaves: Checkpoint preparation timed out.": 1,
+            "ERROR: MPSaves: Timed out waiting for the complete restored party. Restore the checkpoint again.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 2,
+          "pass": false,
+          "log_sha256": "291d553e5bd27b0ad064a302a696fc6663743bffa55852d3342cdeb34964e2b8",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 5,
+            "ERROR: MPSaves: Checkpoint preparation timed out.": 1,
+            "ERROR: MPSaves: Timed out waiting for the complete restored party. Restore the checkpoint again.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-save-load-b",
+      "case": "recovery-save-load-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 69.44,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "d22780318c9d3f8ff2f45f21d9e1d2afcb5853fac30d8cfaa8e7b5cea38ae730",
+      "case_spec_sha256": "8f07e04667ca03ca892555fb137fdc9e016bd43a35c2e52d0fdaaaf031eccdea",
+      "packed_verification_sha256": "24227f4c03a542c90a234f0dedd640be49e0fab6a7abc947245b709e8ff62b05",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "9bc7b15448873310d04f5dc814818a39a3d31daabbb4e4529733a64eba86c24d",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 33,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 6,
+            "ERROR: MPSaves: Checkpoint preparation timed out.": 1,
+            "ERROR: MPSaves: Timed out waiting for the complete restored party. Restore the checkpoint again.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "2c501224c71c4beeac3cab12d6d28dafc861167b884ee8255c2802d97b180757",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 3,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 6,
+            "ERROR: MPSaves: Checkpoint preparation timed out.": 1,
+            "ERROR: MPSaves: Timed out waiting for the complete restored party. Restore the checkpoint again.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "27d2c06312d5d91d9a1a82ea4156bfa0067ac206e971e35451dc7ae59dbc0c7c",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 6,
+            "ERROR: MPSaves: Checkpoint preparation timed out.": 1,
+            "ERROR: MPSaves: Timed out waiting for the complete restored party. Restore the checkpoint again.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "7db94df16ff08f7cfa568888315618d95c27de797a4ba729fc07116f3ce48454",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 6,
+            "ERROR: MPSaves: Checkpoint preparation timed out.": 1,
+            "ERROR: MPSaves: Timed out waiting for the complete restored party. Restore the checkpoint again.": 1,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 9 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-shops-b",
+      "case": "economy-shops-4-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 34.62,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "106dad695de195bf00af2af714f0e6c6c52199fd0ce4e415bd28b762a01e4c21",
+      "case_spec_sha256": "e656a87e562bba2ea7ecb54985d5e673e8a95ecf60783675f2a0e509f8c9ecc8",
+      "packed_verification_sha256": "24227f4c03a542c90a234f0dedd640be49e0fab6a7abc947245b709e8ff62b05",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "7f66f8aed9c0d8d6a2f9c5da548618556b5c0cea34bfc34ffd3382df9985adf7",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 39,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 3,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "64d0aeac5c9118b739497118dcfd3732cdd03837c51fa5c7ec9e3414f93cbcf6",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 2,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 3,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "5c6cb8dd5572e1e6b38b1b3234ac0ccbb139c9e1fe728204773d13eef11f78ab",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 2,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 3,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "b72795d5b545d2f91e3beb470c013ecfae167e2bc25ae5982958e07d72900fe3",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 2,
+          "engine_diagnostics": {
+            "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 3,
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-source-a",
+      "case": "feedback-source-audit-1-26923420-a",
+      "accepted_for_final_review": false,
+      "pass": true,
+      "elapsed_seconds": 24.56,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "ab04b28a55149969cc0d7d8d1b79dd046d6e6d635493dd3142b606ca76702900",
+      "case_spec_sha256": "5c6937a710b9b50c0dc739d2da937309bb9150a9e99241b77f4b60e5307a9f59",
+      "packed_verification_sha256": "2698a1c64deef14174e9db436dcd7fe67a367e87784d3a97d2a97675f3c40f8b",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "dca86187676b9f64cfd37f785e163917775b1d03e71efaa6eccf4acb79c0232d",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 1 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-source-b",
+      "case": "feedback-source-audit-1-26923420-a",
+      "accepted_for_final_review": false,
+      "pass": true,
+      "elapsed_seconds": 17.79,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "22edf65eb890c965f18fcc73061eeef7935370bc347eb00b5cbcf60cd285d38e",
+      "case_spec_sha256": "5c6937a710b9b50c0dc739d2da937309bb9150a9e99241b77f4b60e5307a9f59",
+      "packed_verification_sha256": "24227f4c03a542c90a234f0dedd640be49e0fab6a7abc947245b709e8ff62b05",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "4541cf16e5e3cdb9ab932524581b5db0ba7080974209e2fb26aedfb7915739f0",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 1 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    },
+    {
+      "evidence_directory": ".local/release-review-source-c",
+      "case": "feedback-source-audit-1-26923420-a",
+      "accepted_for_final_review": true,
+      "pass": true,
+      "elapsed_seconds": 17.54,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "result_sha256": "67c5981112ddb73945bdbcfe0984e06fd0ade9623ee946466f80deea1a19deb8",
+      "case_spec_sha256": "5c6937a710b9b50c0dc739d2da937309bb9150a9e99241b77f4b60e5307a9f59",
+      "packed_verification_sha256": "a8023c3744527615221ff5150925fea0e5c6780e54b38133c773ed5173ca39f7",
+      "members": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "pass": true,
+          "log_sha256": "c66a6967ae4e35560f91b84abc5336f915bca9718aaaa57dcd33f413437cf665",
+          "errors": [],
+          "failures": [],
+          "missing_markers": [],
+          "passed_assertion_count": 0,
+          "engine_diagnostics": {
+            "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 1,
+            "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 1,
+            "ERROR: 3 resources still in use at exit (run with --verbose for details).": 1
+          }
+        }
+      ]
+    }
+  ],
+  "fixes": [
+    "Apply travel downed flag once so field rescue persists after changing map.",
+    "Clear corpse pitch/roll in Verdigris revival snapshot while preserving heading.",
+    "Compare original captured inventory and every storage page against frozen live state; clear stale temporary files.",
+    "Validate all visited-map pressure extensions and world metadata before committing a load.",
+    "Keep known-good backup when primary checksum passes but business structure is invalid.",
+    "Clear pending owl return on campaign reset."
+  ],
+  "private_fixture_corrections": [
+    "Normalize whole v2 wallet JSON numeric types without removing fields.",
+    "Gate inherited pressure/corpse autoloads by their own argument before parsing parent economy arguments.",
+    "Initialize ten storage pages through original tab buttons before injecting ordinary items; add non-stackable gauze one unit at a time."
+  ],
+  "boundaries": [
+    "All endpoints headless muted original engine, isolated profiles; no Steam installation or real save overwritten.",
+    "Declared placement/items/status/corruption stimuli; lifecycle uses actual original owl door and copper save UI.",
+    "Final cold case uses four new processes and exact prior full profile copies/identities, no inventory/map reinjection.",
+    "Pressure map tour still records antique_chest missing-node RPC during rapid direct fixture transitions. Natural owl-door lifecycle has no such RPC error; not proof for every map.",
+    "Original headless shader, GIF plugin and exit resource diagnostics retained. Expected injected MPSaves timeouts remain in fault logs.",
+    "No claim of human combat balance, visual/IME acceptance, all network faults, or a fresh continuous whole-story playthrough."
+  ],
+  "static_tooling": {
+    "command": "python -X utf8 -B -m unittest discover -s tests/tools -p test_*.py",
+    "tests": 14,
+    "result": "PASS"
+  },
+  "retired_rebuildable_runtimes": [
+    {
+      "directory": ".local/party-loot-runtime-e",
+      "record_sha256": "48e8d3bebe114cabe38f2685e7c4bc3fa7cb26bf6b09c5a394ed17d1db76ad48",
+      "bytes_removed": 1739790902,
+      "applied": true
+    },
+    {
+      "directory": ".local/pressure-runtime-e",
+      "record_sha256": "428be29fe0c1de03cacfa5e622a5fbc26d28a7feca2142761c3505e847ae3f62",
+      "bytes_removed": 1739822134,
+      "applied": true
+    },
+    {
+      "directory": ".local/release-review-runtime-a",
+      "record_sha256": "71a8c02bcd6dae7d3fd4baaaebae2cef4d4b288e49abbf8122b8ddd9641d2b52",
+      "bytes_removed": 1739837254,
+      "applied": true
+    },
+    {
+      "directory": ".local/release-review-runtime-b",
+      "record_sha256": "1ecb519b71a829a2ac721d928c9d1e1c3b0a0cc00976b221de7549889956f31f",
+      "bytes_removed": 1739838502,
+      "applied": true
+    }
+  ],
+  "documents": [
+    "docs/game/多人模式与单人模式完整差异.md",
+    "docs/game/发布前复查-2026-11-28.md"
+  ],
+  "tooling_fix": "Runtime retirement also detects stable external executables whose command line references the live --main-pack; tiny synthetic process test passed."
+}

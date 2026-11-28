@@ -1,8 +1,9 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
-    "scripts/coop/enemy_pressure_case.gd": "fe362c599b9eed4ef55bfddb11ace46fa8a6ea35b9a66d212fc75d7d477cb062",
-    "scripts/coop/party_loot_case.gd": "f969bf3c18f9e77eed0cde484fda8c1940f5a1d6453d8b0e0868a7431f39cb99",
+    "scripts/coop/release_review_case.gd": "0005d525ca8c41e9ff2c502fdfe0e5f642052e967253ad8c1601a0a519f9e3f6",
+    "scripts/coop/enemy_pressure_case.gd": "48121031647fb6ad26b30f2b8cd9356b7888c5ceb40b2526c223187b99686286",
+    "scripts/coop/party_loot_case.gd": "0620448603653d0f7ef56e8b3de546919375d3ad83d7f2b3abdbbbe4c8403607",
     "scripts/coop/economy_fault_claims.gd": "46c88265fbb4ddf67e3b31418742ba519110ba80528bdb4584dc1ffab4b7ae19",
     "scripts/coop/economy_case.gd": "f59c599abe033c6c3fbdaeffec848cc30becca5bc62f29158a57f896897827bb",
     "scripts/coop/lesson_source_audit.gd": "d9cebcb21640599e00871e7a0a620b2813014e52aefce493751a65cfc6689b33",
@@ -27,7 +28,7 @@
     "scripts/coop/room_capacity_case.gd": "6bdae60016de6a76b23e2ea0497e584215ff3f70ee197c80a246b6ef817cb2d2",
     "scripts/coop/personal_abilities_case.gd": "0a55aa94bf1bf5162862ff38cc7096ac234a97c6cba5a84c2660df04f295add7",
     "scripts/coop/altar_revival_case.gd": "1ce4bb52b668fed1ebb63094e2591363fad9442564b150dc8126a8bd8a71c895",
-    "scripts/coop/party_recovery_closure.gd": "8891d8ceb0358dc83b5b1e23f441fd24b37d809d51af001cff38b8fd4ec271fc",
+    "scripts/coop/party_recovery_closure.gd": "0c2dcf174a7cd55e8284d48361fa828317d578ab88053c81a896af352c2ffb22",
     "scripts/coop/recovery_fault_rescue.gd": "787a49cfc2f102e93feac8dea803404dc52b1b8e51a34c9ae46115a3a0d459f6",
     "scripts/coop/recovery_fault_saves.gd": "a9739c19224deee2f2c89232705760e9091aa72f198ce2f2ea1d4b0390e15569",
     "scripts/coop/player_experience_case.gd": "3f6038d748e09cf4d2a1dcaa6b437d851358336d5aa988548238ffb6f792c658",
@@ -48,7 +49,7 @@
     "scripts/coop/target_field_gaps.gd": "b1724ba4f74ef69398600093f40221e771f1d601fd7abc8e13b43a36168e5b72",
     "scripts/coop/wrath_damage_case.gd": "49ae8516fed00129bd7ecbe8e1c2e2cdc241a751a546a1e9728f4dd1be35ab12",
     "coop_batch_map_cases.json": "acbc18a8aa2fd775ef9ce5949daf4cb4a138a515c65565befc737a1d87f3ad3d",
-    "coop_source_audit_paths.json": "bcb755686ac57f73107c3ddfa7cd578c90b115d5cc9ad34ac8226862fcc751bf",
+    "coop_source_audit_paths.json": "31ae2188b3855a43ac478c2d7c6708abcff95678378aad6c35d29e4db13163e3",
     "scripts/coop/alchemy_chain_driver.gd": "0a900803c997c77ff9885b642bbdf8bcf19b00800c0ae3d4ad596ec2a69d0949",
     "scripts/coop/batch_map_wiring.gd": "2e98e8569ee1fb5eeaa752ff04e18f16e5c56f76c8e0b1c33514c7be14833038",
     "scripts/coop/batch_source_audit.gd": "c63e4815d811beaf1b6c518c8f1de51f713015b6c881ec2597132cc22fe3623a",
@@ -78,6 +79,7 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "ReleaseReviewCase": "res://scripts/coop/release_review_case.gd",
     "CoopEnemyPressureCase": "res://scripts/coop/enemy_pressure_case.gd",
     "CoopPartyLootCase": "res://scripts/coop/party_loot_case.gd",
     "CoopEconomyCase": "res://scripts/coop/economy_case.gd",

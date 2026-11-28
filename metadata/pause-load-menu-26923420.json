@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-28",
+  "game_build": "26923420",
+  "base_commit": "92aca3e7c8b45f0a96127e381346472f0443afb9",
+  "cause": "Original pause-load button only searched user://inventoryN.save; co-op checkpoints use separate files, so fresh co-op profiles left the button dim and ignored clicks. Prior advice incorrectly treated F10 as general load and then assumed Esc entry was enabled.",
+  "fix": "Override original button resource; for the in-game online menu use MPSaves headers and host authority, refresh on visibility/click/header updates. Preserve original single-player/main-menu rule. No save format or restore protocol changes.",
+  "product_file": "scripts/vgui/menu/button_menu_continue.gd",
+  "product_sha256": "907803f4b990838a981d3cd693f99ba6650d73add4017f3a1b951b5d920fedd2",
+  "product_files": 194,
+  "test_case": "tests/cases/26923420/pause-load-menu-26923420-a.json",
+  "result": {
+    "pass": true,
+    "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+    "infrastructure_error": null,
+    "timed_out": false,
+    "terminated": [],
+    "elapsed": 32.59,
+    "members": [
+      {
+        "role": "host",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "missing_markers": [],
+        "failures": [],
+        "checks": [
+          "MATERIAL_CHECK PASS host fresh tutorial party",
+          "MATERIAL_CHECK PASS host initial checkpoint complete",
+          "MATERIAL_CHECK PASS host declared dark-room fixture ready",
+          "MATERIAL_CHECK PASS host both UI reports before_manual_save",
+          "MATERIAL_CHECK PASS host no manual co-op or single-player slot: host load disabled",
+          "MATERIAL_CHECK PASS host real full-party save committed",
+          "MATERIAL_CHECK PASS host both UI reports after_manual_save",
+          "MATERIAL_CHECK PASS host host enabled by co-op save without any single-player slot",
+          "MATERIAL_CHECK PASS host guest keeps host-only load explanation",
+          "MATERIAL_CHECK PASS host mouse click opens actual pause load screen",
+          "MATERIAL_CHECK PASS host co-op saved slot shown in real list",
+          "MATERIAL_CHECK PASS host selecting slot opens confirmation",
+          "MATERIAL_CHECK PASS host pause-menu confirmation completes whole-party restore",
+          "MATERIAL_CHECK PASS host both UI reports after_restore",
+          "MATERIAL_CHECK PASS host host state restored and unpaused",
+          "MATERIAL_CHECK PASS host guest state restored and unpaused"
+        ],
+        "engine_errors_for_review": [
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+          "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+          "ERROR: 9 resources still in use at exit (run with --verbose for details)."
+        ],
+        "log_sha256": "093b4f7924a49eefb798ca09ee2ffc1e7facec2c6c657e6485a43bb1b6a28c8c"
+      },
+      {
+        "role": "guest",
+        "exit_code": 0,
+        "pass": true,
+        "errors": [],
+        "missing_markers": [],
+        "failures": [],
+        "checks": [],
+        "engine_errors_for_review": [
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+          "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+          "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+          "ERROR: 9 resources still in use at exit (run with --verbose for details)."
+        ],
+        "log_sha256": "4cc3c5808fff3d0c77c6b0b35a070f008d81aa95210973ea7b20a42b6ad26477"
+      }
+    ],
+    "product_defect_confirmed": false
+  },
+  "ui_snapshots": [
+    {
+      "step": "before_manual_save",
+      "host": {
+        "available": false,
+        "health": 100.0,
+        "paused": false,
+        "single_save": false,
+        "tooltip": "尚无手动保存的合作存档。"
+      },
+      "guest": {
+        "available": false,
+        "health": 100.0,
+        "paused": false,
+        "single_save": false,
+        "tooltip": "请由房主读取全队存档。"
+      }
+    },
+    {
+      "step": "after_manual_save",
+      "host": {
+        "available": true,
+        "health": 32.0,
+        "paused": false,
+        "single_save": false,
+        "tooltip": ""
+      },
+      "guest": {
+        "available": false,
+        "health": 43.0,
+        "paused": false,
+        "single_save": false,
+        "tooltip": "请由房主读取全队存档。"
+      }
+    },
+    {
+      "step": "after_restore",
+      "host": {
+        "available": true,
+        "health": 61.0,
+        "paused": false,
+        "single_save": false,
+        "tooltip": ""
+      },
+      "guest": {
+        "available": false,
+        "health": 73.0,
+        "paused": false,
+        "single_save": false,
+        "tooltip": "请由房主读取全队存档。"
+      }
+    }
+  ],
+  "scope": "Two local ENet endpoints, actual player HUD and mouse handlers through real load confirmation, declared tutorial/dark-room and health fixture. No human rendering or cross-PC claim. Known original headless shader and native shutdown diagnostics retained in result.",
+  "tooling_tests_passed": 14,
+  "archive_name": "Hypnostasis联机Mod_Steam安装版_20261128.zip",
+  "archive_bytes": 1513755,
+  "archive_sha256": "8636ae4705149cbcf63118b6f3dd21df8dbdc58559f40ec7d9472d15b07db44e",
+  "bundle_sha256": "ede4a5c8c34456e7471589d45e486863579942e4845dee68702208c260e5f42b",
+  "no_saves": true,
+  "installed_game_and_real_profiles_unchanged": true,
+  "f10_scope": "Only existing downed/dead or transaction-recovery state; not changed into general load shortcut."
+}

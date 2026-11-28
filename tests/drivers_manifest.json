@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/pause_load_menu_case.gd": "7274ffa48886d783280854fd218bfb03d816862b40064bfb263db2cbc2e8f0b7",
     "scripts/coop/release_review_case.gd": "0005d525ca8c41e9ff2c502fdfe0e5f642052e967253ad8c1601a0a519f9e3f6",
     "scripts/coop/enemy_pressure_case.gd": "48121031647fb6ad26b30f2b8cd9356b7888c5ceb40b2526c223187b99686286",
     "scripts/coop/party_loot_case.gd": "0620448603653d0f7ef56e8b3de546919375d3ad83d7f2b3abdbbbe4c8403607",
@@ -79,6 +80,7 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "PauseLoadMenuCase": "res://scripts/coop/pause_load_menu_case.gd",
     "ReleaseReviewCase": "res://scripts/coop/release_review_case.gd",
     "CoopEnemyPressureCase": "res://scripts/coop/enemy_pressure_case.gd",
     "CoopPartyLootCase": "res://scripts/coop/party_loot_case.gd",

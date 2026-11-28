@@ -1,0 +1,17 @@
+{
+  "label": "pause-load-menu-26923420-a",
+  "scope": "Actual paused HUD and load slot/confirmation mouse callbacks, fresh two-player checkpoint with no single-player slots, host-only permissions, whole-party health restore/unpause. Declared tutorial/dark-room map and health fixture; headless muted, no human visual or cross-Steam claim.",
+  "port": 26191,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": ["--pause-load-menu-test"],
+  "members": [
+    {"role": "host", "identity": "pause-menu-host", "gpu": false, "args": []},
+    {"role": "guest", "identity": "pause-menu-guest", "gpu": false, "args": ["--mp-test-join-delay=4"]}
+  ],
+  "required_markers": ["MATERIAL_FINAL"],
+  "failure_markers": ["MATERIAL_CHECK FAIL"],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": ["scripts/coop/pause_load_menu_case.gd"]
+}

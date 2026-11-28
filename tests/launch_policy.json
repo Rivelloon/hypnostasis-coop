@@ -1,9 +1,10 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-28 user authorized Steam achievements in normal play and rebuilt desktop installer; headless and explicit automation suppress real Steam writes. Isolated original-engine gateway validation uses a fake Steam API.",
+  "reason": "2026-11-28 user reports pause load disabled; repair co-op slot availability and validate real two-player paused HUD, save/confirmation and whole-party restore in isolated profiles.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/steam-achievements-26923420.json",
+  "accepted_increment": "metadata/pause-load-menu-26923420.json",
   "allowed_production_sources": {
+    "scripts/vgui/menu/button_menu_continue.gd": "907803f4b990838a981d3cd693f99ba6650d73add4017f3a1b951b5d920fedd2",
     "scripts/coop/checkpoint_validation.gd": "f32211dfa9f7a273867c361a76aaa9300cc7450b9bf7449f8268feaaca63f2be",
     "scripts/coop/enemy_pressure.gd": "c119d73510a6c86d3fc4f5afee717ac8c4cfb4a6a438ec37efdebfbe20cf2624",
     "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
@@ -206,6 +207,7 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "pause-load-menu-26923420-a": {"authorized_on": "2026-11-28", "game_build": "26923420", "spec_sha256": "10206f37c071bec4359186232be3007a4a458354f1265fd9930b5793df3395c1"},
     "release-review-lifecycle-2-26923420-a": {"game_build": "26923420", "spec_sha256": "f90ebc7f89475051f3b55c72b0e5dcd3fda969962d9b2d5003701348f6b4c24d"},
     "release-review-full-4-26923420-a": {"game_build": "26923420", "spec_sha256": "6c0ad3073038f6152c41ac99773b7bba77e2c51f89e6ad997b19bd9ebd24444e"},
     "release-review-cold-4-26923420-a": {"game_build": "26923420", "spec_sha256": "3f60d142883d806d3b6a0341ef19b6bec715669b9541953d55844b0d10d23ca7"},

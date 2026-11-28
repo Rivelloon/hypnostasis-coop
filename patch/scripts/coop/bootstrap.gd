@@ -13,7 +13,6 @@ var _checkpoint_retry := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	Steamworks.achievements_enabled = false
 	if DisplayServer.get_name() == "headless":
 		Util.shader_warmup_enabled = false
 	print("COOP_BOOT: original campaign mod, user_data=", OS.get_user_data_dir())

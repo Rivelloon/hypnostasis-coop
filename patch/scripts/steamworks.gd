@@ -64,9 +64,15 @@ const APP_ID: = 3611760
 var _steam: Object = null
 var _stats_ready: bool = false
 
-var achievements_enabled: bool = false
+var achievements_enabled: bool = true
+
+# Normal play retains the original achievement triggers on this Steam account.
+# Automated runs must never turn injected test progress into real achievements.
+static func achievement_writes_allowed(display_name: String, args: PackedStringArray) -> bool:
+	return display_name != "headless" and not "--coop-disable-achievements" in args and not "--coop-test-campaign" in args
 
 func _init() -> void :
+	achievements_enabled = achievement_writes_allowed(DisplayServer.get_name(), OS.get_cmdline_user_args())
 	print("Steamworks: _init — has Steam singleton: %s" % Engine.has_singleton("Steam"))
 	if Engine.has_singleton("Steam"):
 		OS.set_environment("SteamAppId", str(APP_ID))

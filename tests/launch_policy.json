@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-28 authorized complete pre-release review, save/load protection fixes, isolated muted original-engine regression and multiplayer differences document.",
+  "reason": "2026-11-28 user authorized Steam achievements in normal play and rebuilt desktop installer; headless and explicit automation suppress real Steam writes. Isolated original-engine gateway validation uses a fake Steam API.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/release-review-26923420.json",
+  "accepted_increment": "metadata/steam-achievements-26923420.json",
   "allowed_production_sources": {
     "scripts/coop/checkpoint_validation.gd": "f32211dfa9f7a273867c361a76aaa9300cc7450b9bf7449f8268feaaca63f2be",
     "scripts/coop/enemy_pressure.gd": "c119d73510a6c86d3fc4f5afee717ac8c4cfb4a6a438ec37efdebfbe20cf2624",
@@ -59,7 +59,7 @@
     "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
     "scripts/lock_heart.gd": "d2a9c332ac3a16b9145350ab295e6d37f7717b03205397334dc83e287c3be300",
     "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
-    "scripts/steamworks.gd": "dd846ce02dd3a289cfe4da1bae3d228bbbce06aa766040a842030bb46042b285",
+    "scripts/steamworks.gd": "e2720477786fc4b945985a018e7c1bfc87a7ab7c734e1f8445d41f4a3b9ecb73",
     "scripts/transformation_circle.gd": "2675f8998ddd2344501fe5a4463f73a51f39dd39b1746dc3cb2226a08d02dd3f",
     "scripts/util.gd": "01d59da4a10e30387534ae693ee80a7ebf3b03d785a2b18320313fc11cab06e3",
     "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
@@ -68,7 +68,7 @@
     "scripts/coop/afflicted_elixir_transactions.gd": "2a6a69387d12165b322ba952deb35fc1c6e9f4375eecb0944b477d8409e2bee2",
     "scripts/coop/alchemy_install_transactions.gd": "aa6ea7c2c6847881ab4d0873da6e15e420be69d58514e8dc68bd6e49d0341632",
     "scripts/coop/apartment_party_phase.gd": "e993eaea19e7e2900b3c2bf9215c5ab866715fdf2aa5d3c098f35151daf718af",
-    "scripts/coop/bootstrap.gd": "96405cae5a08de0f4c82d34a086cd9d013c00847255b279056c862c4ae9d8f55",
+    "scripts/coop/bootstrap.gd": "4f0cbee8dfca29ffdf0cd6d4f6f60acef8ee830888a3dae458bebf28a370feba",
     "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
     "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
     "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",

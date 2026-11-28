@@ -126,7 +126,7 @@ def main():
    if spec.get('verbose_engine',False):command+=['--verbose']
    if spec.get('mute_audio',False):command+=['--audio-driver','Dummy']
    command+=['--windowed','--position','32,32','--resolution','1280x720'] if member.get('gpu') else ['--headless']
-   command+=['--','--mp-port='+str(spec['port']),'--mp-player-id='+member['identity']]
+   command+=['--','--coop-disable-achievements','--mp-port='+str(spec['port']),'--mp-player-id='+member['identity']]
    if member.get('connection',True):command+=['--host' if role=='host' else '--join=127.0.0.1']
    command+=spec.get('args',[])+member.get('args',[])
    if member.get('native_debug'):command=[sys.executable,str(TESTS/'tools/native_crash_capture.py'),'--dump-prefix',str(profile/'logs/native-crash'),'--']+command

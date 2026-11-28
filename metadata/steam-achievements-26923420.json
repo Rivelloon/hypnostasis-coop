@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-28",
+  "game_build": "26923420",
+  "base_commit": "ccbfe10",
+  "status": "Normal interactive Steam achievement writes enabled; headless and explicitly automated runs disabled. Original-engine fake API gateway checks passed. No real account achievement was unlocked for testing.",
+  "checks": {
+    "checks": [
+      "normal interactive play enabled",
+      "headless tests disabled",
+      "GPU test flag disabled",
+      "campaign automation disabled",
+      "headless instance protected before ready",
+      "disabled gateway makes no Steam writes",
+      "natural achievement ID accepted",
+      "achievement stored on local service",
+      "already unlocked does not write again",
+      "failed set does not submit stats",
+      "Steam unavailable returns safely",
+      "live headless Steam service remains protected"
+    ],
+    "failures": [],
+    "pass": true,
+    "real_steam_writes": false
+  },
+  "changed_product_sources": {
+    "scripts/steamworks.gd": "e2720477786fc4b945985a018e7c1bfc87a7ab7c734e1f8445d41f4a3b9ecb73",
+    "scripts/coop/bootstrap.gd": "4f0cbee8dfca29ffdf0cd6d4f6f60acef8ee830888a3dae458bebf28a370feba"
+  },
+  "product_files": 193,
+  "patch_sha256": "afba6e924ed0b813e0c2aa608ad51d886254c46606f27c6d396f5db9c60a6652",
+  "pck_sha256": "811ff4b3934e72f7e4116596310b95217f2f4efc5f9ee89d961d0ea6f139c5ee",
+  "installer": "Same installer implementation as metadata/steam-installer-26923420.json; no installer code changes, refreshed product/docs payload.",
+  "archive_name": "Hypnostasis联机Mod_Steam安装版_20261128.zip",
+  "archive_bytes": 1512197,
+  "archive_sha256": "d9f02e4c2f9016b13642d293ec5037e922c67785494e08a00b2502202868fe33",
+  "bundle_sha256": "aa83968f869fb5f93831a9fa3c4564495ccdf90e686804b0a1cd9e2195661fea",
+  "no_saves": true,
+  "real_game_and_profiles_unchanged": true,
+  "scope": "Original per-player triggers preserved. No unconditional party broadcast, all-unlock, retrospective batch grant or exhaustive real achievement condition validation.",
+  "test_fixture_note": "First tooling run rejected changed product because authorization hash list was still previous revision; updated only the two authorized source hashes, retaining historical release evidence.",
+  "tooling_tests_passed": 14,
+  "static_check": "PASS",
+  "cleanup": "Completed product-only test runtime removed with its inventory-checked uninstaller; build fingerprints, isolated logs and results retained. Two prior full runtimes remain."
+}

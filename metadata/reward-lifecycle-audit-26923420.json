@@ -1,0 +1,328 @@
+{
+  "date": "2026-11-28",
+  "game_build": "26923420",
+  "status": "STATIC_REVIEW_AND_DESIGN_NOT_GENERAL_FIX_ACCEPTANCE",
+  "script_resources": 682,
+  "compiled_scripts": 678,
+  "source_manifest_sha256": "ec830a96a829c0e2745ea2ebc9b1dbf6a16088497aee050844c7952c1c38cea8",
+  "scene_roots_scanned": 146,
+  "flattened_script_nodes": 42037,
+  "scan_sha256": "119c9945589bb7cf7f1d22529311e95bca57d7ca18bee1dc0b6d9a64cecb45de",
+  "actual_scan_script_sha256": "c4879134b919a1d4656e4390520647ad6204d53caf25a43ad4cddc51039dccbd",
+  "scope": "All indexed scenes/ PackedScenes and recursive serialized instances; current original compiled scripts extracted by audited offsets/checksums and decompiled. Static reachability does not execute arbitrary dynamic script paths or prove gameplay. No real saves modified.",
+  "findings": {
+    "confirmed": [
+      "Client-local corvid dialogue skips host-only EventItem spawn while NPC progress advances.",
+      "Deferred reward adapter was installed after FS load, losing its saved extra receipt; G early install fixes the E duplicate-on-load failure."
+    ],
+    "unreproduced_risks": [
+      "PuzzleRabbit uses client-local progress and unkeyed dynamic pickup creation: concurrent completion lacks a source-keyed arbitration point.",
+      "Slaughterhouse security-card upgrade delays local removal/grant; it has no dedicated inventory transaction fence. Verify concurrent upgrade and save-during-delay.",
+      "Scripted reward and dynamic drop entry points must reject old checkpoint/world generations, separate source rewards from player drops, and pair completion with delivery."
+    ],
+    "already_separate_protocols": [
+      "Antique chest, quest consumption, purchases, campaign entitlements, boss loot already have dedicated handling; do not replace their semantics by global give_item interception."
+    ],
+    "unused_in_scanned_maps": [
+      "EventSpawn and RandomItemSpawner implementations exist in source but no serialized script node of those types was found in the scanned map roots; keep them as latent/helper coverage, not reported live defects."
+    ]
+  },
+  "focused_scene_entries": [
+    {
+      "node": "PickUps/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/abyss/abyss2.tscn"
+    },
+    {
+      "node": "PickUps/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/apartment/apartment1.scn"
+    },
+    {
+      "node": "PickUps/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/apartment/apartment1.scn"
+    },
+    {
+      "node": "PickUps/medicine_chest2/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/apartment/apartment1.scn"
+    },
+    {
+      "node": "NPCs/crow_male/InteractSit/EventProperties",
+      "properties": {
+        "item": {
+          "category": 5,
+          "item": "small_tablet_corvid",
+          "pickup": "res://entities/items/small_tablet_corvid.scn",
+          "quantity": 1,
+          "resource": "res://resources/items/small_tablet_corvid.tres"
+        },
+        "item_spawn_reference_point": "../../../../PickUps/small_tablet_corvid",
+        "method": "1",
+        "next_event": "EventSound",
+        "script": "res://scripts/events/event_item.gd"
+      },
+      "scene": "res://scenes/apartment/apartment1.scn"
+    },
+    {
+      "node": "PuzzleRabbit",
+      "properties": {
+        "script": "res://scripts/puzzle_rabbit.gd"
+      },
+      "scene": "res://scenes/apartment/apartment1.scn"
+    },
+    {
+      "node": "PickUps/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/apartment/apartment1_basement.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/Chests/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/cave/cave1.tscn"
+    },
+    {
+      "node": "Pickups/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/community_center/community_center1.tscn"
+    },
+    {
+      "node": "Pickups/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/garden/garden3.scn"
+    },
+    {
+      "node": "PickUps/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/lighthouse/lighthouse1.tscn"
+    },
+    {
+      "node": "PickUps/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/parking_lot/parking_lot0_normal.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/parking_lot/parking_lot1.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/parking_lot/parking_lot1.scn"
+    },
+    {
+      "node": "Pickups/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/parking_lot/parking_lot1a.scn"
+    },
+    {
+      "node": "Pickups/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/parking_lot/parking_lot1a_demo.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/parking_lot/parking_lot2.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox2/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/sewer/sewer1.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/sewer/sewer1.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/sewer/sewer1.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/sewer/sewer2.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox2/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/sewer/sewer2.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/sewer/sewer2.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/sewer/sewer2a.tscn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/medicine_chest2/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/sewer/sewer2a.tscn"
+    },
+    {
+      "node": "PickUps/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse1.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse1.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox2/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse1.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/slaughterhouse2/card_upgrade_machine",
+      "properties": {
+        "script": "res://scripts/card_upgrade_machine.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2a.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse2a.scn"
+    },
+    {
+      "node": "ViewportContainer/Viewport/NavigationRegion3D/Chests/toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/slaughterhouse/slaughterhouse3.scn"
+    },
+    {
+      "node": "toolbox/EventLoot",
+      "properties": {
+        "item_pool": "2",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/test.tscn"
+    },
+    {
+      "node": "medicine_chest/EventLoot",
+      "properties": {
+        "item_pool": "4",
+        "script": "res://scripts/events/event_loot.gd"
+      },
+      "scene": "res://scenes/test.tscn"
+    }
+  ],
+  "plan_document": "docs/game/奖励与交互事务普遍性审查-2026-11-28.md"
+}

@@ -1,0 +1,18 @@
+{
+  "label": "corvid-reward-3-26923420-a",
+  "scope": "Original apartment corvid end-of-dialogue callback, client and host donors, three endpoint item spawn, duplicate requests, actual pickup and whole-party save/load before and after collection. Declared input-eye/map/position fixtures; not natural dialogue or cross-PC acceptance.",
+  "port": 26192,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": ["--corvid-reward-test"],
+  "members": [
+    {"role": "host", "identity": "corvid-host", "gpu": false, "args": []},
+    {"role": "guest", "identity": "corvid-donor", "gpu": false, "args": ["--mp-test-join-delay=4"]},
+    {"role": "guest2", "identity": "corvid-collector", "gpu": false, "args": ["--mp-test-join-delay=5"]}
+  ],
+  "required_markers": ["MATERIAL_FINAL"],
+  "failure_markers": ["MATERIAL_CHECK FAIL"],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": ["scripts/coop/corvid_reward_case.gd"]
+}

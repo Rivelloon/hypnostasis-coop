@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-28 user reports pause load disabled; repair co-op slot availability and validate real two-player paused HUD, save/confirmation and whole-party restore in isolated profiles.",
+  "reason": "2026-11-28 reported client corvid exchange lost tablet: repair authority dispatch, persistent single reward and pending transaction handling; isolated three-player actual reward/pickup/save/load validation. Real player saves read-only.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/pause-load-menu-26923420.json",
+  "accepted_increment": "metadata/corvid-reward-26923420.json",
   "allowed_production_sources": {
     "scripts/vgui/menu/button_menu_continue.gd": "907803f4b990838a981d3cd693f99ba6650d73add4017f3a1b951b5d920fedd2",
     "scripts/coop/checkpoint_validation.gd": "f32211dfa9f7a273867c361a76aaa9300cc7450b9bf7449f8268feaaca63f2be",
@@ -105,7 +105,7 @@
     "scripts/coop/travel_coordinator.gd": "27b123a8b740cff338b4eb09e7079b80154cb5c498369a41c812682a6632ce9c",
     "scripts/coop/valve_transactions.gd": "0aa3a6f8d035b6a5738b16e2e91b52dcb9f8f3d8b50081ded91743a75960a5e9",
     "scripts/coop/wallet_corpse_loot.gd": "2a6512eb69072be942f8b9b1be0807d8ece17647b57c195caf12c93ce21fee65",
-    "scripts/coop/wallet_event_item.gd": "f4796a93d6d1763ad7b0d91490242bb845333d719220c7278acebc6456c6f01e",
+    "scripts/coop/wallet_event_item.gd": "5f3674ae520612311834b04bdd6dd876da410f7ed283e35d1e2438ffdd02c0b7",
     "scripts/coop/wallet_greed.gd": "46c46d85b7e16257bd7f0448376b680abe0dcb461ab4ad1e46090e3d8a82f24b",
     "scripts/coop/wallet_mannequin.gd": "c0ae1e79504af7e139f345107042d7225d62e467fb4e5a30504f50ccc6b95da8",
     "scripts/coop/wallet_owlman.gd": "5ca24e087e8f9f0f83fdff605a5dc9c7f022be57b98d1ca9d0f13fca61200372",
@@ -139,7 +139,7 @@
     "scripts/mp/npc/npc_net.gd": "6ec193ee62167c6020522003c6330a77c978ab4c1439986e7042632ad2e9fc4d",
     "scripts/mp/npc/vicar_mp.gd": "e2a153114e7ee01e62b6de71ec41f835ad44968361ae5ee74d5b4eb6e22a6084",
     "scripts/mp/session/item_gifts.gd": "1f26754bfbe2a63b69b69aff5fc31fa19107473d1307e66529fbedfab548326a",
-    "scripts/mp/session/level_injector.gd": "4966c4213ac492f12c5e881721d1c02e068b71611c788e9693127dac0d70b1cb",
+    "scripts/mp/session/level_injector.gd": "6732cedccb4462d3cdafe9a34f0aa1179e1d16921238a73629873939340c3c35",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
     "scripts/mp/session/mp_saves.gd": "1a52d97b872895f847869ec53d74db02aee8279b7cd7457a136bab78d31fb57d",
     "scripts/mp/session/mp_session.gd": "4a2cf0498fe78d82c2b45acfc52acb0ca6ff8e9b6c293280b32343fdac9796fb",
@@ -207,6 +207,7 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "corvid-reward-3-26923420-a": {"authorized_on": "2026-11-28", "game_build": "26923420", "spec_sha256": "b5c8d22e81a247ee91ff0c99f142c8dedc12a9e6f4035cef509c0cb6edd60201"},
     "pause-load-menu-26923420-a": {"authorized_on": "2026-11-28", "game_build": "26923420", "spec_sha256": "10206f37c071bec4359186232be3007a4a458354f1265fd9930b5793df3395c1"},
     "release-review-lifecycle-2-26923420-a": {"game_build": "26923420", "spec_sha256": "f90ebc7f89475051f3b55c72b0e5dcd3fda969962d9b2d5003701348f6b4c24d"},
     "release-review-full-4-26923420-a": {"game_build": "26923420", "spec_sha256": "6c0ad3073038f6152c41ac99773b7bba77e2c51f89e6ad997b19bd9ebd24444e"},

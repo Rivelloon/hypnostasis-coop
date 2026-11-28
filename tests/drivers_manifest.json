@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/corvid_reward_case.gd": "dafa5bb3a5e9eceed1a65cba068a34ea75a5e7c682affc2beb29e2443e2f8c74",
     "scripts/coop/pause_load_menu_case.gd": "7274ffa48886d783280854fd218bfb03d816862b40064bfb263db2cbc2e8f0b7",
     "scripts/coop/release_review_case.gd": "0005d525ca8c41e9ff2c502fdfe0e5f642052e967253ad8c1601a0a519f9e3f6",
     "scripts/coop/enemy_pressure_case.gd": "48121031647fb6ad26b30f2b8cd9356b7888c5ceb40b2526c223187b99686286",
@@ -80,6 +81,7 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "CorvidRewardCase": "res://scripts/coop/corvid_reward_case.gd",
     "PauseLoadMenuCase": "res://scripts/coop/pause_load_menu_case.gd",
     "ReleaseReviewCase": "res://scripts/coop/release_review_case.gd",
     "CoopEnemyPressureCase": "res://scripts/coop/enemy_pressure_case.gd",

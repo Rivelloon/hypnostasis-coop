@@ -163,7 +163,10 @@ func _host_request(peer: int, ticket: String, epoch: String, revision: int, expe
 		_finish_open.call_deferred(_epoch, _active, peer, ticket)
 
 func _capture_item(node: Node) -> void:
-	if node is PickUp: _spawned = node
+	if node is PickUp:
+		# Captured synchronously before NetPickups names the deferred spawn.
+		node.set_meta("coop_world_reward", true)
+		_spawned = node
 
 func _finish_open(epoch: String, token: String, actor: int, ticket: String) -> void:
 	if epoch != _epoch or token != _active or _failed: return

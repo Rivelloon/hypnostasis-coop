@@ -2,8 +2,9 @@
   "launch_allowed": false,
   "reason": "2026-11-28 user authorized common reward lifecycle fixes, preserved gameplay rules, isolated consolidated batch then Desktop installer refresh; real Steam and player profiles untouched.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/tablet-focus-26923420.json",
+  "accepted_increment": "metadata/loot-origin-26923420.json",
   "allowed_production_sources": {
+    "scripts/mp/world/event_spawn_mp.gd": "136540ab270efd36767d2458425e03121b5e77a0e696bd78cbb58270e4b6f251",
     "scripts/coop/reward_sacrifice.gd": "ceb69e06942f386bccdc603beba843b9af950382c971ae64292f645734f1814c",
     "scripts/coop/reward_transaction.gd": "f0d8d0990d40304175af41854f6f5df339454db139d61b0727ec3e2f431b009e",
     "scripts/coop/reward_sources.gd": "8d4ae035ba060c6baaabbf8ea00d3fa9213e0bd791da6b79194ff0ed985065ac",
@@ -24,7 +25,7 @@
     "scripts/coop/personal_dark_orb.gd": "c897467e4049945f95e8612a40f96c390be91338dd0d0e917f8cc72487090755",
     "scripts/coop/personal_alchemy_resource.gd": "9c61ffa178aa586cd09ab5c4cbe72dac135a5d0758598cbe450e9a54da20776e",
     "scripts/coop/item_policy.gd": "58c6b9898ec52fe8b19050fcaf4b1ce618f2d35f4f4006fcbab2dd9d67e878bf",
-    "scripts/coop/campaign_items.gd": "fa499516fd98b0c82ed088e0e4d82199d5c837efa470ffc2775870c43f440e41",
+    "scripts/coop/campaign_items.gd": "d10f9e097cac6f928adc3ab4a490d4c59c684cd1e894b207be31b40ae166a488",
     "scripts/coop/spectator_feed.gd": "0970528c0fa5c5a67d7f2737ab10188b94a2c5f0a346613020c46c89b49d8862",
     "scripts/coop/presentation_view.gd": "97d5d3d6eb99d7ee1005f07adce6c30fb63313d0add15c061b4c92ed7059770b",
     "scripts/coop/tutorial_presenter.gd": "99b25fe566a9bce03989374090be30444b8dc53113532691755c74172839ba8a",
@@ -178,7 +179,7 @@
     "scripts/mp/world/occult_ring_mp.gd": "66ce3d83d603fbff19877986de9125783576f789e5b471ed945d8ab5c1a49153",
     "scripts/mp/world/pickup_mp.gd": "a7448e2383584517046e3e2410830972e9b050b25113feb75082f8e032aabb8b",
     "scripts/mp/world/prop_alchemy_altar_mp.gd": "ff8e403dd8fb9125430652932d6226ee5f8eb3f630720028c677c886cb81c09e",
-    "scripts/mp/world/prop_antique_chest_mp.gd": "030f077f4814035d115d6259334775ef53cae54311a286d7e928de122775f1a8",
+    "scripts/mp/world/prop_antique_chest_mp.gd": "337c9fde40e454ec4bea94e9b79753bec99cdae0143f0387b153ccaea7912aba",
     "scripts/mp/world/prop_contraption_occult_spin_mp.gd": "a435393fa535638d6ced7fa8cc79ce10a7c348cca691e46a9309951240ccdbfc",
     "scripts/mp/world/prop_incense_mp.gd": "ee8a44c0288061ecd87a3a1099d7a24527d7bae46b0eea4b4cfbbc053df31e61",
     "scripts/mp/world/prop_laptop_mp.gd": "084665ee5a8752f6f78eaa980d0ac8f31f2a78c7f52407b8947acb683c9980f5",
@@ -212,6 +213,7 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "loot-origin-3-26923420-a": {"game_build": "26923420", "spec_sha256": "7b392c63fa690bd4de7c9857df99904984ab5245a9f89d28c9f26d7085aa572f", "reason": "Explicit user authorization for common corpse and reward fixes, local-only validation; save-edit request cancelled."},
     "tablet-focus-cold-3-26923420-a": {"authorized_on": "2026-11-28","game_build": "26923420","spec_sha256": "00fff70253cc32af138018c756da05256e6d18dfeb30feabbcb729d326c95136"},
     "tablet-focus-3-26923420-a": {"authorized_on": "2026-11-28","game_build": "26923420","spec_sha256": "9b27df7bef5b55753631e5d4ef248b09e96f80ca24d4ce597a7ef6a311ec441d","reason": "User reported final tablet submitter loses controls; reproduce and repair interaction lifecycle in isolated original-engine multiplayer case."},
     "reward-fault-3-26923420-a": {"game_build": "26923420", "spec_sha256": "fee6e63ae0f9f64da305c3884daf4c90fccc59209f7588792c036663a2c8a642"},

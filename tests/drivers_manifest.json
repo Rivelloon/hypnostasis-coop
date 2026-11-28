@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/loot_origin_case.gd": "818d5d1ef20919d8ad93472a1d167caae640af6a4afa98070dbaa93a3f7cc4e6",
     "scripts/coop/tablet_focus_case.gd": "4268f73dde5710ab62b48ec116a791ad4e94f606d8712c6ca142800b69e9fb8f",
     "scripts/coop/reward_sacrifice_case.gd": "6183c93aeead47d81bcdaf93499845f6768c77234c1bc4740c5dd0151becd460",
     "scripts/coop/reward_transaction_fault.gd": "9b63d434c6b7de5a1ddefe100d1a73111170ae436eaa1ea96c4914802b4594e1",
@@ -39,7 +40,6 @@
     "scripts/coop/recovery_fault_rescue.gd": "787a49cfc2f102e93feac8dea803404dc52b1b8e51a34c9ae46115a3a0d459f6",
     "scripts/coop/recovery_fault_saves.gd": "a9739c19224deee2f2c89232705760e9091aa72f198ce2f2ea1d4b0390e15569",
     "scripts/coop/player_experience_case.gd": "3f6038d748e09cf4d2a1dcaa6b437d851358336d5aa988548238ffb6f792c658",
-
     "scripts/coop/campaign_checkpoint_cold.gd": "41e30ab0b2a4610448f10b71d20388f9ec6e36021e64ee7ac1771bceea6c38c6",
     "scripts/coop/campaign_route_closure.gd": "ad4336b3838b902e7360fcee3d576f0208adcde35acb7576dbb9a036e8f59579",
     "scripts/coop/team_rules_case.gd": "e3306d1cd2c53cd3bc72705b65ee39b0f52c6f0749e715f7d1132c6e416cf2b4",
@@ -86,6 +86,7 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "LootOriginCase": "res://scripts/coop/loot_origin_case.gd",
     "TabletFocusCase": "res://scripts/coop/tablet_focus_case.gd",
     "RewardSacrificeCase": "res://scripts/coop/reward_sacrifice_case.gd",
     "RewardNpcCase": "res://scripts/coop/reward_npc_case.gd",
@@ -105,7 +106,6 @@
     "AltarRevivalCase": "res://scripts/coop/altar_revival_case.gd",
     "PartyRecoveryClosure": "res://scripts/coop/party_recovery_closure.gd",
     "PlayerExperienceCase": "res://scripts/coop/player_experience_case.gd",
-
     "CampaignCheckpointCold": "res://scripts/coop/campaign_checkpoint_cold.gd",
     "CampaignRouteClosure": "res://scripts/coop/campaign_route_closure.gd",
     "VenueStoryFixture": "res://scripts/coop/venue_story_fixture.gd",

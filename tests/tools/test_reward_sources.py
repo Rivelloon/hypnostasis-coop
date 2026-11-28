@@ -1,5 +1,7 @@
 import unittest
-from audit_reward_sources import compare
+from audit_reward_sources import compare, scan
+import tempfile
+from pathlib import Path
 
 
 class RewardCoverageTests(unittest.TestCase):
@@ -12,3 +14,14 @@ class RewardCoverageTests(unittest.TestCase):
     def test_exact_reviewed_sources_pass(self):
         self.assertEqual(compare({'a': '1'}, {'sources': {'a': {'original_text_sha256': '1'}}}),
                          {'unclassified': [], 'missing': [], 'changed': []})
+
+
+class DynamicRewardCoverageTests(unittest.TestCase):
+    def test_direct_spawners_and_inventory_drop_are_not_missed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            paths=['scripts/props/prop_antique_chest.gd','scripts/mp/world/event_spawn_mp.gd','scripts/vgui/inventory/inventory_item_data.gd']
+            for rel in paths:
+                target=root/rel;target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_text('extends Node\nfunc create():\n\tvar item = scene.instantiate()\n',encoding='utf-8')
+            self.assertEqual(set(scan(root)),set(paths))

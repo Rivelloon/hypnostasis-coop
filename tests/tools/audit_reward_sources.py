@@ -11,7 +11,9 @@ from pathlib import Path
 
 PATTERN = re.compile(r'\.give_item(?:_data)?\s*\(|get_event_loot\s*\(')
 SPAWNERS = {'scripts/puzzle_rabbit.gd', 'scripts/events/event_spawn.gd',
-            'scripts/random_item_spawner.gd'}
+            'scripts/random_item_spawner.gd', 'scripts/props/prop_antique_chest.gd',
+            'scripts/mp/world/event_spawn_mp.gd',
+            'scripts/vgui/inventory/inventory_item_data.gd'}
 
 
 def scan(root):

@@ -23,7 +23,7 @@
     "scripts/events/event_spawn.gd": {
       "original_text_sha256": "035e1c89f0e1b7c81c6b26adf380b51284c6a2e8d8339ea09635f8ac077bfd8f",
       "category": "generic-world-spawn",
-      "protocol": "existing EventSpawnMP; no serialized current map instance found",
+      "protocol": "EventSpawnMP tags authored pickup with world-reward provenance; original scene survey found no live serialized use, fixture covers generic producer",
       "verification": "source review; runtime representative cases separately recorded"
     },
     "scripts/loot_table.gd": {
@@ -163,6 +163,24 @@
       "category": "personal-consumption-output",
       "protocol": "original local consumable output; no global award interception",
       "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/props/prop_antique_chest.gd": {
+      "original_text_sha256": "25cb2349c7def074648ab20ed2495d3db957f81c9c28d09bf2424806afa206a0",
+      "category": "world-equipment-or-item",
+      "protocol": "Chest adapter tags captured pickup before deferred NetPickups naming; same personal reward ledger",
+      "verification": "source review; representative original-engine tests recorded in loot-origin evidence"
+    },
+    "scripts/mp/world/event_spawn_mp.gd": {
+      "original_text_sha256": "370e52e38769f4ad58832350c3061381f3dcfc7ba5b88ecc69acca8732617620",
+      "category": "generic-world-spawn",
+      "protocol": "Host-authored pickup receives world-reward metadata before entering tree",
+      "verification": "source review; representative original-engine tests recorded in loot-origin evidence"
+    },
+    "scripts/vgui/inventory/inventory_item_data.gd": {
+      "original_text_sha256": "b76f7910a3b3a1237055d909e6deca210fdd16f113a37304ae2d8c616639caed",
+      "category": "personal-transfer",
+      "protocol": "Original inventory drop remains NetDrop, never unlocks team equipment or per-person supply source",
+      "verification": "source review; representative original-engine tests recorded in loot-origin evidence"
     }
   },
   "persistent_early_registry": "scripts/coop/reward_sources.gd",

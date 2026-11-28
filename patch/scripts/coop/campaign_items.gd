@@ -8,6 +8,7 @@ var personal: Dictionary = {}
 var _auto_accum := 0.0
 var host_orbs := -1
 var pending: Dictionary = {}
+var _finished_requests: Dictionary = {}
 var local_pending := ""
 var epoch := ""
 var recovery := false
@@ -46,6 +47,7 @@ func context() -> String:
 	return session().get_node("SharedItems").transaction_context()
 
 func reset_campaign() -> void:
+	_finished_requests.clear()
 	_script_callbacks.clear()
 	sources.clear(); receipts.clear(); personal.clear(); pending.clear(); script_pending.clear(); _owed_notice.clear(); local_pending=""; recovery=false; host_orbs=-1
 	epoch="%d-%d" % [Time.get_ticks_usec(),randi()]
@@ -90,31 +92,58 @@ func _request_rpc(id: String,scene: String,path: String,kind: String,choice: Str
 	if host(): _request(multiplayer.get_remote_sender_id(),id,scene,path,kind,choice,ctx)
 
 func _request(peer: int,id: String,scene: String,path: String,kind: String,choice: String,ctx: String) -> void:
-	if ctx=="" or ctx!=context():return
-	if recovery or world()==null or scene!=world().scene_file_path or id.length()>200: return
-	if peer!=1 and peer not in session().peers_in_scene(): return
+	if id.is_empty() or id.length()>200: return
+	# An accepted job may already have delivered inventory. Do not reject it
+	# after a later range/state change, or replay it as a fresh source claim.
+	if _finished_requests.has(id):
+		var end:Dictionary=_finished_requests[id]
+		if end.peer==peer and end.context==ctx: _send(peer,"_rejected",[id,"这次领取已经处理完成。"])
+		return
+	if pending.has(id):
+		var job:Dictionary=pending[id]
+		if job.peer!=peer or job.packet.context!=ctx:return
+		if job.phase=="settled": _send(peer,"_settled",[job.packet,bool(job.get("ok",false))])
+		else: _send(peer,"_grant",[job.packet])
+		return
+	# Every pre-grant refusal must close the request on its initiating peer.
+	# Unknown post-grant outcomes still require the existing recovery fence.
+	if ctx=="" or ctx!=context() or recovery or world()==null or scene!=world().scene_file_path:
+		_send(peer,"_rejected",[id,"场景或物品状态已变化，本次没有领取，请稍后重试。"]);return
+	if peer!=1 and peer not in session().peers_in_scene():
+		_send(peer,"_rejected",[id,"尚未完成当前区域同步，请稍后重试。"]);return
 	if saves().saving() or saves().loading() or session().get_node("TravelCoordinator").is_busy(): _send(peer,"_rejected",[id,"队伍正在存档或换区，请稍后再试。"]); return
 	var node=world().get_node_or_null(path)
 	if node!=null and node.has_meta("coop_pressure_extra"):
 		_send(peer,"_rejected",[id,"这具尸体没有可搜刮的物资。"]);return
 	var actor=Util.Player() if peer==1 else session().get_remote_players().get(peer)
-	if not node is Node3D or actor==null or node.global_position.distance_to(actor.global_position)>6: return
+	if not node is Node3D or actor==null or (actor._dead if peer==1 else actor.is_dead()):
+		_send(peer,"_rejected",[id,"当前状态无法领取，物品没有被消耗。"]);return
+	# Corpse roots can be separated from their animated loot hitbox.
+	var point:Vector3=node.global_position
+	if kind=="corpse" and node is NPCBase and is_instance_valid(node._loot_hitbox):point=node._loot_hitbox.global_position
+	if point.distance_to(actor.global_position)>6:
+		_send(peer,"_rejected",[id,"距离太远，请靠近后再试。"]);return
 	var identity:=pid(peer)
-	if identity.is_empty(): return
+	if identity.is_empty():
+		_send(peer,"_rejected",[id,"队员身份尚未就绪，请稍后重试。"]);return
 	var source:=key(node)
 	if kind in ["corpse","vending"]:
-		if (kind=="corpse" and (not node is NPCBase or node._health>0 or node._loot_hitbox==null or node._loot_hitbox.npc_name!=choice)) or (kind=="vending" and (not node is PropVendingMachine or node.inactive)): return
+		# The author can kill via decapitation/script without zeroing body HP.
+		if (kind=="corpse" and (not node is NPCBase or not node.dead() or not is_instance_valid(node._loot_hitbox) or node._loot_hitbox.npc_name!=choice)) or (kind=="vending" and (not node is PropVendingMachine or node.inactive)):
+			_send(peer,"_rejected",[id,"这里目前无法搜取，本次没有领取。"]);return
 		source=_next_round(node,kind,identity)
 		if source.is_empty(): _send(peer,"_rejected",[id,"你已领完这里属于自己的物资。"]); return
-	if pending.has(id): _send(peer,"_grant",[pending[id].packet]); return
 	for job in pending.values():
 		if job.packet.source==source and job.packet.pid==identity: _send(peer,"_rejected",[id,"该领取尚在处理中。"]); return
+
 	var item:=""; var quantity:=0
 	if kind=="pickup":
-		if not eligible_pickup(node) or node.disable_pickup: return
+		if not eligible_pickup(node) or node.disable_pickup:
+			_send(peer,"_rejected",[id,"物品目前无法领取，请稍后重试。"]);return
 		item=node.item_data.unique_name; quantity=int(node.item_data.quantity)
 	elif kind=="corpse":
-		if not node is NPCBase or node._health>0 or node.is_looted() or node._loot_hitbox==null or node._loot_hitbox.npc_name!=choice: return
+		if node.is_looted():
+			_send(peer,"_rejected",[id,"这具尸体已搜完。"]);return
 		var loot:Dictionary={"unique_name":sources[source].item,"count":sources[source].quantity} if sources.has(source) else node.get_or_generate_loot(choice)
 		# Cache the authored roll before anyone consumes it; later members use
 		# this exact result even when another member has advanced several rolls.
@@ -133,13 +162,16 @@ func _request(peer: int,id: String,scene: String,path: String,kind: String,choic
 			_send(peer,"_rejected",[id,"队伍各获得了 %d 银币。" % quantity])
 			return
 	elif kind=="vending":
-		if not node is PropVendingMachine or node.inactive or node._num_items<=0: return
+		if node._num_items<=0:
+			_send(peer,"_rejected",[id,"这里已经没有物资了。"]);return
 		var loot:Dictionary=LootTable.get_event_loot("vending_machine") if not sources.has(source) else {"unique_name":sources[source].item,"count":sources[source].quantity}
 		item=str(loot.get("unique_name","")); quantity=int(loot.get("count",1))
 		if item=="null" or quantity<=0: item=""; quantity=0
 	elif kind=="orb":
-		if not node is DarkOrb or node.visual_only or node.get("_legacy_used")==true or choice not in ["health","damage","stamina"]: return
-	else: return
+		if not node is DarkOrb or node.visual_only or node.get("_legacy_used")==true or choice not in ["health","damage","stamina"]:
+			_send(peer,"_rejected",[id,"强化条件已变化，本次没有领取。"]);return
+	else:
+		_send(peer,"_rejected",[id,"无法识别这次领取操作。"]);return
 	if not sources.has(source): sources[source]={"kind":kind,"item":item,"quantity":quantity,"members":rounds[key(node)].members.duplicate() if kind in ["corpse","vending"] else members(),"claimed":{}}
 	var row:Dictionary=sources[source]
 	item=str(row.item); quantity=int(row.quantity)
@@ -201,6 +233,7 @@ func _delivered(peer: int,packet: Dictionary,ok: bool) -> void:
 			session().get_node("SharedItems").authorize_scripted_reward(packet.item,peer)
 			for member in sources[packet.source].members: sources[packet.source].claimed[member]=true
 	job.phase="settled"
+	job.ok=ok
 	_send(peer,"_settled",[packet,ok])
 
 @rpc("authority","call_remote","reliable")
@@ -209,6 +242,7 @@ func _settled(packet: Dictionary,ok: bool) -> void:
 	if packet.id!=local_pending: return
 	local_pending=""
 	if not ok: Util.simple_message("背包已满，本次未领取；腾出空间后可再来拿。")
+	elif packet.kind in ["corpse","vending"] and packet.item=="": Util.simple_message("这里没有可用的物资。")
 	if host(): _finish(1,packet)
 	else: _finish_rpc.rpc_id(1,packet)
 
@@ -219,6 +253,7 @@ func _finish_rpc(packet: Dictionary) -> void:
 func _finish(peer: int,packet: Dictionary) -> void:
 	if packet.get("context","")=="" or packet.context!=context():return
 	if not pending.has(packet.id) or pending[packet.id].peer!=peer or pending[packet.id].packet!=packet: return
+	_finished_requests[packet.id]={"peer":peer,"context":packet.context}
 	pending.erase(packet.id)
 	var row:Dictionary=sources[packet.source]
 	if row.kind in ["corpse","vending"]:
@@ -337,6 +372,7 @@ func is_busy() -> bool: return recovery or not pending.is_empty() or not script_
 func requires_checkpoint() -> bool: return recovery
 func can_restore_checkpoint() -> bool: return recovery or (pending.is_empty() and script_pending.is_empty() and local_pending=="")
 func on_checkpoint_restored() -> void:
+	_finished_requests.clear()
 	_script_callbacks.clear()
 	pending.clear(); script_pending.clear(); _owed_notice.clear(); local_pending=""; recovery=false; epoch="%d-%d" % [Time.get_ticks_usec(),randi()]
 	_marked.clear(); _pending_orbs.clear(); _orb_notified=false

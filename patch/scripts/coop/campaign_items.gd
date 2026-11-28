@@ -63,6 +63,7 @@ func request_pickup(node: Node) -> void:
 	request(node,"pickup","")
 
 func request(node: Node,kind: String,choice: String) -> void:
+	if node!=null and node.has_meta("coop_pressure_extra"): return
 	if not online() or world()==null or local_pending!="" or is_busy() or saves().has_active_transactions(): return
 	if Util.Player()==null or Util.Player()._dead: return
 	var source:=key(node)
@@ -86,6 +87,8 @@ func _request(peer: int,id: String,scene: String,path: String,kind: String,choic
 	if peer!=1 and peer not in session().peers_in_scene(): return
 	if saves().saving() or saves().loading() or session().get_node("TravelCoordinator").is_busy(): _send(peer,"_rejected",[id,"队伍正在存档或换区，请稍后再试。"]); return
 	var node=world().get_node_or_null(path)
+	if node!=null and node.has_meta("coop_pressure_extra"):
+		_send(peer,"_rejected",[id,"这具尸体没有可搜刮的物资。"]);return
 	var actor=Util.Player() if peer==1 else session().get_remote_players().get(peer)
 	if not node is Node3D or actor==null or node.global_position.distance_to(actor.global_position)>6: return
 	var identity:=pid(peer)

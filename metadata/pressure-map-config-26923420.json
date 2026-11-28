@@ -1,0 +1,136 @@
+{
+  "game_build": "26923420",
+  "index_sha256": "d3f6b696bdbaee41c93a88558caa7cc4e6518424fd4ab00955b3e650c9ba0f07",
+  "scope": "Exact original packed scene node/reference audit; no original assets included. Runtime placement and human layout require separate acceptance.",
+  "encounters": [
+    {
+      "id": "parking_squad1",
+      "scene": "res://scenes/parking_lot/parking_lot1.scn",
+      "anchor": "NPCs/squad1/ghoul",
+      "resource": "res://entities/npc/ghoul.tscn",
+      "current_map_resource": "scenes/parking_lot/parking_lot1.scn",
+      "original_md5": "101a864a8ca9dc2356590a8cb606de35",
+      "original_override_fields": [
+        "transform",
+        "weapon_type",
+        "variant"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "parking_squad4",
+      "scene": "res://scenes/parking_lot/parking_lot1.scn",
+      "anchor": "NPCs/squad4/ghoul7",
+      "resource": "res://entities/npc/ghoul.tscn",
+      "current_map_resource": "scenes/parking_lot/parking_lot1.scn",
+      "original_md5": "101a864a8ca9dc2356590a8cb606de35",
+      "original_override_fields": [
+        "transform",
+        "weapon_type"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "parking_lower",
+      "scene": "res://scenes/parking_lot/parking_lot2.scn",
+      "anchor": "NPCs/ghoul2",
+      "resource": "res://entities/npc/ghoul.tscn",
+      "current_map_resource": "scenes/parking_lot/parking_lot2.scn",
+      "original_md5": "e6493e6ac21f886911073fefa02b2a34",
+      "original_override_fields": [
+        "transform",
+        "weapon_type",
+        "variant"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "community_folded",
+      "scene": "res://scenes/community_center/community_center1.tscn",
+      "anchor": "NPCs/folded4",
+      "resource": "res://entities/npc/folded.tscn",
+      "current_map_resource": ".godot/exported/1028060487/export-ac6e50448e1d39e54674d05c1e52ce6b-community_center1.scn",
+      "original_md5": "e660134d7edeb5c5a1563d7859392dba",
+      "original_override_fields": [
+        "transform"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "slaughter_folded",
+      "scene": "res://scenes/slaughterhouse/slaughterhouse1.scn",
+      "anchor": "NPCs/folded5",
+      "resource": "res://entities/npc/folded.tscn",
+      "current_map_resource": "scenes/slaughterhouse/slaughterhouse1.scn",
+      "original_md5": "1e2e85189d830773e1f66aa4dd709b51",
+      "original_override_fields": [
+        "transform"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "sewer_a_pair",
+      "scene": "res://scenes/sewer/sewer1.tscn",
+      "anchor": "NPCs/infested2",
+      "resource": "res://entities/npc/infested.tscn",
+      "current_map_resource": ".godot/exported/1028060487/export-b9f5ac2a73903320de5b2e3bc81ecc78-sewer1.scn",
+      "original_md5": "caced6cf9d0967e6f583c1428022e901",
+      "original_override_fields": [
+        "transform"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "sewer_b_workshop",
+      "scene": "res://scenes/sewer/sewer2.tscn",
+      "anchor": "NPC/infested3",
+      "resource": "res://entities/npc/infested.tscn",
+      "current_map_resource": ".godot/exported/1028060487/export-cd34e9055b272e63992dfb07e3503699-sewer2.scn",
+      "original_md5": "9e0969f8d8de7cb1939d152ce0690ad1",
+      "original_override_fields": [
+        "transform",
+        "variant",
+        "weapon_type"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "sewer_b_lower",
+      "scene": "res://scenes/sewer/sewer2a.tscn",
+      "anchor": "NPCs/infested5",
+      "resource": "res://entities/npc/infested.tscn",
+      "current_map_resource": ".godot/exported/1028060487/export-a888661c0bebf59152d7e8b3b32db6c8-sewer2a.scn",
+      "original_md5": "97ab4fcab9204f13265f06deb1200490",
+      "original_override_fields": [
+        "transform"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "cave_mishap",
+      "scene": "res://scenes/cave/cave3.scn",
+      "anchor": "NPCs/mishap4",
+      "resource": "res://entities/npc/mishap.tscn",
+      "current_map_resource": "scenes/cave/cave3.scn",
+      "original_md5": "6f082d308892ce1037d5a6bde693caa8",
+      "original_override_fields": [
+        "transform"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    },
+    {
+      "id": "abyss_ghoul",
+      "scene": "res://scenes/abyss/abyss1.tscn",
+      "anchor": "NPCs/ghoul",
+      "resource": "res://entities/npc/ghoul.tscn",
+      "current_map_resource": ".godot/exported/1028060487/export-8a78fd856c7fee794e96a74ef2c32151-abyss1.scn",
+      "original_md5": "97ed928a8f662f52ac76763bd9d8c59c",
+      "original_override_fields": [
+        "transform",
+        "weapon_type",
+        "variant"
+      ],
+      "placement": "runtime safety checks; static node match does not prove a safe spawn"
+    }
+  ]
+}

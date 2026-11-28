@@ -11,6 +11,7 @@ extends Node
 const MPScripts: = preload("res://scripts/mp/session/mp_scripts.gd")
 
 const SYNC_NODES: = {
+	"CoopEnemyPressure": "res://scripts/coop/enemy_pressure.gd",
 	"NetPickups": "res://scripts/mp/world/net_pickups.gd", 
 	"NetThrowables": "res://scripts/mp/world/net_throwables.gd", 
 	"NetWeapons": "res://scripts/mp/world/net_weapons.gd", 

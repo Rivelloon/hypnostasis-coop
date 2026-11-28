@@ -1,0 +1,1483 @@
+{
+  "date": "2026-11-28",
+  "game_build": "26923420",
+  "base_commit": "6c964a8aaec6970096d7283dafe6fa76445f75a8",
+  "status": "Eight final E original-engine scoped cases passed on identical inputs; human balance not validated.",
+  "accepted_product_sources": {
+    "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
+    "project.godot": "a7fd75e317461af68ade9d7e68f09bd55534855ccfaf18804390d6ddb1c34764",
+    "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4",
+    "scripts/clock.gd": "3528bf3b806aeb64b55f79e12aab3039b91df414894a71bc002e3956c10693f8",
+    "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
+    "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
+    "scripts/coop/acolyte_red_elixir_transactions.gd": "8814452f13f6e6c59a71094e8d3fdb26866767e1beb47fd85843482f2282bd08",
+    "scripts/coop/afflicted_elixir_transactions.gd": "2a6a69387d12165b322ba952deb35fc1c6e9f4375eecb0944b477d8409e2bee2",
+    "scripts/coop/alchemy_install_transactions.gd": "aa6ea7c2c6847881ab4d0873da6e15e420be69d58514e8dc68bd6e49d0341632",
+    "scripts/coop/apartment_party_phase.gd": "e993eaea19e7e2900b3c2bf9215c5ab866715fdf2aa5d3c098f35151daf718af",
+    "scripts/coop/bootstrap.gd": "96405cae5a08de0f4c82d34a086cd9d013c00847255b279056c862c4ae9d8f55",
+    "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
+    "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
+    "scripts/coop/campaign_items.gd": "3c7d7d65920dd96359952bc96c695d7a31fd1114b5e047101c38b031c4cf9695",
+    "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
+    "scripts/coop/checkpoint_store.gd": "c1355988db1c191c34e1ee0923d46530cc9952626dfe293071349eee603595fa",
+    "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
+    "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
+    "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
+    "scripts/coop/enemy_pressure.gd": "c119d73510a6c86d3fc4f5afee717ac8c4cfb4a6a438ec37efdebfbe20cf2624",
+    "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
+    "scripts/coop/gehenna_state.gd": "8bd9b2dea169d7a37c907f7904c272639cadec3221cc42bd2e23860978f4aaf6",
+    "scripts/coop/item_policy.gd": "58c6b9898ec52fe8b19050fcaf4b1ce618f2d35f4f4006fcbab2dd9d67e878bf",
+    "scripts/coop/judgement_sequence.gd": "5ee07114c64a8d24cea4225908170ac0ea42f2e86b28d5d187bd25d0279e4fb0",
+    "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
+    "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
+    "scripts/coop/mod_version.gd": "a85ae5ea3011c36da20607e7a031ccf0662a06d26f089934257c053b9f93cbab",
+    "scripts/coop/narrative_journal.gd": "8594cd4d690a7cf3a8b978b9d3f18910ef3fdac19a8461c1e8dc9f0d0e4cac88",
+    "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
+    "scripts/coop/offering_transactions.gd": "d09196b6440302919bc3025f7ece88eede55dbd1f7fc8fb645ef93d8840ab036",
+    "scripts/coop/owl_party_phase.gd": "09ac33cfbd57e961193472b453d9451391c510e8962287ba2587e1810207d038",
+    "scripts/coop/party_life.gd": "3acac717c1f5c0bf17ee9ed702d5f21a6121593a403f48e22438c15b777953f0",
+    "scripts/coop/personal_alchemy_resource.gd": "9c61ffa178aa586cd09ab5c4cbe72dac135a5d0758598cbe450e9a54da20776e",
+    "scripts/coop/personal_dark_orb.gd": "c897467e4049945f95e8612a40f96c390be91338dd0d0e917f8cc72487090755",
+    "scripts/coop/personal_servant.gd": "7ffeaba9c878b7d6a49ba1d7689f6195f091f4e85fb38c089ccc211465a1f6c5",
+    "scripts/coop/personal_vending.gd": "66b0b697e4bc6863441946809d4ae5346ad5ab32ee6463bdf49db4ce5a27276c",
+    "scripts/coop/personal_vending_loot.gd": "d54998a25c19d5f89289a3b4249642426cdbcd3cc470948dcf07404d75344bd0",
+    "scripts/coop/player_effect_state.gd": "c5f78e1533072345b63ed4c82b97fc6c73350b826da309fc784d81a051666fee",
+    "scripts/coop/presentation_view.gd": "97d5d3d6eb99d7ee1005f07adce6c30fb63313d0add15c061b4c92ed7059770b",
+    "scripts/coop/prophecy_vision_queue.gd": "9982aa479547057990e865ec914986a84a36634a78092b283b9369d06ba5d1e9",
+    "scripts/coop/prototype_body.gd": "cd4a70922b967988420e85ea07d28e1c0949684f8a08e77d4f2f5dc14ce6480c",
+    "scripts/coop/purchase_coordinator.gd": "190696e97dc302d31ebedac75720488130de5f8715130519e8f039224c5b8e96",
+    "scripts/coop/quest_consumption.gd": "ac1dc8d5878e1d57d8bc5e66d4e72e53add247d8933eeaa12039b7e486be79a3",
+    "scripts/coop/recovery_panel.gd": "75099439b69194b64ad78390cf8e83aaf2e239d8ddfef233a88e5aae8b05ca79",
+    "scripts/coop/rescue_coordinator.gd": "0e9a893e170d42d6593f34ee8b62b51d2b248baff30e2c52e8bacefeb417c014",
+    "scripts/coop/reward_ledger.gd": "6de367c9b7a8ae4b7afd3db1b7fb049a078b382c97e2354fcfcd207f0a693433",
+    "scripts/coop/room_sequence.gd": "dbb31f8b989e4b018eaebf0583e671a6bc2aa6e2cf782ff8c35df1dbb6b6b28f",
+    "scripts/coop/rope_consumption.gd": "623a3bb12b06b352f54bcb1d81e58807919af1903135fe31c01f92e35cbc5511",
+    "scripts/coop/scene_barrier.gd": "a33dc51b2848eeaebf98b9af50952bd27f794ba36194fa8298e1d6953a74791f",
+    "scripts/coop/shop_hud.gd": "b14fc0a69d36ceefa12bc26491e73f6675ee09c4a8bed5838f8d7e5374cb6e97",
+    "scripts/coop/spawn_placement.gd": "b930eaccb38d8456ab3db40eaec91b23ea173d47b651f39d818e36aaacb7f433",
+    "scripts/coop/spectator_camera.gd": "8b299273cebec9cd07a4d0844f03c6e316c023829a5605e54f8c8a0721ec7ad9",
+    "scripts/coop/spectator_feed.gd": "0970528c0fa5c5a67d7f2737ab10188b94a2c5f0a346613020c46c89b49d8862",
+    "scripts/coop/story_transition_policy.gd": "1ef56c4cdf6cddac96ea742daa546f25f1f98a34728bdd825980f965581aeafe",
+    "scripts/coop/survivor_rig.gd": "10623a7011b69a04c51f824b6571cda26bd152be5d14842d86188edfb15b9c29",
+    "scripts/coop/team_chat.gd": "45771eda03513d83cfdf202a05949b3727465bb294bbe35333a63dfa58253778",
+    "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
+    "scripts/coop/team_wallet.gd": "0c7567d3e833fee6053415abeaa05ae31dd95ee24ec6bb4d619419bf0452a062",
+    "scripts/coop/transition_gate.gd": "e6fb2d36d9c8a4602040486929275965d6cd5ccb7883b47df613a477554795e8",
+    "scripts/coop/travel_coordinator.gd": "27b123a8b740cff338b4eb09e7079b80154cb5c498369a41c812682a6632ce9c",
+    "scripts/coop/tutorial_presenter.gd": "99b25fe566a9bce03989374090be30444b8dc53113532691755c74172839ba8a",
+    "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
+    "scripts/coop/valve_transactions.gd": "0aa3a6f8d035b6a5738b16e2e91b52dcb9f8f3d8b50081ded91743a75960a5e9",
+    "scripts/coop/wallet_corpse_loot.gd": "2a6512eb69072be942f8b9b1be0807d8ece17647b57c195caf12c93ce21fee65",
+    "scripts/coop/wallet_event_item.gd": "f4796a93d6d1763ad7b0d91490242bb845333d719220c7278acebc6456c6f01e",
+    "scripts/coop/wallet_greed.gd": "46c46d85b7e16257bd7f0448376b680abe0dcb461ab4ad1e46090e3d8a82f24b",
+    "scripts/coop/wallet_mannequin.gd": "c0ae1e79504af7e139f345107042d7225d62e467fb4e5a30504f50ccc6b95da8",
+    "scripts/coop/wallet_owlman.gd": "5ca24e087e8f9f0f83fdff605a5dc9c7f022be57b98d1ca9d0f13fca61200372",
+    "scripts/coop/water_machine_transactions.gd": "7ba3ab42773e95890ae49b07ef05fa2d8512a67671c08a81b1d5108a0d665fb7",
+    "scripts/coop/world_readiness.gd": "5c7acfa465913cacac855611abb19f72f1b00fc6b4ccf497febb00b3106a20ed",
+    "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
+    "scripts/events/event_camera.gd": "1afff8e2e7205adbec97ee351201bf0f65f1a918001afa66e5e3b3f4cd99f3a9",
+    "scripts/events/event_message.gd": "7719cc569fc22fef3dac990805853d0b5ee7bf5e90c354a564745362ccf5290c",
+    "scripts/events/event_transform.gd": "34debb8e2201a80a021cc656c60e872adf74e50bde8547106981091071983438",
+    "scripts/lock_heart.gd": "d2a9c332ac3a16b9145350ab295e6d37f7717b03205397334dc83e287c3be300",
+    "scripts/loot_table.gd": "61b3bcad0c7cd3deb1e4ce5aaca4770d2414a4bbe977bee35e8b2e54ef55df15",
+    "scripts/mp/npc/abomination_mp.gd": "a8c471791b2f6c1bdfc112faefb8938316c63e45ca458575fc679a0ab4d2e3ac",
+    "scripts/mp/npc/abomination_tentacles_coop.gd": "2cbbb662dcb4dbe065df49fd289e1b287320484264dc9cda9fdf33c65d90af0c",
+    "scripts/mp/npc/anemone_hand_coop.gd": "a62d2c93a5254b8ca996ec8e61f3408545f93d456f9cc2eca01236e63ddc0e18",
+    "scripts/mp/npc/blood_eye_target_coop.gd": "0f28177ed88dafa8b8d58019a38a91bff5072bf8d7e14845ca0b5db75ccf7dcf",
+    "scripts/mp/npc/direct_spit_coop.gd": "3ed9fb3fbf7108f230432a1160eba32ba9cb840bbc61b644b9dba2656965a6c0",
+    "scripts/mp/npc/frog_spit_coop.gd": "9bfac5c7c260ad5401c8e28def0cc3b2edee3e55b53ef353eb31ae41144e2429",
+    "scripts/mp/npc/froggy_coop.gd": "ee7703817ef2f4e6fb2db23526fd46e24c2aed17330a135e7eb1635545ea92b7",
+    "scripts/mp/npc/giant_coop.gd": "ca9c2070a4a0948721aba05bc320d3e742b3cd3d80f3b5caeb5f46925e3c9550",
+    "scripts/mp/npc/hanged_ambush_coop.gd": "e44b06ede788680732f6e763c502e15029756e1cf7576067921a2acbc9b43005",
+    "scripts/mp/npc/hollow_orb_target_coop.gd": "8ac94921944e33dfc0bdeb1e0f662c67125839181d2912e5821fecfa0da26ffa",
+    "scripts/mp/npc/holy_sword_coop.gd": "2658aa516c529c92a43497b3277c83782d77361d0cff1ec2827a4ab8fb3b0c3b",
+    "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
+    "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
+    "scripts/mp/npc/npc_net.gd": "6ec193ee62167c6020522003c6330a77c978ab4c1439986e7042632ad2e9fc4d",
+    "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
+    "scripts/mp/npc/surgeon_arena_mp.gd": "d0546e8e60e1224a20f6796369ee9fc1016d91f9fe753a71a2b1fbf6425823ac",
+    "scripts/mp/npc/torcher_coop.gd": "1688190da640e1121b5590f01699dd0a17c13f2f1cedde5fe0f67f5a78daeff1",
+    "scripts/mp/npc/vicar_bolt_coop.gd": "08e992b0f7d2d070a552775452312d6193787033e7789d89b26fba95d8290e77",
+    "scripts/mp/npc/vicar_mp.gd": "e2a153114e7ee01e62b6de71ec41f835ad44968361ae5ee74d5b4eb6e22a6084",
+    "scripts/mp/npc/vicar_swarm_coop.gd": "1fd54c392ff3f482606b2499803584f2746dce4bac2bb2022c362182a826cf02",
+    "scripts/mp/session/item_gifts.gd": "1f26754bfbe2a63b69b69aff5fc31fa19107473d1307e66529fbedfab548326a",
+    "scripts/mp/session/level_injector.gd": "4966c4213ac492f12c5e881721d1c02e068b71611c788e9693127dac0d70b1cb",
+    "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
+    "scripts/mp/session/mp_saves.gd": "3848fe552664740a35eec1217aff6928ba523040186126ca05e13eef4df51d5a",
+    "scripts/mp/session/mp_session.gd": "4a2cf0498fe78d82c2b45acfc52acb0ca6ff8e9b6c293280b32343fdac9796fb",
+    "scripts/mp/session/remote_player.gd": "eb06fe70dfc08e1f32b820224d0b2272e3b7fd988a3512ae5d644b9a3326399c",
+    "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
+    "scripts/mp/session/scoreboard.gd": "1d008470edf77df59838ac97eeabfd03fd2f077c7cb4d97ae1c2f3b70ea85214",
+    "scripts/mp/session/shared_items.gd": "ba599ad88308e3722a82baf81c0576c3e288f113db209bec19713286d86eed69",
+    "scripts/mp/session/shared_progress.gd": "b21c0f6c98fca6624ae5abe138ad3ca9b27fa092bc85d6c83fc00aa24e4bf173",
+    "scripts/mp/session/steam_lobby.gd": "60e2549b7c645ab5b7da4889dbb5b4b2ef9125ca7ba574ed6006f97cdc068140",
+    "scripts/mp/session/viewmodel_arms.gd": "cabe9573f7956d67fc8365a08a931631e12de6be6c31e211f1f64f7c1cae2ee4",
+    "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
+    "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
+    "scripts/mp/ui/lobby_panel.gd": "6d879afb76b70ccb78e7e7316fa550621be60164f9400ae224c7b6d3dcd3de30",
+    "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
+    "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
+    "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
+    "scripts/mp/world/abyss_truth_area.gd": "3407327c3fb6cfa0cb06b8377aff8346df8cfe8c0e73fd08e9ba5833b70a4f68",
+    "scripts/mp/world/abyss_truth_door.gd": "ee25b4302c35334c918854ff410698e1b48444abbbc83579cb8e04e17a8ac9fd",
+    "scripts/mp/world/afflicted_mp.gd": "a24efcea187dfde8bd34e67dca682b70fe275f6fa5439614127c4c052c149f28",
+    "scripts/mp/world/cave1_intro_dolores_mp.gd": "dea20a9308a4ae787c308c1e32f7126fed7113ec23c09bd5c021db5c1f1ce69d",
+    "scripts/mp/world/cave1_intro_fall_mp.gd": "3e739279243e1e5010bfdabe48309ffc49aa37aeb26c43a6e18b44729ae660fd",
+    "scripts/mp/world/cave1_intro_spatial_mp.gd": "c60c5dfa08e456a200fbfff0aa01437fa81019d087cf87a1dd84514cc0fb427f",
+    "scripts/mp/world/cave1_intro_trigger_mp.gd": "e25915e871b7f7885a1801b91bdf731d8d7ef94d995bd099e4085cac09621ff2",
+    "scripts/mp/world/clock_mp.gd": "72eb9fec42c766c1bde8c27c95de5c9a789073dfd52af2e6e75decefe1d08c47",
+    "scripts/mp/world/cultist_acolyte_mp.gd": "527bc5682f69499ed5b3fa160723c855d0e88c64de6afc4911cf6a4b57616c45",
+    "scripts/mp/world/door_teleport_void_mp.gd": "ea513f38ae9d004e8c2c8f23647d7b2de83e088d5dc06167470b9f11d036ee9f",
+    "scripts/mp/world/elevator_mp.gd": "fe98664b8f622d70b1b756069b95e93ad61ec15ed113cbae29314d3bb76575ea",
+    "scripts/mp/world/garden_corpse_interact_mp.gd": "e746932aa62dd82ae47164a27945b9eba08847efc75a11aac5fe82d21ba6d6dc",
+    "scripts/mp/world/masked_fear_mp.gd": "f504e1fb319e56a56b0b9b65ac03365a15a987726e591e2b2ec7474229eae213",
+    "scripts/mp/world/masked_servant_mp.gd": "7d9c767bb63130a8b6b7f1842e91d1bedac3564298e36344bc0c6f9cb6b4b11b",
+    "scripts/mp/world/masked_sorrow_mp.gd": "b362def6c0fd4904cbbecbb6af0d3218ae82cf01da04eae3e9d7175033d37e81",
+    "scripts/mp/world/net_pickups.gd": "79c3b9bb61f0aaf4c62ee989fda246da5bb113b8822ae912e9af4fb760082cea",
+    "scripts/mp/world/net_world_state.gd": "726b3659dc9baa0a53e3eaa1e8c8c9567ecef4184d1506a6c20862951abac5bb",
+    "scripts/mp/world/occult_ring_mp.gd": "66ce3d83d603fbff19877986de9125783576f789e5b471ed945d8ab5c1a49153",
+    "scripts/mp/world/pickup_mp.gd": "a7448e2383584517046e3e2410830972e9b050b25113feb75082f8e032aabb8b",
+    "scripts/mp/world/prop_alchemy_altar_mp.gd": "ff8e403dd8fb9125430652932d6226ee5f8eb3f630720028c677c886cb81c09e",
+    "scripts/mp/world/prop_antique_chest_mp.gd": "030f077f4814035d115d6259334775ef53cae54311a286d7e928de122775f1a8",
+    "scripts/mp/world/prop_contraption_occult_spin_mp.gd": "a435393fa535638d6ced7fa8cc79ce10a7c348cca691e46a9309951240ccdbfc",
+    "scripts/mp/world/prop_incense_mp.gd": "ee8a44c0288061ecd87a3a1099d7a24527d7bae46b0eea4b4cfbbc053df31e61",
+    "scripts/mp/world/prop_laptop_mp.gd": "084665ee5a8752f6f78eaa980d0ac8f31f2a78c7f52407b8947acb683c9980f5",
+    "scripts/mp/world/prop_lighthouse_seed_mp.gd": "3f7c49b7d0d29c2b02f445630516d5b9923ea6b6688ae64ea9a4a0025ac3eb57",
+    "scripts/mp/world/prop_offering_altar_mp.gd": "b767dfe362e6cde900a9fe39b8b8470a195e5edff2e0bd389f05ad8981b4cb5c",
+    "scripts/mp/world/prop_parking_generator_mp.gd": "9430d0f421d9f357e52f2707f1823d75a21bf52f4ef26b42cd563b765eb31c87",
+    "scripts/mp/world/prop_pressure_plate_platform_mp.gd": "a5e2e51d12f5a8d350e2b7a5c6c484ed52c3a42382c5af9898b5de296166f3bf",
+    "scripts/mp/world/prop_puzzle_psyche_mp.gd": "b5a11d2764d61783ffbb1a858967533cb40a11662826bcb6de1dbd7a9ac1c21d",
+    "scripts/mp/world/prop_puzzle_stele_control_mp.gd": "2552a0ab1e3e2f34c1494388a3089049f044717e344fb0930d715501d463f204",
+    "scripts/mp/world/prop_puzzle_stele_mp.gd": "50162a571bb084b9bd35908b88adf293fa3af88ba0f50025464d6a2d914fc1bf",
+    "scripts/mp/world/prop_vertical_platform_mp.gd": "021df4428087c4f9b3e70acebac4fbe19a80824d217a250654ea637a4548664a",
+    "scripts/mp/world/prop_water_level_machine_mp.gd": "4f283f853bd9663b4352f1c9c4bde952a9c17bd7b1a868603973360df9111863",
+    "scripts/mp/world/puzzle_incense_mp.gd": "ac27897ab1d38f698e73c3a42ea8bd1a0326ff48405036420442f8e45923a536",
+    "scripts/mp/world/rope_access_descent_mp.gd": "ac92e34f463a1b447c7f7c3b94736f57367bd3f7af2d8d81a692df64737ea15d",
+    "scripts/mp/world/sequence_abyss_truth_mp.gd": "c5232be31305c24b307d3109b642257306a5280e95056abb163e49d917e8a97e",
+    "scripts/mp/world/sequence_blame_mp.gd": "13f10f027f4838edf5fd666933532c9f2c062bbdb7ad24a33176a3359dbb9a77",
+    "scripts/mp/world/sequence_chapel_mp.gd": "0656f4aab5b8a58137ce803a6a63fa0a235192eb21441e0ce86473a86a00fd54",
+    "scripts/mp/world/sequence_slaughter_memories_mp.gd": "df4cc29482506a2304fbb1a07c3d7299cb82bb633b14fb8dc657f3e5ba5257a8",
+    "scripts/mp/world/sewer2a_camera_adapter.gd": "5259af2860fc8a20ec11a912293e2ce6e750d8677f995874d04f110c0cd00213",
+    "scripts/mp/world/stasis_trap_coop.gd": "e768bbcd397b6a6fb5a574c2c475099c40634a2952560242af7927e512e36927",
+    "scripts/mp/world/transformation_circle_mp.gd": "4bdaeb5cd1fa12792732908c7a1e11503f58a21b2b3439579012b240ae9abd12",
+    "scripts/mp/world/travel_confirm.gd": "12c626663009e15593b44ef70eb494b6dec7661d33fc7d48327a31e7f88d7c78",
+    "scripts/mp/world/trigger_button_mp.gd": "f069acdbfa3d0737e022488abece4b0edf33d62b70a62a6da6b150ffa4d15047",
+    "scripts/mp/world/valve_control_mp.gd": "df2ec4a887259446f7d5e60e311ee285f664ecd9e6c1ffb616ae8748dfda0f57",
+    "scripts/mp/world/valve_spin_mp.gd": "c6a115fa322da6ca757a03b70266b8a42b0ddd54fc6341cb49ce2ba589ceef20",
+    "scripts/mp/world/venue_fear_trigger_mp.gd": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
+    "scripts/mp/world/venue_wrath_mp.gd": "6f05a6105ea4b3dcfa2950deaeafe42b0faac041127ef7eb5fe0739ba8f67215",
+    "scripts/notes/note_symbol.gd": "9951fffaa8bc86ab8d850aed6ed888660be04a5388e9ec95990addd9097a5df6",
+    "scripts/npc/mannequin7.gd": "93113de33ff03933adbd33e8525628ce905562efe2fdc571ad9451ce1eb5b5e8",
+    "scripts/npc/masked.gd": "d428560b05ad4d4ba50a82a367ba87c639d767fd800c0677f287b8e2ea727d48",
+    "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
+    "scripts/npc/visage.gd": "7b78792ede01c85251cafbe087522d54cc10f2dc361e5fa8d5ce4e5ec83bad04",
+    "scripts/player/player.gd": "013e1f6430270f74f961f49e868bfe20e833087cc2cb93bb3bd034f12cb9d1dc",
+    "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
+    "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
+    "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
+    "scripts/props/prop_offering_altar.gd": "81dcc2995c6e9932428d108e6e623c06b4f85beaca8a0670cc34c50c963ce9e5",
+    "scripts/props/prop_puzzle_psyche.gd": "bb94cdc8247665c98005d8fc297b6f408a5582a209de48b46fd4f497f4e66996",
+    "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
+    "scripts/scenes/scene_abyss4.gd": "e61ac256ed26d32a689b8e73c16e59101a5dd2d6f711b086b9aca8165185a83f",
+    "scripts/scenes/scene_apartment1.gd": "798fc977387e428cd9eb959fdbd7a6bc8f8346c722ec0118b328e4c239856501",
+    "scripts/scenes/scene_cave_spook.gd": "b02c790736f796b36663207cbacd756e0569a9e9c776df4ee16d1e5f71beafa9",
+    "scripts/scenes/scene_community_center.gd": "7412f4ec2b27d42e8b54ba6c7d584f1abc957eba91053574a718307e6b5be0cb",
+    "scripts/scenes/scene_ending.gd": "f6a138a831a768991d100f51487462104479024e50d97e718d3e2e1f971963f2",
+    "scripts/scenes/scene_gehenna.gd": "490771d1271627a4ac192c50f699245ce2bc7b0f89a50d6f654f32eb8efd0bf0",
+    "scripts/scenes/scene_highway.gd": "c64fd6fd9518f09372e52e6c9b1a000c53975134e6497400d31446f5c0f9e3dc",
+    "scripts/scenes/scene_owl_room.gd": "909776ad7155430d5a09dbf6d0f9dec6ea3acb88e11cc01068d0ed4a083c3615",
+    "scripts/scenes/scene_slaughterhouse4.gd": "6f0841036b30484a8aa0f8899cdd6dfaf173efe759683f67054292f91ca10671",
+    "scripts/scenes/shader_warmup.gd": "02fd00c44bee1e13a85ba0168c2044226d10a2615158d0d74d37f38da3e308f4",
+    "scripts/sequence/sequence_chapel.gd": "1b886ffe574df03284afe194e8b85fbb1b1a0bfd36e18c8ed4009317967306cc",
+    "scripts/steamworks.gd": "dd846ce02dd3a289cfe4da1bae3d228bbbce06aa766040a842030bb46042b285",
+    "scripts/transformation_circle.gd": "2675f8998ddd2344501fe5a4463f73a51f39dd39b1746dc3cb2226a08d02dd3f",
+    "scripts/triggers/trigger_area_paranormal.gd": "23f86c09ec102f87618bad0ce204cb8eb85a29f2be669c5e52603c9c03980237",
+    "scripts/util.gd": "01d59da4a10e30387534ae693ee80a7ebf3b03d785a2b18320313fc11cab06e3",
+    "scripts/vgui/esc_panel.gd": "4224d23ca829f060e8027b4a157cfa854bb18a6a70f455bda1fdf4dd51fa430f",
+    "scripts/vgui/loading.gd": "cede9ba98acc6626d40e1c6d097df18a8fd2b424e96a46e6f65ba6f6d6448c68",
+    "scripts/vgui/menu/button_menu_resume.gd": "54a2a12d5c7cfa0e05d7e3592cd35044a45868febdaf9d4181ca260b15262055"
+  },
+  "runtime_build": {
+    "schema": 1,
+    "game_build": "26923420",
+    "original_sha256": "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a",
+    "engine_sha256": "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884",
+    "patch_sha256": "0d146a9975afc355291abbd1f0b62ae72d7798a04a227067292d2221be60fe6c",
+    "native_sha256": "bfd9d6e31b3fc2b7e4d2b66c6418db301b950ce88d85d87aeb6ffea63d4d4518",
+    "engine_bytes": 64683520,
+    "resources": 19223,
+    "overrides": [
+      "addons/proton_scatter/src/common/scatter_util.gd",
+      "coop_batch_map_cases.json",
+      "coop_build_manifest.json",
+      "coop_source_audit_paths.json",
+      "project.godot",
+      "scenes/mp/player/mp_player_body.tscn",
+      "scripts/clock.gd",
+      "scripts/coop/abyss_campaign_case.gd",
+      "scripts/coop/abyss_truth_sequence.gd",
+      "scripts/coop/acolyte_local_commands.gd",
+      "scripts/coop/acolyte_red_elixir_transactions.gd",
+      "scripts/coop/afflicted_elixir_transactions.gd",
+      "scripts/coop/alchemy_chain_driver.gd",
+      "scripts/coop/alchemy_install_transactions.gd",
+      "scripts/coop/altar_revival_case.gd",
+      "scripts/coop/apartment_party_phase.gd",
+      "scripts/coop/attack_window_case.gd",
+      "scripts/coop/batch_map_wiring.gd",
+      "scripts/coop/batch_source_audit.gd",
+      "scripts/coop/battery_recovery_driver.gd",
+      "scripts/coop/bootstrap.gd",
+      "scripts/coop/boss_loot.gd",
+      "scripts/coop/camera_opening_driver.gd",
+      "scripts/coop/campaign_admission.gd",
+      "scripts/coop/campaign_checkpoint_cold.gd",
+      "scripts/coop/campaign_items.gd",
+      "scripts/coop/campaign_route_closure.gd",
+      "scripts/coop/campaign_test_driver.gd",
+      "scripts/coop/checkpoint_store.gd",
+      "scripts/coop/community_party_phase.gd",
+      "scripts/coop/contact_boundary.gd",
+      "scripts/coop/contact_detail.gd",
+      "scripts/coop/contact_isolation.gd",
+      "scripts/coop/contact_matrix.gd",
+      "scripts/coop/dark_altar_transactions.gd",
+      "scripts/coop/early_campaign_case.gd",
+      "scripts/coop/economy_case.gd",
+      "scripts/coop/economy_fault_claims.gd",
+      "scripts/coop/encounter_controls.gd",
+      "scripts/coop/encounter_followup.gd",
+      "scripts/coop/encounter_mechanisms.gd",
+      "scripts/coop/ending_sequence.gd",
+      "scripts/coop/enemy_pressure.gd",
+      "scripts/coop/enemy_pressure_case.gd",
+      "scripts/coop/enemy_pressure_rules.gd",
+      "scripts/coop/full_campaign_abyss2_fixture.gd",
+      "scripts/coop/full_campaign_cave_intro_fixture.gd",
+      "scripts/coop/full_campaign_ending_fixture.gd",
+      "scripts/coop/full_campaign_gehenna_fixture.gd",
+      "scripts/coop/full_campaign_lighthouse_fixture.gd",
+      "scripts/coop/full_campaign_material_fixture.gd",
+      "scripts/coop/gehenna_state.gd",
+      "scripts/coop/item_policy.gd",
+      "scripts/coop/judgement_sequence.gd",
+      "scripts/coop/lan_auth.gd",
+      "scripts/coop/lesson_source_audit.gd",
+      "scripts/coop/library_wrath_fixture.gd",
+      "scripts/coop/loading_connection_guard.gd",
+      "scripts/coop/mannequin_door_control.gd",
+      "scripts/coop/melee_wall_case.gd",
+      "scripts/coop/mod_version.gd",
+      "scripts/coop/monster_cast_case.gd",
+      "scripts/coop/monster_condition_case.gd",
+      "scripts/coop/monster_event_case.gd",
+      "scripts/coop/monster_gap_case.gd",
+      "scripts/coop/monster_party_case.gd",
+      "scripts/coop/monster_recheck_case.gd",
+      "scripts/coop/monster_recheck_extra.gd",
+      "scripts/coop/monster_state_case.gd",
+      "scripts/coop/monster_trigger_case.gd",
+      "scripts/coop/monster_window_case.gd",
+      "scripts/coop/narrative_journal.gd",
+      "scripts/coop/offering_slot.gd",
+      "scripts/coop/offering_transactions.gd",
+      "scripts/coop/ordinary_escrow_driver.gd",
+      "scripts/coop/owl_party_phase.gd",
+      "scripts/coop/owl_trip_fixture.gd",
+      "scripts/coop/party_feedback_case.gd",
+      "scripts/coop/party_inventory_case.gd",
+      "scripts/coop/party_life.gd",
+      "scripts/coop/party_loot_case.gd",
+      "scripts/coop/party_recovery_closure.gd",
+      "scripts/coop/party_risk_case.gd",
+      "scripts/coop/personal_abilities_case.gd",
+      "scripts/coop/personal_alchemy_resource.gd",
+      "scripts/coop/personal_dark_orb.gd",
+      "scripts/coop/personal_servant.gd",
+      "scripts/coop/personal_vending.gd",
+      "scripts/coop/personal_vending_loot.gd",
+      "scripts/coop/player_effect_state.gd",
+      "scripts/coop/player_experience_case.gd",
+      "scripts/coop/presentation_view.gd",
+      "scripts/coop/prophecy_vision_queue.gd",
+      "scripts/coop/prototype_body.gd",
+      "scripts/coop/purchase_coordinator.gd",
+      "scripts/coop/qualified_endings_case.gd",
+      "scripts/coop/quest_consumption.gd",
+      "scripts/coop/recovery_fault_rescue.gd",
+      "scripts/coop/recovery_fault_saves.gd",
+      "scripts/coop/recovery_panel.gd",
+      "scripts/coop/remote_walk_case.gd",
+      "scripts/coop/rescue_coordinator.gd",
+      "scripts/coop/reward_ledger.gd",
+      "scripts/coop/room_capacity_case.gd",
+      "scripts/coop/room_sequence.gd",
+      "scripts/coop/rope_consumption.gd",
+      "scripts/coop/rope_escrow_driver.gd",
+      "scripts/coop/scene_barrier.gd",
+      "scripts/coop/sewer_boundary_probe.gd",
+      "scripts/coop/sewer_camera_driver.gd",
+      "scripts/coop/sewer_slot3_case.gd",
+      "scripts/coop/shop_hud.gd",
+      "scripts/coop/spawn_placement.gd",
+      "scripts/coop/spectator_camera.gd",
+      "scripts/coop/spectator_feed.gd",
+      "scripts/coop/spectator_interaction_case.gd",
+      "scripts/coop/story_transition_policy.gd",
+      "scripts/coop/sulfur_campaign_case.gd",
+      "scripts/coop/survivor_rig.gd",
+      "scripts/coop/target_field_gaps.gd",
+      "scripts/coop/targeting_case.gd",
+      "scripts/coop/targeting_natural_case.gd",
+      "scripts/coop/team_chat.gd",
+      "scripts/coop/team_rules_case.gd",
+      "scripts/coop/team_throwables.gd",
+      "scripts/coop/team_wallet.gd",
+      "scripts/coop/three_encounter_checks.gd",
+      "scripts/coop/transition_gate.gd",
+      "scripts/coop/travel_coordinator.gd",
+      "scripts/coop/tutorial_presenter.gd",
+      "scripts/coop/ui_input_guard.gd",
+      "scripts/coop/valve_transactions.gd",
+      "scripts/coop/venue_batch_driver.gd",
+      "scripts/coop/venue_campaign_case.gd",
+      "scripts/coop/venue_incense_fixture.gd",
+      "scripts/coop/venue_puzzle_fixture.gd",
+      "scripts/coop/venue_story_fixture.gd",
+      "scripts/coop/wallet_corpse_loot.gd",
+      "scripts/coop/wallet_event_item.gd",
+      "scripts/coop/wallet_greed.gd",
+      "scripts/coop/wallet_mannequin.gd",
+      "scripts/coop/wallet_owlman.gd",
+      "scripts/coop/water_machine_transactions.gd",
+      "scripts/coop/world_readiness.gd",
+      "scripts/coop/wrath_damage_case.gd",
+      "scripts/door_teleport.gd",
+      "scripts/events/event_camera.gd",
+      "scripts/events/event_message.gd",
+      "scripts/events/event_transform.gd",
+      "scripts/lock_heart.gd",
+      "scripts/loot_table.gd",
+      "scripts/mp/npc/abomination_mp.gd",
+      "scripts/mp/npc/abomination_tentacles_coop.gd",
+      "scripts/mp/npc/anemone_hand_coop.gd",
+      "scripts/mp/npc/blood_eye_target_coop.gd",
+      "scripts/mp/npc/direct_spit_coop.gd",
+      "scripts/mp/npc/frog_spit_coop.gd",
+      "scripts/mp/npc/froggy_coop.gd",
+      "scripts/mp/npc/giant_coop.gd",
+      "scripts/mp/npc/hanged_ambush_coop.gd",
+      "scripts/mp/npc/hollow_orb_target_coop.gd",
+      "scripts/mp/npc/holy_sword_coop.gd",
+      "scripts/mp/npc/masked_jester_coop.gd",
+      "scripts/mp/npc/negative2_coop.gd",
+      "scripts/mp/npc/npc_net.gd",
+      "scripts/mp/npc/projectile_rupture_spit_coop.gd",
+      "scripts/mp/npc/surgeon_arena_mp.gd",
+      "scripts/mp/npc/torcher_coop.gd",
+      "scripts/mp/npc/vicar_bolt_coop.gd",
+      "scripts/mp/npc/vicar_mp.gd",
+      "scripts/mp/npc/vicar_swarm_coop.gd",
+      "scripts/mp/session/item_gifts.gd",
+      "scripts/mp/session/level_injector.gd",
+      "scripts/mp/session/mp_player_body.gd",
+      "scripts/mp/session/mp_saves.gd",
+      "scripts/mp/session/mp_session.gd",
+      "scripts/mp/session/remote_player.gd",
+      "scripts/mp/session/revive_trigger.gd",
+      "scripts/mp/session/scoreboard.gd",
+      "scripts/mp/session/shared_items.gd",
+      "scripts/mp/session/shared_progress.gd",
+      "scripts/mp/session/steam_lobby.gd",
+      "scripts/mp/session/viewmodel_arms.gd",
+      "scripts/mp/ui/chat_panel.gd",
+      "scripts/mp/ui/inventory_player_mp.gd",
+      "scripts/mp/ui/lobby_panel.gd",
+      "scripts/mp/ui/save_slot_mp.gd",
+      "scripts/mp/world/abyss2_ambush_trigger_mp.gd",
+      "scripts/mp/world/abyss2_release_event_mp.gd",
+      "scripts/mp/world/abyss_truth_area.gd",
+      "scripts/mp/world/abyss_truth_door.gd",
+      "scripts/mp/world/afflicted_mp.gd",
+      "scripts/mp/world/cave1_intro_dolores_mp.gd",
+      "scripts/mp/world/cave1_intro_fall_mp.gd",
+      "scripts/mp/world/cave1_intro_spatial_mp.gd",
+      "scripts/mp/world/cave1_intro_trigger_mp.gd",
+      "scripts/mp/world/clock_mp.gd",
+      "scripts/mp/world/cultist_acolyte_mp.gd",
+      "scripts/mp/world/door_teleport_void_mp.gd",
+      "scripts/mp/world/elevator_mp.gd",
+      "scripts/mp/world/garden_corpse_interact_mp.gd",
+      "scripts/mp/world/masked_fear_mp.gd",
+      "scripts/mp/world/masked_servant_mp.gd",
+      "scripts/mp/world/masked_sorrow_mp.gd",
+      "scripts/mp/world/net_pickups.gd",
+      "scripts/mp/world/net_world_state.gd",
+      "scripts/mp/world/occult_ring_mp.gd",
+      "scripts/mp/world/pickup_mp.gd",
+      "scripts/mp/world/prop_alchemy_altar_mp.gd",
+      "scripts/mp/world/prop_antique_chest_mp.gd",
+      "scripts/mp/world/prop_contraption_occult_spin_mp.gd",
+      "scripts/mp/world/prop_incense_mp.gd",
+      "scripts/mp/world/prop_laptop_mp.gd",
+      "scripts/mp/world/prop_lighthouse_seed_mp.gd",
+      "scripts/mp/world/prop_offering_altar_mp.gd",
+      "scripts/mp/world/prop_parking_generator_mp.gd",
+      "scripts/mp/world/prop_pressure_plate_platform_mp.gd",
+      "scripts/mp/world/prop_puzzle_psyche_mp.gd",
+      "scripts/mp/world/prop_puzzle_stele_control_mp.gd",
+      "scripts/mp/world/prop_puzzle_stele_mp.gd",
+      "scripts/mp/world/prop_vertical_platform_mp.gd",
+      "scripts/mp/world/prop_water_level_machine_mp.gd",
+      "scripts/mp/world/puzzle_incense_mp.gd",
+      "scripts/mp/world/rope_access_descent_mp.gd",
+      "scripts/mp/world/sequence_abyss_truth_mp.gd",
+      "scripts/mp/world/sequence_blame_mp.gd",
+      "scripts/mp/world/sequence_chapel_mp.gd",
+      "scripts/mp/world/sequence_slaughter_memories_mp.gd",
+      "scripts/mp/world/sewer2a_camera_adapter.gd",
+      "scripts/mp/world/stasis_trap_coop.gd",
+      "scripts/mp/world/transformation_circle_mp.gd",
+      "scripts/mp/world/travel_confirm.gd",
+      "scripts/mp/world/trigger_button_mp.gd",
+      "scripts/mp/world/valve_control_mp.gd",
+      "scripts/mp/world/valve_spin_mp.gd",
+      "scripts/mp/world/venue_fear_trigger_mp.gd",
+      "scripts/mp/world/venue_wrath_mp.gd",
+      "scripts/notes/note_symbol.gd",
+      "scripts/npc/mannequin7.gd",
+      "scripts/npc/masked.gd",
+      "scripts/npc/vicar.gd",
+      "scripts/npc/visage.gd",
+      "scripts/player/player.gd",
+      "scripts/props/prop_contraption_occult_spin.gd",
+      "scripts/props/prop_dark_altar.gd",
+      "scripts/props/prop_gramophone.gd",
+      "scripts/props/prop_offering_altar.gd",
+      "scripts/props/prop_puzzle_psyche.gd",
+      "scripts/puzzle_incense.gd",
+      "scripts/scenes/scene_abyss4.gd",
+      "scripts/scenes/scene_apartment1.gd",
+      "scripts/scenes/scene_cave_spook.gd",
+      "scripts/scenes/scene_community_center.gd",
+      "scripts/scenes/scene_ending.gd",
+      "scripts/scenes/scene_gehenna.gd",
+      "scripts/scenes/scene_highway.gd",
+      "scripts/scenes/scene_owl_room.gd",
+      "scripts/scenes/scene_slaughterhouse4.gd",
+      "scripts/scenes/shader_warmup.gd",
+      "scripts/sequence/sequence_chapel.gd",
+      "scripts/steamworks.gd",
+      "scripts/transformation_circle.gd",
+      "scripts/triggers/trigger_area_paranormal.gd",
+      "scripts/util.gd",
+      "scripts/vgui/esc_panel.gd",
+      "scripts/vgui/loading.gd",
+      "scripts/vgui/menu/button_menu_resume.gd"
+    ]
+  },
+  "packaged_input_hashes": {
+    "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
+    "coop_batch_map_cases.json": "acbc18a8aa2fd775ef9ce5949daf4cb4a138a515c65565befc737a1d87f3ad3d",
+    "coop_source_audit_paths.json": "0223b00111ccea6fce9e42fcefe36002a50a52bd52b69beb9d8315c9902417e1",
+    "project.godot": "eb6a7b67584573c56bc5fb27836f4b98cf54bde621577d5e3dd95a7ff1664acf",
+    "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4",
+    "scripts/clock.gd": "3528bf3b806aeb64b55f79e12aab3039b91df414894a71bc002e3956c10693f8",
+    "scripts/coop/abyss_campaign_case.gd": "50e9f91a3e09bf5e3caeff766aad13f6ed8230fd3cd0ede425668bb19d8c4ea9",
+    "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
+    "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
+    "scripts/coop/acolyte_red_elixir_transactions.gd": "8814452f13f6e6c59a71094e8d3fdb26866767e1beb47fd85843482f2282bd08",
+    "scripts/coop/afflicted_elixir_transactions.gd": "2a6a69387d12165b322ba952deb35fc1c6e9f4375eecb0944b477d8409e2bee2",
+    "scripts/coop/alchemy_chain_driver.gd": "0a900803c997c77ff9885b642bbdf8bcf19b00800c0ae3d4ad596ec2a69d0949",
+    "scripts/coop/alchemy_install_transactions.gd": "aa6ea7c2c6847881ab4d0873da6e15e420be69d58514e8dc68bd6e49d0341632",
+    "scripts/coop/altar_revival_case.gd": "1ce4bb52b668fed1ebb63094e2591363fad9442564b150dc8126a8bd8a71c895",
+    "scripts/coop/apartment_party_phase.gd": "e993eaea19e7e2900b3c2bf9215c5ab866715fdf2aa5d3c098f35151daf718af",
+    "scripts/coop/attack_window_case.gd": "fe7db0764669fe537a4413f59edd8c0047cde7d444130e149dfd8f9ec8007860",
+    "scripts/coop/batch_map_wiring.gd": "2e98e8569ee1fb5eeaa752ff04e18f16e5c56f76c8e0b1c33514c7be14833038",
+    "scripts/coop/batch_source_audit.gd": "c63e4815d811beaf1b6c518c8f1de51f713015b6c881ec2597132cc22fe3623a",
+    "scripts/coop/battery_recovery_driver.gd": "9b5898168f85a2cf9478a163a6b3edd87113300eba64dd28ecae7593d3131254",
+    "scripts/coop/bootstrap.gd": "96405cae5a08de0f4c82d34a086cd9d013c00847255b279056c862c4ae9d8f55",
+    "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
+    "scripts/coop/camera_opening_driver.gd": "7e1c4f1e6fca4480c085c4e71305557ff501be5d7082c1940be3e89d6ef49184",
+    "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
+    "scripts/coop/campaign_checkpoint_cold.gd": "41e30ab0b2a4610448f10b71d20388f9ec6e36021e64ee7ac1771bceea6c38c6",
+    "scripts/coop/campaign_items.gd": "3c7d7d65920dd96359952bc96c695d7a31fd1114b5e047101c38b031c4cf9695",
+    "scripts/coop/campaign_route_closure.gd": "ad4336b3838b902e7360fcee3d576f0208adcde35acb7576dbb9a036e8f59579",
+    "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
+    "scripts/coop/checkpoint_store.gd": "c1355988db1c191c34e1ee0923d46530cc9952626dfe293071349eee603595fa",
+    "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
+    "scripts/coop/contact_boundary.gd": "53e658d40427edb9ba5c44991f52acfc6c58a8ec78766e33109e3f9711730c1b",
+    "scripts/coop/contact_detail.gd": "a8cfdae6e959bc377a1d0478e688a2b8d77aeca3d752feb20bea98bfac615b21",
+    "scripts/coop/contact_isolation.gd": "6fd73c556099e2364092623dda20b13013271f429a596df220e75b709e52d1d2",
+    "scripts/coop/contact_matrix.gd": "7cf6a625593cd4a84e255ab9c46d7e6d0d899af233f70d1f823a41f3d2335da4",
+    "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
+    "scripts/coop/early_campaign_case.gd": "fade1f420c716a8ea6fdcd74daeedfd590b9f427730206908cae4a5194cefd61",
+    "scripts/coop/economy_case.gd": "f59c599abe033c6c3fbdaeffec848cc30becca5bc62f29158a57f896897827bb",
+    "scripts/coop/economy_fault_claims.gd": "46c88265fbb4ddf67e3b31418742ba519110ba80528bdb4584dc1ffab4b7ae19",
+    "scripts/coop/encounter_controls.gd": "2d620b9a66660a63c2fedecccd13f71b4acdb078f03ecc97d381e3fc16a56c7a",
+    "scripts/coop/encounter_followup.gd": "78c975f7e4a257c8c7d009f71ec7a74bbb7b0ec08f29831ba8bcf840b286a60e",
+    "scripts/coop/encounter_mechanisms.gd": "1a44538134e723d13a7394eae25af4e813c1ab1eee5cff90be3bca697efc3bea",
+    "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
+    "scripts/coop/enemy_pressure.gd": "c119d73510a6c86d3fc4f5afee717ac8c4cfb4a6a438ec37efdebfbe20cf2624",
+    "scripts/coop/enemy_pressure_case.gd": "fe362c599b9eed4ef55bfddb11ace46fa8a6ea35b9a66d212fc75d7d477cb062",
+    "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
+    "scripts/coop/full_campaign_abyss2_fixture.gd": "fef9225c130c4d10ff096abefde7e9279a5cb13e96225ca17d5f6d35016e1348",
+    "scripts/coop/full_campaign_cave_intro_fixture.gd": "9cc5ad03917c2e37277583d4d1540c94311bc2f74f0f6f1b2a149474b723e0d7",
+    "scripts/coop/full_campaign_ending_fixture.gd": "2386112621da3112a32086d20d0fecc093f1cefbe4ea0bbace13ee72a9e05270",
+    "scripts/coop/full_campaign_gehenna_fixture.gd": "929768d53d2201914a7b834ecf5d823ae479c93833932513f97916b8f6b51530",
+    "scripts/coop/full_campaign_lighthouse_fixture.gd": "34ed2d53fdfd3242b2f001cdf7253abb8b6f2740d7363f4f33e1ee91ae794eba",
+    "scripts/coop/full_campaign_material_fixture.gd": "715a2c04efc08208a16727480b21e13d060d7a74da77c2f1b00d63f570ce05b4",
+    "scripts/coop/gehenna_state.gd": "8bd9b2dea169d7a37c907f7904c272639cadec3221cc42bd2e23860978f4aaf6",
+    "scripts/coop/item_policy.gd": "58c6b9898ec52fe8b19050fcaf4b1ce618f2d35f4f4006fcbab2dd9d67e878bf",
+    "scripts/coop/judgement_sequence.gd": "5ee07114c64a8d24cea4225908170ac0ea42f2e86b28d5d187bd25d0279e4fb0",
+    "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
+    "scripts/coop/lesson_source_audit.gd": "d9cebcb21640599e00871e7a0a620b2813014e52aefce493751a65cfc6689b33",
+    "scripts/coop/library_wrath_fixture.gd": "8340d75c2f6a2272afd8149787c150f9b8ad2c704f0ed42e217b285395bf3381",
+    "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
+    "scripts/coop/mannequin_door_control.gd": "683591745b713f32d090680f247e94a87f5ffbf94161448e885bf06e1b45e9a3",
+    "scripts/coop/melee_wall_case.gd": "6f9e4dd3c8d85b62451c8781a1843b19f40d822d11223a7e0fe44b7652101911",
+    "scripts/coop/mod_version.gd": "a85ae5ea3011c36da20607e7a031ccf0662a06d26f089934257c053b9f93cbab",
+    "scripts/coop/monster_cast_case.gd": "439cc3adaad195c9892932e0b82bc48d3103343ec212fc3f4b7aaf78d3c96069",
+    "scripts/coop/monster_condition_case.gd": "1fae5f81027a74001da0e445d78c761fb4a7a75a679de7f804dec839250afbdc",
+    "scripts/coop/monster_event_case.gd": "d5631894840222edf9599eb7543930b660518c24fcb30c4c2fd57eb5b04da2c3",
+    "scripts/coop/monster_gap_case.gd": "e7ee8b0d7b4127e6bb27f74340132eb2b9caf4aed1a7eedf3a9f0444ee06c361",
+    "scripts/coop/monster_party_case.gd": "0166d8d30cdf7578bb3cddf39ec997050961dbc1dd3f270dc8c703e0763d548c",
+    "scripts/coop/monster_recheck_case.gd": "4b9678cff1d736968250525e47a6370273b455a505f48224fba321e600c9bb20",
+    "scripts/coop/monster_recheck_extra.gd": "c2dcdf3833529afb2e8ad7245d2a47ef09521b97c23af21056ab96837aae8a75",
+    "scripts/coop/monster_state_case.gd": "7183d56a7687707a1600f0ec72f121fe0d9aa16348ead23640f3e7bc6097ac57",
+    "scripts/coop/monster_trigger_case.gd": "d1f4306fdf6b439f2ba32e1179ec036e43f049f55b2bb3607c784c219bd43f3a",
+    "scripts/coop/monster_window_case.gd": "a26e1a68a12c82758cef6de37276fbd84eac8ab93815dfccb745cefa5cc1a772",
+    "scripts/coop/narrative_journal.gd": "8594cd4d690a7cf3a8b978b9d3f18910ef3fdac19a8461c1e8dc9f0d0e4cac88",
+    "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
+    "scripts/coop/offering_transactions.gd": "d09196b6440302919bc3025f7ece88eede55dbd1f7fc8fb645ef93d8840ab036",
+    "scripts/coop/ordinary_escrow_driver.gd": "4fe865e60ae03f8919b106a53b494cf33358198ebe602da3ce8dc374dc218319",
+    "scripts/coop/owl_party_phase.gd": "09ac33cfbd57e961193472b453d9451391c510e8962287ba2587e1810207d038",
+    "scripts/coop/owl_trip_fixture.gd": "44547cea9ff54cee026489f92bfc5d68b9b45025eb382db84d2895ecd7db9a2f",
+    "scripts/coop/party_feedback_case.gd": "383e61ae9fc2d1c5a5fc852c23482c35ebd9e02426f9d220140363bb22cbefe7",
+    "scripts/coop/party_inventory_case.gd": "f05e2b4a3a594f42f3e54361b343a81eeb223b8d417d2cbbf29346c70573384e",
+    "scripts/coop/party_life.gd": "3acac717c1f5c0bf17ee9ed702d5f21a6121593a403f48e22438c15b777953f0",
+    "scripts/coop/party_loot_case.gd": "f969bf3c18f9e77eed0cde484fda8c1940f5a1d6453d8b0e0868a7431f39cb99",
+    "scripts/coop/party_recovery_closure.gd": "8891d8ceb0358dc83b5b1e23f441fd24b37d809d51af001cff38b8fd4ec271fc",
+    "scripts/coop/party_risk_case.gd": "70170ab61c629d3120855f7aafe51eb2195cb4da4fc51fe104d7b60600fdabb2",
+    "scripts/coop/personal_abilities_case.gd": "0a55aa94bf1bf5162862ff38cc7096ac234a97c6cba5a84c2660df04f295add7",
+    "scripts/coop/personal_alchemy_resource.gd": "9c61ffa178aa586cd09ab5c4cbe72dac135a5d0758598cbe450e9a54da20776e",
+    "scripts/coop/personal_dark_orb.gd": "c897467e4049945f95e8612a40f96c390be91338dd0d0e917f8cc72487090755",
+    "scripts/coop/personal_servant.gd": "7ffeaba9c878b7d6a49ba1d7689f6195f091f4e85fb38c089ccc211465a1f6c5",
+    "scripts/coop/personal_vending.gd": "66b0b697e4bc6863441946809d4ae5346ad5ab32ee6463bdf49db4ce5a27276c",
+    "scripts/coop/personal_vending_loot.gd": "d54998a25c19d5f89289a3b4249642426cdbcd3cc470948dcf07404d75344bd0",
+    "scripts/coop/player_effect_state.gd": "c5f78e1533072345b63ed4c82b97fc6c73350b826da309fc784d81a051666fee",
+    "scripts/coop/player_experience_case.gd": "3f6038d748e09cf4d2a1dcaa6b437d851358336d5aa988548238ffb6f792c658",
+    "scripts/coop/presentation_view.gd": "97d5d3d6eb99d7ee1005f07adce6c30fb63313d0add15c061b4c92ed7059770b",
+    "scripts/coop/prophecy_vision_queue.gd": "9982aa479547057990e865ec914986a84a36634a78092b283b9369d06ba5d1e9",
+    "scripts/coop/prototype_body.gd": "cd4a70922b967988420e85ea07d28e1c0949684f8a08e77d4f2f5dc14ce6480c",
+    "scripts/coop/purchase_coordinator.gd": "190696e97dc302d31ebedac75720488130de5f8715130519e8f039224c5b8e96",
+    "scripts/coop/qualified_endings_case.gd": "fa0b7e4c9bf346af5af459cfdc5a43cf85331e8dc6194368a555d8d9833f39bd",
+    "scripts/coop/quest_consumption.gd": "ac1dc8d5878e1d57d8bc5e66d4e72e53add247d8933eeaa12039b7e486be79a3",
+    "scripts/coop/recovery_fault_rescue.gd": "787a49cfc2f102e93feac8dea803404dc52b1b8e51a34c9ae46115a3a0d459f6",
+    "scripts/coop/recovery_fault_saves.gd": "a9739c19224deee2f2c89232705760e9091aa72f198ce2f2ea1d4b0390e15569",
+    "scripts/coop/recovery_panel.gd": "75099439b69194b64ad78390cf8e83aaf2e239d8ddfef233a88e5aae8b05ca79",
+    "scripts/coop/remote_walk_case.gd": "33a5906d3cee85f2bdd035d024b6366f20c8f1296dc716aa76335f6ccd95f465",
+    "scripts/coop/rescue_coordinator.gd": "0e9a893e170d42d6593f34ee8b62b51d2b248baff30e2c52e8bacefeb417c014",
+    "scripts/coop/reward_ledger.gd": "6de367c9b7a8ae4b7afd3db1b7fb049a078b382c97e2354fcfcd207f0a693433",
+    "scripts/coop/room_capacity_case.gd": "6bdae60016de6a76b23e2ea0497e584215ff3f70ee197c80a246b6ef817cb2d2",
+    "scripts/coop/room_sequence.gd": "dbb31f8b989e4b018eaebf0583e671a6bc2aa6e2cf782ff8c35df1dbb6b6b28f",
+    "scripts/coop/rope_consumption.gd": "623a3bb12b06b352f54bcb1d81e58807919af1903135fe31c01f92e35cbc5511",
+    "scripts/coop/rope_escrow_driver.gd": "a2e0f532894253d4a9015f95268cf332e30ae30749064780c6a7f6e0b1e48ee4",
+    "scripts/coop/scene_barrier.gd": "a33dc51b2848eeaebf98b9af50952bd27f794ba36194fa8298e1d6953a74791f",
+    "scripts/coop/sewer_boundary_probe.gd": "2f3e6667d7ba2ce9b7e568490ae5a02656662fb27bf49093b391fad5c42c20aa",
+    "scripts/coop/sewer_camera_driver.gd": "b48c0fc24836381e10f759a2fa7290e55d358d0aba80697870dfe2733aef998d",
+    "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f",
+    "scripts/coop/shop_hud.gd": "b14fc0a69d36ceefa12bc26491e73f6675ee09c4a8bed5838f8d7e5374cb6e97",
+    "scripts/coop/spawn_placement.gd": "b930eaccb38d8456ab3db40eaec91b23ea173d47b651f39d818e36aaacb7f433",
+    "scripts/coop/spectator_camera.gd": "8b299273cebec9cd07a4d0844f03c6e316c023829a5605e54f8c8a0721ec7ad9",
+    "scripts/coop/spectator_feed.gd": "0970528c0fa5c5a67d7f2737ab10188b94a2c5f0a346613020c46c89b49d8862",
+    "scripts/coop/spectator_interaction_case.gd": "b3b995df66fc4ce9c34164c615e9a851fb1a26b2b20b0497c96d2ba7b9251bf4",
+    "scripts/coop/story_transition_policy.gd": "1ef56c4cdf6cddac96ea742daa546f25f1f98a34728bdd825980f965581aeafe",
+    "scripts/coop/sulfur_campaign_case.gd": "4de758dc3fdf9add2a920145c2dc82d5f5443dad6be5e46b9d96c9434a0eeb57",
+    "scripts/coop/survivor_rig.gd": "10623a7011b69a04c51f824b6571cda26bd152be5d14842d86188edfb15b9c29",
+    "scripts/coop/target_field_gaps.gd": "b1724ba4f74ef69398600093f40221e771f1d601fd7abc8e13b43a36168e5b72",
+    "scripts/coop/targeting_case.gd": "459a2929b39a329ea1d1f677db70d45301f6a7da801a2eaad145445cb1807950",
+    "scripts/coop/targeting_natural_case.gd": "21c82ac6adace9d7cb8eb12e3735d796c90875d3efa2e7f22490897345054202",
+    "scripts/coop/team_chat.gd": "45771eda03513d83cfdf202a05949b3727465bb294bbe35333a63dfa58253778",
+    "scripts/coop/team_rules_case.gd": "e3306d1cd2c53cd3bc72705b65ee39b0f52c6f0749e715f7d1132c6e416cf2b4",
+    "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
+    "scripts/coop/team_wallet.gd": "0c7567d3e833fee6053415abeaa05ae31dd95ee24ec6bb4d619419bf0452a062",
+    "scripts/coop/three_encounter_checks.gd": "2fadbd2465ae8b9f23c504a7b26a5296c84febb8f579ed6cbdcebc6ad6c08e38",
+    "scripts/coop/transition_gate.gd": "e6fb2d36d9c8a4602040486929275965d6cd5ccb7883b47df613a477554795e8",
+    "scripts/coop/travel_coordinator.gd": "27b123a8b740cff338b4eb09e7079b80154cb5c498369a41c812682a6632ce9c",
+    "scripts/coop/tutorial_presenter.gd": "99b25fe566a9bce03989374090be30444b8dc53113532691755c74172839ba8a",
+    "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
+    "scripts/coop/valve_transactions.gd": "0aa3a6f8d035b6a5738b16e2e91b52dcb9f8f3d8b50081ded91743a75960a5e9",
+    "scripts/coop/venue_batch_driver.gd": "a04eb55394d6285d9ce4cece15f33792b968ec864e9e3207aae8b818679552bb",
+    "scripts/coop/venue_campaign_case.gd": "039f6aedcba24ef141cb9cf514b865be745f17ca7a783ebb6dcc5e98cd82c182",
+    "scripts/coop/venue_incense_fixture.gd": "844c2f5a76e774da871925eb4b42a2374aa4ce79360d0db463f561fab252576b",
+    "scripts/coop/venue_puzzle_fixture.gd": "840082a703c3f93f73eb989d6466215dc1c594db5e3e7ea223d6a7c80ee82c62",
+    "scripts/coop/venue_story_fixture.gd": "767ac4e2def4e0506f0a278290c8d22b8d8504c586ea3af9572bd54c183486af",
+    "scripts/coop/wallet_corpse_loot.gd": "2a6512eb69072be942f8b9b1be0807d8ece17647b57c195caf12c93ce21fee65",
+    "scripts/coop/wallet_event_item.gd": "f4796a93d6d1763ad7b0d91490242bb845333d719220c7278acebc6456c6f01e",
+    "scripts/coop/wallet_greed.gd": "46c46d85b7e16257bd7f0448376b680abe0dcb461ab4ad1e46090e3d8a82f24b",
+    "scripts/coop/wallet_mannequin.gd": "c0ae1e79504af7e139f345107042d7225d62e467fb4e5a30504f50ccc6b95da8",
+    "scripts/coop/wallet_owlman.gd": "5ca24e087e8f9f0f83fdff605a5dc9c7f022be57b98d1ca9d0f13fca61200372",
+    "scripts/coop/water_machine_transactions.gd": "7ba3ab42773e95890ae49b07ef05fa2d8512a67671c08a81b1d5108a0d665fb7",
+    "scripts/coop/world_readiness.gd": "5c7acfa465913cacac855611abb19f72f1b00fc6b4ccf497febb00b3106a20ed",
+    "scripts/coop/wrath_damage_case.gd": "49ae8516fed00129bd7ecbe8e1c2e2cdc241a751a546a1e9728f4dd1be35ab12",
+    "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
+    "scripts/events/event_camera.gd": "1afff8e2e7205adbec97ee351201bf0f65f1a918001afa66e5e3b3f4cd99f3a9",
+    "scripts/events/event_message.gd": "7719cc569fc22fef3dac990805853d0b5ee7bf5e90c354a564745362ccf5290c",
+    "scripts/events/event_transform.gd": "34debb8e2201a80a021cc656c60e872adf74e50bde8547106981091071983438",
+    "scripts/lock_heart.gd": "d2a9c332ac3a16b9145350ab295e6d37f7717b03205397334dc83e287c3be300",
+    "scripts/loot_table.gd": "61b3bcad0c7cd3deb1e4ce5aaca4770d2414a4bbe977bee35e8b2e54ef55df15",
+    "scripts/mp/npc/abomination_mp.gd": "a8c471791b2f6c1bdfc112faefb8938316c63e45ca458575fc679a0ab4d2e3ac",
+    "scripts/mp/npc/abomination_tentacles_coop.gd": "2cbbb662dcb4dbe065df49fd289e1b287320484264dc9cda9fdf33c65d90af0c",
+    "scripts/mp/npc/anemone_hand_coop.gd": "a62d2c93a5254b8ca996ec8e61f3408545f93d456f9cc2eca01236e63ddc0e18",
+    "scripts/mp/npc/blood_eye_target_coop.gd": "0f28177ed88dafa8b8d58019a38a91bff5072bf8d7e14845ca0b5db75ccf7dcf",
+    "scripts/mp/npc/direct_spit_coop.gd": "3ed9fb3fbf7108f230432a1160eba32ba9cb840bbc61b644b9dba2656965a6c0",
+    "scripts/mp/npc/frog_spit_coop.gd": "9bfac5c7c260ad5401c8e28def0cc3b2edee3e55b53ef353eb31ae41144e2429",
+    "scripts/mp/npc/froggy_coop.gd": "ee7703817ef2f4e6fb2db23526fd46e24c2aed17330a135e7eb1635545ea92b7",
+    "scripts/mp/npc/giant_coop.gd": "ca9c2070a4a0948721aba05bc320d3e742b3cd3d80f3b5caeb5f46925e3c9550",
+    "scripts/mp/npc/hanged_ambush_coop.gd": "e44b06ede788680732f6e763c502e15029756e1cf7576067921a2acbc9b43005",
+    "scripts/mp/npc/hollow_orb_target_coop.gd": "8ac94921944e33dfc0bdeb1e0f662c67125839181d2912e5821fecfa0da26ffa",
+    "scripts/mp/npc/holy_sword_coop.gd": "2658aa516c529c92a43497b3277c83782d77361d0cff1ec2827a4ab8fb3b0c3b",
+    "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
+    "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
+    "scripts/mp/npc/npc_net.gd": "6ec193ee62167c6020522003c6330a77c978ab4c1439986e7042632ad2e9fc4d",
+    "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
+    "scripts/mp/npc/surgeon_arena_mp.gd": "d0546e8e60e1224a20f6796369ee9fc1016d91f9fe753a71a2b1fbf6425823ac",
+    "scripts/mp/npc/torcher_coop.gd": "1688190da640e1121b5590f01699dd0a17c13f2f1cedde5fe0f67f5a78daeff1",
+    "scripts/mp/npc/vicar_bolt_coop.gd": "08e992b0f7d2d070a552775452312d6193787033e7789d89b26fba95d8290e77",
+    "scripts/mp/npc/vicar_mp.gd": "e2a153114e7ee01e62b6de71ec41f835ad44968361ae5ee74d5b4eb6e22a6084",
+    "scripts/mp/npc/vicar_swarm_coop.gd": "1fd54c392ff3f482606b2499803584f2746dce4bac2bb2022c362182a826cf02",
+    "scripts/mp/session/item_gifts.gd": "1f26754bfbe2a63b69b69aff5fc31fa19107473d1307e66529fbedfab548326a",
+    "scripts/mp/session/level_injector.gd": "4966c4213ac492f12c5e881721d1c02e068b71611c788e9693127dac0d70b1cb",
+    "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
+    "scripts/mp/session/mp_saves.gd": "3848fe552664740a35eec1217aff6928ba523040186126ca05e13eef4df51d5a",
+    "scripts/mp/session/mp_session.gd": "4a2cf0498fe78d82c2b45acfc52acb0ca6ff8e9b6c293280b32343fdac9796fb",
+    "scripts/mp/session/remote_player.gd": "eb06fe70dfc08e1f32b820224d0b2272e3b7fd988a3512ae5d644b9a3326399c",
+    "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
+    "scripts/mp/session/scoreboard.gd": "1d008470edf77df59838ac97eeabfd03fd2f077c7cb4d97ae1c2f3b70ea85214",
+    "scripts/mp/session/shared_items.gd": "ba599ad88308e3722a82baf81c0576c3e288f113db209bec19713286d86eed69",
+    "scripts/mp/session/shared_progress.gd": "b21c0f6c98fca6624ae5abe138ad3ca9b27fa092bc85d6c83fc00aa24e4bf173",
+    "scripts/mp/session/steam_lobby.gd": "60e2549b7c645ab5b7da4889dbb5b4b2ef9125ca7ba574ed6006f97cdc068140",
+    "scripts/mp/session/viewmodel_arms.gd": "cabe9573f7956d67fc8365a08a931631e12de6be6c31e211f1f64f7c1cae2ee4",
+    "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
+    "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
+    "scripts/mp/ui/lobby_panel.gd": "6d879afb76b70ccb78e7e7316fa550621be60164f9400ae224c7b6d3dcd3de30",
+    "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
+    "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
+    "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
+    "scripts/mp/world/abyss_truth_area.gd": "3407327c3fb6cfa0cb06b8377aff8346df8cfe8c0e73fd08e9ba5833b70a4f68",
+    "scripts/mp/world/abyss_truth_door.gd": "ee25b4302c35334c918854ff410698e1b48444abbbc83579cb8e04e17a8ac9fd",
+    "scripts/mp/world/afflicted_mp.gd": "a24efcea187dfde8bd34e67dca682b70fe275f6fa5439614127c4c052c149f28",
+    "scripts/mp/world/cave1_intro_dolores_mp.gd": "dea20a9308a4ae787c308c1e32f7126fed7113ec23c09bd5c021db5c1f1ce69d",
+    "scripts/mp/world/cave1_intro_fall_mp.gd": "3e739279243e1e5010bfdabe48309ffc49aa37aeb26c43a6e18b44729ae660fd",
+    "scripts/mp/world/cave1_intro_spatial_mp.gd": "c60c5dfa08e456a200fbfff0aa01437fa81019d087cf87a1dd84514cc0fb427f",
+    "scripts/mp/world/cave1_intro_trigger_mp.gd": "e25915e871b7f7885a1801b91bdf731d8d7ef94d995bd099e4085cac09621ff2",
+    "scripts/mp/world/clock_mp.gd": "72eb9fec42c766c1bde8c27c95de5c9a789073dfd52af2e6e75decefe1d08c47",
+    "scripts/mp/world/cultist_acolyte_mp.gd": "527bc5682f69499ed5b3fa160723c855d0e88c64de6afc4911cf6a4b57616c45",
+    "scripts/mp/world/door_teleport_void_mp.gd": "ea513f38ae9d004e8c2c8f23647d7b2de83e088d5dc06167470b9f11d036ee9f",
+    "scripts/mp/world/elevator_mp.gd": "fe98664b8f622d70b1b756069b95e93ad61ec15ed113cbae29314d3bb76575ea",
+    "scripts/mp/world/garden_corpse_interact_mp.gd": "e746932aa62dd82ae47164a27945b9eba08847efc75a11aac5fe82d21ba6d6dc",
+    "scripts/mp/world/masked_fear_mp.gd": "f504e1fb319e56a56b0b9b65ac03365a15a987726e591e2b2ec7474229eae213",
+    "scripts/mp/world/masked_servant_mp.gd": "7d9c767bb63130a8b6b7f1842e91d1bedac3564298e36344bc0c6f9cb6b4b11b",
+    "scripts/mp/world/masked_sorrow_mp.gd": "b362def6c0fd4904cbbecbb6af0d3218ae82cf01da04eae3e9d7175033d37e81",
+    "scripts/mp/world/net_pickups.gd": "79c3b9bb61f0aaf4c62ee989fda246da5bb113b8822ae912e9af4fb760082cea",
+    "scripts/mp/world/net_world_state.gd": "726b3659dc9baa0a53e3eaa1e8c8c9567ecef4184d1506a6c20862951abac5bb",
+    "scripts/mp/world/occult_ring_mp.gd": "66ce3d83d603fbff19877986de9125783576f789e5b471ed945d8ab5c1a49153",
+    "scripts/mp/world/pickup_mp.gd": "a7448e2383584517046e3e2410830972e9b050b25113feb75082f8e032aabb8b",
+    "scripts/mp/world/prop_alchemy_altar_mp.gd": "ff8e403dd8fb9125430652932d6226ee5f8eb3f630720028c677c886cb81c09e",
+    "scripts/mp/world/prop_antique_chest_mp.gd": "030f077f4814035d115d6259334775ef53cae54311a286d7e928de122775f1a8",
+    "scripts/mp/world/prop_contraption_occult_spin_mp.gd": "a435393fa535638d6ced7fa8cc79ce10a7c348cca691e46a9309951240ccdbfc",
+    "scripts/mp/world/prop_incense_mp.gd": "ee8a44c0288061ecd87a3a1099d7a24527d7bae46b0eea4b4cfbbc053df31e61",
+    "scripts/mp/world/prop_laptop_mp.gd": "084665ee5a8752f6f78eaa980d0ac8f31f2a78c7f52407b8947acb683c9980f5",
+    "scripts/mp/world/prop_lighthouse_seed_mp.gd": "3f7c49b7d0d29c2b02f445630516d5b9923ea6b6688ae64ea9a4a0025ac3eb57",
+    "scripts/mp/world/prop_offering_altar_mp.gd": "b767dfe362e6cde900a9fe39b8b8470a195e5edff2e0bd389f05ad8981b4cb5c",
+    "scripts/mp/world/prop_parking_generator_mp.gd": "9430d0f421d9f357e52f2707f1823d75a21bf52f4ef26b42cd563b765eb31c87",
+    "scripts/mp/world/prop_pressure_plate_platform_mp.gd": "a5e2e51d12f5a8d350e2b7a5c6c484ed52c3a42382c5af9898b5de296166f3bf",
+    "scripts/mp/world/prop_puzzle_psyche_mp.gd": "b5a11d2764d61783ffbb1a858967533cb40a11662826bcb6de1dbd7a9ac1c21d",
+    "scripts/mp/world/prop_puzzle_stele_control_mp.gd": "2552a0ab1e3e2f34c1494388a3089049f044717e344fb0930d715501d463f204",
+    "scripts/mp/world/prop_puzzle_stele_mp.gd": "50162a571bb084b9bd35908b88adf293fa3af88ba0f50025464d6a2d914fc1bf",
+    "scripts/mp/world/prop_vertical_platform_mp.gd": "021df4428087c4f9b3e70acebac4fbe19a80824d217a250654ea637a4548664a",
+    "scripts/mp/world/prop_water_level_machine_mp.gd": "4f283f853bd9663b4352f1c9c4bde952a9c17bd7b1a868603973360df9111863",
+    "scripts/mp/world/puzzle_incense_mp.gd": "ac27897ab1d38f698e73c3a42ea8bd1a0326ff48405036420442f8e45923a536",
+    "scripts/mp/world/rope_access_descent_mp.gd": "ac92e34f463a1b447c7f7c3b94736f57367bd3f7af2d8d81a692df64737ea15d",
+    "scripts/mp/world/sequence_abyss_truth_mp.gd": "c5232be31305c24b307d3109b642257306a5280e95056abb163e49d917e8a97e",
+    "scripts/mp/world/sequence_blame_mp.gd": "13f10f027f4838edf5fd666933532c9f2c062bbdb7ad24a33176a3359dbb9a77",
+    "scripts/mp/world/sequence_chapel_mp.gd": "0656f4aab5b8a58137ce803a6a63fa0a235192eb21441e0ce86473a86a00fd54",
+    "scripts/mp/world/sequence_slaughter_memories_mp.gd": "df4cc29482506a2304fbb1a07c3d7299cb82bb633b14fb8dc657f3e5ba5257a8",
+    "scripts/mp/world/sewer2a_camera_adapter.gd": "5259af2860fc8a20ec11a912293e2ce6e750d8677f995874d04f110c0cd00213",
+    "scripts/mp/world/stasis_trap_coop.gd": "e768bbcd397b6a6fb5a574c2c475099c40634a2952560242af7927e512e36927",
+    "scripts/mp/world/transformation_circle_mp.gd": "4bdaeb5cd1fa12792732908c7a1e11503f58a21b2b3439579012b240ae9abd12",
+    "scripts/mp/world/travel_confirm.gd": "12c626663009e15593b44ef70eb494b6dec7661d33fc7d48327a31e7f88d7c78",
+    "scripts/mp/world/trigger_button_mp.gd": "f069acdbfa3d0737e022488abece4b0edf33d62b70a62a6da6b150ffa4d15047",
+    "scripts/mp/world/valve_control_mp.gd": "df2ec4a887259446f7d5e60e311ee285f664ecd9e6c1ffb616ae8748dfda0f57",
+    "scripts/mp/world/valve_spin_mp.gd": "c6a115fa322da6ca757a03b70266b8a42b0ddd54fc6341cb49ce2ba589ceef20",
+    "scripts/mp/world/venue_fear_trigger_mp.gd": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
+    "scripts/mp/world/venue_wrath_mp.gd": "6f05a6105ea4b3dcfa2950deaeafe42b0faac041127ef7eb5fe0739ba8f67215",
+    "scripts/notes/note_symbol.gd": "9951fffaa8bc86ab8d850aed6ed888660be04a5388e9ec95990addd9097a5df6",
+    "scripts/npc/mannequin7.gd": "93113de33ff03933adbd33e8525628ce905562efe2fdc571ad9451ce1eb5b5e8",
+    "scripts/npc/masked.gd": "d428560b05ad4d4ba50a82a367ba87c639d767fd800c0677f287b8e2ea727d48",
+    "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
+    "scripts/npc/visage.gd": "7b78792ede01c85251cafbe087522d54cc10f2dc361e5fa8d5ce4e5ec83bad04",
+    "scripts/player/player.gd": "013e1f6430270f74f961f49e868bfe20e833087cc2cb93bb3bd034f12cb9d1dc",
+    "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
+    "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
+    "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
+    "scripts/props/prop_offering_altar.gd": "81dcc2995c6e9932428d108e6e623c06b4f85beaca8a0670cc34c50c963ce9e5",
+    "scripts/props/prop_puzzle_psyche.gd": "bb94cdc8247665c98005d8fc297b6f408a5582a209de48b46fd4f497f4e66996",
+    "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
+    "scripts/scenes/scene_abyss4.gd": "e61ac256ed26d32a689b8e73c16e59101a5dd2d6f711b086b9aca8165185a83f",
+    "scripts/scenes/scene_apartment1.gd": "798fc977387e428cd9eb959fdbd7a6bc8f8346c722ec0118b328e4c239856501",
+    "scripts/scenes/scene_cave_spook.gd": "b02c790736f796b36663207cbacd756e0569a9e9c776df4ee16d1e5f71beafa9",
+    "scripts/scenes/scene_community_center.gd": "7412f4ec2b27d42e8b54ba6c7d584f1abc957eba91053574a718307e6b5be0cb",
+    "scripts/scenes/scene_ending.gd": "f6a138a831a768991d100f51487462104479024e50d97e718d3e2e1f971963f2",
+    "scripts/scenes/scene_gehenna.gd": "490771d1271627a4ac192c50f699245ce2bc7b0f89a50d6f654f32eb8efd0bf0",
+    "scripts/scenes/scene_highway.gd": "c64fd6fd9518f09372e52e6c9b1a000c53975134e6497400d31446f5c0f9e3dc",
+    "scripts/scenes/scene_owl_room.gd": "909776ad7155430d5a09dbf6d0f9dec6ea3acb88e11cc01068d0ed4a083c3615",
+    "scripts/scenes/scene_slaughterhouse4.gd": "6f0841036b30484a8aa0f8899cdd6dfaf173efe759683f67054292f91ca10671",
+    "scripts/scenes/shader_warmup.gd": "02fd00c44bee1e13a85ba0168c2044226d10a2615158d0d74d37f38da3e308f4",
+    "scripts/sequence/sequence_chapel.gd": "1b886ffe574df03284afe194e8b85fbb1b1a0bfd36e18c8ed4009317967306cc",
+    "scripts/steamworks.gd": "dd846ce02dd3a289cfe4da1bae3d228bbbce06aa766040a842030bb46042b285",
+    "scripts/transformation_circle.gd": "2675f8998ddd2344501fe5a4463f73a51f39dd39b1746dc3cb2226a08d02dd3f",
+    "scripts/triggers/trigger_area_paranormal.gd": "23f86c09ec102f87618bad0ce204cb8eb85a29f2be669c5e52603c9c03980237",
+    "scripts/util.gd": "01d59da4a10e30387534ae693ee80a7ebf3b03d785a2b18320313fc11cab06e3",
+    "scripts/vgui/esc_panel.gd": "4224d23ca829f060e8027b4a157cfa854bb18a6a70f455bda1fdf4dd51fa430f",
+    "scripts/vgui/loading.gd": "cede9ba98acc6626d40e1c6d097df18a8fd2b424e96a46e6f65ba6f6d6448c68",
+    "scripts/vgui/menu/button_menu_resume.gd": "54a2a12d5c7cfa0e05d7e3592cd35044a45868febdaf9d4181ca260b15262055"
+  },
+  "map_config": "metadata/pressure-map-config-26923420.json",
+  "reference_audit": {
+    "selected_index_sha256": "eb4fbebb5d0884ff85183ece8a16a151de014512b8a7c9dafaf2c97b1f575f89",
+    "parsed_enemy_nodes_sha256": "802b005a4238847a161ece539bd3344563decb8529bbf97c893e020ce1390de7",
+    "selected_resource_count": 278,
+    "decompiled_scripts": 155,
+    "converted_maps": 123,
+    "note": "Read-only source audit of installed build; originals not distributed."
+  },
+  "final_cases": [
+    {
+      "name": "source",
+      "local_evidence": ".local/pressure-source-e",
+      "result_sha256": "bc74697145d9d41009226a1cb74a6bbaf206710fa92b9d7540d4383f5af12aa4",
+      "case_sha256": "ee4de325739d54ea8b82d4ea422223908385152a7efbf1e56e988afaa2809ba4",
+      "pass": true,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "elapsed_seconds": 16.79,
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        }
+      ],
+      "log_sha256": {
+        "host/logs/godot.log": "a84e13bd57e1aca09b7686ad3a147b67cc8bbb265d0c95d5451038ca1c2e38d6"
+      },
+      "packed_verification_sha256": "eef828320cfa79357904a8c978646a36df080d8c7cb6bddfa51bb5d09d460582"
+    },
+    {
+      "name": "maps4",
+      "local_evidence": ".local/pressure-maps4-e",
+      "result_sha256": "bd24ac2b0f9e981e6ac22189070488b5e4b9b2af0ba688866f0bc618de0fdf88",
+      "case_sha256": "75554de43f3ff61377d9f9fea00a0dd164025c941b80e55b95dfee4a9f735a82",
+      "pass": true,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "elapsed_seconds": 112.51,
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "assertions": 2693,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        }
+      ],
+      "log_sha256": {
+        "guest/logs/godot.log": "9c73cd219697a3697589ff7e23732eb3d461c39289325abd7ed2b739656845a3",
+        "guest2/logs/godot.log": "87dd05ccac0ad01a8c3c9fa45cd1966c3d4955c340b5d86fdac298b7297ef949",
+        "guest3/logs/godot.log": "b35322eb9054be2416cdf59889af8475728481aa6492e720a167d3e85943628e",
+        "host/logs/godot.log": "eaa76a5989c4b258973e95014a6627ffa48d39614ab10ea4934f0b4b639f0d97"
+      },
+      "packed_verification_sha256": "eef828320cfa79357904a8c978646a36df080d8c7cb6bddfa51bb5d09d460582"
+    },
+    {
+      "name": "boss4",
+      "local_evidence": ".local/pressure-boss4-e",
+      "result_sha256": "00da91df9ac6f138ec29ae29167f9c0abf71a849678436db04ef800ceeef69e5",
+      "case_sha256": "1ad685a22bc512cce044fb013b047a1a5362e3b7d88335836d9423059cb98e8e",
+      "pass": true,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "elapsed_seconds": 41.64,
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "assertions": 541,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        }
+      ],
+      "log_sha256": {
+        "guest/logs/godot.log": "003a324b352488b1d4f7b5578b4bb97a6c3ae35ad9978ff6b3953329dab50569",
+        "guest2/logs/godot.log": "19299289179e46ab4d6673a2263269e2d1381d4b827348de572bb85a8ba9fd8c",
+        "guest3/logs/godot.log": "cc41a16bf68455983219375f006ea9e3b671f4887ee7079be9b5e9aace917f6c",
+        "host/logs/godot.log": "8b34634e8b2bfa4b7865401a160f417c7e8338be01e2dc3a65ff88b58af62ca5"
+      },
+      "packed_verification_sha256": "eef828320cfa79357904a8c978646a36df080d8c7cb6bddfa51bb5d09d460582"
+    },
+    {
+      "name": "maps2",
+      "local_evidence": ".local/pressure-maps2-e",
+      "result_sha256": "43d020db6ba040a23478926798918a50a7ae1b82a38c9bd55ad047f7fe41848a",
+      "case_sha256": "d8815d45e370e2cf304e111394dca4123d484a84c129fb912c95da06e0a8c3a9",
+      "pass": true,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "elapsed_seconds": 83.42,
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "assertions": 1245,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        }
+      ],
+      "log_sha256": {
+        "guest/logs/godot.log": "042e6f019f13994252a0b28aa5d0a5d534ba92fb7d5a0bc18b05cedf8a8c02a2",
+        "host/logs/godot.log": "147ae298a50fca8b91241b039f6482c0a8d6ac65056b81a56300b5a2825e1f89"
+      },
+      "packed_verification_sha256": "eef828320cfa79357904a8c978646a36df080d8c7cb6bddfa51bb5d09d460582"
+    },
+    {
+      "name": "boss2",
+      "local_evidence": ".local/pressure-boss2-e",
+      "result_sha256": "c436bc2df9eb40fc745f7e71d2916a1faf553f096c57c6e688af92e040edda7d",
+      "case_sha256": "ea1aaf04e3127c0a09993e255b844efab1a2779efca465838e14f63cdb83fae3",
+      "pass": true,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "elapsed_seconds": 39.35,
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "assertions": 297,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        }
+      ],
+      "log_sha256": {
+        "guest/logs/godot.log": "8503a7bb7118ef220dfdff1d06bd445c4e01a109670c4f0b1d813bb950f0ee69",
+        "host/logs/godot.log": "06cfe909b15cb7b5dbfc832174606c18f084eff430d3f57817658902cbcf3249"
+      },
+      "packed_verification_sha256": "eef828320cfa79357904a8c978646a36df080d8c7cb6bddfa51bb5d09d460582"
+    },
+    {
+      "name": "maps3",
+      "local_evidence": ".local/pressure-maps3-e",
+      "result_sha256": "be7f326b01e715652eecf75c4edecce8e49a208975cdacb3f4e33aafabbf6c6b",
+      "case_sha256": "4ff216815bc757cc91218c8b8bc6afb766dd7d22053f595478a5c591686423cc",
+      "pass": true,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "elapsed_seconds": 95.22,
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "assertions": 2045,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        }
+      ],
+      "log_sha256": {
+        "guest/logs/godot.log": "45d9af5334f9a086b454768a5e313d3d5fdab446eeb58f2729f1b341e6e91ec4",
+        "guest2/logs/godot.log": "1a393bfd5f5c8760b288329029b5220ce8a82dfa2cb8c8d069e63e67c153a827",
+        "host/logs/godot.log": "7f741c5947a5ea293ff39af0480d0a942d978b9ad7f8d3338fc5c814c671d42d"
+      },
+      "packed_verification_sha256": "eef828320cfa79357904a8c978646a36df080d8c7cb6bddfa51bb5d09d460582"
+    },
+    {
+      "name": "boss3",
+      "local_evidence": ".local/pressure-boss3-e",
+      "result_sha256": "1e834fd9519579dc6462c99d6aa129e0d0be0dbef26ccef21c5c8a97b0fc5dc8",
+      "case_sha256": "37891c5667abf51540c926b1e989badac0f1aaa2e2620900eb8063257e87d16b",
+      "pass": true,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "elapsed_seconds": 42.36,
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "assertions": 419,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        }
+      ],
+      "log_sha256": {
+        "guest/logs/godot.log": "565ebc0bbc32deab03c7d22c6e74b542fb4972c15456016585fbb94acb170bb8",
+        "guest2/logs/godot.log": "05d5fe5dbf230df3c230212296d31e320ce8f32322a370b706e2f7d10f0894a0",
+        "host/logs/godot.log": "8b0c9aa05ed3c5d4fd7fdb24b365ea0d37a597b4b31e05a235e59ccd90defb95"
+      },
+      "packed_verification_sha256": "eef828320cfa79357904a8c978646a36df080d8c7cb6bddfa51bb5d09d460582"
+    },
+    {
+      "name": "late4",
+      "local_evidence": ".local/pressure-late4-e",
+      "result_sha256": "49f7d44308843fb883b0694b232aeac53bc8e8c48cca30b526e9ec151ef5db89",
+      "case_sha256": "af9792cd890a55ed557a70f95a11cab3544f30c05e20ed3ab4e3449e284e5718",
+      "pass": true,
+      "classification": "ASSERTIONS_PASSED_WITHIN_SCOPE",
+      "elapsed_seconds": 66.91,
+      "endpoints": [
+        {
+          "role": "host",
+          "exit_code": 0,
+          "assertions": 20,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest2",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        },
+        {
+          "role": "guest3",
+          "exit_code": 0,
+          "assertions": 0,
+          "errors": [],
+          "failures": [],
+          "missing_markers": []
+        }
+      ],
+      "log_sha256": {
+        "guest/logs/godot.log": "3b9774872ab1966fd8a114d087ae4e510489e7ca0d0ed9b5fbdc8133bd351787",
+        "guest2/logs/godot.log": "7272dd2bdfb6dfb9f924ee7473a0fb9669bd947012c8bc6ccbb199fd597f0335",
+        "guest3/logs/godot.log": "a09504437165c679dbb88e848ae920cad87d977e2a5e29dc59274515bdf584fe",
+        "host/logs/godot.log": "5385f03d394e235b7026ab64bafcd74a83f6524157036e1661915d4cfd4e58d0"
+      },
+      "packed_verification_sha256": "eef828320cfa79357904a8c978646a36df080d8c7cb6bddfa51bb5d09d460582"
+    }
+  ],
+  "actual_map_decisions": {
+    "maps4": {
+      "res://scenes/parking_lot/parking_lot1.scn": {
+        "members": 4,
+        "entries": 4,
+        "decisions": {
+          "parking_squad1": {
+            "added": 2.0,
+            "anchor": "NPCs/squad1/ghoul",
+            "reason": "planned"
+          },
+          "parking_squad4": {
+            "added": 2.0,
+            "anchor": "NPCs/squad4/ghoul7",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/parking_lot/parking_lot2.scn": {
+        "members": 4,
+        "entries": 2,
+        "decisions": {
+          "parking_lower": {
+            "added": 2,
+            "anchor": "NPCs/ghoul2",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/community_center/community_center1.tscn": {
+        "members": 4,
+        "entries": 2,
+        "decisions": {
+          "community_folded": {
+            "added": 2,
+            "anchor": "NPCs/folded4",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/slaughterhouse/slaughterhouse1.scn": {
+        "members": 4,
+        "entries": 0,
+        "decisions": {
+          "slaughter_folded": {
+            "added": 0,
+            "anchor": "NPCs/folded5",
+            "reason": "no_safe_position"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer1.tscn": {
+        "members": 4,
+        "entries": 1,
+        "decisions": {
+          "sewer_a_pair": {
+            "added": 1,
+            "anchor": "NPCs/infested2",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer2.tscn": {
+        "members": 4,
+        "entries": 2,
+        "decisions": {
+          "sewer_b_workshop": {
+            "added": 2,
+            "anchor": "NPC/infested3",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer2a.tscn": {
+        "members": 4,
+        "entries": 2,
+        "decisions": {
+          "sewer_b_lower": {
+            "added": 2,
+            "anchor": "NPCs/infested5",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/cave/cave3.scn": {
+        "members": 4,
+        "entries": 0,
+        "decisions": {
+          "cave_mishap": {
+            "added": 0,
+            "anchor": "NPCs/mishap4",
+            "reason": "no_safe_position"
+          }
+        }
+      },
+      "res://scenes/abyss/abyss1.tscn": {
+        "members": 4,
+        "entries": 2,
+        "decisions": {
+          "abyss_ghoul": {
+            "added": 2,
+            "anchor": "NPCs/ghoul",
+            "reason": "planned"
+          }
+        }
+      }
+    },
+    "maps2": {
+      "res://scenes/parking_lot/parking_lot1.scn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "parking_squad1": {
+            "added": 0,
+            "anchor": "NPCs/squad1/ghoul",
+            "reason": "two_players"
+          },
+          "parking_squad4": {
+            "added": 0,
+            "anchor": "NPCs/squad4/ghoul7",
+            "reason": "two_players"
+          }
+        }
+      },
+      "res://scenes/parking_lot/parking_lot2.scn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "parking_lower": {
+            "added": 0,
+            "anchor": "NPCs/ghoul2",
+            "reason": "two_players"
+          }
+        }
+      },
+      "res://scenes/community_center/community_center1.tscn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "community_folded": {
+            "added": 0,
+            "anchor": "NPCs/folded4",
+            "reason": "two_players"
+          }
+        }
+      },
+      "res://scenes/slaughterhouse/slaughterhouse1.scn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "slaughter_folded": {
+            "added": 0,
+            "anchor": "NPCs/folded5",
+            "reason": "two_players"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer1.tscn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "sewer_a_pair": {
+            "added": 0,
+            "anchor": "NPCs/infested2",
+            "reason": "two_players"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer2.tscn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "sewer_b_workshop": {
+            "added": 0,
+            "anchor": "NPC/infested3",
+            "reason": "two_players"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer2a.tscn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "sewer_b_lower": {
+            "added": 0,
+            "anchor": "NPCs/infested5",
+            "reason": "two_players"
+          }
+        }
+      },
+      "res://scenes/cave/cave3.scn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "cave_mishap": {
+            "added": 0,
+            "anchor": "NPCs/mishap4",
+            "reason": "two_players"
+          }
+        }
+      },
+      "res://scenes/abyss/abyss1.tscn": {
+        "members": 2,
+        "entries": 0,
+        "decisions": {
+          "abyss_ghoul": {
+            "added": 0,
+            "anchor": "NPCs/ghoul",
+            "reason": "two_players"
+          }
+        }
+      }
+    },
+    "maps3": {
+      "res://scenes/parking_lot/parking_lot1.scn": {
+        "members": 3,
+        "entries": 2,
+        "decisions": {
+          "parking_squad1": {
+            "added": 1.0,
+            "anchor": "NPCs/squad1/ghoul",
+            "reason": "planned"
+          },
+          "parking_squad4": {
+            "added": 1.0,
+            "anchor": "NPCs/squad4/ghoul7",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/parking_lot/parking_lot2.scn": {
+        "members": 3,
+        "entries": 1,
+        "decisions": {
+          "parking_lower": {
+            "added": 1,
+            "anchor": "NPCs/ghoul2",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/community_center/community_center1.tscn": {
+        "members": 3,
+        "entries": 1,
+        "decisions": {
+          "community_folded": {
+            "added": 1,
+            "anchor": "NPCs/folded4",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/slaughterhouse/slaughterhouse1.scn": {
+        "members": 3,
+        "entries": 0,
+        "decisions": {
+          "slaughter_folded": {
+            "added": 0,
+            "anchor": "NPCs/folded5",
+            "reason": "no_safe_position"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer1.tscn": {
+        "members": 3,
+        "entries": 1,
+        "decisions": {
+          "sewer_a_pair": {
+            "added": 1,
+            "anchor": "NPCs/infested2",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer2.tscn": {
+        "members": 3,
+        "entries": 1,
+        "decisions": {
+          "sewer_b_workshop": {
+            "added": 1,
+            "anchor": "NPC/infested3",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/sewer/sewer2a.tscn": {
+        "members": 3,
+        "entries": 1,
+        "decisions": {
+          "sewer_b_lower": {
+            "added": 1,
+            "anchor": "NPCs/infested5",
+            "reason": "planned"
+          }
+        }
+      },
+      "res://scenes/cave/cave3.scn": {
+        "members": 3,
+        "entries": 0,
+        "decisions": {
+          "cave_mishap": {
+            "added": 0,
+            "anchor": "NPCs/mishap4",
+            "reason": "no_safe_position"
+          }
+        }
+      },
+      "res://scenes/abyss/abyss1.tscn": {
+        "members": 3,
+        "entries": 1,
+        "decisions": {
+          "abyss_ghoul": {
+            "added": 1,
+            "anchor": "NPCs/ghoul",
+            "reason": "planned"
+          }
+        }
+      }
+    }
+  },
+  "fixed_risks": [
+    "No-loot rejection returns ACK rather than leaving a pending transaction.",
+    "JSON persistence accepts integral numeric cohort and rejects fractional values.",
+    "Stable added identities and dead tombstones survive repeated whole-team loads.",
+    "Client readiness gates added-NPC RPCs, including late entry with prior death.",
+    "First-hit and runtime boss max-health resets apply pressure once.",
+    "Exact cave3.scn map reference corrected; indexed-resource check added."
+  ],
+  "historical_failures": [
+    {
+      "case": ".local/pressure-maps4-a",
+      "cause": "No-loot request did not receive rejection ACK; product fixed."
+    },
+    {
+      "case": ".local/pressure-maps4-b",
+      "cause": "Private fixture requested invalid slot 6; changed to supported slot 3."
+    },
+    {
+      "case": ".local/pressure-maps4-c",
+      "cause": "JSON numeric cohort rejected after successful save; product fixed."
+    },
+    {
+      "case": ".local/pressure-maps4-d",
+      "cause": "Incorrect cave3.tscn resource suffix; corrected .scn. Earlier maps/save tests had passed."
+    }
+  ],
+  "raw_engine_error_counts": {
+    "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin": 23,
+    "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin": 23,
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).": 1,
+    "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.": 174,
+    "ERROR: 9 resources still in use at exit (run with --verbose for details).": 9,
+    "ERROR: Node not found: \"World/NPCs/masked_jester\" (relative to \"/root\").": 8,
+    "ERROR: Parameter \"node\" is null.": 6,
+    "ERROR: Failed to get path from RPC: World/NPCs/masked_jester.": 4,
+    "ERROR: Invalid packet received. Requested node was not found.": 7,
+    "ERROR: 10 resources still in use at exit (run with --verbose for details).": 9,
+    "ERROR: Node not found: \"World/ViewportContainer/Viewport/NavigationRegion3D/Chests/antique_chest\" (relative to \"/root\").": 5,
+    "ERROR: Failed to get path from RPC: World/ViewportContainer/Viewport/NavigationRegion3D/Chests/antique_chest.": 2,
+    "ERROR: Failed to get cached node from peer 1295280631 with cache ID 28.": 1,
+    "ERROR: 4 resources still in use at exit (run with --verbose for details).": 3
+  },
+  "raw_error_review": [
+    "Headless shader custom sampler, editor plugin unload and exit-resource diagnostics remain in original logs.",
+    "Rapid fixture map changes also produce original World/NPCs/masked_jester RPC missing-node errors. Source audit locates the original direct host report path in masked_jester_mp.gd; pressure does not scale/spawn this NPC. New added-NPC paths have no such errors in this batch. A natural-transition reproduction is still needed to determine player-facing impact; this is not claimed fixed or proven harmless.",
+    "The three-player rapid map fixture also logs missing antique_chest RPC nodes/cache IDs during scene exit without a group transition envelope. This original chest path is not changed by pressure; natural-envelope reproduction remains open alongside the jester diagnostic."
+  ],
+  "scope_limits": [
+    "Muted local original-engine ENet tests with explicit frozen-combat placement; not natural route, cross-PC or human difficulty acceptance.",
+    "Added-enemy death and repeated whole-team reload covered; original NPC/Boss save semantics remain author-owned.",
+    "Safe candidate rejection is expected; no added enemies in slaughterhouse/cave in this fixture.",
+    "No Steam install or human saves overwritten; no damage, speed, attack timing, AI or boss-stage redesign."
+  ],
+  "retired_runtimes": [
+    {
+      "runtime": "economy-runtime-i",
+      "retirement_sha256": "32c434512f07f4a46c7bab7e4377a26fe0a253c14b67bdca142a33208064e7f4",
+      "bytes_removed": 1739757286
+    },
+    {
+      "runtime": "pressure-runtime-a",
+      "retirement_sha256": "8c56667bdeea502730e4b95dfdc4cd64691085f1b2cf3d797539acf6b6d4d3bc",
+      "bytes_removed": 1739814582
+    },
+    {
+      "runtime": "pressure-runtime-b",
+      "retirement_sha256": "aeeb4f0321ea0b85254d748eb8d25969114a4eebeae7a68c531f4e625a7d98dc",
+      "bytes_removed": 1739816822
+    },
+    {
+      "runtime": "pressure-runtime-c",
+      "retirement_sha256": "23efcabd98c797c5aaa125654e6cfa742b7456b280ed62032dcc88df41b98afe",
+      "bytes_removed": 1739817990
+    },
+    {
+      "runtime": "pressure-runtime-d",
+      "retirement_sha256": "e4ac2502dd4a64468eb3739d51117cd1f79b5859e3b2b4e1bd9250c15b853514",
+      "bytes_removed": 1739821254
+    }
+  ],
+  "bytes_freed": 8699027934,
+  "retained_runtimes": [
+    "altar-runtime-d (pinned stable network executable)",
+    "party-loot-runtime-e (prior accepted rollback)",
+    "pressure-runtime-e (current)"
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/enemy_pressure_case.gd": "fe362c599b9eed4ef55bfddb11ace46fa8a6ea35b9a66d212fc75d7d477cb062",
     "scripts/coop/party_loot_case.gd": "f969bf3c18f9e77eed0cde484fda8c1940f5a1d6453d8b0e0868a7431f39cb99",
     "scripts/coop/economy_fault_claims.gd": "46c88265fbb4ddf67e3b31418742ba519110ba80528bdb4584dc1ffab4b7ae19",
     "scripts/coop/economy_case.gd": "f59c599abe033c6c3fbdaeffec848cc30becca5bc62f29158a57f896897827bb",
@@ -77,6 +78,7 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "CoopEnemyPressureCase": "res://scripts/coop/enemy_pressure_case.gd",
     "CoopPartyLootCase": "res://scripts/coop/party_loot_case.gd",
     "CoopEconomyCase": "res://scripts/coop/economy_case.gd",
     "LessonSourceAudit": "res://scripts/coop/lesson_source_audit.gd",

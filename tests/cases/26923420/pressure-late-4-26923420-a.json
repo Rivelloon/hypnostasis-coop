@@ -1,0 +1,55 @@
+{
+  "label": "pressure-late-4-26923420-a",
+  "scope": "Three-player encounter with living/dead additions; real delayed fourth endpoint admission and frozen configuration, no newcomer compensation.",
+  "port": 26915,
+  "timeout": 160,
+  "mute_audio": true,
+  "args": [
+    "--pressure-case=late",
+    "--pressure-players=3"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "pressure-maps-4-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "pressure-maps-4-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "pressure-maps-4-26923420-a-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "pressure-maps-4-26923420-a-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=45"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "COOP_PRESSURE_FAILED"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/enemy_pressure_case.gd"
+  ]
+}

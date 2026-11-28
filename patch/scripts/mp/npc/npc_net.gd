@@ -23,6 +23,8 @@ const FOLLOW_RATE: = 12.0
 const REMOTE_CAPSULE_HEIGHT: = 2.25
 
 var npc: Node
+var _pressure_max := 0
+var _pressure_factor := 1.0
 
 
 var uses_base_damage_multipliers: = true
@@ -54,6 +56,7 @@ static func attach(to: Node) -> Node:
 	n.name = "NpcNet"
 	n.npc = to
 	to.add_child(n)
+	n._ensure_pressure()
 	return n
 
 
@@ -71,15 +74,16 @@ func _notification(what: int) -> void :
 var _last_flags: = []
 
 func _flags() -> Array:
-	return [npc.visible, npc.process_mode, bool(npc.sleep), bool(npc.friendly), int(npc.max_health)]
+	return [npc.visible, npc.process_mode, bool(npc.sleep), bool(npc.friendly), int(npc.max_health), int(npc.max_head_health)]
 
 func _process(_delta: float) -> void :
 	if not online() or not is_host() or not is_instance_valid(npc):
 		return
+	_ensure_pressure()
 	var f: = _flags()
 	if f != _last_flags:
 		_last_flags = f
-		session().scene_rpc(self, "_net_flags", [f])
+		_pressure_broadcast(self, "_net_flags", [f])
 
 @rpc("authority", "call_remote", "reliable")
 func _net_flags(f: Array) -> void :
@@ -91,6 +95,7 @@ func _net_flags(f: Array) -> void :
 	elif mode != Node.PROCESS_MODE_DISABLED and npc.process_mode == Node.PROCESS_MODE_DISABLED:
 		Util.enable(npc)
 		npc.process_mode = mode
+	if f.size() > 5: npc.max_head_health = int(f[5])
 	npc.visible = f[0]
 	npc.sleep = f[2]
 	npc.friendly = f[3]
@@ -683,7 +688,7 @@ func range_attack(delay: float, initial_force_magnitude: float, height_aim_offse
 		if online():
 
 
-			session().scene_rpc(self, "_net_projectile", [start_pos, end_pos, dir, initial_force_magnitude, aim_mode, npc.range_attack_entity.resource_path, proj_id, target_peer])
+			_pressure_broadcast(self, "_net_projectile", [start_pos, end_pos, dir, initial_force_magnitude, aim_mode, npc.range_attack_entity.resource_path, proj_id, target_peer])
 		f.call()
 	)
 
@@ -771,7 +776,7 @@ func register_projectile(p: Node) -> void :
 
 func projectile_event(p: Node, ev: String, args: Array = []) -> void :
 	if online() and is_inside_tree():
-		session().scene_rpc(self, "_net_projectile_event", [String(p.get_meta("mp_id", "")), ev, args])
+		_pressure_broadcast(self, "_net_projectile_event", [String(p.get_meta("mp_id", "")), ev, args])
 
 @rpc("any_peer", "call_remote", "reliable")
 func _net_projectile_event(id: String, ev: String, args: Array) -> void :
@@ -785,6 +790,7 @@ func _net_projectile_event(id: String, ev: String, args: Array) -> void :
 
 
 func on_take_damage(dmg: float, hit_group: int, is_from_player: bool) -> bool:
+	_ensure_pressure()
 	if is_host():
 		if online() and npc._is_dealing_damage_tick:
 			# The host settles the existing effect. A tick supplies no new attacker.
@@ -840,6 +846,7 @@ func _flinch_relief(p: Player, hit_group: int, is_from_player: bool) -> float:
 
 @rpc("any_peer", "call_remote", "reliable")
 func _net_hit(dmg: float, hit_group: int, shooter_mult: float, relief: float, onyx: bool, alerts: bool) -> void :
+	_ensure_pressure()
 	if not is_host() or npc.dead():
 		return
 	var shooter: = multiplayer.get_remote_sender_id()
@@ -884,7 +891,7 @@ func after_die(was_alive: bool, silent: bool) -> void :
 		return
 	print("NpcNet %s: died (%s) host=%s" % [_tag(), npc._death_animation_selected, is_host()])
 	if is_host() and online():
-		session().scene_rpc(self, "_net_die", [npc._death_animation_selected, silent, float(npc._health)])
+		_pressure_broadcast(self, "_net_die", [npc._death_animation_selected, silent, float(npc._health)])
 		var board: Node = session().get_node_or_null("Scoreboard")
 		if board != null and _last_hitter != 0:
 			board.credit_kill(_last_hitter)
@@ -901,7 +908,7 @@ func _net_die(anim: String, silent: bool, final_health: float) -> void :
 
 func after_head_depleted(had_head: bool) -> void :
 	if had_head and is_host() and online():
-		session().scene_rpc(self, "_net_head_pop")
+		_pressure_broadcast(self, "_net_head_pop")
 
 @rpc("authority", "call_remote", "reliable")
 func _net_head_pop() -> void :
@@ -919,7 +926,7 @@ func on_ignite(duration: float, tick_damage: float) -> bool:
 		return true
 	if is_host() or not online():
 		if online():
-			session().scene_rpc(self, "_net_ignite", [duration * brooch_factor(Util.Player()), tick_damage])
+			_pressure_broadcast(self, "_net_ignite", [duration * brooch_factor(Util.Player()), tick_damage])
 		return true
 	session().host_rpc(self, "_net_req_ignite", [duration * brooch_factor(Util.Player()), tick_damage])
 	return false
@@ -941,7 +948,7 @@ func _net_ignite(final_duration: float, tick_damage: float) -> void :
 func on_corrode(duration: float) -> bool:
 	if is_host() or not online():
 		if online():
-			session().scene_rpc(self, "_net_corrode", [duration * brooch_factor(Util.Player())])
+			_pressure_broadcast(self, "_net_corrode", [duration * brooch_factor(Util.Player())])
 		return true
 	session().host_rpc(self, "_net_req_corrode", [duration * brooch_factor(Util.Player())])
 	return false
@@ -958,7 +965,7 @@ func _net_corrode(final_duration: float) -> void :
 func on_dissolve_blood_armor() -> bool:
 	if is_host() or not online():
 		if online():
-			session().scene_rpc(self, "_net_dissolve_blood_armor")
+			_pressure_broadcast(self, "_net_dissolve_blood_armor")
 		return true
 	session().host_rpc(self, "_net_req_dissolve_blood_armor")
 	return false
@@ -1055,7 +1062,7 @@ func after_looted_once() -> void :
 		return
 	if is_host():
 		_loot_claimed_by = 0
-		session().scene_rpc(self, "_net_looted")
+		_pressure_broadcast(self, "_net_looted")
 	else:
 		session().host_rpc(self, "_req_mark_looted")
 
@@ -1088,7 +1095,7 @@ func forward_sound(sounds: Array, volume: float, pitch: float, pitch_variation: 
 		if a is AudioStream and a.resource_path != "":
 			paths.append(a.resource_path)
 	if not paths.is_empty():
-		session().scene_rpc(self, "_net_sound", [paths, volume, pitch, pitch_variation])
+		_pressure_broadcast(self, "_net_sound", [paths, volume, pitch, pitch_variation])
 
 @rpc("authority", "call_remote", "unreliable")
 func _net_sound(paths: PackedStringArray, volume: float, pitch: float, pitch_variation: float) -> void :
@@ -1117,7 +1124,7 @@ func host_spawn(kind: String, scene: PackedScene, data: Dictionary = {}) -> Node
 	if node != null:
 		_spawned.append([kind, scene.resource_path, node_name, data, node])
 	if online():
-		session().scene_rpc(self, "_net_spawn", [kind, scene.resource_path, node_name, npc.global_transform, data])
+		_pressure_broadcast(self, "_net_spawn", [kind, scene.resource_path, node_name, npc.global_transform, data])
 	return node
 
 @rpc("authority", "call_remote", "reliable")
@@ -1144,7 +1151,7 @@ func _host_sync(delta: float) -> void :
 	if _sync_accum < SYNC_INTERVAL:
 		return
 	_sync_accum = 0.0
-	session().scene_rpc(self, "_net_state", [npc.global_position, npc.global_rotation.y, String(npc.state_machine.get_current_node()), float(npc._health), target_peer])
+	_pressure_broadcast(self, "_net_state", [npc.global_position, npc.global_rotation.y, String(npc.state_machine.get_current_node()), float(npc._health), target_peer])
 
 @rpc("authority", "call_remote", "unreliable_ordered")
 func _net_state(pos: Vector3, yaw: float, anim: String, health: float, target_id: int = 0) -> void :
@@ -1197,7 +1204,7 @@ func _client_follow(delta: float) -> void :
 	npc._custom_handle_movement(delta)
 
 func _on_peer_entered_scene(id: int) -> void :
-	if not is_host():
+	if not is_host() or not _pressure_peer_ready(id):
 		return
 
 
@@ -1228,3 +1235,24 @@ func _net_snapshot(pos: Vector3, yaw: float, head_popped: bool, is_dead: bool, d
 		npc._death_animation_selected = death_anim
 		allow_die = true
 		npc.die(true, true)
+
+# Additions do not exist on a loading/late endpoint until its pressure ACK.
+# Keep the original RPC path for all author NPCs.
+func _pressure_peer_ready(peer: int) -> bool:
+	if not npc.has_meta("coop_pressure_extra"):return true
+	var world=Util.World()
+	var pressure=world.get_node_or_null("CoopEnemyPressure") if world!=null else null
+	return pressure!=null and pressure.can_sync(peer,npc)
+
+func _pressure_broadcast(node: Node, method: StringName, args: Array = []) -> void:
+	if not npc.has_meta("coop_pressure_extra"):
+		session().scene_rpc(node,method,args)
+		return
+	for peer in session().peers_in_scene():
+		if _pressure_peer_ready(peer):session().scene_rpc_to(peer,node,method,args)
+
+func _ensure_pressure() -> void:
+	if not online() or not is_host():return
+	var world=Util.World()
+	var pressure=world.get_node_or_null("CoopEnemyPressure") if world!=null else null
+	if pressure!=null:pressure.ensure(npc)

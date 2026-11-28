@@ -1,5 +1,8 @@
 # 产品源码索引
 
+2026-11-28 敌人压力入口：[EnemyPressure](../patch/scripts/coop/enemy_pressure.gd)、[Rules](../patch/scripts/coop/enemy_pressure_rules.gd)。LevelInjector 注册；SceneBarrier 初始化与到场 ACK；NpcNet 应用倍率并等待新增实体就绪；CampaignItems 拒绝新增怪资源请求。产品清单以[本轮指纹](../metadata/enemy-pressure-26923420.json)为准。
+
+
 新增死亡链入口：[PartyLife](../patch/scripts/coop/party_life.gd)（Bootstrap 注册，房主生命周期）；[TransformationCircleMP](../patch/scripts/mp/world/transformation_circle_mp.gd)（原注入路径覆盖，保存来源）；[MPSaves](../patch/scripts/mp/session/mp_saves.gd)（完整复活档提交与整队恢复）。当前 158 项产品覆盖的字节清单见 [验收增量](../metadata/altar-revival-26923420.json)。
 
 `patch/` 的相对路径就是覆盖的 `res://` 路径。这张历史索引的 143 个文件来自最初冻结的候选；现版文件以仓库的 patch 目录为准；下表同时指出原游戏索引是否存在对应原资源。`新增`通常由 bootstrap、autoload、LevelInjector 或场景资源引用接入，不代表单独启动。具体职责见 [架构](architecture.md)。

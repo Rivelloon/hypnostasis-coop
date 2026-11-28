@@ -133,6 +133,8 @@ func _maybe_release() -> void:
 	for id in multiplayer.get_peers():
 		if not _ready_peers.has(id):
 			return
+	var pressure = Util.World().get_node_or_null("CoopEnemyPressure")
+	if pressure != null and not pressure.prepare(_epoch, _context): return
 	_released = true
 	var placements: Dictionary = {} if _preserve_positions else SpawnPlacement.plan(Util.Player(), _origins)
 	_release.rpc(_scene, _epoch, _context, placements)
@@ -150,7 +152,13 @@ func _late_ready(ticket: Dictionary) -> void:
 	if not multiplayer.is_server(): return
 	var peer := multiplayer.get_remote_sender_id()
 	if peer not in multiplayer.get_peers() or not _admission().validate_arrival(peer, ticket): return
+	var pressure=Util.World().get_node_or_null("CoopEnemyPressure")
+	if pressure!=null and not pressure.prepare_late(peer,ticket):return
 	_late_release.rpc_id(peer, ticket)
+
+func finish_pressure_arrival(peer: int,ticket: Dictionary) -> void:
+	if multiplayer.is_server() and peer in multiplayer.get_peers() and _admission().validate_arrival(peer,ticket):
+		_late_release.rpc_id(peer,ticket)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _late_arrived(ticket: Dictionary) -> void:

@@ -41,6 +41,11 @@ func _physics_process(_delta: float) -> void:
 		release_view()
 		queue_free()
 		return
+	if preload("res://scripts/coop/presentation_view.gd").active(player):
+		_caption.hide()
+		_hid_death_screen = true
+		if not Util.World().is_ending: player.hud.screen_die.hide()
+		return
 	if get_tree().paused:
 		_caption.hide()
 		return
@@ -99,6 +104,7 @@ func release_view() -> void:
 		_caption.hide()
 
 func _exit_tree() -> void:
-	release_view()
+	# The viewport may already be tearing down. Never switch its cameras here.
+	_hid_death_screen = false
 	if is_instance_valid(_caption):
 		_caption.queue_free()

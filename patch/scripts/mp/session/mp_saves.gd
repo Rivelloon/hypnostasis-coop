@@ -1045,6 +1045,23 @@ func _valid_body(body: Dictionary) -> bool:
 func save_checkpoint(done: Callable = Callable()) -> void:
 	_host_save(CHECKPOINT_SLOT, done if done.is_valid() else func(_header, error): print("MPSaves checkpoint: ", error))
 
+func ensure_presentation_checkpoint(done: Callable) -> void:
+	if not _is_host() or saving() or loading() or requires_checkpoint():
+		done.call(null, "checkpoint_busy"); return
+	var down := false
+	var members: Array = _session.peers_in_scene().duplicate()
+	members.append(multiplayer.get_unique_id())
+	for peer in members: down = down or preload("res://scripts/coop/presentation_view.gd").peer_dead(_session,int(peer))
+	if not down:
+		save_checkpoint(done); return
+	var campaign: String = str(_shared().serialize_ledger().get("campaign_id", ""))
+	for slot in [last_slot, CHECKPOINT_SLOT]:
+		var body := _read_body(int(slot))
+		if body.is_empty() or str(body.reward_ledger.campaign_id) != campaign: continue
+		print("COOP_PRESENTATION_RECOVERY: retained prior complete checkpoint; slot=",slot)
+		done.call(FS.FormatSaveHeader(body.header), ""); return
+	done.call(null, "no_complete_recovery_checkpoint")
+
 func ensure_initial_checkpoint(done: Callable = Callable()) -> void:
 	if not _is_host(): return
 	var body: Dictionary = _read_body(CHECKPOINT_SLOT)
@@ -1309,6 +1326,7 @@ static func _valid_journal(value, campaign: bool) -> bool:
 	if not value is Dictionary: return false
 	if value.is_empty(): return true
 	if int(value.get("version", 0)) != 1: return false
+	if not preload("res://scripts/coop/tutorial_presenter.gd").valid_saved(value.get("tutorials",{}),campaign): return false
 	var entries = value.get("entries" if campaign else "private", [])
 	if not entries is Array: return false
 	if campaign:

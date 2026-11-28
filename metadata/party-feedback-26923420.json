@@ -1,0 +1,820 @@
+{
+  "game_build": "26923420",
+  "date": "2026-11-27",
+  "base_commit": "541b8ab",
+  "authorization": "Fix reported items 1,2,4,5,6,7 and related paths; item 3 spectator cycling analysis only. Original-engine headless muted isolated tests.",
+  "status": "Scoped acceptance passed: ten multiplayer groups plus complete script load. Not a fresh continuous/cross-PC/visual playthrough.",
+  "accepted_product_sources": {
+    "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
+    "project.godot": "a7fd75e317461af68ade9d7e68f09bd55534855ccfaf18804390d6ddb1c34764",
+    "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4",
+    "scripts/clock.gd": "3528bf3b806aeb64b55f79e12aab3039b91df414894a71bc002e3956c10693f8",
+    "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
+    "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
+    "scripts/coop/acolyte_red_elixir_transactions.gd": "8814452f13f6e6c59a71094e8d3fdb26866767e1beb47fd85843482f2282bd08",
+    "scripts/coop/afflicted_elixir_transactions.gd": "2a6a69387d12165b322ba952deb35fc1c6e9f4375eecb0944b477d8409e2bee2",
+    "scripts/coop/alchemy_install_transactions.gd": "aa6ea7c2c6847881ab4d0873da6e15e420be69d58514e8dc68bd6e49d0341632",
+    "scripts/coop/apartment_party_phase.gd": "e993eaea19e7e2900b3c2bf9215c5ab866715fdf2aa5d3c098f35151daf718af",
+    "scripts/coop/bootstrap.gd": "83c9ed720fd2d1eeb9eae61626fdee7512b89ac5a13ad4d6b3fbf5bd997ddf45",
+    "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
+    "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
+    "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
+    "scripts/coop/checkpoint_store.gd": "c1355988db1c191c34e1ee0923d46530cc9952626dfe293071349eee603595fa",
+    "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
+    "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
+    "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
+    "scripts/coop/gehenna_state.gd": "8bd9b2dea169d7a37c907f7904c272639cadec3221cc42bd2e23860978f4aaf6",
+    "scripts/coop/judgement_sequence.gd": "5ee07114c64a8d24cea4225908170ac0ea42f2e86b28d5d187bd25d0279e4fb0",
+    "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
+    "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
+    "scripts/coop/mod_version.gd": "a85ae5ea3011c36da20607e7a031ccf0662a06d26f089934257c053b9f93cbab",
+    "scripts/coop/narrative_journal.gd": "80c2ce0001f3e666610d0d1218dc7710101f79b5a8f90bae3e5d83283eac668e",
+    "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
+    "scripts/coop/offering_transactions.gd": "d09196b6440302919bc3025f7ece88eede55dbd1f7fc8fb645ef93d8840ab036",
+    "scripts/coop/owl_party_phase.gd": "09ac33cfbd57e961193472b453d9451391c510e8962287ba2587e1810207d038",
+    "scripts/coop/party_life.gd": "10055486a4fb5301ba7693eb4df87f3fb82c43cbe4d64d402836d933d7cbea4a",
+    "scripts/coop/player_effect_state.gd": "c5f78e1533072345b63ed4c82b97fc6c73350b826da309fc784d81a051666fee",
+    "scripts/coop/presentation_view.gd": "97d5d3d6eb99d7ee1005f07adce6c30fb63313d0add15c061b4c92ed7059770b",
+    "scripts/coop/prophecy_vision_queue.gd": "9982aa479547057990e865ec914986a84a36634a78092b283b9369d06ba5d1e9",
+    "scripts/coop/prototype_body.gd": "cd4a70922b967988420e85ea07d28e1c0949684f8a08e77d4f2f5dc14ce6480c",
+    "scripts/coop/purchase_coordinator.gd": "236f6778be51a7f558ae8710832f4d8629a1e55cb879b6dde70c304e66afc558",
+    "scripts/coop/quest_consumption.gd": "ac1dc8d5878e1d57d8bc5e66d4e72e53add247d8933eeaa12039b7e486be79a3",
+    "scripts/coop/recovery_panel.gd": "75099439b69194b64ad78390cf8e83aaf2e239d8ddfef233a88e5aae8b05ca79",
+    "scripts/coop/rescue_coordinator.gd": "0e9a893e170d42d6593f34ee8b62b51d2b248baff30e2c52e8bacefeb417c014",
+    "scripts/coop/reward_ledger.gd": "6de367c9b7a8ae4b7afd3db1b7fb049a078b382c97e2354fcfcd207f0a693433",
+    "scripts/coop/room_sequence.gd": "dbb31f8b989e4b018eaebf0583e671a6bc2aa6e2cf782ff8c35df1dbb6b6b28f",
+    "scripts/coop/rope_consumption.gd": "623a3bb12b06b352f54bcb1d81e58807919af1903135fe31c01f92e35cbc5511",
+    "scripts/coop/scene_barrier.gd": "fd86bdb4e0f592f2825f6ee5758fb111616ae780e9348508d3ba4cc4f55c209f",
+    "scripts/coop/shop_hud.gd": "655178d62f468f4953b39c9c82fde739b32b8f2c1b2512ee90aa933e6d9bc385",
+    "scripts/coop/spawn_placement.gd": "b930eaccb38d8456ab3db40eaec91b23ea173d47b651f39d818e36aaacb7f433",
+    "scripts/coop/spectator_camera.gd": "a0994d9ba56f67777248cf029c1f528e570a4aafb76522fddbf730e9f9e13ed2",
+    "scripts/coop/story_transition_policy.gd": "1ef56c4cdf6cddac96ea742daa546f25f1f98a34728bdd825980f965581aeafe",
+    "scripts/coop/survivor_rig.gd": "10623a7011b69a04c51f824b6571cda26bd152be5d14842d86188edfb15b9c29",
+    "scripts/coop/team_chat.gd": "5034c2d9e2df48489630bd69dae7cf4daa3a027d61742870c73794771a90f246",
+    "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
+    "scripts/coop/team_wallet.gd": "5825a39e93d0162f841b118d64d7d252c3818339b15a5bdc418c631cde2a55c6",
+    "scripts/coop/transition_gate.gd": "e6fb2d36d9c8a4602040486929275965d6cd5ccb7883b47df613a477554795e8",
+    "scripts/coop/travel_coordinator.gd": "27b123a8b740cff338b4eb09e7079b80154cb5c498369a41c812682a6632ce9c",
+    "scripts/coop/tutorial_presenter.gd": "3b0ad9f45a847e7b1d1180feb095dd76ce5e423952e6ff2ce60a8005d20538ae",
+    "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
+    "scripts/coop/valve_transactions.gd": "0aa3a6f8d035b6a5738b16e2e91b52dcb9f8f3d8b50081ded91743a75960a5e9",
+    "scripts/coop/wallet_corpse_loot.gd": "bf8a68d19cfa71682129d9c1fe426b2e1d81ea469f9d3faeac090879b018e324",
+    "scripts/coop/wallet_event_item.gd": "2dc8dd25115e7407ce83e67fa7bfade97fd3c9ccbf90b78a74f6083c113c8489",
+    "scripts/coop/wallet_greed.gd": "c3a658a91873375ef4b4a237e565a1d3b74d03c38331e77c993312b811e662fe",
+    "scripts/coop/wallet_mannequin.gd": "67fd2c57e0ec7731693092a6c37f210d23daee11298a7d27e4f4af16a7e9eca5",
+    "scripts/coop/wallet_owlman.gd": "5596e12b07d531a41852c99e81d43eeeb38b3ce1017c556ba4d157abdf295603",
+    "scripts/coop/water_machine_transactions.gd": "7ba3ab42773e95890ae49b07ef05fa2d8512a67671c08a81b1d5108a0d665fb7",
+    "scripts/coop/world_readiness.gd": "5c7acfa465913cacac855611abb19f72f1b00fc6b4ccf497febb00b3106a20ed",
+    "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
+    "scripts/events/event_camera.gd": "1afff8e2e7205adbec97ee351201bf0f65f1a918001afa66e5e3b3f4cd99f3a9",
+    "scripts/events/event_message.gd": "7719cc569fc22fef3dac990805853d0b5ee7bf5e90c354a564745362ccf5290c",
+    "scripts/events/event_transform.gd": "34debb8e2201a80a021cc656c60e872adf74e50bde8547106981091071983438",
+    "scripts/lock_heart.gd": "d2a9c332ac3a16b9145350ab295e6d37f7717b03205397334dc83e287c3be300",
+    "scripts/mp/npc/abomination_mp.gd": "a8c471791b2f6c1bdfc112faefb8938316c63e45ca458575fc679a0ab4d2e3ac",
+    "scripts/mp/npc/abomination_tentacles_coop.gd": "2cbbb662dcb4dbe065df49fd289e1b287320484264dc9cda9fdf33c65d90af0c",
+    "scripts/mp/npc/anemone_hand_coop.gd": "a62d2c93a5254b8ca996ec8e61f3408545f93d456f9cc2eca01236e63ddc0e18",
+    "scripts/mp/npc/blood_eye_target_coop.gd": "0f28177ed88dafa8b8d58019a38a91bff5072bf8d7e14845ca0b5db75ccf7dcf",
+    "scripts/mp/npc/direct_spit_coop.gd": "3ed9fb3fbf7108f230432a1160eba32ba9cb840bbc61b644b9dba2656965a6c0",
+    "scripts/mp/npc/frog_spit_coop.gd": "9bfac5c7c260ad5401c8e28def0cc3b2edee3e55b53ef353eb31ae41144e2429",
+    "scripts/mp/npc/froggy_coop.gd": "ee7703817ef2f4e6fb2db23526fd46e24c2aed17330a135e7eb1635545ea92b7",
+    "scripts/mp/npc/giant_coop.gd": "ca9c2070a4a0948721aba05bc320d3e742b3cd3d80f3b5caeb5f46925e3c9550",
+    "scripts/mp/npc/hanged_ambush_coop.gd": "e44b06ede788680732f6e763c502e15029756e1cf7576067921a2acbc9b43005",
+    "scripts/mp/npc/hollow_orb_target_coop.gd": "8ac94921944e33dfc0bdeb1e0f662c67125839181d2912e5821fecfa0da26ffa",
+    "scripts/mp/npc/holy_sword_coop.gd": "2658aa516c529c92a43497b3277c83782d77361d0cff1ec2827a4ab8fb3b0c3b",
+    "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
+    "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
+    "scripts/mp/npc/npc_net.gd": "1a88d36210111af39b2e7d78c9ec3e22d89a6b917ce225f16211a83d3b143219",
+    "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
+    "scripts/mp/npc/surgeon_arena_mp.gd": "d0546e8e60e1224a20f6796369ee9fc1016d91f9fe753a71a2b1fbf6425823ac",
+    "scripts/mp/npc/torcher_coop.gd": "1688190da640e1121b5590f01699dd0a17c13f2f1cedde5fe0f67f5a78daeff1",
+    "scripts/mp/npc/vicar_bolt_coop.gd": "08e992b0f7d2d070a552775452312d6193787033e7789d89b26fba95d8290e77",
+    "scripts/mp/npc/vicar_mp.gd": "e2a153114e7ee01e62b6de71ec41f835ad44968361ae5ee74d5b4eb6e22a6084",
+    "scripts/mp/npc/vicar_swarm_coop.gd": "1fd54c392ff3f482606b2499803584f2746dce4bac2bb2022c362182a826cf02",
+    "scripts/mp/session/item_gifts.gd": "05de63be7f4445bb0563b49bdd6b4f7f6aaf695d023d087cefffd83c086569af",
+    "scripts/mp/session/level_injector.gd": "7b57765d212adb7d01fa5201fd7ade31622269dddc35708dc0cce63ad682168d",
+    "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
+    "scripts/mp/session/mp_saves.gd": "112903fb9977cea6ab1a31d1c9e58f4ecc866172e3a5f643f19afd8a146e043e",
+    "scripts/mp/session/mp_session.gd": "6496147bdbe48e7eb7fe95fb64c5817fb02d27ce8c7a6e0a25b884863c08a581",
+    "scripts/mp/session/remote_player.gd": "2eef1a7b80a4ddb9b6dba81a4743ae71c3853a6b3a6b98542c5d50ff0b40797f",
+    "scripts/mp/session/revive_trigger.gd": "0038cb507005666f2675ce2c441095eb1aa99c8ea347a17f9417feb9ecc90d72",
+    "scripts/mp/session/scoreboard.gd": "bb3bfc34065ff315defd295efeb873d102dd13ce0a5f1df384556fa596f6464c",
+    "scripts/mp/session/shared_items.gd": "9395337c1e7e2e3b370f05fcd6c297ba17d135dcc8de0d766b72d71eea0a4b7a",
+    "scripts/mp/session/shared_progress.gd": "0807be11d75d67680774739d16cd000db972d81eeee226d98dc83c60936e0a04",
+    "scripts/mp/session/steam_lobby.gd": "60e2549b7c645ab5b7da4889dbb5b4b2ef9125ca7ba574ed6006f97cdc068140",
+    "scripts/mp/session/viewmodel_arms.gd": "cabe9573f7956d67fc8365a08a931631e12de6be6c31e211f1f64f7c1cae2ee4",
+    "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
+    "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
+    "scripts/mp/ui/lobby_panel.gd": "6d879afb76b70ccb78e7e7316fa550621be60164f9400ae224c7b6d3dcd3de30",
+    "scripts/mp/ui/save_slot_mp.gd": "5319ef74b912255a37e448c4fd533a5edf2b1724fbb294df003e59fdb01542c9",
+    "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
+    "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
+    "scripts/mp/world/abyss_truth_area.gd": "3407327c3fb6cfa0cb06b8377aff8346df8cfe8c0e73fd08e9ba5833b70a4f68",
+    "scripts/mp/world/abyss_truth_door.gd": "ee25b4302c35334c918854ff410698e1b48444abbbc83579cb8e04e17a8ac9fd",
+    "scripts/mp/world/afflicted_mp.gd": "a24efcea187dfde8bd34e67dca682b70fe275f6fa5439614127c4c052c149f28",
+    "scripts/mp/world/cave1_intro_dolores_mp.gd": "dea20a9308a4ae787c308c1e32f7126fed7113ec23c09bd5c021db5c1f1ce69d",
+    "scripts/mp/world/cave1_intro_fall_mp.gd": "3e739279243e1e5010bfdabe48309ffc49aa37aeb26c43a6e18b44729ae660fd",
+    "scripts/mp/world/cave1_intro_spatial_mp.gd": "c60c5dfa08e456a200fbfff0aa01437fa81019d087cf87a1dd84514cc0fb427f",
+    "scripts/mp/world/cave1_intro_trigger_mp.gd": "e25915e871b7f7885a1801b91bdf731d8d7ef94d995bd099e4085cac09621ff2",
+    "scripts/mp/world/clock_mp.gd": "72eb9fec42c766c1bde8c27c95de5c9a789073dfd52af2e6e75decefe1d08c47",
+    "scripts/mp/world/cultist_acolyte_mp.gd": "527bc5682f69499ed5b3fa160723c855d0e88c64de6afc4911cf6a4b57616c45",
+    "scripts/mp/world/door_teleport_void_mp.gd": "ea513f38ae9d004e8c2c8f23647d7b2de83e088d5dc06167470b9f11d036ee9f",
+    "scripts/mp/world/elevator_mp.gd": "fe98664b8f622d70b1b756069b95e93ad61ec15ed113cbae29314d3bb76575ea",
+    "scripts/mp/world/garden_corpse_interact_mp.gd": "e746932aa62dd82ae47164a27945b9eba08847efc75a11aac5fe82d21ba6d6dc",
+    "scripts/mp/world/masked_fear_mp.gd": "f504e1fb319e56a56b0b9b65ac03365a15a987726e591e2b2ec7474229eae213",
+    "scripts/mp/world/masked_servant_mp.gd": "627b49c4d4d0a386fe5fde6bdc9600e00758e8fc09309a497f6e602415fbfd66",
+    "scripts/mp/world/masked_sorrow_mp.gd": "b362def6c0fd4904cbbecbb6af0d3218ae82cf01da04eae3e9d7175033d37e81",
+    "scripts/mp/world/net_pickups.gd": "04b082d13ec6e0eda1ddd54b4be6b51307d401237472f202e3f9df9eae606ab2",
+    "scripts/mp/world/net_world_state.gd": "a40ce5615b717d2ee5578cc1f83112e297ce661220241ff7b89aed03fcaf3db3",
+    "scripts/mp/world/occult_ring_mp.gd": "66ce3d83d603fbff19877986de9125783576f789e5b471ed945d8ab5c1a49153",
+    "scripts/mp/world/pickup_mp.gd": "830e8e863476dc045d211c9e6fdf1a53500603e08cc6467550c1df5c064dea7b",
+    "scripts/mp/world/prop_alchemy_altar_mp.gd": "068943563eaebcef07db64ee684b2f84e72e406576034277a9322f8ad059464c",
+    "scripts/mp/world/prop_antique_chest_mp.gd": "030f077f4814035d115d6259334775ef53cae54311a286d7e928de122775f1a8",
+    "scripts/mp/world/prop_contraption_occult_spin_mp.gd": "a435393fa535638d6ced7fa8cc79ce10a7c348cca691e46a9309951240ccdbfc",
+    "scripts/mp/world/prop_incense_mp.gd": "ee8a44c0288061ecd87a3a1099d7a24527d7bae46b0eea4b4cfbbc053df31e61",
+    "scripts/mp/world/prop_laptop_mp.gd": "084665ee5a8752f6f78eaa980d0ac8f31f2a78c7f52407b8947acb683c9980f5",
+    "scripts/mp/world/prop_lighthouse_seed_mp.gd": "3f7c49b7d0d29c2b02f445630516d5b9923ea6b6688ae64ea9a4a0025ac3eb57",
+    "scripts/mp/world/prop_offering_altar_mp.gd": "b767dfe362e6cde900a9fe39b8b8470a195e5edff2e0bd389f05ad8981b4cb5c",
+    "scripts/mp/world/prop_parking_generator_mp.gd": "9430d0f421d9f357e52f2707f1823d75a21bf52f4ef26b42cd563b765eb31c87",
+    "scripts/mp/world/prop_pressure_plate_platform_mp.gd": "a5e2e51d12f5a8d350e2b7a5c6c484ed52c3a42382c5af9898b5de296166f3bf",
+    "scripts/mp/world/prop_puzzle_psyche_mp.gd": "b5a11d2764d61783ffbb1a858967533cb40a11662826bcb6de1dbd7a9ac1c21d",
+    "scripts/mp/world/prop_puzzle_stele_control_mp.gd": "2552a0ab1e3e2f34c1494388a3089049f044717e344fb0930d715501d463f204",
+    "scripts/mp/world/prop_puzzle_stele_mp.gd": "50162a571bb084b9bd35908b88adf293fa3af88ba0f50025464d6a2d914fc1bf",
+    "scripts/mp/world/prop_vertical_platform_mp.gd": "021df4428087c4f9b3e70acebac4fbe19a80824d217a250654ea637a4548664a",
+    "scripts/mp/world/prop_water_level_machine_mp.gd": "4f283f853bd9663b4352f1c9c4bde952a9c17bd7b1a868603973360df9111863",
+    "scripts/mp/world/puzzle_incense_mp.gd": "ac27897ab1d38f698e73c3a42ea8bd1a0326ff48405036420442f8e45923a536",
+    "scripts/mp/world/rope_access_descent_mp.gd": "ac92e34f463a1b447c7f7c3b94736f57367bd3f7af2d8d81a692df64737ea15d",
+    "scripts/mp/world/sequence_abyss_truth_mp.gd": "c5232be31305c24b307d3109b642257306a5280e95056abb163e49d917e8a97e",
+    "scripts/mp/world/sequence_blame_mp.gd": "13f10f027f4838edf5fd666933532c9f2c062bbdb7ad24a33176a3359dbb9a77",
+    "scripts/mp/world/sequence_chapel_mp.gd": "0656f4aab5b8a58137ce803a6a63fa0a235192eb21441e0ce86473a86a00fd54",
+    "scripts/mp/world/sequence_slaughter_memories_mp.gd": "df4cc29482506a2304fbb1a07c3d7299cb82bb633b14fb8dc657f3e5ba5257a8",
+    "scripts/mp/world/sewer2a_camera_adapter.gd": "5259af2860fc8a20ec11a912293e2ce6e750d8677f995874d04f110c0cd00213",
+    "scripts/mp/world/stasis_trap_coop.gd": "e768bbcd397b6a6fb5a574c2c475099c40634a2952560242af7927e512e36927",
+    "scripts/mp/world/transformation_circle_mp.gd": "4bdaeb5cd1fa12792732908c7a1e11503f58a21b2b3439579012b240ae9abd12",
+    "scripts/mp/world/travel_confirm.gd": "12c626663009e15593b44ef70eb494b6dec7661d33fc7d48327a31e7f88d7c78",
+    "scripts/mp/world/valve_control_mp.gd": "df2ec4a887259446f7d5e60e311ee285f664ecd9e6c1ffb616ae8748dfda0f57",
+    "scripts/mp/world/valve_spin_mp.gd": "c6a115fa322da6ca757a03b70266b8a42b0ddd54fc6341cb49ce2ba589ceef20",
+    "scripts/mp/world/venue_fear_trigger_mp.gd": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
+    "scripts/mp/world/venue_wrath_mp.gd": "6f05a6105ea4b3dcfa2950deaeafe42b0faac041127ef7eb5fe0739ba8f67215",
+    "scripts/notes/note_symbol.gd": "9951fffaa8bc86ab8d850aed6ed888660be04a5388e9ec95990addd9097a5df6",
+    "scripts/npc/mannequin7.gd": "93113de33ff03933adbd33e8525628ce905562efe2fdc571ad9451ce1eb5b5e8",
+    "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
+    "scripts/player/player.gd": "d8c7a9d7a8f47a4a67b5b534a1c1817c08f0f2a4090478b25f02345a9e37a632",
+    "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
+    "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
+    "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
+    "scripts/props/prop_offering_altar.gd": "81dcc2995c6e9932428d108e6e623c06b4f85beaca8a0670cc34c50c963ce9e5",
+    "scripts/props/prop_puzzle_psyche.gd": "bb94cdc8247665c98005d8fc297b6f408a5582a209de48b46fd4f497f4e66996",
+    "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
+    "scripts/scenes/scene_abyss4.gd": "e61ac256ed26d32a689b8e73c16e59101a5dd2d6f711b086b9aca8165185a83f",
+    "scripts/scenes/scene_apartment1.gd": "798fc977387e428cd9eb959fdbd7a6bc8f8346c722ec0118b328e4c239856501",
+    "scripts/scenes/scene_cave_spook.gd": "b02c790736f796b36663207cbacd756e0569a9e9c776df4ee16d1e5f71beafa9",
+    "scripts/scenes/scene_community_center.gd": "7412f4ec2b27d42e8b54ba6c7d584f1abc957eba91053574a718307e6b5be0cb",
+    "scripts/scenes/scene_ending.gd": "f6a138a831a768991d100f51487462104479024e50d97e718d3e2e1f971963f2",
+    "scripts/scenes/scene_gehenna.gd": "490771d1271627a4ac192c50f699245ce2bc7b0f89a50d6f654f32eb8efd0bf0",
+    "scripts/scenes/scene_owl_room.gd": "909776ad7155430d5a09dbf6d0f9dec6ea3acb88e11cc01068d0ed4a083c3615",
+    "scripts/scenes/scene_slaughterhouse4.gd": "6f0841036b30484a8aa0f8899cdd6dfaf173efe759683f67054292f91ca10671",
+    "scripts/scenes/shader_warmup.gd": "02fd00c44bee1e13a85ba0168c2044226d10a2615158d0d74d37f38da3e308f4",
+    "scripts/sequence/sequence_chapel.gd": "1b886ffe574df03284afe194e8b85fbb1b1a0bfd36e18c8ed4009317967306cc",
+    "scripts/steamworks.gd": "dd846ce02dd3a289cfe4da1bae3d228bbbce06aa766040a842030bb46042b285",
+    "scripts/transformation_circle.gd": "2675f8998ddd2344501fe5a4463f73a51f39dd39b1746dc3cb2226a08d02dd3f",
+    "scripts/triggers/trigger_area_paranormal.gd": "23f86c09ec102f87618bad0ce204cb8eb85a29f2be669c5e52603c9c03980237",
+    "scripts/util.gd": "01d59da4a10e30387534ae693ee80a7ebf3b03d785a2b18320313fc11cab06e3",
+    "scripts/vgui/esc_panel.gd": "4224d23ca829f060e8027b4a157cfa854bb18a6a70f455bda1fdf4dd51fa430f",
+    "scripts/vgui/loading.gd": "cede9ba98acc6626d40e1c6d097df18a8fd2b424e96a46e6f65ba6f6d6448c68",
+    "scripts/vgui/menu/button_menu_resume.gd": "54a2a12d5c7cfa0e05d7e3592cd35044a45868febdaf9d4181ca260b15262055"
+  },
+  "tests": [
+    {
+      "case": "feedback-source-audit-1-26923420-a",
+      "evidence_directory": ".local/feedback-source-m",
+      "revision": "M",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 1,
+      "seconds": 17.55,
+      "scope": "Original engine feedback regression; declared placement/death/inventory and event/symbol fixtures, not natural playthrough or cross-PC. Item 3 excluded.",
+      "result_sha256": "c61bd37bc3343d9216047a56d274f9ec7d1deb3157ebbf1371975f0937b2351e",
+      "spec_sha256": "5c6937a710b9b50c0dc739d2da937309bb9150a9e99241b77f4b60e5307a9f59",
+      "pck_sha256": "794d2baea60b6815602b4e13f8f5634e39679338a81c1095fd38890169f8cd51",
+      "checks": [],
+      "product_differences_from_final": {},
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "5e0a8717ce73abfba1963b4372cac6aff0c768d056bc0d3ecb5840cfa5294fcb",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-camera-4-26923420-a",
+      "evidence_directory": ".local/feedback-camera-four-m",
+      "revision": "M",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 4,
+      "seconds": 60.7,
+      "scope": "Original engine feedback regression; declared placement/death/inventory and event/symbol fixtures, not natural playthrough or cross-PC. Item 3 excluded.",
+      "result_sha256": "b1c22a12c767c2e3728f2326f1a0fffed3ced45cc06c6549240ec8d3a4398036",
+      "spec_sha256": "090e91faca1161798e244f6c040764a3a95b8fc99afeaf1a52c929e108cd5a42",
+      "pck_sha256": "794d2baea60b6815602b4e13f8f5634e39679338a81c1095fd38890169f8cd51",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host all endpoints sampled dead_shared_camera",
+        "MATERIAL_CHECK PASS host shared camera owns live/dead viewport without death cover",
+        "MATERIAL_CHECK PASS host shared camera owns live/dead viewport without death cover",
+        "MATERIAL_CHECK PASS host shared camera owns live/dead viewport without death cover",
+        "MATERIAL_CHECK PASS host shared camera owns live/dead viewport without death cover",
+        "MATERIAL_CHECK PASS host all endpoints sampled return_spectator",
+        "MATERIAL_CHECK PASS host cinematic return restores dead spectator",
+        "MATERIAL_CHECK PASS host all endpoints sampled tutorial_queued",
+        "MATERIAL_CHECK PASS host private reading preserved; dead teammate sees shared lesson",
+        "MATERIAL_CHECK PASS host all endpoints sampled tutorial_everyone",
+        "MATERIAL_CHECK PASS host painkiller lesson reaches every eligible member",
+        "MATERIAL_CHECK PASS host painkiller lesson reaches every eligible member",
+        "MATERIAL_CHECK PASS host painkiller lesson reaches every eligible member",
+        "MATERIAL_CHECK PASS host painkiller lesson reaches every eligible member",
+        "MATERIAL_CHECK PASS host actual paid rescue completes",
+        "MATERIAL_CHECK PASS host all endpoints sampled rescue_camera",
+        "MATERIAL_CHECK PASS host actual death animation and spectator rescue return upright",
+        "MATERIAL_CHECK PASS host all endpoints sampled early_revive_timers",
+        "MATERIAL_CHECK PASS host early revival cannot be rolled/covered by stale death callbacks",
+        "MATERIAL_CHECK PASS host all endpoints sampled symbol_all",
+        "MATERIAL_CHECK PASS host rune discovery presentation and knowledge on every member",
+        "MATERIAL_CHECK PASS host rune discovery presentation and knowledge on every member",
+        "MATERIAL_CHECK PASS host rune discovery presentation and knowledge on every member",
+        "MATERIAL_CHECK PASS host rune discovery presentation and knowledge on every member",
+        "MATERIAL_CHECK PASS host save callback returns",
+        "MATERIAL_CHECK PASS host whole group checkpoint committed",
+        "MATERIAL_CHECK PASS host whole checkpoint load accepted",
+        "MATERIAL_CHECK PASS host new World plus complete player/barrier restoration",
+        "MATERIAL_CHECK PASS host all endpoints sampled lessons_restored",
+        "MATERIAL_CHECK PASS host lesson receipts survive full checkpoint",
+        "MATERIAL_CHECK PASS host lesson receipts survive full checkpoint",
+        "MATERIAL_CHECK PASS host lesson receipts survive full checkpoint",
+        "MATERIAL_CHECK PASS host lesson receipts survive full checkpoint",
+        "MATERIAL_CHECK PASS host all endpoints sampled lesson_dedup",
+        "MATERIAL_CHECK PASS host repeat lesson does not duplicate",
+        "MATERIAL_CHECK PASS host repeat lesson does not duplicate",
+        "MATERIAL_CHECK PASS host repeat lesson does not duplicate",
+        "MATERIAL_CHECK PASS host repeat lesson does not duplicate",
+        "MATERIAL_CHECK PASS guest-143229569 client exit reaches main menu",
+        "MATERIAL_CHECK PASS guest-143229569 returned menu reapplies scale even unchanged resolution",
+        "MATERIAL_CHECK PASS guest-143229569 returned menu retains lobby entry"
+      ],
+      "product_differences_from_final": {},
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "ee459c8c0b0f4b10727c2ee3daa717cf69021834708e7b8e9b77ec65df20bd80",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "9b27a7dd49a683ece368b07bab9b775e047051e8938d8c5992693e59736f178d",
+          "exit_code": 0
+        },
+        {
+          "role": "guest2",
+          "sha256": "45bbee211c6bded271b2dc34c52b0da69c3a9294788b01105a02d61df8e11cb6",
+          "exit_code": 0
+        },
+        {
+          "role": "guest3",
+          "sha256": "5570835c225edbc5fcc5cb492822e87e6553220e078e196cc5101827921bf003",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-checkpoint-2-26923420-a",
+      "evidence_directory": ".local/feedback-checkpoint-two-m",
+      "revision": "M",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 2,
+      "seconds": 34.83,
+      "scope": "Original engine feedback regression; declared placement/death/inventory and event/symbol fixtures, not natural playthrough or cross-PC. Item 3 excluded.",
+      "result_sha256": "c6a75dac3dfcfc64a3458ffce722fea2098b00051074e7773f18d56eb65c50f4",
+      "spec_sha256": "5e592f82cd8706c3e169c7ac540a83e27bba4149a767347ad6ba18172297e6d1",
+      "pck_sha256": "794d2baea60b6815602b4e13f8f5634e39679338a81c1095fd38890169f8cd51",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host generic transformed scaled prop restores exactly without reactivation",
+        "MATERIAL_CHECK PASS host multiple transform writers persist one final tween pose",
+        "MATERIAL_CHECK PASS host live replication does not publish premature final pose",
+        "MATERIAL_CHECK PASS host replicated event flags do not cancel original tween",
+        "MATERIAL_CHECK PASS host mid-animation save preserves rotation and nonuniform scale",
+        "MATERIAL_CHECK PASS host tutorial catalog accepts actual JSON checkpoint round-trip",
+        "MATERIAL_CHECK PASS host malformed tutorial receipt rejected",
+        "MATERIAL_CHECK PASS host invalid saved tutorial symbol rejected",
+        "MATERIAL_CHECK PASS host save callback returns",
+        "MATERIAL_CHECK PASS host whole group checkpoint committed",
+        "MATERIAL_CHECK PASS host whole-party wipe reloads checkpoint",
+        "MATERIAL_CHECK PASS host all endpoints sampled wipe_open_door",
+        "MATERIAL_CHECK PASS host consumed tutorial trigger restores open exit",
+        "MATERIAL_CHECK PASS host consumed tutorial trigger restores open exit",
+        "MATERIAL_CHECK PASS host whole checkpoint load accepted",
+        "MATERIAL_CHECK PASS host new World plus complete player/barrier restoration",
+        "MATERIAL_CHECK PASS host all endpoints sampled repeat_door_load",
+        "MATERIAL_CHECK PASS host door transform load is idempotent",
+        "MATERIAL_CHECK PASS host door transform load is idempotent",
+        "MATERIAL_CHECK PASS host legacy consumed tutorial door repaired without replay"
+      ],
+      "product_differences_from_final": {},
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "dc0fd4ba480e4b0f5f353499015f41602eb25d96e8e8b51208175a659f1e5d02",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "281104ddbda6709ad980687e651a3fedfd3fffc1498a13a8f256e87c472c3de6",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-travel-4-26923420-a",
+      "evidence_directory": ".local/feedback-travel-four-l",
+      "revision": "L",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 4,
+      "seconds": 36.88,
+      "scope": "Original engine feedback regression; declared placement/death/inventory and event/symbol fixtures, not natural playthrough or cross-PC. Item 3 excluded.",
+      "result_sha256": "fd0142bb2aac0f81f019978059f2b973f055c42084aa66b5b743e7aef7b142e9",
+      "spec_sha256": "0cb72da2779e2552681cf7d894b954dbd828cfce79a4e8cf29c8a7c27fba5877",
+      "pck_sha256": "278e854ed3d68383e0b9c2eefe6225b343fb8730cf673556414dcf0f57d9104d",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host declared dark-room world ready",
+        "MATERIAL_CHECK PASS host all original owl door welcome ACKs",
+        "MATERIAL_CHECK PASS host actual owl token unlock",
+        "MATERIAL_CHECK PASS host all endpoints sampled down_before_vote",
+        "MATERIAL_CHECK PASS host living guest opens vote with downed host",
+        "MATERIAL_CHECK PASS host all endpoints sampled down_vote_waits",
+        "MATERIAL_CHECK PASS host downed host must explicitly vote",
+        "MATERIAL_CHECK PASS host downed party travels via accepted original door",
+        "MATERIAL_CHECK PASS host all endpoints sampled down_arrival",
+        "MATERIAL_CHECK PASS host downed arrival never revives 1",
+        "MATERIAL_CHECK PASS host down clock preserved, not reset 1",
+        "MATERIAL_CHECK PASS host downed teammate placed near entrance 1",
+        "MATERIAL_CHECK PASS host downed arrival never revives 1429835520",
+        "MATERIAL_CHECK PASS host down clock preserved, not reset 1429835520",
+        "MATERIAL_CHECK PASS host downed teammate placed near entrance 1429835520",
+        "MATERIAL_CHECK PASS guest-730429706 position on original floor near source"
+      ],
+      "product_differences_from_final": {
+        "scripts/coop/tutorial_presenter.gd": "2da8738f3bf349b611ad90dc01b0f61fbe27104195eeab24ccfc4b0ddca3aba0",
+        "scripts/mp/session/mp_session.gd": "321b323281d504a1e4cc77396a9c6e05894b4cb61b0429475d40e9cefc33c859"
+      },
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "85c15fbf7cde0dacf9d6000ba3424dd9ed6a06c9ee0ec62e273fcdca88c8a662",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "ef355f592172af1bf616ba458d11efe88d5418c7a89b4c3fd8a3ee1aab6a19da",
+          "exit_code": 0
+        },
+        {
+          "role": "guest2",
+          "sha256": "1d9a79215440149a94e98d7489a093b7f3b981feb9135fe950a960c7a769f160",
+          "exit_code": 0
+        },
+        {
+          "role": "guest3",
+          "sha256": "7eb62373b1a071b48494db0c009438d75502c43d2d45a55e67e6eadbd971e6af",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-cave-2-26923420-a",
+      "evidence_directory": ".local/feedback-cave-two-m",
+      "revision": "M",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 2,
+      "seconds": 46.6,
+      "scope": "Original engine feedback regression; declared placement/death/inventory and event/symbol fixtures, not natural playthrough or cross-PC. Item 3 excluded.",
+      "result_sha256": "464d70ba031c1e5c74b685ed3b640c3abf67de2400da52c856ed0023f55a1a64",
+      "spec_sha256": "02af821665aba6197887d22d034b61714f1956e3ff2763dc7e86a06d82e7ee03",
+      "pck_sha256": "794d2baea60b6815602b4e13f8f5634e39679338a81c1095fd38890169f8cd51",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host real cave world ready",
+        "MATERIAL_CHECK PASS host living guest enters real trigger while host dead",
+        "MATERIAL_CHECK PASS host all endpoints sampled cave_real_camera",
+        "MATERIAL_CHECK PASS host actual authored cave camera for alive/dead",
+        "MATERIAL_CHECK PASS host actual authored cave camera for alive/dead",
+        "MATERIAL_CHECK PASS host original complete cave chain and all receipts",
+        "MATERIAL_CHECK PASS host all endpoints sampled cave_dead_after",
+        "MATERIAL_CHECK PASS host host stays dead and resumes spectator after actual scene"
+      ],
+      "product_differences_from_final": {},
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "2c8fc050c4f92af851789cf9e9951d9b9c7aa12ae4a7e10d58d868d3ad050c4b",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "961f49a64642476a8f6192a752e9716a5de93b26b8f1b2193f510c81bfaecf33",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-ending-2-26923420-a",
+      "evidence_directory": ".local/feedback-ending-two-m",
+      "revision": "M",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 2,
+      "seconds": 54.62,
+      "scope": "Original engine feedback regression; declared placement/death/inventory and event/symbol fixtures, not natural playthrough or cross-PC. Item 3 excluded.",
+      "result_sha256": "fcd3a7980dfa5b763a369c2aa0cb3fbe6dfeb4ae00c87b58eb54287e08103f4c",
+      "spec_sha256": "bf234e823e05029acb1d3bee85e706a7f17c9cec44c61fe33f39c72316b8c26e",
+      "pck_sha256": "794d2baea60b6815602b4e13f8f5634e39679338a81c1095fd38890169f8cd51",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host real ending world ready",
+        "MATERIAL_CHECK PASS host living guest requests original ending with dead host",
+        "MATERIAL_CHECK PASS host all alive/dead viewers prepare ending",
+        "MATERIAL_CHECK PASS host all endpoints sampled ending_first_person",
+        "MATERIAL_CHECK PASS host dead viewer receives authored first-person movie without revival",
+        "MATERIAL_CHECK PASS host all Chinese original ending presentations complete",
+        "MATERIAL_CHECK PASS host all endpoints sampled ending_finish",
+        "MATERIAL_CHECK PASS host ending never changes dead viewer life state"
+      ],
+      "product_differences_from_final": {},
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "01ebe9f27e15252ee8d0d4d54fdd0e4c8350b97574a2a4193fa528fd54e9e596",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "fe1ae06ce3fa1408c892e00afee52d14c198c5b7cafbbc2d263b5ce107cf8038",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-room-2-26923420-a",
+      "evidence_directory": ".local/feedback-room-two-i",
+      "revision": "I",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 2,
+      "seconds": 37.39,
+      "scope": "Original-engine isolated shared presentation regression with dead host/living client. Declared initial map/placement/items; chapel starts from a declared pre-sentence fixture. Not earned campaign progression or cross-PC.",
+      "result_sha256": "f3d756a91d7f569d2f7ae39f5ba139089ee3b99b31577bc44b0192a5ada90adf",
+      "spec_sha256": "8ad5cd533eba9c1ff378a33863c7abbe0d0acf44facbc0d96026c401f92eef57",
+      "pck_sha256": "d2f2e8d4627aa72becc2ebf636206000ff41cc58c965ec38220ddd623916e29c",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host real special world ready room",
+        "MATERIAL_CHECK PASS host living actor offers special scene to dead host",
+        "MATERIAL_CHECK PASS host dead host gets special presentation view",
+        "MATERIAL_CHECK PASS host all endpoints sampled special_view_room",
+        "MATERIAL_CHECK PASS host shared special scene preserves death and removes death cover",
+        "MATERIAL_CHECK PASS host charger receipt and first page for everyone",
+        "MATERIAL_CHECK PASS host next real laptop page offered",
+        "MATERIAL_CHECK PASS host dead reader receives laptop page 2",
+        "MATERIAL_CHECK PASS host next real laptop page offered",
+        "MATERIAL_CHECK PASS host dead reader receives laptop page 3",
+        "MATERIAL_CHECK PASS host next real laptop page offered",
+        "MATERIAL_CHECK PASS host dead reader receives laptop page 4",
+        "MATERIAL_CHECK PASS host mirror presentation completes without reviving or aborting dead reader",
+        "MATERIAL_CHECK PASS guest-1114764210 position on original floor near source"
+      ],
+      "product_differences_from_final": {
+        "scripts/coop/party_life.gd": "bce10761612e8ac7e77e513f45fe249d62923ece3e063a638840d8a165f034bc",
+        "scripts/coop/presentation_view.gd": "a3f3eb8fb0f92949ad7d9e97e2271cc280817b1d8258a45b84371c1bb9f0686c",
+        "scripts/coop/tutorial_presenter.gd": "2da8738f3bf349b611ad90dc01b0f61fbe27104195eeab24ccfc4b0ddca3aba0",
+        "scripts/events/event_transform.gd": "5167cc0df09b27996c5bac1c6bf04d591e2675a132eb762fa5ae809c5343fef9",
+        "scripts/mp/session/mp_session.gd": "8104158e5313388d630e8a0b4f1ad78f08b0969f04b018abbf78ed5fff0a29ab",
+        "scripts/mp/world/net_world_state.gd": "c6659bcc0667e0049972bcfa33a49cb151373c6c7816be28e6e1f27df4b58e0c"
+      },
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "50030373bc15947b38c739fa0f6a35a75270e47aec94214bb14319d3411aad09",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "9c0c152fdbbcbbf1c924cc6deda026f9d0ca8212c3e142aa144cccb14bf0575e",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-chapel-2-26923420-a",
+      "evidence_directory": ".local/feedback-chapel-two-i",
+      "revision": "I",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 2,
+      "seconds": 45.36,
+      "scope": "Original-engine isolated shared presentation regression with dead host/living client. Declared initial map/placement/items; chapel starts from a declared pre-sentence fixture. Not earned campaign progression or cross-PC.",
+      "result_sha256": "891f2c2efd35c14d9f65fc8b9eff26f0bc79e5e64aa45cfd88494b2679a9e2c9",
+      "spec_sha256": "132dd5981b4da1354ebbaa4e55fd2f796a46cd23f6b47518be0761c62c3b5e40",
+      "pck_sha256": "d2f2e8d4627aa72becc2ebf636206000ff41cc58c965ec38220ddd623916e29c",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host real special world ready chapel",
+        "MATERIAL_CHECK PASS host living actor offers special scene to dead host",
+        "MATERIAL_CHECK PASS host dead host gets special presentation view",
+        "MATERIAL_CHECK PASS host all endpoints sampled special_view_chapel",
+        "MATERIAL_CHECK PASS host shared special scene preserves death and removes death cover",
+        "MATERIAL_CHECK PASS host original special presentation and all ACKs complete",
+        "MATERIAL_CHECK PASS host special scene never revives viewer",
+        "MATERIAL_CHECK PASS guest-648838941 position on original floor near source"
+      ],
+      "product_differences_from_final": {
+        "scripts/coop/party_life.gd": "bce10761612e8ac7e77e513f45fe249d62923ece3e063a638840d8a165f034bc",
+        "scripts/coop/presentation_view.gd": "a3f3eb8fb0f92949ad7d9e97e2271cc280817b1d8258a45b84371c1bb9f0686c",
+        "scripts/coop/tutorial_presenter.gd": "2da8738f3bf349b611ad90dc01b0f61fbe27104195eeab24ccfc4b0ddca3aba0",
+        "scripts/events/event_transform.gd": "5167cc0df09b27996c5bac1c6bf04d591e2675a132eb762fa5ae809c5343fef9",
+        "scripts/mp/session/mp_session.gd": "8104158e5313388d630e8a0b4f1ad78f08b0969f04b018abbf78ed5fff0a29ab",
+        "scripts/mp/world/net_world_state.gd": "c6659bcc0667e0049972bcfa33a49cb151373c6c7816be28e6e1f27df4b58e0c"
+      },
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "4b884ef2d93bc846495f217d0d8664fee58ed11164f207f109039ecdb26bb876",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "3f08268abde38b74214be82dcb9ff10bca8c0fde5914c44f626f256f9797087a",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-memories-2-26923420-a",
+      "evidence_directory": ".local/feedback-memories-two-i",
+      "revision": "I",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 2,
+      "seconds": 45.86,
+      "scope": "Original-engine isolated shared presentation regression with dead host/living client. Declared initial map/placement/items; chapel starts from a declared pre-sentence fixture. Not earned campaign progression or cross-PC.",
+      "result_sha256": "ef172a7b23fe1e73014c2077f612b7efdc15b080feef0f501824d57f0e93dd95",
+      "spec_sha256": "c485616745febb23891bb1f4b2b99b7277eb1feded17f83e35e0f3ed3b3c4cf4",
+      "pck_sha256": "d2f2e8d4627aa72becc2ebf636206000ff41cc58c965ec38220ddd623916e29c",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host real special world ready memories",
+        "MATERIAL_CHECK PASS host living actor offers special scene to dead host",
+        "MATERIAL_CHECK PASS host dead host gets special presentation view",
+        "MATERIAL_CHECK PASS host all endpoints sampled special_view_memories",
+        "MATERIAL_CHECK PASS host shared special scene preserves death and removes death cover",
+        "MATERIAL_CHECK PASS host original room closure settles with dead viewer",
+        "MATERIAL_CHECK PASS host memory stage offered",
+        "MATERIAL_CHECK PASS host original memory text on every endpoint",
+        "MATERIAL_CHECK PASS host memory read and original reveal settle",
+        "MATERIAL_CHECK PASS host memory stage offered",
+        "MATERIAL_CHECK PASS host original memory text on every endpoint",
+        "MATERIAL_CHECK PASS host memory read and original reveal settle",
+        "MATERIAL_CHECK PASS host memory stage offered",
+        "MATERIAL_CHECK PASS host original memory text on every endpoint",
+        "MATERIAL_CHECK PASS host memory read and original reveal settle",
+        "MATERIAL_CHECK PASS host all authored memory stages complete for dead viewer"
+      ],
+      "product_differences_from_final": {
+        "scripts/coop/party_life.gd": "bce10761612e8ac7e77e513f45fe249d62923ece3e063a638840d8a165f034bc",
+        "scripts/coop/presentation_view.gd": "a3f3eb8fb0f92949ad7d9e97e2271cc280817b1d8258a45b84371c1bb9f0686c",
+        "scripts/coop/tutorial_presenter.gd": "2da8738f3bf349b611ad90dc01b0f61fbe27104195eeab24ccfc4b0ddca3aba0",
+        "scripts/events/event_transform.gd": "5167cc0df09b27996c5bac1c6bf04d591e2675a132eb762fa5ae809c5343fef9",
+        "scripts/mp/session/mp_session.gd": "8104158e5313388d630e8a0b4f1ad78f08b0969f04b018abbf78ed5fff0a29ab",
+        "scripts/mp/world/net_world_state.gd": "c6659bcc0667e0049972bcfa33a49cb151373c6c7816be28e6e1f27df4b58e0c"
+      },
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "059596975b8a91dfd2a67f7378bc6479e7bc45ac0f4d18afb3527ccc6643bae9",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "ed08ab83d1d1c8c796a8ca7494e4487c769a904e1c6f510113a50b7c0e29c42d",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-truth-2-26923420-a",
+      "evidence_directory": ".local/feedback-truth-two-j",
+      "revision": "J",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 2,
+      "seconds": 34.84,
+      "scope": "Original-engine isolated shared presentation regression with dead host/living client. Declared initial map/placement/items; chapel starts from a declared pre-sentence fixture. Not earned campaign progression or cross-PC.",
+      "result_sha256": "9e880fc4482b13eae286ff38067eab8872e3b9437120a56b73f6b5b18c98d5b4",
+      "spec_sha256": "9030fcf657b0e348326fe8f93ad962ed3e13437491deee2787baa8cb0856b7e0",
+      "pck_sha256": "008c658fd6ad0f686359dc7ad3d1424cf4beee5bb4d3499694cb46992ee877c6",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host real special world ready truth",
+        "MATERIAL_CHECK PASS host living actor offers special scene to dead host",
+        "MATERIAL_CHECK PASS host dead host gets special presentation view",
+        "MATERIAL_CHECK PASS host all endpoints sampled special_view_truth",
+        "MATERIAL_CHECK PASS host shared special scene preserves death and removes death cover",
+        "MATERIAL_CHECK PASS host original special presentation and all ACKs complete",
+        "MATERIAL_CHECK PASS host special scene never revives viewer",
+        "MATERIAL_CHECK PASS guest-1467407241 position on original floor near source"
+      ],
+      "product_differences_from_final": {
+        "scripts/coop/party_life.gd": "bce10761612e8ac7e77e513f45fe249d62923ece3e063a638840d8a165f034bc",
+        "scripts/coop/presentation_view.gd": "a3f3eb8fb0f92949ad7d9e97e2271cc280817b1d8258a45b84371c1bb9f0686c",
+        "scripts/coop/tutorial_presenter.gd": "2da8738f3bf349b611ad90dc01b0f61fbe27104195eeab24ccfc4b0ddca3aba0",
+        "scripts/events/event_transform.gd": "10917464b36763b566cd24ef2cb33e90d037a5bbae5fbf07406cce869c98dc72",
+        "scripts/mp/session/mp_session.gd": "8104158e5313388d630e8a0b4f1ad78f08b0969f04b018abbf78ed5fff0a29ab",
+        "scripts/mp/world/net_world_state.gd": "c6659bcc0667e0049972bcfa33a49cb151373c6c7816be28e6e1f27df4b58e0c"
+      },
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "07b04016693e91f9179e4ffee22d5f9541577c5b36bbe8e728a5e707dcadb153",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "b4016c0c0079387c778ba44b7321f1bc7237bb2656ab61ce0feda2b784fc75cf",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "case": "feedback-judgement-2-26923420-a",
+      "evidence_directory": ".local/feedback-judgement-two-j",
+      "revision": "J",
+      "status": "PASS_WITHIN_SCOPE",
+      "members": 2,
+      "seconds": 35.08,
+      "scope": "Original-engine isolated shared presentation regression with dead host/living client. Declared initial map/placement/items; chapel starts from a declared pre-sentence fixture. Not earned campaign progression or cross-PC.",
+      "result_sha256": "0bdae2b6d5e0243b15e835e497f68e52aa6d4b642c05360c40d3fbec7c09f196",
+      "spec_sha256": "be8a343bd31740f8749fdf16736f26ba9ca4096ecbf4b66896f45022fcb1d603",
+      "pck_sha256": "008c658fd6ad0f686359dc7ad3d1424cf4beee5bb4d3499694cb46992ee877c6",
+      "checks": [
+        "MATERIAL_CHECK PASS host start real tutorial",
+        "MATERIAL_CHECK PASS host complete initial checkpoint",
+        "MATERIAL_CHECK PASS host real special world ready judgement",
+        "MATERIAL_CHECK PASS host living actor offers special scene to dead host",
+        "MATERIAL_CHECK PASS host original judgement choice shown to alive/dead",
+        "MATERIAL_CHECK PASS host dead host gets special presentation view",
+        "MATERIAL_CHECK PASS host all endpoints sampled special_view_judgement",
+        "MATERIAL_CHECK PASS host shared special scene preserves death and removes death cover",
+        "MATERIAL_CHECK PASS host original special presentation and all ACKs complete",
+        "MATERIAL_CHECK PASS host special scene never revives viewer",
+        "MATERIAL_CHECK PASS guest-1953532493 position on original floor near source",
+        "MATERIAL_CHECK PASS guest-1953532493 original judgement choice shown to alive/dead"
+      ],
+      "product_differences_from_final": {
+        "scripts/coop/party_life.gd": "bce10761612e8ac7e77e513f45fe249d62923ece3e063a638840d8a165f034bc",
+        "scripts/coop/presentation_view.gd": "a3f3eb8fb0f92949ad7d9e97e2271cc280817b1d8258a45b84371c1bb9f0686c",
+        "scripts/coop/tutorial_presenter.gd": "2da8738f3bf349b611ad90dc01b0f61fbe27104195eeab24ccfc4b0ddca3aba0",
+        "scripts/events/event_transform.gd": "10917464b36763b566cd24ef2cb33e90d037a5bbae5fbf07406cce869c98dc72",
+        "scripts/mp/session/mp_session.gd": "8104158e5313388d630e8a0b4f1ad78f08b0969f04b018abbf78ed5fff0a29ab",
+        "scripts/mp/world/net_world_state.gd": "c6659bcc0667e0049972bcfa33a49cb151373c6c7816be28e6e1f27df4b58e0c"
+      },
+      "logs": [
+        {
+          "role": "host",
+          "sha256": "03eff336fc32bc2fb6281f1592aabf0cbfe9d76fc429bfd99ff7f4ca6e01fa40",
+          "exit_code": 0
+        },
+        {
+          "role": "guest1",
+          "sha256": "a957a6d817ec96b04468f18131dd40566a07ab259d640a12c986750296470d1d",
+          "exit_code": 0
+        }
+      ]
+    }
+  ],
+  "failed_attempts": [
+    {
+      "evidence_directory": ".local/feedback-camera-four-l",
+      "result_sha256": "e48f0dc661f6517727f27c2062e4503bd879ce875505ec8cc961948428d926e8",
+      "reason_and_resolution": "New tutorial validator rejected legitimate JSON numbers; fixed integral float handling and added JSON round-trip assertion; final four-person M passed.",
+      "exit_codes": {
+        "host": 2,
+        "guest1": 2,
+        "guest2": 2,
+        "guest3": 2
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-four-i",
+      "result_sha256": "295f78c00cdc68719320d01ae53d7e8d1670c0a52896ef695edd420b88ffeca0",
+      "reason_and_resolution": "Run interrupted during deliberate turn interruption; wall time exceeded timeout. No acceptance claim; later normal L four-person run passed.",
+      "exit_codes": {
+        "host": 1,
+        "guest1": 2,
+        "guest2": 2,
+        "guest3": 2
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-four-j",
+      "result_sha256": "6c47d81240829b004675a4dff2f686c792d0d2cd8365fd34b7b5bb203f971f5f",
+      "reason_and_resolution": "Confirmed transient alive pose on downed client arrival reset bleedout clock. Restore carried death before first state packet; do not clear down state while travelling. L passed.",
+      "exit_codes": {
+        "host": 2,
+        "guest1": 2,
+        "guest2": 2,
+        "guest3": 2
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-four-k",
+      "result_sha256": "98c364ef5bed3a7d33e2a529e1f11d35b0015cd969fca09ccca54cb1b0ee5349",
+      "reason_and_resolution": "Test clicked before all original Owl-door welcome ACKs. Driver now awaits the actual door handshake rather than fixed sleep; L passed.",
+      "exit_codes": {
+        "host": 2,
+        "guest1": 2,
+        "guest2": 2,
+        "guest3": 2
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-two-b",
+      "result_sha256": "cfb1163a04d5dae3d0ac2788b7e3c6cb326f641de43d65a0c0abcfabc9dcfedf",
+      "reason_and_resolution": "Floor-placement fixture rejected the door origin; corrected real floor/capsule search. No gameplay/pathfinding change.",
+      "exit_codes": {
+        "host": 2,
+        "guest1": 2
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-two-c",
+      "result_sha256": "3110cb631583b7fad7492a6668547e498c81eec795ab908c6fa271ce5d68b241",
+      "reason_and_resolution": "Native access violation during accepted downed host travel. F/G logging excluded save serialization; lifecycle guards resolved it in H, and non-diagnostic four-person L passed.",
+      "exit_codes": {
+        "host": 3221225477,
+        "guest1": 1
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-two-d",
+      "result_sha256": "2c8491afd81a8e4ac42e4bd466b00a2bb396a4045486cc819a8b9b77b956372c",
+      "reason_and_resolution": "Native access violation during accepted downed host travel. F/G logging excluded save serialization; lifecycle guards resolved it in H, and non-diagnostic four-person L passed.",
+      "exit_codes": {
+        "host": 3221225477,
+        "guest1": 1
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-two-e",
+      "result_sha256": "ad717c78c8dac0bfff9a3cf624c5f0e2e158a0b1116fdabd9dd033b335ab7beb",
+      "reason_and_resolution": "Native access violation during accepted downed host travel. F/G logging excluded save serialization; lifecycle guards resolved it in H, and non-diagnostic four-person L passed.",
+      "exit_codes": {
+        "host": 3221225477,
+        "guest1": 1
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-two-f",
+      "result_sha256": "61e6d4acecc8121d9c6b844017aef3a70a22e802f8ce34d7879e3e975c2fd609",
+      "reason_and_resolution": "Native access violation during accepted downed host travel. F/G logging excluded save serialization; lifecycle guards resolved it in H, and non-diagnostic four-person L passed.",
+      "exit_codes": {
+        "host": 3221225477,
+        "guest1": 1
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-travel-two-g",
+      "result_sha256": "9a53acd0c0601126e0ec5b2bbbc45ceb690d3258b4718fdec0d3fbfb52a175cd",
+      "reason_and_resolution": "Native access violation during accepted downed host travel. F/G logging excluded save serialization; lifecycle guards resolved it in H, and non-diagnostic four-person L passed.",
+      "exit_codes": {
+        "host": 3221225477,
+        "guest1": 1
+      }
+    },
+    {
+      "evidence_directory": ".local/feedback-truth-two-i",
+      "result_sha256": "797b8cc2b4bc138616c1288f6461a6d0f19a21316496f90e7acd3210b6477b1d",
+      "reason_and_resolution": "Fixture used .scn instead of actual .tscn path. Corrected; J original world/sequence passed.",
+      "exit_codes": {
+        "host": 2,
+        "guest1": 2
+      }
+    }
+  ],
+  "evidence_reuse": "M is final product. L travel logic equals M; M only changes revive presentation and tutorial JSON validation relative to L. I/J special-scene evidence is retained with exact per-file deltas; their actual authored sequence implementations are unchanged. No statement that all cases were rerun on byte-identical M.",
+  "deferred_item_3": "_eligible and spectator target-switching input/target_id algorithm unchanged. Need real 3+ member keyboard/focus/target-list investigation.",
+  "warnings_review": "Original shader sampler and exit plugin/resource warnings retained. Cave has original unresolved light animation tracks. L ENet send errors occur during simultaneous fixture shutdown after all assertions, not during travel. No new GDScript parse/runtime errors in final acceptance.",
+  "installation": "Steam original directory and personal saves not modified. Runtime/private drivers are excluded from production installation.",
+  "runtime_policy": "Stable pre-approved executable reused with changing main-pack; superseded full runtimes retired, logs/manifests/profile copies retained locally."
+}

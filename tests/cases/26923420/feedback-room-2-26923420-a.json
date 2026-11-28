@@ -1,0 +1,41 @@
+{
+  "label": "feedback-room-2-26923420-a",
+  "scope": "Original-engine isolated shared presentation regression with dead host/living client. Declared initial map/placement/items; chapel starts from a declared pre-sentence fixture. Not earned campaign progression or cross-PC.",
+  "port": 26510,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--feedback-case=room",
+    "--feedback-players=2",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "feedback-room-2-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "feedback-room-2-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_feedback_case.gd",
+    "scripts/coop/full_campaign_material_fixture.gd"
+  ]
+}

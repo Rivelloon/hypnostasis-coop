@@ -89,6 +89,10 @@ func _process(delta: float) -> void:
 		super._process(delta)
 		return
 	_update_interact_target()
+	var viewer = Util.Player()
+	if _phase in ["closing","action","reading","reveal"] and viewer != null and viewer._dead and preload("res://scripts/coop/presentation_view.gd").active(viewer):
+		viewer.cam.global_position = global_position + global_basis * Vector3(0,viewer.STANDING_EYE_HEIGHT,2.5)
+		viewer.cam.look_at(pig_carcass_open.global_position + Vector3.UP*.6,Vector3.UP)
 	if _request_pending and Time.get_ticks_msec() - _request_at > PREPARE_MS:
 		_request_pending = false
 		_notice("timeout")
@@ -183,13 +187,12 @@ func _party_blocked() -> bool:
 		var actor: Node = _actor(peer)
 		if not is_instance_valid(actor):
 			return true
-		if (peer == multiplayer.get_unique_id() and bool(actor.get("_dead"))) or (peer != multiplayer.get_unique_id() and actor.is_dead()):
-			return true
 	return false
 
 func _local_available() -> bool:
 	var player: Node = Util.Player()
-	return is_instance_valid(player) and not bool(player.get("_dead")) and _inside(player) \
+	if is_instance_valid(player) and player._dead: return preload("res://scripts/coop/presentation_view.gd").dead_ready(player,self)
+	return is_instance_valid(player) and _inside(player) \
 		and not player.is_reading_messages() and not player.is_frozen() and not player._is_inventory_open() and not player.in_focus()
 
 func _request_action(action: int) -> void:
@@ -207,7 +210,7 @@ func _request(action: int) -> void:
 
 func _host_request(peer: int, action: int) -> void:
 	if _phase != "" or _has_finished_nightmare or _stable_stage >= 3 or _party_blocked() \
-		or peer not in _party() or not _near_room(_actor(peer)) or (action != -1 and action != _stable_stage):
+		or peer not in _party() or not preload("res://scripts/coop/presentation_view.gd").living_actor(_session(),peer) or not _near_room(_actor(peer)) or (action != -1 and action != _stable_stage):
 		if peer == multiplayer.get_unique_id():
 			_request_pending = false
 		else:
@@ -269,7 +272,7 @@ func _host_vote(peer: int, epoch: int, agree: bool) -> void:
 	if not agree:
 		_host_cancel("declined")
 		return
-	if _inside(_actor(peer)):
+	if preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) or _inside(_actor(peer)):
 		_votes[peer] = true
 	_maybe_prepare()
 
@@ -277,7 +280,7 @@ func _maybe_prepare() -> void:
 	if _phase != "voting" or _party_blocked():
 		return
 	for peer in _participants:
-		if not _votes.has(peer) or not _inside(_actor(peer)):
+		if not _votes.has(peer) or (not preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) and not _inside(_actor(peer))):
 			return
 	_broadcast("_prepare", [_epoch])
 
@@ -320,6 +323,7 @@ func _host_prepared(peer: int, epoch: int, valid: bool) -> void:
 func _commit(epoch: int, action: int, stage: int) -> void:
 	if epoch != _epoch or _phase != "preparing":
 		return
+	preload("res://scripts/coop/presentation_view.gd").begin(Util.Player(),self)
 	_generation += 1
 	_local_done = false
 	_stage = stage
@@ -436,6 +440,7 @@ var _reveal_step := 0
 func _settled(epoch: int, stage: int) -> void:
 	if epoch != _epoch:
 		return
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	_stable_stage = stage
 	_stage = stage
 	_phase = ""
@@ -455,6 +460,7 @@ func _host_cancel(reason: String) -> void:
 func _cancel(epoch: int, reason: String, stage: int) -> void:
 	if epoch != _epoch:
 		return
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	_generation += 1
 	_clear_owned_messages()
 	_release_freeze()
@@ -665,6 +671,7 @@ func load_vars(data) -> void:
 	if not _online():
 		super.load_vars(data)
 		return
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	_generation += 1
 	_clear_owned_messages()
 	_release_freeze()

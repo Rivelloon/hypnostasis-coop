@@ -162,6 +162,7 @@ func _blocked() -> bool:
 
 func _available() -> bool:
 	var p = Util.Player()
+	if preload("res://scripts/coop/presentation_view.gd").dead_ready(p): return not _blocked()
 	return not _blocked() and not get_tree().paused and p != null and not p._dead and not p.is_frozen() and not p.is_reading_messages() and not p._is_inventory_open() and not p.in_inspection() and not p.in_focus() and p.inventory_control.grabbed_item_data == null and p.get_viewport().get_camera_3d() == p.cam
 
 func _party() -> Array:
@@ -303,11 +304,12 @@ func _begin(epoch: String, token: String) -> void:
 	var p = Util.Player()
 	if p == null: _report_failure(); return
 	# A participant can be hit between prepare and this reliable start packet.
-	# Still run the world chain; author's EventCamera skips an already dead player.
+	# Run the world chain for every viewer, including dead spectators.
 	if not p._dead:
 		# A delayed start must not steal a newly opened reader/inspection view.
 		if get_tree().paused or p.is_reading_messages() or p._is_inventory_open() or p.in_inspection() or p.in_focus() or p.inventory_control.grabbed_item_data != null: _report_failure(); return
 		if p.get_viewport().get_camera_3d() != p.cam or (_actor == multiplayer.get_unique_id() and not _local_inside): _report_failure(); return
+	preload("res://scripts/coop/presentation_view.gd").begin(p, self)
 	_played_here = true
 	_finish_context = {"world": weakref(_world), "epoch": epoch, "token": token}
 	_view_player = weakref(p)
@@ -334,9 +336,10 @@ func _author_finished(context: Dictionary) -> void:
 	if context.world.get_ref() != _world or not _matches(context.epoch, context.token) or _phase != "play": return
 	var p = _view_player.get_ref() if _view_player != null else null
 	if not _crane.visible or _dolores.visible or _squad.visible: _report_failure(); return
-	# Author's EventCamera intentionally leaves a dead player's death/rescue
-	# view alone. World completion remains valid; never revive or steal it.
+	# Dead viewers return to their spectator after the authored camera chain.
+	# World completion does not revive them.
 	if p != null and p == Util.Player() and not p._dead and p.get_viewport().get_camera_3d() != p.cam: _report_failure(); return
+	preload("res://scripts/coop/presentation_view.gd").end(p, self)
 	_disabled = true
 	_phase = "done"
 	_view_player = null
@@ -390,7 +393,8 @@ func _release_control() -> void:
 	_release_freeze()
 	var p = _view_player.get_ref() if _view_player != null else null
 	_view_player = null
-	if p == null or p != Util.Player() or p._dead or not p.is_inside_tree() or not is_instance_valid(_camera): return
+	preload("res://scripts/coop/presentation_view.gd").end(p, self)
+	if p == null or p != Util.Player() or not p.is_inside_tree() or not is_instance_valid(_camera): return
 	if p.get_viewport().get_camera_3d() != _camera: return
 	p.cam.make_current()
 	p.show_basic_gui()

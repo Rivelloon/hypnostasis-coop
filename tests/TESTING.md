@@ -1,5 +1,9 @@
 # 如何运行、解释和继续测试
 
+## 2026-11-27 真人反馈专项
+
+入口 `tests/cases/26923420/feedback-*.json`，同一修订构建一次，逐用例复用同一 runtime/overlay，默认静音无窗口。最终包本机位置 `.local/feedback-runtime-m` / `.local/feedback-overlay-m`；其他机器按 `build_overlay.py` 用自己的合法安装重建。使用原流程的隔离起点，具体范围、失败诊断和跨修订证据见 [专题](../docs/game/实测反馈与修复-2026-11-27.md) 与 [指纹汇总](../metadata/party-feedback-26923420.json)。第 3 项切换旁观目标不在本轮修复/验收中。F／G／H 的换区诊断副本仅保留在本地历史证据，最终验收使用默认产品脚本。
+
 ## 26923420 第 6 项个人能力
 
 用例 `abilities-two/four/offline/source-audit-26923420-a.json` 共用一份 `.local/abilities-runtime-d` 和 `.local/abilities-overlay-d`。新工具默认沿用固定网络 EXE，只替换本轮 PCK。私有参数为 `--abilities-case=all|cold|offline`、`--abilities-players=2|4`；不要同时传 `--recovery-case` 或 `--material-case`，防止启动另一套驱动。

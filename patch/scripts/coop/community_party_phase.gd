@@ -58,8 +58,7 @@ func is_busy() -> bool:
 	# This decision owns no escrow. Yield to a real rescue or an already
 	# running transaction before reserving; don't invalidate its late ACK.
 	if _party_down():
-		_reserved = false
-		return false
+		_reserved = false # Yield ownership to a rescue, then still resolve world state.
 	if _reserved: return true
 	if _query or _raw_cohort().is_empty(): return false
 	_query = true

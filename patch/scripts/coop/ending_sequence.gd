@@ -122,6 +122,7 @@ func _party() -> Array:
 
 func _available() -> bool:
 	var p = Util.Player()
+	if preload("res://scripts/coop/presentation_view.gd").dead_ready(p): return true
 	return p != null and not p._dead and not p.is_reading_messages() and not p._is_inventory_open() and not p.in_focus() and (not p.is_frozen() or _own_freeze) and p.inventory_control.grabbed_item_data == null
 
 func _blocked() -> bool:
@@ -213,6 +214,7 @@ func _play(epoch: String, abnormal: bool) -> void:
 	_deadline = 0
 	started_at = Time.get_ticks_msec()
 	_update_ui()
+	preload("res://scripts/coop/presentation_view.gd").begin(Util.Player(), self)
 	_world()._play_ending(ENDINGS[_world().scene_file_path])
 	print("COOP_ENDING_STARTED ", _world().scene_file_path, " locale=", TranslationServer.get_locale())
 
@@ -321,6 +323,7 @@ func _interrupt_request(epoch: String, cohort: String) -> void:
 		_publish("_recover", [epoch, cohort])
 
 func _release_control() -> void:
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(), self)
 	if _own_freeze and Util.Player() != null: Util.Player().unfreeze()
 	_own_freeze = false
 

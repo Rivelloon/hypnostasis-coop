@@ -2474,7 +2474,7 @@ func set_no_room_to_move(value: bool) -> void :
 	_no_room_to_move = value
 
 func focus(obj) -> void :
-	if _dead:
+	if _dead and not preload("res://scripts/coop/presentation_view.gd").active(self):
 		return
 	_cam_rotation_before_focus = cam.global_rotation
 	_cam_position_before_focus = cam.position
@@ -2801,6 +2801,7 @@ func take_damage(damage: float, slow_multipler = 1, damage_type = G.DamageType.N
 
 
 func _leave_cutscene_for_death() -> void :
+	if preload("res://scripts/coop/presentation_view.gd").active(self): return
 	var session = get_node_or_null("/root/MPSession")
 	var view = get_viewport().get_camera_3d()
 	if session != null and session.is_online() and view != null and view != cam and view != get_node_or_null("CoopSpectator"):
@@ -2835,12 +2836,12 @@ func die():
 	collision_standing.process_mode = Node.PROCESS_MODE_DISABLED
 	Util.timer(self, 0.5, 
 	func():
-		if not _dead: return
+		if not _dead or preload("res://scripts/coop/presentation_view.gd").active(self): return
 		var tween = create_tween()
 		tween.tween_property(cam.attributes, "dof_blur_amount", 0.5, 2))
 	Util.timer(self, 2.5, 
 	func():
-		if not _dead: return
+		if not _dead or preload("res://scripts/coop/presentation_view.gd").active(self): return
 		hud.screen_die.show()
 		hud.animation.play("die_fade_in"))
 	animation.play("die1")
@@ -2883,7 +2884,7 @@ func die():
 
 			set_process(true)
 			var spectator = get_node_or_null("CoopSpectator")
-			if not _dead or not cam.current or (spectator != null and spectator.current):
+			if not _dead or not cam.current or preload("res://scripts/coop/presentation_view.gd").active(self) or (spectator != null and spectator.current):
 				return
 			var event_load_game: = Event.new()
 			add_child(event_load_game)
@@ -2930,7 +2931,7 @@ func die_despair():
 
 			set_process(true)
 			var spectator = get_node_or_null("CoopSpectator")
-			if not _dead or not cam.current or (spectator != null and spectator.current):
+			if not _dead or not cam.current or preload("res://scripts/coop/presentation_view.gd").active(self) or (spectator != null and spectator.current):
 				return
 			var event_load_game: = Event.new()
 			add_child(event_load_game)

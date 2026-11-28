@@ -194,6 +194,8 @@ func _read_state(n: Node) -> Dictionary:
 			data.erase(k)
 
 
+	if n is EventTransform and n.coop_transform_in_motion():
+		data.erase("coop_target_pose")
 	if n.has_method("mp_local_state_keys"):
 		for k in n.mp_local_state_keys():
 			data.erase(k)

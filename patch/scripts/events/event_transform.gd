@@ -67,7 +67,7 @@ func custom_activate():
 		var rotation_radians: Vector3 = end_rotation if transform_destination_node else Vector3(deg_to_rad(end_rotation.x), deg_to_rad(end_rotation.y), deg_to_rad(end_rotation.z))
 		var global_mode: bool = transform_destination_node != null or not is_local
 		var basis_scale: Vector3 = target.global_basis.get_scale() if global_mode else target.basis.get_scale()
-		_coop_end = Transform3D(Basis.from_euler(rotation_radians).scaled(basis_scale), end_position)
+		_coop_end = Transform3D(Basis.from_euler(rotation_radians) * Basis.from_scale(basis_scale), end_position)
 		if global_mode and target.get_parent() is Node3D:
 			_coop_end = target.get_parent().global_transform.affine_inverse() * _coop_end
 		target.set_meta("coop_transform_writer", self)
@@ -106,6 +106,11 @@ func _coop_world_target() -> bool:
 	var p = Util.Player()
 	return persist and session != null and session.is_online() and is_instance_valid(target) and target != p and (p == null or not p.is_ancestor_of(target)) and Util.World() != null and Util.World().is_ancestor_of(target)
 
+func coop_transform_in_motion() -> bool:
+	if not is_instance_valid(target) or not target.has_meta("coop_transform_writer"): return false
+	var writer = target.get_meta("coop_transform_writer",null)
+	return is_instance_valid(writer) and writer._tween != null and writer._tween.is_valid() and writer._tween.is_running()
+
 func save_vars(data):
 	super.save_vars(data)
 	if not _coop_world_target() or not target.has_meta("coop_transform_writer"): return
@@ -118,6 +123,10 @@ func save_vars(data):
 func load_vars(data):
 	super.load_vars(data)
 	if not _coop_world_target(): return
+	var network = Util.World().get_node_or_null("NetWorldState")
+	# Live event flag replication must not cut short the authored tween.
+	# Actual checkpoint load still restores the committed final pose.
+	if network != null and network._applying and coop_transform_in_motion(): return
 	var a = data.get("coop_target_pose", [])
 	if not a is Array or a.size() != 12: return
 	for value in a:

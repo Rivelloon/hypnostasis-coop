@@ -147,7 +147,8 @@ func _near(peer: int, kind: String) -> bool:
 
 func _available(kind: String) -> bool:
 	var p = Util.Player()
-	return p != null and not p._dead and not p.is_reading_messages() and not p._is_inventory_open() and not p.in_focus() and (not p.is_frozen() or _own_freeze) and p.inventory_control.grabbed_item_data == null and _near(multiplayer.get_unique_id(), kind)
+	if p != null and p._dead: return preload("res://scripts/coop/presentation_view.gd").dead_ready(p,self)
+	return p != null and not p.is_reading_messages() and not p._is_inventory_open() and not p.in_focus() and (not p.is_frozen() or _own_freeze) and p.inventory_control.grabbed_item_data == null and _near(multiplayer.get_unique_id(), kind)
 
 func _blocked() -> bool:
 	if not online() or _world() == null or _world() != Util.World() or get_tree().paused: return true
@@ -193,15 +194,16 @@ func _request(kind: String, cohort: String) -> void:
 
 func _host_request(peer: int, kind: String, cohort: String) -> void:
 	if kind not in ["arena", "judgement", "exit1", "exit2", "ascend"]: return
+	if not preload("res://scripts/coop/presentation_view.gd").living_actor(_session(),peer): _decline_peer(peer); return
 	if cohort != _cohort() or _mode != "" or _blocked() or _recovery or peer not in _party(): _decline_peer(peer); return
 	if kind == "judgement" and not str(_world()._coop_branch).is_empty(): _decline_peer(peer); return
 	if ROUTES.has(kind) and _world()._coop_branch != ROUTES[kind]: _decline_peer(peer); return
 	for member in _party():
-		if not _near(int(member), kind): _decline_peer(peer); return
+		if not preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),int(member)) and not _near(int(member), kind): _decline_peer(peer); return
 	_mode = "checkpoint"
 	var world_ref := weakref(_world()); var party := _party(); var generation := _nonce()
 	_id = generation
-	_session().get_node("MPSaves").save_checkpoint(func(_header, error):
+	_session().get_node("MPSaves").ensure_presentation_checkpoint(func(_header, error):
 		if _id != generation or _mode != "checkpoint" or _world() != world_ref.get_ref(): return
 		if not str(error).is_empty() or _party() != party:
 			_clear(); _decline_peer(peer); return
@@ -235,6 +237,7 @@ func _event(agree: bool) -> Event:
 
 func _show_choice() -> void:
 	if get_tree().paused or _mode != "voting" or _dialogue_opened or not _available(_kind): return
+	preload("res://scripts/coop/presentation_view.gd").begin(Util.Player(),self)
 	_dialogue_opened = true
 	_world()._coop_show_dialogue(_kind, _event(true), _event(false))
 
@@ -256,7 +259,7 @@ func _vote(id: String, agree: bool) -> void:
 func _host_vote(peer: int, id: String, agree: bool) -> void:
 	if id != _id or _mode != "voting" or peer not in _members or _cohort_id != _cohort(): return
 	if not agree: _publish("_cancel", [id]); return
-	if not _near(peer, _kind): return
+	if not preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) and not _near(peer, _kind): return
 	_votes[peer] = true; _publish("_progress", [id, _votes.keys()])
 	if _votes.size() == _members.size() and not _blocked(): _publish("_prepare", [id])
 
@@ -296,6 +299,7 @@ func _host_prepared(peer: int, id: String, ok: bool) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _present(id: String, branch: String, hard_policy: int) -> void:
 	if id != _id or _mode != "preparing" or _world() != Util.World() or _cohort_id != _cohort(): return
+	preload("res://scripts/coop/presentation_view.gd").begin(Util.Player(),self)
 	_mode = "presenting"; _branch = branch; _hard_policy = hard_policy
 	_acks.clear(); _local_done = false; _presentation_started = Time.get_ticks_msec()
 	_deadline = _presentation_started + 16000
@@ -407,6 +411,7 @@ func _recover_local() -> void:
 	_update_ui()
 
 func _release_control() -> void:
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	if _own_freeze and is_instance_valid(_held_player) and _held_player == Util.Player() and not _was_frozen:
 		_held_player.unfreeze()
 	_own_freeze = false; _held_player = null
@@ -457,7 +462,7 @@ func _process(delta: float) -> void:
 	if _mode == "presenting" and not _local_done:
 		var done := false
 		if _kind == "judgement": done = Time.get_ticks_msec() - _presentation_started > 100 and not _world().anim_judgement.is_playing()
-		elif _kind == "arena": done = Time.get_ticks_msec() - _presentation_started > 650 and Util.Player().global_position.z < -168.0 and not Util.Player()._dead
+		elif _kind == "arena": done = Time.get_ticks_msec() - _presentation_started > 650 and Util.Player().global_position.z < -168.0
 		if done:
 			_local_done = true
 			if multiplayer.is_server(): _host_done(1, _id)

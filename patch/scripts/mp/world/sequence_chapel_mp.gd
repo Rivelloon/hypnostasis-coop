@@ -56,9 +56,11 @@ func _ready_world() -> bool:
 func _available(kind: String) -> bool:
 	if not _ready_world() or get_tree().paused or Readiness.blocked_by_other(_world, self) or _session.is_travel_busy(): return false
 	var p = Util.Player()
-	if p == null or p._dead or p.is_frozen() or p.is_reading_messages() or p.in_focus() or p.in_inspection() or p._is_inventory_open() or p.inventory_control.grabbed_item_data != null: return false
+	if p != null and p._dead:
+		if not preload("res://scripts/coop/presentation_view.gd").dead_ready(p,self): return false
+	elif p == null or p.is_frozen() or p.is_reading_messages() or p.in_focus() or p.in_inspection() or p._is_inventory_open() or p.inventory_control.grabbed_item_data != null: return false
 	if kind == "begin_trial": return not _in_trial and not _sentenced and is_ready_for_trial()
-	return kind == "begin_sentence" and _in_trial and not _sentenced and _on_platform()
+	return kind == "begin_sentence" and _in_trial and not _sentenced and (p._dead or _on_platform())
 func _on_platform() -> bool:
 	var p = Util.Player()
 	var body = _world.get_node("ViewportContainer/Viewport/NavigationRegion3D/venue1_base/StaticBody3D")
@@ -82,6 +84,7 @@ func _request(nonce: String, epoch: String, kind: String) -> void:
 	if multiplayer.is_server(): _host_request(multiplayer.get_remote_sender_id(), nonce, epoch, kind)
 func _host_request(peer: int, nonce: String, epoch: String, kind: String) -> void:
 	if epoch != _epoch or _phase != "" or not _available(kind) or peer not in _party(): return
+	if not preload("res://scripts/coop/presentation_view.gd").living_actor(_session,peer): return
 	if peer != 1 and _ready_peers.get(peer, "") != nonce: return
 	for member in _party():
 		if member != 1 and not _ready_peers.has(member): return
@@ -137,7 +140,7 @@ func _host_prepared(peer: int, epoch: String, token: String, ok: bool) -> void:
 func _begin(epoch: String, token: String) -> void:
 	if not _matches(epoch, token) or _phase != "prepare": return
 	var p = Util.Player()
-	if p == null or p._dead or get_tree().paused or p.is_reading_messages() or p.in_focus() or p.in_inspection() or p._is_inventory_open() or p.inventory_control.grabbed_item_data != null or (_kind == "begin_sentence" and not _on_platform()):
+	if p == null or get_tree().paused or (p._dead and not preload("res://scripts/coop/presentation_view.gd").dead_ready(p,self)) or (not p._dead and (p.is_reading_messages() or p.in_focus() or p.in_inspection() or p._is_inventory_open() or p.inventory_control.grabbed_item_data != null or (_kind == "begin_sentence" and not _on_platform()))):
 		if multiplayer.is_server(): _publish("_recover", [epoch])
 		else:
 			_recover(epoch)
@@ -146,6 +149,7 @@ func _begin(epoch: String, token: String) -> void:
 	_phase = "play"
 	_acks.clear()
 	_label.text = ""
+	preload("res://scripts/coop/presentation_view.gd").begin(p,self)
 	super.emit(_kind)
 	if _kind == "begin_sentence": _release()
 func author_trial_context() -> Dictionary:
@@ -176,6 +180,7 @@ func _settled(epoch: String, token: String) -> void:
 func _cancel(epoch: String, token: String) -> void:
 	if _matches(epoch, token) and _phase in ["vote", "prepare"]: _release(); _clear()
 func _clear() -> void:
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	_phase = ""
 	_token = ""
 	_acks.clear()
@@ -196,10 +201,15 @@ func _left(peer: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _recover(epoch: String) -> void:
 	if epoch != _epoch: return
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	_failed = true
 	_release()
 	_label.text = "请恢复共同存档。" if TranslationServer.get_locale().begins_with("zh") else "Restore the party checkpoint."
 func _process(_delta: float) -> void:
+	var p = Util.Player()
+	if _phase == "play" and p != null and p._dead and preload("res://scripts/coop/presentation_view.gd").active(p):
+		p.cam.global_position = player_spawn.global_position + Vector3.UP * p.STANDING_EYE_HEIGHT
+		p.cam.global_rotation = player_spawn.global_rotation
 	if not _ready_world(): return
 	if not multiplayer.is_server() and _epoch == "" and Time.get_ticks_msec() > _hello_at:
 		_hello_at = Time.get_ticks_msec() + 500

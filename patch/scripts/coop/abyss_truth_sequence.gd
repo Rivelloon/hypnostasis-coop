@@ -147,7 +147,8 @@ func _blocked() -> bool:
 
 func _available() -> bool:
 	var p = Util.Player()
-	if p == null or p._dead or p.is_reading_messages() or p._is_inventory_open() or p.inventory_control.grabbed_item_data != null: return false
+	if p != null and p._dead: return preload("res://scripts/coop/presentation_view.gd").dead_ready(p,self)
+	if p == null or p.is_reading_messages() or p._is_inventory_open() or p.inventory_control.grabbed_item_data != null: return false
 	if p.is_frozen() and not _own_freeze: return false
 	return not p.in_focus() and _near(multiplayer.get_unique_id(), str(_tx.path))
 
@@ -197,6 +198,7 @@ func _descriptor(path: String) -> Dictionary:
 	return result
 
 func _host_request(peer: int, id: String, path: String, cohort: String) -> void:
+	if not preload("res://scripts/coop/presentation_view.gd").living_actor(_session(),peer): _send(peer,"_rejected",[id]); return
 	if cohort != _cohort() or _mode != "" or _recovery or _retired.has(id) or _blocked() or peer not in _party() or not _near(peer, path):
 		print("AbyssTruth: declined ",path," mode=",_mode," near=",_near(peer,path)," blocked=",_blocked()," current_cohort=",cohort==_cohort())
 		_send(peer, "_rejected", [id]); return
@@ -206,7 +208,7 @@ func _host_request(peer: int, id: String, path: String, cohort: String) -> void:
 	_tx = row
 	_tx.id = id
 	_tx.cohort = cohort
-	_session().get_node("MPSaves").save_checkpoint(func(_header, error):
+	_session().get_node("MPSaves").ensure_presentation_checkpoint(func(_header, error):
 		if _mode != "checkpoint" or _tx.get("id", "") != id: return
 		if str(error) != "" or _cohort() != cohort:
 			print("AbyssTruth: cannot checkpoint ",path," reason=",error," current_cohort=",cohort==_cohort())
@@ -251,7 +253,7 @@ func _vote(id: String, agree: bool) -> void:
 func _host_vote(peer: int, id: String, agree: bool) -> void:
 	if _mode != "voting" or id != _tx.get("id", "") or peer not in _members: return
 	if not agree: _publish("_cancel", [id]); return
-	if not _near(peer, _tx.path): return
+	if not preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) and not _near(peer, _tx.path): return
 	_votes[peer] = true
 	if _votes.size() == _members.size():
 		if _blocked(): _publish("_cancel", [id]); return
@@ -296,6 +298,7 @@ func _current(id: String) -> bool:
 func _commit(id: String, positions: Dictionary, water_positions: Dictionary) -> void:
 	if _mode != "preparing" or _tx.get("id", "") != id or _recovery: return
 	_mode = "presenting"
+	preload("res://scripts/coop/presentation_view.gd").begin(Util.Player(),self)
 	_mutated = true
 	_deadline = Time.get_ticks_msec() + 35000
 	var action: String = _tx.action
@@ -360,6 +363,7 @@ func _cancel(id: String) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _recover(id: String) -> void:
 	if id != _tx.get("id", ""): return
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	_recovery = true
 	_mode = ""
 	_request_pending = ""
@@ -372,6 +376,7 @@ func _release_control() -> void:
 	_own_freeze = false
 
 func _clear() -> void:
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	_release_control()
 	if not str(_tx.get("id", "")).is_empty(): _retired[_tx.id] = true
 	_tx.clear()
@@ -401,9 +406,6 @@ func _process(delta: float) -> void:
 	if not multiplayer.is_server() and not _hello_done and _mode == "" and not _blocked() and Time.get_ticks_msec() >= _hello_at:
 		_hello.rpc_id(1, _hello_nonce, _cohort())
 		_hello_at = Time.get_ticks_msec() + 1500
-	if _mode == "presenting" and Util.Player() != null and Util.Player()._dead:
-		if multiplayer.is_server(): _publish("_recover", [str(_tx.id)])
-		else: _abort.rpc_id(1, str(_tx.id))
 	if not multiplayer.is_server(): return
 	if _mode not in ["", "checkpoint"] and _party() != _members:
 		_publish("_cancel" if not _mutated else "_recover", [str(_tx.id)]); return

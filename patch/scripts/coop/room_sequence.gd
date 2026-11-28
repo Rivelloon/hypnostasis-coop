@@ -152,14 +152,15 @@ func _inside(actor: Node) -> bool:
 	return pos.x >= 0.3 and pos.x <= 8.8 and pos.z >= -15.7 and pos.z <= 0.0 and pos.y >= 0.1 and pos.y <= 2.1
 
 func _has_item() -> bool:
-	if Util.Player() == null: return false
+	if Util.Player() == null or Util.Player()._dead: return false
 	for item in Util.Player().inventory_data.item_datas.values():
 		if item.unique_name == ITEM: return true
 	return false
 
 func _available() -> bool:
 	var p = Util.Player()
-	if p == null or p._dead or p.is_reading_messages() or p._is_inventory_open() or p.inventory_control.grabbed_item_data != null: return false
+	if p != null and p._dead: return preload("res://scripts/coop/presentation_view.gd").dead_ready(p,self)
+	if p == null or p.is_reading_messages() or p._is_inventory_open() or p.inventory_control.grabbed_item_data != null: return false
 	if p.is_frozen() and not _own_freeze: return false
 	if p.in_focus() and p._focus_object != _focus_anchor: return false
 	return _inside(p) if _stage == 0 else true
@@ -213,13 +214,14 @@ func _request_declined(stage: int) -> void:
 
 func _host_request(peer: int, stage: int) -> bool:
 	if stage != _stage or _blocked() or peer not in _party() or _recovery: return false
+	if not preload("res://scripts/coop/presentation_view.gd").living_actor(_session(),peer): return false
 	if stage == 0:
 		if _mode != "" or not _inside(_actor(peer)): return false
 		_mode = "checkpoint"
 		# The save freezes all participants before any item/world mutation.
 		# MPSaves owns the lock during this phase; making our phase busy too would
 		# reject its own asynchronous gathering of the host inventory.
-		_session().get_node("MPSaves").save_checkpoint(func(_header, error):
+		_session().get_node("MPSaves").ensure_presentation_checkpoint(func(_header, error):
 			if _mode != "checkpoint": return
 			if str(error) != "":
 				_mode = ""
@@ -280,9 +282,9 @@ func _host_vote(peer: int, epoch: String, next_stage: int, agree: bool, has_item
 		if _stage == 0: _publish("_cancel", [_epoch])
 		else: _publish("_recover", [_epoch])
 		return
-	if _stage == 0 and not _inside(_actor(peer)): return
+	if _stage == 0 and not preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) and not _inside(_actor(peer)): return
 	_votes[peer] = true
-	_offers[peer] = has_item
+	_offers[peer] = has_item and preload("res://scripts/coop/presentation_view.gd").living_actor(_session(),peer)
 	if _votes.size() != _members.size(): return
 	if _blocked(): _publish("_cancel", [_epoch]) if _stage == 0 else _publish("_recover", [_epoch]); return
 	if _stage == 0:
@@ -327,7 +329,7 @@ func _host_prepared(peer: int, epoch: String, next_stage: int, ok: bool) -> void
 func _take(epoch: String) -> void:
 	if epoch != _epoch or _stage != 0 or _recovery: return
 	var success := _held != null
-	if not success and Util.Player() != null:
+	if not success and Util.Player() != null and not Util.Player()._dead:
 		for uuid in Util.Player().inventory_data.item_datas.keys():
 			var item = Util.Player().inventory_data.item_datas[uuid]
 			if item.unique_name != ITEM: continue
@@ -365,6 +367,7 @@ func _commit(epoch: String, stage: int, positions: Dictionary) -> void:
 	_mode = "presenting"
 	_deadline = Time.get_ticks_msec() + 15000
 	_update_ui()
+	preload("res://scripts/coop/presentation_view.gd").begin(Util.Player(),self)
 	match stage:
 		1:
 			_source().coop_environment(true)
@@ -380,6 +383,7 @@ func _commit(epoch: String, stage: int, positions: Dictionary) -> void:
 			await get_tree().create_timer(1.5, false).timeout
 			if epoch != _epoch or _recovery: return
 			_laptop().coop_mirror_reveal()
+			if Util.Player()._dead: _release_control()
 		5:
 			_release_control()
 			Util.Player().global_position = positions.get(multiplayer.get_unique_id(), _laptop().end_seq_teleport_destination.global_position)
@@ -465,6 +469,7 @@ func _release_freeze() -> void:
 	_own_freeze = false
 
 func _release_control() -> void:
+	preload("res://scripts/coop/presentation_view.gd").end(Util.Player(),self)
 	if Util.Player() != null and Util.Player().in_focus() and Util.Player()._focus_object == _focus_anchor: Util.Player().unfocus()
 	_release_freeze()
 	if is_instance_valid(_focus_anchor): _focus_anchor.queue_free()
@@ -525,9 +530,6 @@ func _process(delta: float) -> void:
 	if not multiplayer.is_server() and not _hello_done and _mode == "" and not _recovery and not get_tree().paused and Time.get_ticks_msec() >= _hello_at:
 		_hello.rpc_id(1, _hello_nonce, _cohort())
 		_hello_at = Time.get_ticks_msec() + 2000
-	if _mode != "" and _stage > 0 and not _recovery and Util.Player() != null and Util.Player()._dead:
-		if multiplayer.is_server(): _publish("_recover", [_epoch])
-		else: _abort_request.rpc_id(1, _epoch)
 	if not multiplayer.is_server(): return
 	if _mode != "" and _mode != "checkpoint" and _party() != _members:
 		_publish("_recover", [_epoch])
@@ -585,7 +587,7 @@ func _update_ui() -> void:
 	var zh := TranslationServer.get_locale().begins_with("zh")
 	_ui.visible = _recovery or _mode in ["voting", "playing"]
 	if _recovery:
-		_ui.text = "剧情已中断，入口已解锁。请按 F10，全队恢复开始前的检查点与物品。" if zh else "Sequence interrupted; entrance unlocked. F10: restore the pre-sequence party checkpoint and items."
+		_ui.text = "剧情已中断，入口已解锁。请按 F10，全队恢复最近有效的整队检查点与物品。" if zh else "Sequence interrupted; entrance unlocked. F10: restore the last complete party checkpoint and items."
 	elif _mode == "voting":
 		if _next_stage == 1:
 			_ui.text = "进入房间并关闭其他界面 · F6 准备 · F7 取消" if zh else "Gather inside and close other screens. F6: ready. F7: cancel."

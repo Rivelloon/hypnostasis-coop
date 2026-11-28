@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 		_online_before = false
 		return
 	_online_before = true
-	if Util.World() == null or not Util.World().is_node_ready() or Util.Player() == null: return
+	if Util.World() == null or Util.World() != get_tree().current_scene or not Util.World().is_inside_tree() or not Util.World().is_node_ready() or Util.Player() == null or not Util.Player().is_inside_tree(): return
 	if saves().loading() or saves().requires_checkpoint(): return
 	restore_travel_death()
 	if not multiplayer.is_server(): return
@@ -69,9 +69,10 @@ func _process(delta: float) -> void:
 		var identity := pid(peer)
 		var p = player_for(peer)
 		if identity.is_empty() or p == null: continue
+		if peer != multiplayer.get_unique_id() and not p._has_state: continue
 		var down: bool = bool(p._dead) if peer == multiplayer.get_unique_id() else p.is_dead()
 		if not down:
-			if states.has(identity) and states[identity].phase == "down":
+			if states.has(identity) and states[identity].phase == "down" and not session().is_travel_busy():
 				states.erase(identity); changed = true
 			continue
 		if not states.has(identity):
@@ -109,11 +110,16 @@ func _refresh_remotes() -> void:
 func capture_travel_death() -> void:
 	var p = Util.Player()
 	_travel_downed = is_instance_valid(p) and p._dead
+	if is_instance_valid(p):
+		var spectator = p.get_node_or_null("CoopSpectator")
+		if spectator != null:
+			spectator.release_view()
+			spectator.queue_free()
 
 func restore_travel_death() -> void:
 	if saves().loading() or (not _travel_downed and not is_dead(multiplayer.get_unique_id())): return
 	var p = Util.Player()
-	if not is_instance_valid(p) or not p.is_node_ready(): return
+	if not is_instance_valid(p) or not p.is_inside_tree() or not p.is_node_ready() or Util.World() != get_tree().current_scene: return
 	p.set_health(0)
 	if not p._dead: p.die()
 

@@ -570,7 +570,7 @@ var _clean_death_until: = -1.0
 
 func _track_local_death() -> void :
 	var p: = Util.Player()
-	if p == null:
+	if p == null or not p.is_inside_tree() or Util.World() != get_tree().current_scene:
 		return
 	var now: = Time.get_ticks_msec() / 1000.0
 	if not p._dead:
@@ -586,12 +586,15 @@ func _track_local_death() -> void :
 		var view = p.get_viewport().get_camera_3d()
 		var cinematic: bool = view != null and view != p.cam and view != p.get_node_or_null("CoopSpectator")
 		var tutorials = get_node_or_null("TutorialPresenter")
-		if cinematic or (tutorials != null and tutorials.is_presenting()):
-			p.hud.screen_die.hide()
+		if cinematic or preload("res://scripts/coop/presentation_view.gd").active(p) or (tutorials != null and tutorials.is_presenting()):
+			if Util.World() == null or not Util.World().is_ending: p.hud.screen_die.hide()
+			if preload("res://scripts/coop/presentation_view.gd").active(p):
+				preload("res://scripts/coop/presentation_view.gd").adjust_dead(p)
+				p.cam.attributes.dof_blur_amount = 0.0
 			if _is_downed_message(p.hud): p.hud.end_multiple_messages()
 		else:
 			_replace_death_prompt(p)
-		if is_online() and not _group_reloading and now - _local_died_at > 3.0 and not p.has_node("CoopSpectator"):
+		if is_online() and not _group_reloading and not is_travel_busy() and now - _local_died_at > 3.0 and not p.has_node("CoopSpectator"):
 			var camera = preload("res://scripts/coop/spectator_camera.gd").new()
 			camera.name = "CoopSpectator"
 			camera.session = self
@@ -609,14 +612,15 @@ func _net_revive() -> void :
 	return
 
 func _revive_local(p: Node) -> void :
+	var screen_was_up: bool = p.hud.screen_die.visible
+	p._dead = false # Releasing spectator must not bring the death cover back.
 	var spectator = p.get_node_or_null("CoopSpectator")
 	if spectator != null:
 		spectator.release_view()
 		spectator.queue_free()
-	var screen_was_up: bool = p.hud.screen_die.visible
-	p._dead = false
 	get_node("PartyLife")._travel_downed = false
 	p._trauma = 0
+	if not preload("res://scripts/coop/presentation_view.gd").active(p): p._frozen = false
 	p.velocity = Vector3.ZERO
 	p.animation.stop()
 	if _alive_collision.x >= 0:
@@ -796,6 +800,7 @@ var _menu_held_player: Node
 var _menu_held_mode: = Node.PROCESS_MODE_INHERIT
 
 func _keep_world_running() -> void :
+	if Util.Player() != null and (not Util.Player().is_inside_tree() or Util.World() != get_tree().current_scene): return
 	var coop_saves = get_node_or_null("MPSaves")
 	var barrier = get_node_or_null("SceneBarrier")
 	var recovery = get_node_or_null("RecoveryPanel")
@@ -1195,6 +1200,8 @@ func _send_player_state(delta: float) -> void :
 		return
 	var p: = Util.Player()
 	if p != null and p.is_inside_tree():
+		# Restore carried death before the first pose packet in a new world.
+		get_node("PartyLife").restore_travel_death()
 		_watch_actions(p)
 	_send_accum += delta
 	if _send_accum < SEND_INTERVAL:

@@ -125,7 +125,7 @@ func _show(lines: Array[String]) -> void:
 	var hud = Util.Player().hud
 	if not hud.message_queue.is_empty():
 		var data: Dictionary = catalog[_active]
-		hud.message_queue.back().set_meta(&"coop_journal_source", {"kind":"event" if data.has("code") else "tutorial", "code":str(data.get("code","")), "source":_active, "scene":Util.World().scene_file_path, "scope":"shared"})
+		hud.message_queue.back().set_meta(&"coop_journal_source", {"kind":"event" if data.has("code") else "tutorial", "code":str(data.get("code","")), "source":_active, "scene":Util.World().scene_file_path, "scope":"private"})
 
 func serialize_player() -> Dictionary:
 	return {"seen":seen.duplicate()}
@@ -139,3 +139,24 @@ func restore_player(data: Dictionary) -> void:
 	seen = data.get("seen",{}).duplicate()
 	for key in catalog:
 		if not seen.has(key) and key not in _queue: _queue.append(key)
+
+static func valid_saved(data: Variant, campaign: bool) -> bool:
+	if not data is Dictionary or data.size() > 128: return false
+	var items = data if campaign else data.get("seen",{})
+	if not items is Dictionary or items.size() > 128: return false
+	for key in items:
+		if not key is String or key.length()>160 or not (key.begins_with("message:tutorial_") or key.begins_with("symbol:")): return false
+		if not campaign:
+			if items[key] != true: return false
+			continue
+		var row = items[key]
+		if not row is Dictionary: return false
+		if key.begins_with("symbol:"):
+			if not _whole_number(row.get("symbol")) or row.symbol < 0 or row.symbol >= TransformationCircle.Symbol.size() or key != "symbol:"+str(int(row.symbol)): return false
+		else:
+			if not row.get("code") is String or key != "message:"+row.code or not _whole_number(row.get("count")) or row.count < 0 or row.count > 64 or not row.get("simple") is bool: return false
+	return true
+
+static func _whole_number(value: Variant) -> bool:
+	# CheckpointStore's JSON round-trip represents even integral numbers as float.
+	return (value is int or value is float) and is_finite(float(value)) and float(value) == floor(float(value))

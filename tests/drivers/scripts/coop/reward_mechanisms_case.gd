@@ -14,6 +14,8 @@ func _ready() -> void:
 		if arg.begins_with("--reward-mechanisms="):mode=arg.get_slice("=",1)
 	if mode=="":set_process(false);return
 	players=3;case_name="reward_"+mode
+	# Readiness sampling also runs on clients; run() itself is host-only.
+	scene=CARD_MAP if mode=="card" else APARTMENT
 func source() -> Node:
 	var target="reward_card_upgrade.gd" if mode=="card" else "reward_rabbit.gd"
 	for n in Util.World().find_children("*","Node",true,false):
@@ -56,6 +58,15 @@ func act(action: String,value: int=0) -> void:
 func inspect() -> void:
 	var s=source()
 	var row={"state":s.coop_reward_state(),"busy":s.get_node("CoopRewardTransaction").is_busy(),"context":s.get_node("CoopRewardTransaction").context(),"keys":session().get_node("SharedProgress")._read_keychain(Util.Player()),"tablet":item_count("small_tablet_rabbit"),"drops":tablets().size()}
+	var tx=s.get_node("CoopRewardTransaction")
+	# Base ready() also checks a host-only initial-checkpoint flag; clients
+	# leave that flag set. Use the actual per-endpoint product readiness here.
+	row.source_ready=Ready.ready(session(),Util.World()) and Util.World().scene_file_path==scene and not get_tree().paused and not saves()._inventory_busy() and session().get_node("SharedItems").ready_for_checkpoint() and tx.context()!="" and (multiplayer.is_server() or tx._state_context==tx.context())
+	row.readiness_details={"scene":scene,"world":Util.World().scene_file_path,"ready":ready(scene),"inventory_busy":saves()._inventory_busy(),"items_ready":session().get_node("SharedItems").ready_for_checkpoint(),"state_context":tx._state_context,"peers":session().peers_in_scene().size(),"world_ready":Ready.ready(session(),Util.World()),"paused":get_tree().paused,"initial":get_node("/root/CoopBootstrap")._need_initial_checkpoint}
+	row.blockers=[]
+	for group in ["CoopInventoryTransactions","CoopNarrativeSequences"]:
+		for service in get_tree().get_nodes_in_group(group):
+			if service.has_method("is_busy") and service.is_busy():row.blockers.append(str(service.get_path()))
 	if multiplayer.is_server():rows[1]=row
 	else:report_rows.rpc_id(1,row)
 @rpc("any_peer","call_remote","reliable")
@@ -153,6 +164,20 @@ func run_rabbit() -> void:
 	var validate=load("res://scripts/coop/reward_transaction.gd")
 	check(validate.valid_receipts({"tablet":true}) and not validate.valid_receipts({"tablet":"true"}),"receipt types validated")
 	finish(not failed)
+func card_party_ready() -> bool:
+	# Loading the player is earlier than receiving the source's current
+	# authoritative password/receipt snapshot. Do not type six characters in
+	# one script frame against a source that is still being restored.
+	var end=Time.get_ticks_msec()+15000
+	while Time.get_ticks_msec()<end:
+		rows.clear();inspect.rpc()
+		await until(func():return rows.size()==players,3)
+		var ok=rows.size()==players
+		for row in rows.values():ok=ok and row.source_ready and row.blockers.is_empty() and row.state.password==source().correct_password
+		if ok:return check(true,"all peers accepted authoritative card state and idle generation")
+		await delay(.1)
+	print("CARD_READINESS_FAILED ",JSON.stringify(rows))
+	return check(false,"all peers accepted authoritative card state and idle generation")
 func run_card() -> void:
 	act.rpc("near_card");send(int(roster[1]),"card_fixture");await delay(2)
 	clear_dialogue.rpc()
@@ -168,6 +193,7 @@ func run_card() -> void:
 	for row in rows.values():check(row.keys.get("security_keycard_lv1",0)==1 and not row.keys.has("security_keycard_lv2"),"interrupted upgrade retains shared original card")
 	if not await restore_group(0,scene):finish(false);return
 	act.rpc("near_card");await delay(.7)
+	if not await card_party_ready():finish(false);return
 	send(int(roster[1]),"wrong");await delay(1.5);clear_dialogue.rpc()
 	check(source()._coop_reward_receipts.is_empty(),"wrong password has no reward")
 	send(int(roster[1]),"card",2)
@@ -178,12 +204,15 @@ func run_card() -> void:
 	for row in rows.values():check(row.keys.get("security_keycard_lv2",0)==1 and not row.keys.has("security_keycard_lv1"),"one shared upgrade replaces old card")
 	if not await save_group(1) or not await restore_group(1,scene):finish(false);return
 	act.rpc("near_card");await delay(.6)
+	if not await card_party_ready():finish(false);return
 	act.rpc("card",3)
 	if not await settled_after():finish(false);return
 	if not await gather("lv3"):finish(false);return
 	for row in rows.values():check(row.keys.get("security_keycard_lv3",0)==1 and not row.keys.has("security_keycard_lv2"),"competing upgrades produce one shared level3 card")
 	if not await save_group(2) or not await restore_group(2,scene):finish(false);return
-	act.rpc("near_card");await delay(.6);act.rpc("card",3)
+	act.rpc("near_card");await delay(.6)
+	if not await card_party_ready():finish(false);return
+	act.rpc("card",3)
 	if not await settled_after():finish(false);return
 	if not await gather("restored_lv3"):finish(false);return
 	for row in rows.values():check(row.keys.get("security_keycard_lv3",0)==1 and row.state.receipts.has("2") and row.state.receipts.has("3"),"card and both receipts survive same-map load/retry")

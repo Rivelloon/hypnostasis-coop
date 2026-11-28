@@ -2,7 +2,7 @@
   "launch_allowed": false,
   "reason": "2026-11-28 user authorized common reward lifecycle fixes, preserved gameplay rules, isolated consolidated batch then Desktop installer refresh; real Steam and player profiles untouched.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/reward-transactions-26923420.json",
+  "accepted_increment": "metadata/tablet-focus-26923420.json",
   "allowed_production_sources": {
     "scripts/coop/reward_sacrifice.gd": "ceb69e06942f386bccdc603beba843b9af950382c971ae64292f645734f1814c",
     "scripts/coop/reward_transaction.gd": "f0d8d0990d40304175af41854f6f5df339454db139d61b0727ec3e2f431b009e",
@@ -119,7 +119,7 @@
     "scripts/events/event_message.gd": "7719cc569fc22fef3dac990805853d0b5ee7bf5e90c354a564745362ccf5290c",
     "scripts/npc/mannequin7.gd": "93113de33ff03933adbd33e8525628ce905562efe2fdc571ad9451ce1eb5b5e8",
     "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
-    "scripts/player/player.gd": "013e1f6430270f74f961f49e868bfe20e833087cc2cb93bb3bd034f12cb9d1dc",
+    "scripts/player/player.gd": "6fad020632977b7e3445515bf4738293b1e08e8db6825d5e685e54fdee3439b2",
     "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
     "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
     "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
@@ -212,6 +212,8 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "tablet-focus-cold-3-26923420-a": {"authorized_on": "2026-11-28","game_build": "26923420","spec_sha256": "00fff70253cc32af138018c756da05256e6d18dfeb30feabbcb729d326c95136"},
+    "tablet-focus-3-26923420-a": {"authorized_on": "2026-11-28","game_build": "26923420","spec_sha256": "9b27df7bef5b55753631e5d4ef248b09e96f80ca24d4ce597a7ef6a311ec441d","reason": "User reported final tablet submitter loses controls; reproduce and repair interaction lifecycle in isolated original-engine multiplayer case."},
     "reward-fault-3-26923420-a": {"game_build": "26923420", "spec_sha256": "fee6e63ae0f9f64da305c3884daf4c90fccc59209f7588792c036663a2c8a642"},
     "reward-sacrifice-2-26923420-a": {"game_build": "26923420", "spec_sha256": "86565d24162fc1f5045055b9b05c4eb9355c0d857b921543a67cf1635da72f46"},
     "reward-cold-3-26923420-a": {"game_build": "26923420", "spec_sha256": "28574a939ff50816449fff0dd05d8e296281bf9f49099f58344bff1fcaf15e8c"},

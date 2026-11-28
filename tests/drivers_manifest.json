@@ -1,10 +1,11 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/tablet_focus_case.gd": "4268f73dde5710ab62b48ec116a791ad4e94f606d8712c6ca142800b69e9fb8f",
     "scripts/coop/reward_sacrifice_case.gd": "6183c93aeead47d81bcdaf93499845f6768c77234c1bc4740c5dd0151becd460",
     "scripts/coop/reward_transaction_fault.gd": "9b63d434c6b7de5a1ddefe100d1a73111170ae436eaa1ea96c4914802b4594e1",
     "scripts/coop/reward_npc_case.gd": "348dcb0ec636d61bb77d18f9f90619dfbddd73836cac9803fafa2e314f162575",
-    "scripts/coop/reward_mechanisms_case.gd": "55bd3fdb9b5600616866b77686f669516936ae9eda45c7445434b75e017c2033",
+    "scripts/coop/reward_mechanisms_case.gd": "27b9a772d34995e86baac6a3e0764204fb4f36857c13aa0aede15edaac683400",
     "scripts/coop/corvid_reward_case.gd": "d56fe94770016c66354d2082261cbd0d8e61ad2b39d051373b20a0f4f9c67544",
     "scripts/coop/pause_load_menu_case.gd": "7274ffa48886d783280854fd218bfb03d816862b40064bfb263db2cbc2e8f0b7",
     "scripts/coop/release_review_case.gd": "0005d525ca8c41e9ff2c502fdfe0e5f642052e967253ad8c1601a0a519f9e3f6",
@@ -85,6 +86,7 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "TabletFocusCase": "res://scripts/coop/tablet_focus_case.gd",
     "RewardSacrificeCase": "res://scripts/coop/reward_sacrifice_case.gd",
     "RewardNpcCase": "res://scripts/coop/reward_npc_case.gd",
     "RewardMechanismsCase": "res://scripts/coop/reward_mechanisms_case.gd",

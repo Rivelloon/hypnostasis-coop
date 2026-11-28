@@ -227,6 +227,8 @@ var _can_play_footstep: bool = false
 var _cam_rotation_before_focus: Vector3
 var _cam_position_before_focus: Vector3
 var _focus_object: Node3D = null
+var _focus_target_id: int = 0
+var _focus_releasing: bool = false
 var _restore_focus_effects: bool = false
 var _saved_vfog_reprojection: float = 0.9
 var _saved_sdfgi_enabled: bool = false
@@ -2476,12 +2478,25 @@ func set_no_room_to_move(value: bool) -> void :
 func focus(obj) -> void :
 	if _dead and not preload("res://scripts/coop/presentation_view.gd").active(self):
 		return
+	if not is_instance_valid(obj) or not obj.is_inside_tree() or obj.is_queued_for_deletion() or _focus_releasing:
+		return
+	if _focus_target_id == obj.get_instance_id():
+		return
+	if _focus_target_id != 0:
+		unfocus()
 	_cam_rotation_before_focus = cam.global_rotation
 	_cam_position_before_focus = cam.position
 
 
 
 	_focus_object = obj
+	_focus_target_id = obj.get_instance_id()
+	# A same-frame focus replacement reuses the original environment baseline.
+	_restore_focus_effects = false
+	# A synchronized unlock can delete the focus anchor before another input.
+	# Its Node reference then becomes null, but eye.hide() and camera effects
+	# remain. Release while the target still exists, on every affected peer.
+	obj.tree_exiting.connect(_focus_target_exiting.bind(_focus_target_id), CONNECT_ONE_SHOT)
 	eye.hide()
 	Cursor.set_mode(Cursor.MODE_VISIBLE)
 	set_crosshair(CrosshairDisplay.NONE)
@@ -2495,18 +2510,34 @@ func focus(obj) -> void :
 		Util.Env().sdfgi_enabled = false
 		_focus_env_active = true
 
+func _focus_target_exiting(identity: int) -> void:
+	if identity == _focus_target_id:
+		unfocus()
+
 func unfocus() -> void :
-	if _focus_object.has_method("on_unfocus"):
-		_focus_object.on_unfocus()
-	elif _focus_object.get_parent().has_method("on_unfocus"):
-		_focus_object.get_parent().on_unfocus()
+	# Original completion callbacks may also call this after target removal.
+	# Keep it idempotent without releasing unrelated freeze/reading states.
+	if _focus_releasing or (_focus_target_id == 0 and not is_instance_valid(_focus_object)):
+		return
+	_focus_releasing = true
+	if is_instance_valid(_focus_object):
+		var exiting := _focus_target_exiting.bind(_focus_target_id)
+		if _focus_object.tree_exiting.is_connected(exiting):
+			_focus_object.tree_exiting.disconnect(exiting)
+		if _focus_object.has_method("on_unfocus"):
+			_focus_object.on_unfocus()
+		elif is_instance_valid(_focus_object.get_parent()) and _focus_object.get_parent().has_method("on_unfocus"):
+			_focus_object.get_parent().on_unfocus()
 	_focus_object = null
+	_focus_target_id = 0
+	_controller_spin_grab = null
 	cam.position = _cam_position_before_focus
 	cam.global_rotation = _cam_rotation_before_focus
 	eye.show()
 	Cursor.set_icon(null)
 	Cursor.set_mode(Cursor.MODE_CAPTURED)
 	_restore_focus_effects = true
+	_focus_releasing = false
 
 
 

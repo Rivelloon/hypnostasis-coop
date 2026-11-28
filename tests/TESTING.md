@@ -1,5 +1,7 @@
 # 如何运行、解释和继续测试
 
+2026-11-28 石板收尾专项：`tablet-focus-3-26923420-a.json` 使用实际公寓门，分别让客机和房主最后提交，检查 `eye.visible`、环境状态、实际 utility 输入和刀具可见性，并读回完成档。不要仅以 `in_focus()==false` 判断交互已完整清理。运行包见本轮元数据；基线 A 不充分断言、B 真实复现与后续修复回归分别记录。详见 [专题](../docs/game/石板提交与交互目标销毁-2026-11-28.md)。
+
 ## 2026-11-28 共性奖励事务
 
 新增 `reward-rabbit/card/npc/sacrifice/fault/cold-*-26923420-a.json`，与 `corvid-reward-3`、`economy-core/sources/fault/shops`、`party-loot-rounds`、`pause-load-menu`、`feedback-source-audit-1` 合并验收。当前保留 `.local/reward-tx-runtime-d` 和 `.local/reward-tx-overlay-d`；其他电脑按正常构建流程从合法原版生成，不需要个人存档。逐用例复用这一包，输出独立证据目录，禁止每个测试重新复制完整游戏。

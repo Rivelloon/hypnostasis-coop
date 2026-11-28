@@ -74,9 +74,11 @@ $errText = $stderr.Result
 [IO.File]::WriteAllText((Join-Path $work 'evidence/boot.stderr.log'), $errText)
 Assert-Check ($process.ExitCode -eq 0 -and $outText.Contains('COOP_BOOT: original campaign mod')) 'default executable discovers co-op pack without main-pack argument'
 Assert-Check ($outText.Contains('steamInitEx raw result:') -and $outText.Contains('Steamworks: initialized.')) 'Steam API initializes from installed entry'
-$knownExitLines = @('ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin','ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin')
+# Exact native shutdown diagnostics also retained by earlier original-engine
+# runs. Do not suppress other resource counts, script errors or loading errors.
+$knownExitLines = @('ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin','ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin','ERROR: 2 resources still in use at exit (run with --verbose for details).')
 $unexpected = @(($outText + "`n" + $errText) -split "`r?`n" | Where-Object { $_ -match 'SCRIPT ERROR|Parse Error|Failed loading resource|ERROR:' -and $_ -notin $knownExitLines })
-Assert-Check ($unexpected.Count -eq 0) 'production boot has no unexpected engine errors (two known native exit diagnostics retained)'
+Assert-Check ($unexpected.Count -eq 0) 'production boot has no unexpected engine errors (exact known native exit diagnostics retained)'
 Copy-Item -LiteralPath $marker -Destination (Join-Path $work 'evidence/install-marker.json')
 $packHold = Join-Path $work 'pack-held-for-recovery.pck'
 Move-Item -LiteralPath $pack -Destination $packHold

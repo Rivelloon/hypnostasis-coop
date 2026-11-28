@@ -51,6 +51,7 @@ func op(action: String,data: Variant=null) -> void:
 		"fixture_event":
 			var event=EventItem.new();event.name="EconomyEventFixture";event.method=EventItem.Method.GIVE
 			event.item=Items.item_table["ammo_9mm"].duplicate(true);event.item.quantity=7
+			event.one_shot=true
 			Util.World().add_child(event)
 		"vending": Util.World().get_node(str(data)).event_loot.custom_activate()
 		"orb": Util.World().get_node(data.path)._apply(data.choice)
@@ -95,7 +96,16 @@ func op(action: String,data: Variant=null) -> void:
 				if item.unique_name in ["first_aid_kit","gauze","powder_white"]: p.inventory_data.clear_item_data(item,uuid)
 		"grant_event":
 			var source=Util.World().get_node(str(data))
-			source.custom_activate()
+			if not source._disabled:
+				source.set_callback(func():
+					source.set_meta("fixture_completed",int(source.get_meta("fixture_completed",0))+1)
+					check(source.get_meta("fixture_completed")==1,"scripted event completion delivered once after confirmation")
+				)
+				source.activate()
+				if not multiplayer.is_server():check(not source._disabled and not source.has_meta("fixture_completed"),"client event does not advance before host response")
+			else:
+				source.activate()
+				check(source.get_meta("fixture_completed",0)==1,"one-shot repeat does not replay completion")
 		"local_validate":
 			check(claims().valid(claims().serialize_player(),false),"personal ledger validates")
 			check(Wallet.valid(wallet().account.serialize()) if multiplayer.is_server() else true,"wallet validates")
@@ -293,6 +303,7 @@ func fault_case() -> void:
 	if not await restore_group(2,TUTORIAL):return
 	var after=await snap("fault_recovered")
 	for peer in roster:check(after[peer].counts==before[peer].counts and after[peer].claims==before[peer].claims,"unknown delivery rolls back whole inventory and receipt")
+	if not check(await until(quiet,15),"restored reward generation fully accepted before new pickup"):return
 	op.rpc("near",path);await delay(.5);send(guest,"pickup",path)
 	check(await until(func():return not claims().is_busy() and not claims().sources.is_empty(),8),"retry succeeds after coherent restore")
 

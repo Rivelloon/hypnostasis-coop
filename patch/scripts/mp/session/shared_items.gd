@@ -196,6 +196,17 @@ func _peer_confirmed(peer: int, context: String) -> bool:
 	var nonce: String = str(_announced[peer].get("nonce", ""))
 	return not nonce.is_empty() and _confirmed.get(peer, {}) == _begin_identity(_ledger.campaign_id, _token, context, nonce)
 
+## Local restored inventory readiness precedes the campaign-token handshake.
+## Mutations must use the accepted generation, never an old token paired with
+## a new scene/load context. This does not require every other player to ACK.
+func transaction_context() -> String:
+	var delivery := _delivery_context()
+	if delivery.is_empty() or not _local_ready or _ready_player!=Util.Player() or _campaign.is_empty():return ""
+	if _host():
+		if not _peer_confirmed(_me(),delivery):return ""
+	elif _local_begin!=_begin_identity(_campaign,_token,delivery,_ready_nonce):return ""
+	return _token+"|"+delivery
+
 ## Save admission must precede freeze: freezing first would stop this handshake.
 ## A sent begin is not proof the recipient accepted its campaign and receipts.
 func ready_for_checkpoint() -> bool:

@@ -54,7 +54,7 @@ Assert-Check (([IO.File]::ReadAllText($marker)) -eq $markerText) 'repeat install
 $start = New-Object Diagnostics.ProcessStartInfo
 $start.FileName = $fixture
 $start.WorkingDirectory = $gameDir
-$start.Arguments = '--headless --audio-driver Dummy --max-fps 60 --quit-after 180'
+$start.Arguments = '--headless --audio-driver Dummy --max-fps 60 --quit-after 180 -- --coop-disable-achievements'
 $start.UseShellExecute = $false
 $start.CreateNoWindow = $true
 $start.RedirectStandardOutput = $true

@@ -384,7 +384,7 @@ func emit(s: String):
 			_scarab_shots_given = 0
 			Util.multiple_messages(["Suit yourself."])
 		"scarab_give_reward":
-			_coop_scarab_reward()
+			_coop_scarab_reward("challenge")
 		"drink_beer", "drink_champagne", "drink_wine":
 			Util.multiple_messages(["That's LAME!!!!!!", "Stop drinking that shit!!!"])
 		"drink_whiskey":
@@ -454,7 +454,7 @@ func _gamble_resolve_round(player_choice: int) -> void :
 			result_lines.append("Too bad you already got your prize.")
 		else:
 			_gamble_prize_given = true
-			_coop_scarab_reward()
+			_coop_scarab_reward("gamble")
 			result_lines.append("Damn... you actually won.")
 			result_lines.append("NPC_MASKED_GAMBLE_REWARD")
 	else:
@@ -481,7 +481,7 @@ func load_vars(node_data):
 	_gamble_hit_count = node_data.get("_gamble_hit_count", 0)
 	_gamble_prize_given = node_data.get("_gamble_prize_given", false)
 
-func _coop_scarab_reward() -> void:
+func _coop_scarab_reward(reward_tag: String) -> void:
 	var claims=get_node_or_null("/root/MPSession/CampaignItems")
-	if claims!=null and claims.online(): claims.scripted_reward(self,"scarab")
+	if claims!=null and claims.online(): claims.scripted_reward(self,"scarab",1,Callable(),reward_tag)
 	else: Util.Player().give_item("scarab")

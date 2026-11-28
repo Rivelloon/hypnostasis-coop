@@ -1,4 +1,5 @@
 extends "res://scripts/npc/mannequin.gd"
+var _coop_gift_pending := false
 
 func _trade() -> void:
 	var wallet := get_node_or_null("/root/MPSession/PurchaseCoordinator")
@@ -15,10 +16,13 @@ func _buy_secret() -> void:
 func _give_gift() -> void:
 	var claims=get_node_or_null("/root/MPSession/CampaignItems")
 	if claims==null or not claims.online(): super(); return
-	if _gift_given: return
-	claims.scripted_reward(self,GIFT_ITEM)
-	_gift_given=true
-	Util.timer(self,PICKUP_MESSAGE_DELAY,func(): Util.multiple_messages([L10n.tr_msg("mannequin_gift_7")]))
+	if _gift_given or _coop_gift_pending: return
+	_coop_gift_pending=true
+	claims.scripted_reward(self,GIFT_ITEM,1,func():
+		_gift_given=true
+		_coop_gift_pending=false
+		Util.timer(self,PICKUP_MESSAGE_DELAY,func(): Util.multiple_messages([L10n.tr_msg("mannequin_gift_7")]))
+	)
 
 func _interact_trade() -> void:
 	var wallet=get_node_or_null("/root/MPSession/PurchaseCoordinator")

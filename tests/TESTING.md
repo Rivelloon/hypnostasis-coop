@@ -1,5 +1,14 @@
 # 如何运行、解释和继续测试
 
+## 2026-11-28 共性奖励事务
+
+新增 `reward-rabbit/card/npc/sacrifice/fault/cold-*-26923420-a.json`，与 `corvid-reward-3`、`economy-core/sources/fault/shops`、`party-loot-rounds`、`pause-load-menu`、`feedback-source-audit-1` 合并验收。当前保留 `.local/reward-tx-runtime-d` 和 `.local/reward-tx-overlay-d`；其他电脑按正常构建流程从合法原版生成，不需要个人存档。逐用例复用这一包，输出独立证据目录，禁止每个测试重新复制完整游戏。
+
+示例：`python -B tests/tools/run_case.py --spec tests/cases/26923420/reward-rabbit-3-26923420-a.json --runtime .local/reward-tx-runtime-d --inputs .local/reward-tx-overlay-d --output .local/reward-rabbit-next --execute`。冷读用 `reward-cold-3-26923420-a.json` 加 `--resume-from .local/reward-rabbit-next`，必须保留同轮逐端身份与槽位 3，不能复制房主档冒充客机。
+
+故障驱动仅丢指定最终确认；产品规则不放宽。NPC 使用实际节点/语义回调，满包槽位保持合法数量；献祭保留原 SLASH 随机出血，确认原结果后才清除私有夹具的出血，以隔离持续掉血对存读数值比较的干扰。C/D 的 199 产品源完全相同，D 只修私有等待与断言；失败历史不删除。来源清单审查：`python -B tests/tools/audit_reward_sources.py --source-dir <本机原始脚本目录>`。边界与全部获验记录见[专题](../docs/game/奖励事务统一修复-2026-11-28.md)和[证据](../metadata/reward-transactions-26923420.json)。
+
+
 ## 2026-11-27 倒地法阵复活扩展
 
 `altar-downed-26923420-a.json` 四端覆盖混合倒地/死亡、不同生命上限、倒地房主由客机发起及重复读档；`altar-downed_failure-26923420-a.json` 双端注入写盘失败、冻结确认和个人快照丢失，检查不复活、不重置倒计时、旧档不变，再验证成功存档。另复用 `altar-failure-26923420-a.json` 回归彻底死亡与提交后恢复失败，及 `feedback-source-audit-1-26923420-a.json` 加载全部脚本。产品代码相同的 B/C 包分别记账，最终保留 `.local/downed-runtime-c` / `.local/downed-overlay-c`，其他电脑按当前源码重建，不需要本机 profile。夹具显式指定场景、死亡和位置，不代表自然通关或跨电脑验收。版本化记录见 [本轮证据](../metadata/downed-altar-26923420.json)。

@@ -12,6 +12,7 @@ var local_pending := ""
 var epoch := ""
 var recovery := false
 var script_pending: Dictionary = {}
+var _script_callbacks: Dictionary = {}
 var _owed_notice: Dictionary = {}
 var serial := 0
 var local_deadline := 0
@@ -41,8 +42,11 @@ func world() -> Node: return Util.World()
 func online() -> bool: return session().is_online()
 func host() -> bool: return not online() or multiplayer.is_server()
 func key(node: Node) -> String: return world().scene_file_path+"|"+str(world().get_path_to(node))
+func context() -> String:
+	return session().get_node("SharedItems").transaction_context()
 
 func reset_campaign() -> void:
+	_script_callbacks.clear()
 	sources.clear(); receipts.clear(); personal.clear(); pending.clear(); script_pending.clear(); _owed_notice.clear(); local_pending=""; recovery=false; host_orbs=-1
 	epoch="%d-%d" % [Time.get_ticks_usec(),randi()]
 	rounds.clear(); _marked.clear(); _pending_orbs.clear(); _orb_notified=false
@@ -66,6 +70,9 @@ func request(node: Node,kind: String,choice: String) -> void:
 	if node!=null and node.has_meta("coop_pressure_extra"): return
 	if not online() or world()==null or local_pending!="" or is_busy() or saves().has_active_transactions(): return
 	if Util.Player()==null or Util.Player()._dead: return
+	if context()=="":
+		Util.simple_message("队伍正在同步物品，请稍后再试。")
+		return
 	var source:=key(node)
 	if kind=="corpse": source += "|corpse:"+str(node._looted_times_remaining)
 	if kind=="vending": source += "|vending:"+str(node._num_items)
@@ -75,14 +82,15 @@ func request(node: Node,kind: String,choice: String) -> void:
 	serial+=1
 	local_pending="%s:%s:%d" % [saves().player_id,epoch,serial]
 	local_deadline=Time.get_ticks_msec()+10000
-	if host(): _request(1,local_pending,world().scene_file_path,str(world().get_path_to(node)),kind,choice)
-	else: _request_rpc.rpc_id(1,local_pending,world().scene_file_path,str(world().get_path_to(node)),kind,choice)
+	if host(): _request(1,local_pending,world().scene_file_path,str(world().get_path_to(node)),kind,choice,context())
+	else: _request_rpc.rpc_id(1,local_pending,world().scene_file_path,str(world().get_path_to(node)),kind,choice,context())
 
 @rpc("any_peer","call_remote","reliable")
-func _request_rpc(id: String,scene: String,path: String,kind: String,choice: String) -> void:
-	if host(): _request(multiplayer.get_remote_sender_id(),id,scene,path,kind,choice)
+func _request_rpc(id: String,scene: String,path: String,kind: String,choice: String,ctx: String) -> void:
+	if host(): _request(multiplayer.get_remote_sender_id(),id,scene,path,kind,choice,ctx)
 
-func _request(peer: int,id: String,scene: String,path: String,kind: String,choice: String) -> void:
+func _request(peer: int,id: String,scene: String,path: String,kind: String,choice: String,ctx: String) -> void:
+	if ctx=="" or ctx!=context():return
 	if recovery or world()==null or scene!=world().scene_file_path or id.length()>200: return
 	if peer!=1 and peer not in session().peers_in_scene(): return
 	if saves().saving() or saves().loading() or session().get_node("TravelCoordinator").is_busy(): _send(peer,"_rejected",[id,"队伍正在存档或换区，请稍后再试。"]); return
@@ -136,7 +144,7 @@ func _request(peer: int,id: String,scene: String,path: String,kind: String,choic
 	var row:Dictionary=sources[source]
 	item=str(row.item); quantity=int(row.quantity)
 	if identity not in row.members or row.claimed.has(identity): _send(peer,"_rejected",[id,"你已经领取过这里的物品或强化。"]); return
-	var packet:={"id":id,"epoch":epoch,"source":source,"scene":scene,"path":path,"pid":identity,"kind":kind,"choice":choice,"item":item,"quantity":quantity}
+	var packet:={"id":id,"epoch":epoch,"context":ctx,"source":source,"scene":scene,"path":path,"pid":identity,"kind":kind,"choice":choice,"item":item,"quantity":quantity}
 	pending[id]={"peer":peer,"packet":packet,"deadline":Time.get_ticks_msec()+10000,"phase":"grant"}
 	_send(peer,"_grant",[packet])
 
@@ -152,6 +160,7 @@ func _rejected(id: String,message: String) -> void:
 
 @rpc("authority","call_remote","reliable")
 func _grant(packet: Dictionary) -> void:
+	if packet.get("context","")=="" or packet.context!=context():return
 	if packet.id!=local_pending or recovery or world()==null or packet.scene!=world().scene_file_path or packet.pid!=saves().player_id: return
 	var source:=str(packet.source)
 	var ok:=receipts.has(source)
@@ -180,6 +189,7 @@ func _delivered_rpc(packet: Dictionary,ok: bool) -> void:
 	if host(): _delivered(multiplayer.get_remote_sender_id(),packet,ok)
 
 func _delivered(peer: int,packet: Dictionary,ok: bool) -> void:
+	if packet.get("context","")=="" or packet.context!=context():return
 	if recovery or not pending.has(packet.id): return
 	var job:Dictionary=pending[packet.id]
 	if job.peer!=peer or job.packet!=packet or packet.epoch!=epoch: return
@@ -195,6 +205,7 @@ func _delivered(peer: int,packet: Dictionary,ok: bool) -> void:
 
 @rpc("authority","call_remote","reliable")
 func _settled(packet: Dictionary,ok: bool) -> void:
+	if packet.get("context","")=="" or packet.context!=context():return
 	if packet.id!=local_pending: return
 	local_pending=""
 	if not ok: Util.simple_message("背包已满，本次未领取；腾出空间后可再来拿。")
@@ -206,6 +217,7 @@ func _finish_rpc(packet: Dictionary) -> void:
 	if host(): _finish(multiplayer.get_remote_sender_id(),packet)
 
 func _finish(peer: int,packet: Dictionary) -> void:
+	if packet.get("context","")=="" or packet.context!=context():return
 	if not pending.has(packet.id) or pending[packet.id].peer!=peer or pending[packet.id].packet!=packet: return
 	pending.erase(packet.id)
 	var row:Dictionary=sources[packet.source]
@@ -213,7 +225,7 @@ func _finish(peer: int,packet: Dictionary) -> void:
 		var node=world().get_node_or_null(packet.path)
 		if node!=null: _update_rounds(node,row.kind,packet.scene,packet.path)
 	elif row.claimed.size()==row.members.size():
-		if row.kind=="pickup": _remove.rpc(packet.scene,packet.path)
+		if row.kind=="pickup": _remove.rpc(packet.scene,packet.path,packet.context)
 
 func _next_round(node: Node,kind: String,identity: String) -> String:
 	var base:=key(node)
@@ -236,10 +248,10 @@ func _update_rounds(node: Node,kind: String,scene: String,path: String) -> void:
 		if not sources.has(source) or sources[source].claimed.size()<sources[source].members.size(): remaining+=1
 	if kind=="corpse":
 		node._looted_times_remaining=remaining; node._has_looted=true
-		_corpse_state.rpc(scene,path,remaining)
+		_corpse_state.rpc(scene,path,remaining,context())
 	else:
 		node._num_items=remaining
-		_vending_state.rpc(scene,path,remaining)
+		_vending_state.rpc(scene,path,remaining,context())
 
 func _mark_pickup(node: Node) -> void:
 	if node==null or node.is_queued_for_deletion() or node.has_node("CoopClaimedLabel"): return
@@ -263,7 +275,8 @@ func _refresh_marks() -> void:
 			_marked[source]=true
 
 @rpc("authority","call_remote","reliable")
-func _corpse_state(scene: String,path: String,remaining: int) -> void:
+func _corpse_state(scene: String,path: String,remaining: int,ctx: String) -> void:
+	if ctx=="" or ctx!=context():return
 	if world()==null or world().scene_file_path!=scene: return
 	var node=world().get_node_or_null(path)
 	if node is NPCBase:
@@ -273,13 +286,15 @@ func _corpse_state(scene: String,path: String,remaining: int) -> void:
 		node._pending_loot={}
 
 @rpc("authority","call_remote","reliable")
-func _vending_state(scene: String,path: String,remaining: int) -> void:
+func _vending_state(scene: String,path: String,remaining: int,ctx: String) -> void:
+	if ctx=="" or ctx!=context():return
 	if world()==null or world().scene_file_path!=scene: return
 	var node=world().get_node_or_null(path)
 	if node is PropVendingMachine: node._num_items=remaining
 
 @rpc("authority","call_local","reliable")
-func _remove(scene: String,path: String) -> void:
+func _remove(scene: String,path: String,ctx: String) -> void:
+	if ctx=="" or ctx!=context():return
 	if world()==null or world().scene_file_path!=scene: return
 	var node=world().get_node_or_null(path)
 	if node is PickUp:
@@ -322,6 +337,7 @@ func is_busy() -> bool: return recovery or not pending.is_empty() or not script_
 func requires_checkpoint() -> bool: return recovery
 func can_restore_checkpoint() -> bool: return recovery or (pending.is_empty() and script_pending.is_empty() and local_pending=="")
 func on_checkpoint_restored() -> void:
+	_script_callbacks.clear()
 	pending.clear(); script_pending.clear(); _owed_notice.clear(); local_pending=""; recovery=false; epoch="%d-%d" % [Time.get_ticks_usec(),randi()]
 	_marked.clear(); _pending_orbs.clear(); _orb_notified=false
 func serialize_campaign() -> Dictionary: return {"version":1,"sources":sources.duplicate(true),"rounds":rounds.duplicate(true)}
@@ -377,30 +393,55 @@ static func valid(data: Variant,campaign: bool) -> bool:
 			if pid not in row.members or row.claimed[pid]!=true: return false
 	return true
 
-func scripted_reward(source: Node,item: String,quantity: int = 1) -> void:
-	if not online() or world()==null: return
+func scripted_reward(source: Node,item: String,quantity: int = 1,on_committed: Callable = Callable(),reward_tag: String = "") -> void:
+	if not online() or world()==null or recovery:return
+	serial+=1
+	var id: String="%s:script:%d" % [epoch,serial]
+	# Dialogue callbacks may arrive just after scene release, before the local
+	# reward generation has been accepted. Hold this operation, not the old
+	# token, until that handshake finishes. A load/world replacement cancels it.
+	var original_world:=weakref(world())
+	var original_source:=weakref(source)
+	var original_epoch:=epoch
+	script_pending[id]=Time.get_ticks_msec()+10000
+	while context()=="" and online() and not recovery and epoch==original_epoch and original_world.get_ref()==world() and original_source.get_ref()!=null:
+		await get_tree().create_timer(.05,true).timeout
+	if epoch!=original_epoch:return
+	if context()=="" or recovery or original_world.get_ref()!=world() or original_source.get_ref()==null:
+		if online() and not recovery:_uncertain()
+		return
 	var path := str(world().get_path_to(source))
-	if host(): _script_reward(1,world().scene_file_path,path,item,quantity)
+	if host():
+		var ok:=_script_reward(1,world().scene_file_path,path,item,quantity,context(),reward_tag)
+		script_pending.erase(id)
+		if ok:
+			if on_committed.is_valid():on_committed.call()
+		else:_uncertain()
 	else:
-		serial+=1
-		var id: String="%s:script:%d" % [epoch,serial]
-		script_pending[id]=Time.get_ticks_msec()+10000
-		_script_reward_rpc.rpc_id(1,world().scene_file_path,path,item,quantity,id)
+		_script_callbacks[id]={"context":context(),"callback":on_committed,"source":weakref(source)}
+		_script_reward_rpc.rpc_id(1,world().scene_file_path,path,item,quantity,id,context(),reward_tag)
 
 @rpc("any_peer","call_remote","reliable")
-func _script_reward_rpc(scene: String,path: String,item: String,quantity: int,id: String) -> void:
+func _script_reward_rpc(scene: String,path: String,item: String,quantity: int,id: String,ctx: String,reward_tag: String) -> void:
 	if host():
 		var peer:=multiplayer.get_remote_sender_id()
-		var ok:=_script_reward(peer,scene,path,item,quantity)
-		_script_ack.rpc_id(peer,id,ok)
+		if ctx=="" or ctx!=context():return
+		var ok:=_script_reward(peer,scene,path,item,quantity,ctx,reward_tag)
+		_script_ack.rpc_id(peer,id,ok,ctx)
 
 @rpc("authority","call_remote","reliable")
-func _script_ack(id: String,ok: bool) -> void:
-	if not script_pending.has(id): return
+func _script_ack(id: String,ok: bool,ctx: String) -> void:
+	if not script_pending.has(id) or not _script_callbacks.has(id) or ctx=="" or ctx!=context() or _script_callbacks[id].context!=ctx: return
+	var callback:Dictionary=_script_callbacks[id]
 	script_pending.erase(id)
+	_script_callbacks.erase(id)
+	# The committed callback may start the next authored interaction. Release
+	# this completed operation first, in the same frame, as on the host path.
+	if ok and callback.source.get_ref()!=null and callback.callback.is_valid():callback.callback.call()
 	if not ok: _uncertain()
 
-func _script_reward(peer: int,scene: String,path: String,item: String,quantity: int) -> bool:
+func _script_reward(peer: int,scene: String,path: String,item: String,quantity: int,ctx: String,reward_tag: String = "") -> bool:
+	if recovery or ctx=="" or ctx!=context() or saves().saving() or saves().loading() or session().get_node("TravelCoordinator").is_busy():return false
 	if world()==null or scene!=world().scene_file_path or not Items.item_table.has(item) or quantity<=0 or quantity>1000: return false
 	if peer!=1 and peer not in session().peers_in_scene(): return false
 	var node=world().get_node_or_null(path)
@@ -416,11 +457,17 @@ func _script_reward(peer: int,scene: String,path: String,item: String,quantity: 
 	if item=="scarab":
 		var wallet=session().get_node("PurchaseCoordinator")
 		wallet._enroll_members()
-		if wallet.account.credit(scene+"|"+path+"|scarab",quantity,"scarab"): wallet._broadcast_balance()
+		if reward_tag not in ["","challenge","gamble"]:return false
+		var legacy:=scene+"|"+path+"|scarab"
+		var source_key:=legacy+("|"+reward_tag if reward_tag!="" else "")
+		# Old saves cannot distinguish which of this NPC's two rewards paid.
+		# Preserve their recorded entitlement; no speculative historical grant.
+		if wallet.account.credits.has(legacy) or wallet.account.credits.has(source_key):return true
+		if not wallet.account.credit(source_key,quantity,"scarab"):return false
+		wallet._broadcast_balance()
 		return true
 	if Policy.equipment(item):
-		session().get_node("SharedItems").authorize_scripted_reward(item)
-		return true
+		return session().get_node("SharedItems").authorize_scripted_reward(item)
 	var source:=scene+"|"+path+"|reward:"+item
 	if not sources.has(source): sources[source]={"kind":"reward","item":item,"quantity":quantity,"members":members(),"claimed":{}}
 	_deliver_rewards()

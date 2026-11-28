@@ -1,13 +1,17 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
-    "scripts/coop/corvid_reward_case.gd": "dafa5bb3a5e9eceed1a65cba068a34ea75a5e7c682affc2beb29e2443e2f8c74",
+    "scripts/coop/reward_sacrifice_case.gd": "6183c93aeead47d81bcdaf93499845f6768c77234c1bc4740c5dd0151becd460",
+    "scripts/coop/reward_transaction_fault.gd": "9b63d434c6b7de5a1ddefe100d1a73111170ae436eaa1ea96c4914802b4594e1",
+    "scripts/coop/reward_npc_case.gd": "348dcb0ec636d61bb77d18f9f90619dfbddd73836cac9803fafa2e314f162575",
+    "scripts/coop/reward_mechanisms_case.gd": "55bd3fdb9b5600616866b77686f669516936ae9eda45c7445434b75e017c2033",
+    "scripts/coop/corvid_reward_case.gd": "d56fe94770016c66354d2082261cbd0d8e61ad2b39d051373b20a0f4f9c67544",
     "scripts/coop/pause_load_menu_case.gd": "7274ffa48886d783280854fd218bfb03d816862b40064bfb263db2cbc2e8f0b7",
     "scripts/coop/release_review_case.gd": "0005d525ca8c41e9ff2c502fdfe0e5f642052e967253ad8c1601a0a519f9e3f6",
-    "scripts/coop/enemy_pressure_case.gd": "48121031647fb6ad26b30f2b8cd9356b7888c5ceb40b2526c223187b99686286",
+    "scripts/coop/enemy_pressure_case.gd": "fd17fcda52b7749f90990ad83df5ff457af79d0149dcdd4e18f1795d3a46c7d5",
     "scripts/coop/party_loot_case.gd": "0620448603653d0f7ef56e8b3de546919375d3ad83d7f2b3abdbbbe4c8403607",
     "scripts/coop/economy_fault_claims.gd": "46c88265fbb4ddf67e3b31418742ba519110ba80528bdb4584dc1ffab4b7ae19",
-    "scripts/coop/economy_case.gd": "f59c599abe033c6c3fbdaeffec848cc30becca5bc62f29158a57f896897827bb",
+    "scripts/coop/economy_case.gd": "6dcefeed096dd81e1e1c93e4e6e3f41509e4c53137a7bc03192f685dea8f7dee",
     "scripts/coop/lesson_source_audit.gd": "d9cebcb21640599e00871e7a0a620b2813014e52aefce493751a65cfc6689b33",
     "scripts/coop/spectator_interaction_case.gd": "b3b995df66fc4ce9c34164c615e9a851fb1a26b2b20b0497c96d2ba7b9251bf4",
     "scripts/coop/party_feedback_case.gd": "383e61ae9fc2d1c5a5fc852c23482c35ebd9e02426f9d220140363bb22cbefe7",
@@ -81,6 +85,9 @@
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
   },
   "autoloads": {
+    "RewardSacrificeCase": "res://scripts/coop/reward_sacrifice_case.gd",
+    "RewardNpcCase": "res://scripts/coop/reward_npc_case.gd",
+    "RewardMechanismsCase": "res://scripts/coop/reward_mechanisms_case.gd",
     "CorvidRewardCase": "res://scripts/coop/corvid_reward_case.gd",
     "PauseLoadMenuCase": "res://scripts/coop/pause_load_menu_case.gd",
     "ReleaseReviewCase": "res://scripts/coop/release_review_case.gd",

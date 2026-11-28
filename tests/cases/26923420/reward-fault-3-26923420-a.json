@@ -1,0 +1,46 @@
+{
+  "label": "reward-fault-3-26923420-a",
+  "scope": "Actual authored altar/puzzle with declared map, placement, health and ACK fault stimuli; original damage/material and coherent whole-party rollback. Not natural campaign or cross-PC.",
+  "port": 26205,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--reward-mechanisms=fault"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "reward-fault-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "reward-fault-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "reward-fault-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/reward_mechanisms_case.gd",
+    "scripts/coop/reward_transaction_fault.gd"
+  ]
+}

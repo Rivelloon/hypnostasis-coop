@@ -1,0 +1,45 @@
+{
+  "label": "reward-npc-3-26923420-a",
+  "scope": "Isolated actual map reward transactions, authored callback stimuli, declared position/input inventory; concurrency, ACK loss, rollback and save fences. Not natural campaign or cross-PC.",
+  "port": 26202,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--reward-npc-test"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "reward-npc-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "reward-npc-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "reward-npc-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/reward_npc_case.gd"
+  ]
+}

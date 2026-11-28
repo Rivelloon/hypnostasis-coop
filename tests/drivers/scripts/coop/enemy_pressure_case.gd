@@ -37,8 +37,8 @@ func stimulus(action: String,path: String="") -> void:
 			# Exercise host denial ACK as well as the disabled physical hotspot.
 			var c=claims();c.serial+=1;c.local_pending="pressure-denied:"+str(c.serial)
 			c.local_deadline=Time.get_ticks_msec()+10000
-			if multiplayer.is_server():c._request(1,c.local_pending,Util.World().scene_file_path,path,"corpse","")
-			else:c._request_rpc.rpc_id(1,c.local_pending,Util.World().scene_file_path,path,"corpse","")
+			if multiplayer.is_server():c._request(1,c.local_pending,Util.World().scene_file_path,path,"corpse","",c.context())
+			else:c._request_rpc.rpc_id(1,c.local_pending,Util.World().scene_file_path,path,"corpse","",c.context())
 
 @rpc("authority","call_local","reliable")
 func sample(id: int,label: String) -> void:

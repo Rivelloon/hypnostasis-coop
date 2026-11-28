@@ -194,10 +194,10 @@ func _mp_script_for(n: Node) -> Script:
 				return load("res://scripts/mp/world/cave1_intro_fall_mp.gd")
 			if intro_path == "NPCs/dolores" and s.resource_path == "res://scripts/npc/dolores.gd":
 				return load("res://scripts/mp/world/cave1_intro_dolores_mp.gd")
-	# Install before FS loads scene variables so the unique reward receipt
-	# survives both uncollected and already-collected checkpoints.
-	if _level.scene_file_path == "res://scenes/apartment/apartment1.scn" and s != null and s.resource_path == "res://scripts/events/event_item.gd" and String(_level.get_path_to(n)) == "NPCs/crow_male/InteractSit/EventProperties":
-		return load("res://scripts/coop/wallet_event_item.gd")
+	# Persistent reward sources must exist before FS reads their receipts.
+	var reward_adapter = preload("res://scripts/coop/reward_sources.gd").adapter(s)
+	if reward_adapter != null:
+		return reward_adapter
 	if s == null:
 		return null
 	if _level.scene_file_path == "res://scenes/garden/arena_surgery_room.tscn" and s.resource_path == "res://scripts/npc/surgeon.gd" and str(_level.get_path_to(n)) == "surgeon":

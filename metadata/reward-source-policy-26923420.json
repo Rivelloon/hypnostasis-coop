@@ -1,0 +1,177 @@
+{
+  "game_build": "26923420",
+  "scope": "Direct original give_item/give_item_data/event-loot callers plus explicitly identified direct-spawn classes; not a complete arbitrary-code call graph. Materials, crafting, transfer and debug callers intentionally have different policies.",
+  "sources": {
+    "scripts/card_upgrade_machine.gd": {
+      "original_text_sha256": "52aa2358cb80aa13a834d2ded355d3ad6a5f37300a6f9062a5a0ccf8252d369c",
+      "category": "shared-keychain",
+      "protocol": "RewardTransaction; SharedProgress; per-level persistent receipt",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/events/event_item.gd": {
+      "original_text_sha256": "2100030a749553f0497422b54a112a3fbdce60327f798124c09d90e417443e21",
+      "category": "typed-scripted-reward",
+      "protocol": "CampaignItems / PurchaseCoordinator; corvid world-unique RewardTransaction",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/events/event_loot.gd": {
+      "original_text_sha256": "00724996c61010ea5e22942ccd0cfa362e6ccb68baa51a2af20752246f25cd28",
+      "category": "host-random-world-source",
+      "protocol": "host-only EventLoot / NetPickups; downstream item policy",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/events/event_spawn.gd": {
+      "original_text_sha256": "035e1c89f0e1b7c81c6b26adf380b51284c6a2e8d8339ea09635f8ac077bfd8f",
+      "category": "generic-world-spawn",
+      "protocol": "existing EventSpawnMP; no serialized current map instance found",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/loot_table.gd": {
+      "original_text_sha256": "6a669689311815286522afde2be6d8a54caaf4f9b0b5edc72fae5c84df4f1c8d",
+      "category": "random-result-provider",
+      "protocol": "original tables; source-specific authority and cached rolls",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/mp/session/shared_items.gd": {
+      "original_text_sha256": "49414db70b9637294cc8dc1788b1ba86d0f5d08ce9dd78abfb5107ead58655d7",
+      "category": "legacy-mp-service-replaced",
+      "protocol": "patch SharedItems ledger / readiness / delivery receipts",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/mp/session/shared_progress.gd": {
+      "original_text_sha256": "f74357e650702a7b377c4bf4a3bb7ba2fa7c3e284bf4f77e545d203dfea9283c",
+      "category": "shared-knowledge-and-keys",
+      "protocol": "patch SharedProgress excludes personal materials/currency",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/mp/session/starter_kit.gd": {
+      "original_text_sha256": "eaab3835dd8281366dc04d3a57c07bbdee08647f6caa85d5d542f24d47fa9209",
+      "category": "legacy-starting-kit",
+      "protocol": "current shared starting equipment ledger; no rejoin refill",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/mp/test/level_test_driver.gd": {
+      "original_text_sha256": "930b67f861dea923e699c7bfa69833170d6357c124b578c8c3c22aaa2e4a198d",
+      "category": "upstream-test-only",
+      "protocol": "not a production reward path",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/mp/test/session_test_driver.gd": {
+      "original_text_sha256": "26f4a2fe7b9d76948d84f01975096e773076bdc32542d85645a13133acdee68b",
+      "category": "upstream-test-only",
+      "protocol": "not a production reward path",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/npc/mannequin.gd": {
+      "original_text_sha256": "7e18e2ecd9def272ab2ed6930db0400eec834cb1c4f654a21637d923ce8f808c",
+      "category": "personal-reward-and-trade",
+      "protocol": "CampaignItems confirmed gift; PurchaseCoordinator trades",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/npc/masked.gd": {
+      "original_text_sha256": "8d719d2e6c3f12a925210e0de17ce26d9b81f1e9777e87cd595969479fa59112",
+      "category": "equal-personal-income",
+      "protocol": "CampaignItems; PurchaseCoordinator credit by NPC and reward action",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/npc/masked_servant.gd": {
+      "original_text_sha256": "c94c1cbd9f94c4f8cc3c1a8d5cc6670598c260b43af63fd98962e6d1aa40b503",
+      "category": "personal-shop",
+      "protocol": "personal_servant; PurchaseCoordinator stock and per-person upgrades",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/npc/npc_base.gd": {
+      "original_text_sha256": "13ecdaa8f3aa244c95ddaeaaf981d68d8d75d2398468b1e884ad666a3ce16e39",
+      "category": "personal-loot-rounds",
+      "protocol": "CampaignItems; wallet_corpse_loot; host fixed random result",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/npc/owlman.gd": {
+      "original_text_sha256": "d578c97a84b87414c649c44cdc99758be9d8dea7d7e091616e33bac3df958ce9",
+      "category": "world-task-trade",
+      "protocol": "wallet_owlman; PurchaseCoordinator effigy transaction",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/npc/surgeon.gd": {
+      "original_text_sha256": "ef38167ab2755fda960eb03e0d579de45ae6a84e2936957b868ca4e7e22ebac9",
+      "category": "boss-world-reward",
+      "protocol": "surgeon_arena_mp; BossLoot; original boss conditions retained",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/pickup.gd": {
+      "original_text_sha256": "4246f67805fea84c8a14b9b11cb56637131e4f1208144045568f98234d2030ba",
+      "category": "typed-physical-source",
+      "protocol": "NetPickups / CampaignItems / SharedItems; dropped-transfer exclusion",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/props/prop_alchemy_altar.gd": {
+      "original_text_sha256": "0481d3142392658ef39500b0d67c984be4d6f6c56c1f5d1f6030e249ca2fe1ce",
+      "category": "personal-crafting",
+      "protocol": "prop_alchemy_altar_mp / AlchemyInstallTransactions",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/props/prop_alchemy_resource.gd": {
+      "original_text_sha256": "5f86df8cc29c12c435fada00d7b2164765c0d15244ca30871e1a17bc768f6feb",
+      "category": "personal-material",
+      "protocol": "personal_alchemy_resource / CampaignItems",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/props/prop_dark_altar.gd": {
+      "original_text_sha256": "be15ef41be71cc7ae35591af6875983fcb1a6b5ff04ff1a34c4be27d3a69b275",
+      "category": "world-task-install-return",
+      "protocol": "dark_altar_transactions; original effigy ownership",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/props/prop_pickaxe.gd": {
+      "original_text_sha256": "75ac8753ba313db9f45d510ee0c2ab1f8dc239b69f9ee41beafec03b47a773b3",
+      "category": "personal-repeatable-material",
+      "protocol": "original synchronous local acquisition; world is_enabled sync; original already-held check",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/props/prop_sacrificial_altar.gd": {
+      "original_text_sha256": "183c8ec7cecdcdceb337b0607c3ce5adb94acbb92c0534877a133ba0c89997e5",
+      "category": "personal-repeatable-cost-and-material",
+      "protocol": "RewardTransaction fence around original delayed personal sacrifice",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/puzzle_rabbit.gd": {
+      "original_text_sha256": "4478fd6da48dfa5dccf9b40a6dbdf7f1f9156778b9336234678cefc73dfc739d",
+      "category": "world-unique",
+      "protocol": "RewardTransaction; checked-array / tablet receipt before FS restore",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/random_item_spawner.gd": {
+      "original_text_sha256": "de69360bc54cf3864dd275794b8644d8af1d48a78a9dfceacb30f141227a8758",
+      "category": "generic-random-spawn",
+      "protocol": "no serialized current map instance found; downstream NetPickups",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/vgui/console.gd": {
+      "original_text_sha256": "f8500603bbe551376d837e3b504136e8badf35817dbcf12a5887fe9cde839700",
+      "category": "debug-not-campaign",
+      "protocol": "original debug console is not an authored campaign reward",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/vgui/hud.gd": {
+      "original_text_sha256": "7e495ed9b98ca7e295ad775e5be9e9b678e9f421af0b0c6e885452c2e1f4dcf8",
+      "category": "personal-ui-transaction",
+      "protocol": "shop_hud; PurchaseCoordinator; original personal inventory UI",
+      "verification": "source review; runtime representative cases separately recorded"
+    },
+    "scripts/vgui/inventory/inventory_item_data_consumable.gd": {
+      "original_text_sha256": "2464766ac8c90844d60ffc73bfb01b66416dd7a281cf9041f5878aca7b6fa0aa",
+      "category": "personal-consumption-output",
+      "protocol": "original local consumable output; no global award interception",
+      "verification": "source review; runtime representative cases separately recorded"
+    }
+  },
+  "persistent_early_registry": "scripts/coop/reward_sources.gd",
+  "invariants": [
+    "World unique quest objects stay single.",
+    "First equipment entitlements and personal supply claims retain existing ledgers.",
+    "Currency income same amount per member; spending remains personal.",
+    "Crafting, refunds, returns and player drops are not team rewards.",
+    "Unknown acknowledgement blocks checkpoint instead of guessing success.",
+    "Old ambiguous missing rewards are not auto-compensated."
+  ]
+}

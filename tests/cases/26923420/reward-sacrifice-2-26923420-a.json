@@ -1,0 +1,37 @@
+{
+  "label": "reward-sacrifice-2-26923420-a",
+  "scope": "Actual authored altar/puzzle with declared map, placement, health and ACK fault stimuli; original damage/material and coherent whole-party rollback. Not natural campaign or cross-PC.",
+  "port": 26204,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--reward-sacrifice-test"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "reward-sacrifice-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "reward-sacrifice-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/reward_sacrifice_case.gd"
+  ]
+}

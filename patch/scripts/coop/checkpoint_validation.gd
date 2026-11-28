@@ -12,6 +12,7 @@ static func world(text: String) -> bool:
 		if not data is Dictionary or not data.get("state") is Array: return false
 		for row in data.state:
 			if not row is Dictionary: return false
+			if row.has("_coop_reward_receipts") and not preload("res://scripts/coop/reward_transaction.gd").valid_receipts(row._coop_reward_receipts): return false
 			if row.has("coop_pressure"):
 				if not row.coop_pressure is Dictionary: return false
 				var pressure:Dictionary=row.coop_pressure.duplicate(true)

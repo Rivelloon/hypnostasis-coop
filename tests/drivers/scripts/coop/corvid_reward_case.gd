@@ -80,8 +80,15 @@ func run() -> void:
 	if not await save_group(0): finish(false); return
 	for donor in [int(roster[1]), 1]:
 		if donor == 1 and not await restore_group(0, APARTMENT): finish(false); return
+		if not check(await until(settled,20),"post-load narrative and reward readiness before interaction"):finish(false);return
 		send(donor, "exchange")
-		if not check(await until(func():return drops().size()==1 and corvid()._has_given_corvid_eyeball and settled(), 15), "original exchange creates tablet once donor="+str(donor)): finish(false); return
+		if not check(await until(func():return drops().size()==1 and corvid()._has_given_corvid_eyeball and settled(), 15), "original exchange creates tablet once donor="+str(donor)):
+			await gather("failed_exchange")
+			var tx=reward().get_node("CoopRewardTransaction")
+			print("CORVID_TX_DIAGNOSTIC ",JSON.stringify({"context":tx.context(),"local":tx._local,"job":tx._job,"failed":tx._failed}))
+			for service in get_tree().get_nodes_in_group("CoopInventoryTransactions")+get_tree().get_nodes_in_group("CoopNarrativeSequences"):
+				if service.has_method("is_busy") and service.is_busy():print("CORVID_BUSY_SERVICE ",service.get_path())
+			finish(false);return
 		await delay(1)
 		if not await gather("spawned_"+str(donor)): finish(false); return
 		for peer in roster: check(rows[peer].drops==1 and not rows[peer].busy and rows[peer].given, "tablet and committed NPC state visible to endpoint "+str(peer))

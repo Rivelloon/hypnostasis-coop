@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "release_tag": "coop-v1.0.2",
   "game_build": "27001800",
-  "status": "LOCAL_VERIFIED_PUBLIC_RELEASE_PENDING",
+  "status": "PUBLISHED_AND_VERIFIED",
   "base_commit": "b63db067b3c8bb57274b84e5900411d6841c24b9",
   "scope": "Steam entry checks stable GitHub release before menu/session, exits after verified download and nonce acknowledgement; installer swaps only after process exit. No save schema or gameplay change.",
   "production_sources": {
@@ -377,6 +377,23 @@
       "pass": true,
       "bundle": "E",
       "scope": "stable version/hash/size/URL/tag/prerelease rejection"
+    },
+    "real_public_update_e": {
+      "path": ".local/auto-update-network-apply-e/result.json",
+      "sha256": "2948f29a28b3b7b6aef5d5a79e475d9b740114773c64da102eed362c361fb466",
+      "result": {
+        "pass": true,
+        "mode": "real_public_download_and_apply",
+        "reply_status": "installed",
+        "installed_tag": "coop-v1.0.2",
+        "save_sentinel_unchanged": true,
+        "original_backup_unchanged": true,
+        "pack_before": "e9ce1888c82a6020c73cd01920b36932806286fb20a15d3b5e6c0ed1a8dc1f55",
+        "pack_after": "e9ce1888c82a6020c73cd01920b36932806286fb20a15d3b5e6c0ed1a8dc1f55",
+        "actual_steam_ui": false,
+        "steam_restart_disabled_in_fixture": true,
+        "synthetic_older_version_marker": true
+      }
     }
   },
   "limitations": [
@@ -408,7 +425,45 @@
       }
     ],
     "anonymous_latest_http": 200,
-    "anonymous_latest_tag": "coop-v1.0.1"
+    "anonymous_latest_tag": "coop-v1.0.2",
+    "release_id": 462150091,
+    "asset_id": 807510448,
+    "commit": "cc3c78dc8a53b9dfacc3601bcf32a6d874cf2b07",
+    "asset_name": "Hypnostasis-Coop-Steam-Windows.zip",
+    "size": 1568888,
+    "sha256": "8d4f5ed1feb25638976950be0e27afa8854dd78b3c10b8ad4e760752a74565d0",
+    "files": 218,
+    "release_tag": "coop-v1.0.2",
+    "bundle_sha256": "3a6ab41115e8c4a786659a606dae194e453061e5ad9b3e3dbc284767684056c4",
+    "published": true,
+    "url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.2",
+    "anonymous_http": 200,
+    "anonymous_download_sha256": "8d4f5ed1feb25638976950be0e27afa8854dd78b3c10b8ad4e760752a74565d0",
+    "pending_write_invitations": [],
+    "deploy_keys": [],
+    "retained_stable_tags": [
+      "coop-v1.0.0",
+      "coop-v1.0.1",
+      "coop-v1.0.2"
+    ],
+    "latest_tag": "coop-v1.0.2"
   },
-  "product_identity_notes": "C precedes acknowledgement-write failure fallback. D final 202 game sources match E exactly; E only fixes C# launcher UTF-8 decoding and error text. Installer behavior checked with C/D then real installer-only D-to-E helper upgrade retained exact PCK and removed previous owned helper."
+  "product_identity_notes": "C precedes acknowledgement-write failure fallback. D final 202 game sources match E exactly; E only fixes C# launcher UTF-8 decoding and error text. Installer behavior checked with C/D then real installer-only D-to-E helper upgrade retained exact PCK and removed previous owned helper.",
+  "cleanup": {
+    "retired": [
+      ".local/compat-27001800-runtime-b",
+      ".local/loot-origin-runtime-d"
+    ],
+    "retained": [
+      ".local/altar-runtime-d (fixed engine entry)",
+      ".local/auto-update-runtime-d (current accepted test pack)"
+    ],
+    "evidence_and_profiles_retained": true,
+    "installer_fixture": {
+      "path": ".local/auto-update-install-c/evidence/cleanup.json",
+      "sha256": "aa0fea9aa5a7569857ac3afae3f47f15f22b43fb42c60058140e66a3c8d5a015",
+      "removed_verified_copies_bytes": 1743204655,
+      "uninstall_before_cleanup": true
+    }
+  }
 }

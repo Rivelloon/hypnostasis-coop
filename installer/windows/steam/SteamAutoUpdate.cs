@@ -4,13 +4,14 @@ using System.IO;
 using System.IO.Compression;
 using System.Net;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 // Invoked by the installed Mod before the menu becomes interactive. The game
 // acknowledges a verified download, exits itself, and only then may files change.
 public static class SteamAutoUpdate {
-    public class Reply { public string token, status, message; }
+    public class Reply { public string token, status, message; public int percent = -1; }
     static JavaScriptSerializer Json() { return new JavaScriptSerializer(); }
     static string Arg(string[] args, string key) {
         int i = Array.IndexOf(args, key);
@@ -18,8 +19,11 @@ public static class SteamAutoUpdate {
         return args[i + 1];
     }
     public static void WriteReply(string file, string token, string status, string message) {
+        WriteReply(file, token, status, message, -1);
+    }
+    static void WriteReply(string file, string token, string status, string message, int percent) {
         string stage = file + ".new";
-        File.WriteAllText(stage, Json().Serialize(new Reply { token=token, status=status, message=message }));
+        File.WriteAllText(stage, Json().Serialize(new Reply { token=token, status=status, message=message, percent=percent }));
         if (File.Exists(file)) File.Replace(stage, file, null); else File.Move(stage, file);
     }
     public static bool Acknowledged(string file, string token, string status) {
@@ -61,6 +65,33 @@ public static class SteamAutoUpdate {
         }
     }
     public static int Run(string[] args) {
+        if (Array.IndexOf(args,"--no-steam-restart") >= 0) return RunCore(args, delegate {});
+        // Keep a responsive indicator across the transition between the two game processes.
+        Application.EnableVisualStyles();
+        string stage = null;
+        using (var context = new ApplicationContext())
+        using (var timer = new System.Windows.Forms.Timer { Interval = 100 })
+        using (var form = new Form { Text = "Hypnostasis 联机更新", Width = 420, Height = 120,
+                StartPosition = FormStartPosition.CenterScreen, FormBorderStyle = FormBorderStyle.FixedDialog,
+                ControlBox = false }) {
+            var label = new Label { Left = 16, Top = 12, Width = 380, Height = 24 };
+            form.Controls.Add(label);
+            form.Controls.Add(new ProgressBar { Left = 16, Top = 42, Width = 370,
+                Height = 16, Style = ProgressBarStyle.Marquee });
+            var job = Task.Run(() => RunCore(args, s => Interlocked.Exchange(ref stage, s)));
+            timer.Tick += delegate {
+                if (job.IsCompleted) { timer.Stop(); context.ExitThread(); return; }
+                var current = Volatile.Read(ref stage);
+                if (current == null) return;
+                label.Text = current;
+                if (!form.Visible) form.Show();
+            };
+            timer.Start();
+            Application.Run(context);
+            return job.GetAwaiter().GetResult();
+        }
+    }
+    static int RunCore(string[] args, Action<string> stage) {
         string game=Path.GetFullPath(Arg(args,"--game-start"));
         string reply=Arg(args,"--reply"), ack=Arg(args,"--ack"), skip=Arg(args,"--skip"), token=Arg(args,"--token");
         bool restart=Array.IndexOf(args,"--no-steam-restart")<0;
@@ -79,7 +110,25 @@ public static class SteamAutoUpdate {
                 Directory.CreateDirectory(temp);
                 string zip=Path.Combine(temp,"update.zip"), bundle=Path.Combine(temp,"bundle");
                 WriteReply(reply,token,"downloading","正在下载并校验联机更新…");
-                using (var client=SteamLauncher.Connect()) client.DownloadFile(asset.browser_download_url,zip);
+                using (var client=SteamLauncher.Connect())
+                using (var input=client.OpenRead(asset.browser_download_url))
+                using (var output=File.Create(zip)) {
+                    byte[] buffer = new byte[65536];
+                    long total = 0;
+                    int count, previous = -1;
+                    while ((count = input.Read(buffer, 0, buffer.Length)) > 0) {
+                        total += count;
+                        if (total > asset.size) throw new InvalidDataException("下载超过发布包大小。");
+                        output.Write(buffer, 0, count);
+                        int percent = (int)(100 * total / asset.size);
+                        if (percent != previous) {
+                            if (Acknowledged(ack,token,"cancel")) return 0;
+                            WriteReply(reply,token,"downloading","",percent);
+                            previous = percent;
+                        }
+                    }
+                }
+                WriteReply(reply,token,"verifying","");
                 SteamLauncher.VerifyArchive(zip,asset);
                 ZipFile.ExtractToDirectory(zip,bundle);
                 var manifest=Json().Deserialize<System.Collections.Generic.Dictionary<string,object>>(File.ReadAllText(Path.Combine(bundle,"package.json")));
@@ -95,6 +144,7 @@ public static class SteamAutoUpdate {
                     Thread.Sleep(100);
                 }
                 if (!Acknowledged(ack,token,"update")) return 0;
+                stage("更新已校验，正在安装联机版 " + latest.tag_name + "…");
                 if (!process.WaitForExit(60000)) throw new IOException("游戏尚未退出，未修改安装文件。");
                 gameExited=true;
                 string result=Path.Combine(temp,"installed.json");
@@ -124,7 +174,10 @@ public static class SteamAutoUpdate {
                 // One-use bypass avoids a failed update/restart loop.
                 try {
                     File.WriteAllText(skip,Json().Serialize(new { game=game, lobby=Array.Find(args,a=>a.StartsWith("--lobby=")) ?? "", expires=DateTimeOffset.UtcNow.ToUnixTimeSeconds()+180 }));
+                    stage("安装流程结束，正在通过 Steam 重新打开游戏…");
                     Process.Start("steam://rungameid/3611760");
+                    var launchWait = Stopwatch.StartNew();
+                    while (File.Exists(skip) && launchWait.ElapsedMilliseconds < 20000) Thread.Sleep(100);
                 } catch (Exception e) { MessageBox.Show("请从 Steam 再次启动游戏。\n"+e.Message,"联机更新"); }
             }
             if (temp!=null && Directory.Exists(temp)) { try { Directory.Delete(temp,true); } catch {} }

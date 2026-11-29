@@ -23,6 +23,12 @@ class FakeWorker {
  static void Main(string[] a){
  var j=new JavaScriptSerializer();string mode=Environment.GetEnvironmentVariable("COOP_FAKE_MODE"), token=Arg(a,"--token"), reply=Arg(a,"--reply"), ack=Arg(a,"--ack");
  File.WriteAllText(Environment.GetEnvironmentVariable("COOP_FAKE_ARGS"),j.Serialize(a));
+ if(mode=="progress"){
+  File.WriteAllText(reply,j.Serialize(new {token=token,status="downloading",percent=37}));
+  for(int i=0;i<150 && !File.Exists(ack+".observed");i++)Thread.Sleep(50);
+  File.WriteAllText(reply,j.Serialize(new {token=token,status="verifying"}));
+  for(int i=0;i<150 && !File.Exists(ack+".verified");i++)Thread.Sleep(50);
+ }
  if(mode=="exit")return;
  if(mode=="ack_unwritable")Directory.CreateDirectory(ack);
  string status=(mode=="ready"||mode=="wrong_nonce"||mode=="ack_unwritable")?"ready":"continue";
@@ -41,10 +47,12 @@ class FakeWorker {
  record.update(updater_file=fakepath.name,updater_sha256=fakehash);marker.write_text(json.dumps(record),encoding='utf-8')
  checks=[]
  try:
-  for mode in ['continue','ready','wrong_nonce','exit','ack_unwritable']:
+  for mode in ['continue','ready','wrong_nonce','exit','ack_unwritable','progress']:
    env.update(COOP_FAKE_MODE=mode,COOP_FAKE_ARGS=str(out/(mode+'-args.json')),COOP_FAKE_ACK=str(out/(mode+'-ack.json')))
    started=time.monotonic()
-   r=subprocess.run([str(game),'--headless','--audio-driver','Dummy','--max-fps','60','--quit-after','240','--','--coop-auto-update-test','--coop-disable-achievements'],env=env,cwd=game.parent,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=50)
+   observer=['--script',str(ROOT/'tests/tools/observe_update_progress.gd')] if mode=='progress' else []
+   env['COOP_EXPECTED_TAG']=record['release_tag']
+   r=subprocess.run([str(game),'--headless','--audio-driver','Dummy','--max-fps','60','--quit-after','1200' if observer else '240',*observer,'--','--coop-auto-update-test','--coop-disable-achievements'],env=env,cwd=game.parent,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=50)
    text=r.stdout.decode('utf-8',errors='replace');err=r.stderr.decode('utf-8',errors='replace');(out/(mode+'.stdout.log')).write_text(text,encoding='utf-8');(out/(mode+'.stderr.log')).write_text(err,encoding='utf-8')
    assert r.returncode==0 and 'COOP_AUTO_UPDATE checking' in text,(mode,text,err)
    assert 'SCRIPT ERROR' not in text+err and 'Parse Error' not in text+err,(mode,err)
@@ -60,6 +68,8 @@ class FakeWorker {
      time.sleep(.05)
     assert 'exit_for_update' not in text and json.loads((out/'wrong_nonce-ack.json').read_text())['status']=='cancel'
    else:assert 'COOP_AUTO_UPDATE continue' in text and 'exit_for_update' not in text
+   if mode=='progress':
+    assert 'PASS download percent, verification stage and installed lobby version' in text,(text,err)
    assert digest(sentinel)==before
    checks.append({'mode':mode,'pass':True,'seconds':round(time.monotonic()-started,2)})
    print('PASS',mode,flush=True)

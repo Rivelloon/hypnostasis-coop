@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/parking_search_case.gd": "bd528628374dc5aac022735cef76bd8276669b58312dbacf7737113dc7aac2a5",
     "scripts/coop/loot_origin_case.gd": "818d5d1ef20919d8ad93472a1d167caae640af6a4afa98070dbaa93a3f7cc4e6",
     "scripts/coop/tablet_focus_case.gd": "4268f73dde5710ab62b48ec116a791ad4e94f606d8712c6ca142800b69e9fb8f",
     "scripts/coop/reward_sacrifice_case.gd": "6183c93aeead47d81bcdaf93499845f6768c77234c1bc4740c5dd0151becd460",
@@ -87,6 +88,7 @@
     "scripts/coop/map_team_case.gd": "21713f339b71191daf85c2b26d59d399430a43d9ea1aebe71d07bb0c8e18f2c9"
   },
   "autoloads": {
+    "ParkingSearchCase": "res://scripts/coop/parking_search_case.gd",
     "LootOriginCase": "res://scripts/coop/loot_origin_case.gd",
     "TabletFocusCase": "res://scripts/coop/tablet_focus_case.gd",
     "RewardSacrificeCase": "res://scripts/coop/reward_sacrifice_case.gd",

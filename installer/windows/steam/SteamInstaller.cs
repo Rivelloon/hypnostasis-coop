@@ -12,7 +12,10 @@ using Microsoft.Win32;
 // Steam still launches its original relative EXE path. Godot loads the matching
 // external PCK beside the stripped original engine. Native libraries stay intact.
 public static class SteamCoopInstaller {
-    public const string EngineHash = "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884";
+    public const string ReleaseVersion = "1.0.1";
+    public const string EngineHash = "dc3b31ac050e03e52be159e448e9a325403d827b10a300d61fffc51e6b6dfbcd";
+    const string PreviousOriginal = "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a";
+    const string PreviousEngine = "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884";
     const string Marker = ".hypnostasis-coop-steam.json";
     const string Backup = "hypnostasis.exe.coop-original";
     const string Pack = "hypnostasis.pck";
@@ -46,10 +49,25 @@ public static class SteamCoopInstaller {
     static string Value(Dictionary<string, object> m, string key) { return m.ContainsKey(key) ? Convert.ToString(m[key]) : ""; }
     static Dictionary<string, object> ReadMarker(string game) {
         var m = Json().Deserialize<Dictionary<string, object>>(File.ReadAllText(Path.Combine(Path.GetDirectoryName(game), Marker), Utf8));
+        bool currentBuild = Value(m, "game_build") == "27001800" && Value(m, "original_sha256") == CoopLocalBuilder.OriginalHash && Value(m, "engine_sha256") == EngineHash;
+        bool previousBuild = Value(m, "game_build") == "26923420" && Value(m, "original_sha256") == PreviousOriginal && Value(m, "engine_sha256") == PreviousEngine;
         if (Value(m, "kind") != "HypnostasisCoop.SteamInstall.v1" || !String.Equals(Value(m, "game"), game, StringComparison.OrdinalIgnoreCase) ||
-            Value(m, "original_sha256") != CoopLocalBuilder.OriginalHash || Value(m, "engine_sha256") != EngineHash ||
+            (!currentBuild && !previousBuild) ||
             !Regex.IsMatch(Value(m, "pck_sha256"), "^[0-9a-f]{64}$") || !Regex.IsMatch(Value(m, "bundle_sha256"), "^[0-9a-f]{64}$"))
             throw new IOException("安装记录不匹配；为保护原文件，已停止操作。");
+        // An interrupted update can leave either complete pack beside the engine.
+        // Resolve the prepared record from the actual bytes before retry or uninstall.
+        if (m.ContainsKey("previous_pck_sha256")) {
+            string pack = Path.Combine(Path.GetDirectoryName(game), Pack);
+            if (File.Exists(pack) && Hash(pack) == Value(m, "previous_pck_sha256") &&
+                Value(m, "previous_pck_sha256") != Value(m, "pck_sha256")) {
+                foreach (string key in new[] { "pck_sha256", "bundle_sha256", "patch_sha256" }) {
+                    string previous = Value(m, "previous_" + key);
+                    if (!Regex.IsMatch(previous, "^[0-9a-f]{64}$")) throw new IOException("更新记录损坏。");
+                    m[key] = previous;
+                }
+            }
+        }
         return m;
     }
     static void MustMatchIfPresent(string path, string hash) {
@@ -65,6 +83,17 @@ public static class SteamCoopInstaller {
         string dir = Path.GetDirectoryName(game), marker = Path.Combine(dir, Marker), backup = Path.Combine(dir, Backup), pack = Path.Combine(dir, Pack);
         var m = ReadMarker(game);
         string current = File.Exists(game) ? Hash(game) : "";
+        if (Value(m, "original_sha256") == PreviousOriginal) {
+            if (current != CoopLocalBuilder.OriginalHash)
+                throw new IOException("请先在 Steam 完成游戏更新至 27001800，再运行安装器。");
+            MustMatchIfPresent(backup, PreviousOriginal);
+            MustMatchIfPresent(pack, Value(m, "pck_sha256"));
+            if (File.Exists(pack)) File.Delete(pack);
+            if (File.Exists(backup)) File.Delete(backup);
+            File.Delete(marker);
+            log("已识别 Steam 新版并清理上版联机文件。");
+            return;
+        }
         if (current != CoopLocalBuilder.OriginalHash && current != EngineHash && current != "")
             throw new IOException("游戏已更新或启动文件被修改。未用旧备份覆盖它；请保留备份并使用对应版本安装包。");
         MustMatchIfPresent(backup, CoopLocalBuilder.OriginalHash);
@@ -83,6 +112,13 @@ public static class SteamCoopInstaller {
         if (File.Exists(backup)) File.Delete(backup);
         File.Delete(marker);
     }
+    static void ReplaceMarker(string staged, string marker, Dictionary<string, object> data) {
+        using (var stream = new FileStream(staged, FileMode.CreateNew, FileAccess.Write, FileShare.None)) {
+            byte[] bytes = Utf8.GetBytes(Json().Serialize(data));
+            stream.Write(bytes, 0, bytes.Length); stream.Flush(true);
+        }
+        File.Replace(staged, marker, null);
+    }
     static void Exclusive(string game, Action action) {
         // One installer at a time, including separate elevated installer processes.
         using (var gate = new Mutex(false, "Global\\HypnostasisCoopSteamInstaller")) {
@@ -99,18 +135,30 @@ public static class SteamCoopInstaller {
         NoLinks(bundle); string bundleHash = Hash(Path.Combine(bundle, "package.json"));
         Exclusive(game, delegate {
             string dir = Path.GetDirectoryName(game), marker = Path.Combine(dir, Marker), backup = Path.Combine(dir, Backup), pack = Path.Combine(dir, Pack);
+            Dictionary<string, object> installed = null;
+            bool migrateSteamPatch = false;
             if (File.Exists(marker)) {
                 var old = ReadMarker(game);
-                if (File.Exists(game) && Hash(game) == EngineHash && File.Exists(pack) && Hash(pack) == Value(old, "pck_sha256") && File.Exists(backup) && Hash(backup) == CoopLocalBuilder.OriginalHash) {
-                    if (Value(old, "bundle_sha256") != bundleHash) throw new IOException("已安装另一版 Mod。请先使用“一键卸载恢复单人”，再安装此版。");
-                    log("此版本已经安装且文件校验通过。直接从 Steam 启动即可。"); return;
+                if (Value(old, "original_sha256") == PreviousOriginal && File.Exists(game) && Hash(game) == CoopLocalBuilder.OriginalHash) {
+                    MustMatchIfPresent(backup, PreviousOriginal);
+                    MustMatchIfPresent(pack, Value(old, "pck_sha256"));
+                    migrateSteamPatch = true;
+                    log("已找到旧联机安装，将从 Steam 新版游戏构建更新。");
+                } else if (File.Exists(game) && Hash(game) == EngineHash && File.Exists(pack) && Hash(pack) == Value(old, "pck_sha256") && File.Exists(backup) && Hash(backup) == CoopLocalBuilder.OriginalHash) {
+                    if (Value(old, "bundle_sha256") == bundleHash) {
+                        log("此版本已经安装且文件校验通过。直接从 Steam 启动即可。"); return;
+                    }
+                    installed = old;
+                    log("已识别旧版 Mod，正在准备更新。");
+                } else {
+                    log("正在核对原游戏与旧安装记录……"); Restore(game, log);
                 }
-                log("发现未完成的安装或 Steam 修复，先恢复原版……"); Restore(game, log);
             }
-            foreach (string name in new[] { Marker, Backup, Pack, EngineStage, PackStage, RestoreStage })
+            foreach (string name in installed == null && !migrateSteamPatch ? new[] { Marker, Backup, Pack, EngineStage, PackStage, RestoreStage } : new[] { EngineStage, PackStage, RestoreStage })
                 if (File.Exists(Path.Combine(dir, name)) || Directory.Exists(Path.Combine(dir, name))) throw new IOException("已有同名文件，未覆盖：" + name);
-            if (!File.Exists(game) || Hash(game) != CoopLocalBuilder.OriginalHash)
-                throw new IOException("仅支持 Steam build 26923420 的原版游戏。当前文件版本不匹配，未修改游戏。");
+            string source = installed == null ? game : backup;
+            if (!File.Exists(source) || Hash(source) != CoopLocalBuilder.OriginalHash)
+                throw new IOException("仅支持 Steam build 27001800 的原版游戏。当前文件版本不匹配，未修改游戏。");
             if (new DriveInfo(Path.GetPathRoot(game)).AvailableFreeSpace < 6L * 1024 * 1024 * 1024)
                 throw new IOException("游戏所在磁盘需要至少 6 GB 临时可用空间。");
             string parent = Path.GetDirectoryName(dir);
@@ -119,17 +167,42 @@ public static class SteamCoopInstaller {
             bool journal = false;
             try {
                 log("校验安装包和原游戏资源，正在生成联机版（通常数分钟）……");
-                string result = CoopLocalBuilder.Install(game, bundle, runtime);
+                string result = CoopLocalBuilder.Install(source, bundle, runtime);
                 var build = Json().Deserialize<Dictionary<string, object>>(result);
                 string engine = Path.Combine(runtime, "HypnostasisCoop.exe"), runtimePack = Path.Combine(runtime, "hypnostasis_coop.pck");
                 if (Hash(engine) != EngineHash) throw new IOException("原引擎指纹不匹配。");
                 NotRunning(game); NoLinks(game);
-                if (Hash(game) != CoopLocalBuilder.OriginalHash) throw new IOException("构建期间游戏发生更新，未安装。");
+                if (Hash(source) != CoopLocalBuilder.OriginalHash || Hash(game) != (installed == null ? CoopLocalBuilder.OriginalHash : EngineHash)) throw new IOException("构建期间游戏发生更新，未安装。");
                 var m = new Dictionary<string, object> {
-                    { "kind", "HypnostasisCoop.SteamInstall.v1" }, { "game", game }, { "game_build", "26923420" },
+                    { "release_tag", "coop-v" + ReleaseVersion }, { "kind", "HypnostasisCoop.SteamInstall.v1" }, { "game", game }, { "game_build", "27001800" },
                     { "original_sha256", CoopLocalBuilder.OriginalHash }, { "engine_sha256", EngineHash },
                     { "pck_sha256", build["pck_sha256"] }, { "patch_sha256", build["patch_sha256"] }, { "bundle_sha256", bundleHash }
                 };
+                if (installed != null) {
+                    if (Hash(pack) != Value(installed, "pck_sha256")) throw new IOException("旧联机包已变动，更新已停止。");
+                    // Publish a recoverable marker, then swap the complete pack atomically.
+                    // The original EXE backup and installed engine stay in place throughout.
+                    string stagedPack = Path.Combine(runtime, "update.pck");
+                    string stagedMarker = Path.Combine(runtime, "update.json");
+                    try {
+                        File.Copy(runtimePack, stagedPack);
+                        if (Hash(stagedPack) != Value(m, "pck_sha256")) throw new IOException("更新副本校验失败。");
+                        var prepared = new Dictionary<string, object>(m);
+                        foreach (string key in new[] { "pck_sha256", "bundle_sha256", "patch_sha256" })
+                            prepared["previous_" + key] = Value(installed, key);
+                        NotRunning(game);
+                        if (Hash(game) != EngineHash) throw new IOException("Steam 已更换启动文件，更新已停止。");
+                        ReplaceMarker(stagedMarker, marker, prepared);
+                        File.Replace(stagedPack, pack, null);
+                        ReplaceMarker(stagedMarker, marker, m);
+                    } finally {
+                        if (File.Exists(stagedPack)) File.Delete(stagedPack);
+                        if (File.Exists(stagedMarker)) File.Delete(stagedMarker);
+                    }
+                    log("联机 Mod 更新完成。原版备份和存档已保留，可从 Steam 启动。");
+                    return;
+                }
+                if (migrateSteamPatch) Restore(game, log);
                 // This journal owns only fixed, previously absent names. If interrupted,
                 // the next install/uninstall restores or recognizes the completed files.
                 using (var stream = new FileStream(marker, FileMode.CreateNew, FileAccess.Write, FileShare.None)) {
@@ -145,7 +218,7 @@ public static class SteamCoopInstaller {
                 File.Move(newPack, pack);
                 File.Replace(newEngine, game, backup);
                 if (Hash(game) != EngineHash || Hash(backup) != CoopLocalBuilder.OriginalHash) throw new IOException("启动文件校验失败。");
-                log("安装成功！以后从 Steam 正常启动即为联机版。请与朋友一起新开档。");
+                log("安装成功！以后从 Steam 正常启动即为联机版。可创建新队伍或继续已有队伍存档。");
             } catch (Exception error) {
                 if (journal) {
                     try { Restore(game, log); } catch (Exception recovery) { throw new IOException(error.Message + "\r\n恢复提示：" + recovery.Message, error); }

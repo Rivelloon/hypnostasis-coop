@@ -292,6 +292,8 @@ func _coop_is_verified_release_build() -> bool:
 	match str(manifest.get("game_build", "")):
 		"26898169":
 			return original_sha == "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b"
+		"27001800":
+			return original_sha == "d1549a15940eec6fb8ea9680334ad0751dc0d190a1bd5635a413fb520a523c14"
 		"26923420":
 			return original_sha == "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a"
 	return false

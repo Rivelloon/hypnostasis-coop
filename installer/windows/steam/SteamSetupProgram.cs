@@ -16,10 +16,10 @@ public class SteamSetupForm : Form {
         Text = remove ? "Hypnostasis 联机 Mod · 恢复单人版" : "Hypnostasis 联机 Mod · Steam 安装";
         Font = new Font("Microsoft YaHei UI", 10F); ClientSize = new Size(740, 460);
         AutoScaleMode = AutoScaleMode.Dpi; MinimumSize = new Size(740, 460); StartPosition = FormStartPosition.CenterScreen;
-        var intro = new Label { Text = remove ? "恢复原版启动文件，保留全部存档。请先关闭游戏。" : "安装后直接从 Steam 启动联机版。无附带存档，请全队新开档。\r\n适用 Steam build 26923420；请先关闭游戏，并留出 6 GB 临时空间。", AutoSize = false, Bounds = new Rectangle(20, 18, 700, 60) };
+        var intro = new Label { Text = remove ? "恢复原版启动文件，保留全部存档。请先关闭游戏。" : "首次安装或更新已有联机版。更新后直接从 Steam 启动，继续使用原存档。\r\n适用 Steam build 27001800；请先关闭游戏，并留出 6 GB 临时空间。", AutoSize = false, Bounds = new Rectangle(20, 18, 700, 60) };
         path.SetBounds(20, 88, 590, 30); path.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         browse.Text = "浏览…"; browse.SetBounds(620, 87, 100, 32); browse.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        run.Text = remove ? "卸载并恢复" : "安装到 Steam"; run.SetBounds(20, 137, 155, 36);
+        run.Text = remove ? "卸载并恢复" : "安装 / 更新"; run.SetBounds(20, 137, 155, 36);
         progress.SetBounds(190, 144, 530, 22); progress.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         details.SetBounds(20, 190, 700, 245); details.Multiline = true; details.ReadOnly = true; details.ScrollBars = ScrollBars.Vertical;
         details.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
@@ -42,7 +42,10 @@ public class SteamSetupForm : Form {
         try {
             await Task.Run(delegate { if (uninstall) SteamCoopInstaller.Uninstall(game, Log); else SteamCoopInstaller.Install(game, bundle, Log); });
             progress.Style = ProgressBarStyle.Continuous; progress.Value = 100;
+            Environment.ExitCode = 0;
             run.Text = "已完成";
+            busy = false;
+            if (!uninstall && Array.IndexOf(Environment.GetCommandLineArgs(), "--from-launcher") >= 0) Close();
         } catch (Exception e) {
             progress.Style = ProgressBarStyle.Continuous; progress.Value = 0;
             Log("操作未完成：" + e.Message + "\r\n请保留此窗口信息，按提示处理后重试。"); run.Enabled = true;
@@ -51,6 +54,7 @@ public class SteamSetupForm : Form {
 }
 public static class SteamSetupProgram {
     [STAThread] public static void Main(string[] args) {
+        Environment.ExitCode = 1;
         Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(new SteamSetupForm(Array.IndexOf(args, "--uninstall") >= 0));
     }

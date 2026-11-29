@@ -1,0 +1,47 @@
+{
+  "label": "tablet-focus-cold-3-27001800-a",
+  "scope": "Actual apartment three-tablet door interaction, final host/client insertion, normal exit and whole checkpoint restore. Declared tablet/map/placement fixtures.",
+  "port": 26207,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--tablet-focus-test",
+    "--tablet-focus-cold"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "corvid-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "corvid-donor",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "corvid-collector",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/tablet_focus_case.gd"
+  ],
+  "resume_case": "tablet-focus-3-27001800-a"
+}

@@ -1,5 +1,11 @@
 # 构建、安装和回退
 
+## GitHub 更新启动器
+
+三个玩家完整解压同一份 ZIP，保留解压目录。双击“一键安装.cmd”会检查正式版并安装。之后双击“启动游戏（Steam）.cmd”会先检查更新，再启动 Steam。直接从 Steam 库启动可沿用已安装的版本。
+
+发布新版时，递增 `SteamCoopInstaller.ReleaseVersion`（三段数字），构建并验收 Windows 安装包。在本仓库用同一版本号创建 `coop-vX.Y.Z` 标签，把 ZIP 作为名为 `Hypnostasis-Coop-Steam-Windows.zip` 的附件上传，发布为最新正式 Release。启动器向 GitHub 匿名查询，使用 GitHub 提供的 SHA-256 核对整个 ZIP 后运行安装器。私有仓库或网络不可用时可选择使用本地版本。玩家电脑无需 GitHub 账号或写权限。
+
 ## 玩家用：Steam 直启一键安装包（2026-11-29）
 
 现在提供 `installer/windows/steam/Build-SteamBundle.ps1` 制作的 ZIP。玩家完整解压后运行“一键安装.cmd”，安装器自动找 Steam，校验 build 27001800，从本机正版资源构建联机 PCK；保留原 EXE 备份，用同一个原引擎的无内嵌包版本替换 Steam 原启动文件，放置同目录 `hypnostasis.pck`。此后直接从 Steam 正常启动，无需自定义启动参数。旧的 `--main-pack` / `--path` 启动参数需由使用者清除。

@@ -42,7 +42,10 @@ public class SteamSetupForm : Form {
         try {
             await Task.Run(delegate { if (uninstall) SteamCoopInstaller.Uninstall(game, Log); else SteamCoopInstaller.Install(game, bundle, Log); });
             progress.Style = ProgressBarStyle.Continuous; progress.Value = 100;
+            Environment.ExitCode = 0;
             run.Text = "已完成";
+            busy = false;
+            if (!uninstall && Array.IndexOf(Environment.GetCommandLineArgs(), "--from-launcher") >= 0) Close();
         } catch (Exception e) {
             progress.Style = ProgressBarStyle.Continuous; progress.Value = 0;
             Log("操作未完成：" + e.Message + "\r\n请保留此窗口信息，按提示处理后重试。"); run.Enabled = true;
@@ -51,6 +54,7 @@ public class SteamSetupForm : Form {
 }
 public static class SteamSetupProgram {
     [STAThread] public static void Main(string[] args) {
+        Environment.ExitCode = 1;
         Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(new SteamSetupForm(Array.IndexOf(args, "--uninstall") >= 0));
     }

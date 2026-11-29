@@ -12,6 +12,7 @@ using Microsoft.Win32;
 // Steam still launches its original relative EXE path. Godot loads the matching
 // external PCK beside the stripped original engine. Native libraries stay intact.
 public static class SteamCoopInstaller {
+    public const string ReleaseVersion = "1.0.1";
     public const string EngineHash = "dc3b31ac050e03e52be159e448e9a325403d827b10a300d61fffc51e6b6dfbcd";
     const string PreviousOriginal = "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a";
     const string PreviousEngine = "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884";
@@ -173,7 +174,7 @@ public static class SteamCoopInstaller {
                 NotRunning(game); NoLinks(game);
                 if (Hash(source) != CoopLocalBuilder.OriginalHash || Hash(game) != (installed == null ? CoopLocalBuilder.OriginalHash : EngineHash)) throw new IOException("构建期间游戏发生更新，未安装。");
                 var m = new Dictionary<string, object> {
-                    { "kind", "HypnostasisCoop.SteamInstall.v1" }, { "game", game }, { "game_build", "27001800" },
+                    { "release_tag", "coop-v" + ReleaseVersion }, { "kind", "HypnostasisCoop.SteamInstall.v1" }, { "game", game }, { "game_build", "27001800" },
                     { "original_sha256", CoopLocalBuilder.OriginalHash }, { "engine_sha256", EngineHash },
                     { "pck_sha256", build["pck_sha256"] }, { "patch_sha256", build["patch_sha256"] }, { "bundle_sha256", bundleHash }
                 };

@@ -1,5 +1,7 @@
 # Hypnostasis Coop
 
+Windows 最新安装包见 [GitHub Releases](https://github.com/Rivelloon/hypnostasis-coop/releases/latest)。完整解压后双击“一键安装.cmd”，以后用“启动游戏（Steam）.cmd”检查更新并进入游戏。[安装与回退](docs/INSTALL.md)
+
 2026-11-28 打包前复查完成：修复倒地过门再救援、法阵复活倾斜和快照/备份保护等六处边界。12 组专项通过（A/B/C 产品输入相同，私有夹具变化单列），另有 14 项工具测试。当前完整玩法请读 [单人/多人差异](docs/game/多人模式与单人模式完整差异.md)；[复查与验收范围](docs/game/发布前复查-2026-11-28.md)。Steam 安装及真人档未动，真人连续游玩与观感仍属最终验收。
 
 

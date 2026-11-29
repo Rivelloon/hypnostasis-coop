@@ -33,6 +33,7 @@ foreach ($key in @('pck_sha256','bundle_sha256','patch_sha256')) {
 [IO.File]::WriteAllText($marker,($pending | ConvertTo-Json))
 [SteamCoopInstaller]::Install($game,$bundleRoot,$log)
 $new = Get-Content -LiteralPath $marker -Raw -Encoding UTF8 | ConvertFrom-Json
+Assert-Update ($new.release_tag -eq ('coop-v' + [SteamCoopInstaller]::ReleaseVersion)) 'Launcher recognizes committed release'
 Assert-Update ($new.bundle_sha256 -eq [CoopLocalBuilder]::HashFile((Join-Path $bundleRoot 'package.json'))) 'Committed new bundle'
 Assert-Update ($new.pck_sha256 -eq [CoopLocalBuilder]::HashFile($pack)) 'New PCK matches committed marker'
 if ($new.patch_sha256 -ne $old.patch_sha256) {

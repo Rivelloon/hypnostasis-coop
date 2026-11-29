@@ -1,0 +1,14 @@
+{
+  "steam_build": "27001800",
+  "tag": "coop-v1.0.1",
+  "asset": "Hypnostasis-Coop-Steam-Windows.zip",
+  "bytes": 1496082,
+  "sha256": "b8999df0f8c7efa93fcdcd2942c7a6ddc9d10267aea71e4b8d2189ac85c3f42b",
+  "previous_release": "coop-v1.0.0",
+  "validation": [
+    "Final launcher binary and ZIP: stable tag and asset parsing; reject prerelease, foreign URL, corrupt length/digest and malformed tag.",
+    "Isolated previous release installed then upgraded using final release payload. Verified engine, original backup, unchanged product PCK, marker, interruption recovery, repeat install and restoration.",
+    "Steam installer: 24 isolated checks passed.",
+    "Anonymous latest-release probe returned HTTP 404 before repository publication. Online end-to-end anonymous update pending."
+  ]
+}

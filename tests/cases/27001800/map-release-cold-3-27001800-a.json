@@ -1,0 +1,52 @@
+{
+  "label": "map-release-cold-3-27001800-a",
+  "scope": "Restore exact previously verified v1.0.2 three-person checkpoint after map marker change; inventories, personal wallets, rewards, opened tablet gate and player control state. Isolated profiles, no real player saves.",
+  "port": 26207,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--tablet-focus-test",
+    "--tablet-focus-cold"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "corvid-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "corvid-donor",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "corvid-collector",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/tablet_focus_case.gd"
+  ],
+  "resume_case": "steam-update-cold-3-27001800-a",
+  "resume_previous_products": {
+    "project.godot": "bdb370f4fe270431f185e5207633e87404309884adb0027a51f92ad5b0d32f25",
+    "scripts/mp/session/mp_session.gd": "4a2cf0498fe78d82c2b45acfc52acb0ca6ff8e9b6c293280b32343fdac9796fb",
+    "scripts/notes/map_player_marker.gd": null
+  }
+}

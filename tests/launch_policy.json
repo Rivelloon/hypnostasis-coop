@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "User authorized Steam-entry automatic updates, public repository and release publication. Tests use isolated installs/profiles; real Steam game and player saves unchanged.",
+  "reason": "2026-11-29 user authorized publishing the team-map feature and stable auto-update release. Isolated installation/update and old-checkpoint regression only; real Steam installation and saves remain untouched.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/steam-auto-update-27001800.json",
+  "accepted_increment": "metadata/map-team-27001800.json",
   "allowed_production_sources": {
     "scripts/mp/world/event_spawn_mp.gd": "136540ab270efd36767d2458425e03121b5e77a0e696bd78cbb58270e4b6f251",
     "scripts/coop/reward_sacrifice.gd": "ceb69e06942f386bccdc603beba843b9af950382c971ae64292f645734f1814c",
@@ -50,7 +50,6 @@
     "scripts/coop/party_life.gd": "2f21b4379757ed5c2af44bf1554250157ab920530ad36ab5a8f2e1246edbb276",
     "scripts/coop/ui_input_guard.gd": "72aff9f7c94f4e17844ab0fac1bc214d1d0b65bae58f5975634c67b44e549323",
     "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
-
     "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "scripts/coop/team_throwables.gd": "2724a81e343e6fa760936b7f0c1b886b76daf3275a73548720675087b6f52043",
@@ -148,7 +147,7 @@
     "scripts/mp/session/level_injector.gd": "ad187814537b31dcb516b448ddc9983feb7a49d02b5ff9dbe80bb2b93be14561",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
     "scripts/mp/session/mp_saves.gd": "1a52d97b872895f847869ec53d74db02aee8279b7cd7457a136bab78d31fb57d",
-    "scripts/mp/session/mp_session.gd": "4a2cf0498fe78d82c2b45acfc52acb0ca6ff8e9b6c293280b32343fdac9796fb",
+    "scripts/mp/session/mp_session.gd": "385cc0dad861bc0bc574df15812205d12df0c95f9d849df7dd4de2041f82ceb1",
     "scripts/mp/session/remote_player.gd": "7a829184b1e8c352ba6eb6596fcbe1549bd38406751d9592a8f7237d9c199f2e",
     "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
     "scripts/mp/session/scoreboard.gd": "fc85f8eda31ad696487e94413fb1cd676fc303c29073d88b79fb55c79815c8c6",
@@ -206,7 +205,8 @@
     "scripts/mp/world/venue_wrath_mp.gd": "6f05a6105ea4b3dcfa2950deaeafe42b0faac041127ef7eb5fe0739ba8f67215",
     "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4",
     "scripts/coop/steam_auto_update.gd": "3615a86f7c2a07676ab92bf553e39b5f0c24c3889dae6deea166bcfd47655ea5",
-    "scripts/mp/session/invite_listener.gd": "e8ce348cb5aac109fbde6622d46923641e46f5d76cf6d003122c61d49f266e22"
+    "scripts/mp/session/invite_listener.gd": "e8ce348cb5aac109fbde6622d46923641e46f5d76cf6d003122c61d49f266e22",
+    "scripts/notes/map_player_marker.gd": "8ee24eec9d2b4268241413146761f0c13cf545ed19d3af4ea2448b1931390952"
   },
   "checkpoint_migration": {
     "authorized_on": "2026-11-26",
@@ -215,6 +215,8 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "map-release-cold-3-27001800-a": {"game_build": "27001800", "spec_sha256": "c24c5458b1c31d3a04c7bd70f90d25b78000fa5004eb19b65e82d423814fbf4c", "authorized_on": "2026-11-29"},
+    "map-team-4-27001800-a": {"game_build": "27001800", "spec_sha256": "1e4c52087b6138a9133f7b1f36cabc2c1a13322c8134ebed34c3e8721f1dd444", "authorized_on": "2026-11-29"},
     "steam-update-cold-3-27001800-a": {"game_build": "27001800", "spec_sha256": "7d724ca88aef0ca744431e7bd5b969ea95ab4ff1dd8f4ea25fed16cad0693ac6"},
     "recovery-host-loss-27001800-a": {"authorized_on": "2026-11-27", "game_build": "27001800", "spec_sha256": "8ad040df11dfd2762929c1bfa205d1728f6638db97081d8d14ae4cb655d3426b"},
     "spectator-spectator-4-27001800-a": {"game_build": "27001800", "spec_sha256": "e05cfd00b68161fc9a9ed2a444344114d79a8732d4ee1738bd1eaf325bf45d4b", "authorized_on": "2026-11-27"},

@@ -4,7 +4,7 @@
 
 ## 版本约定
 
-- 当前稳定版本 `coop-v1.0.2`，原游戏 build `27001800`；发布标签必须为 `coop-vX.Y.Z`。原游戏 build 和 Mod 版本是两个独立字段。
+- 当前稳定版本 `coop-v1.0.3`，原游戏 build `27001800`；发布标签必须为 `coop-vX.Y.Z`。原游戏 build 和 Mod 版本是两个独立字段。
 - `installer/windows/steam/SteamInstaller.cs` 的 `ReleaseVersion` 是编译版本来源；构建器写入 `package.json.release_tag`，安装记录也写同一标签。新版本只增不减。
 - 每次发布固定一个 Git 提交、一个标签、一个同名附件 `Hypnostasis-Coop-Steam-Windows.zip`；记录附件 SHA-256、大小、受支持游戏 build、验证范围与已知限制。
 - 已发布的标签和附件不覆盖重传；修复需要递增补丁号。保留现有 1.0.0、1.0.1，以及以后至少最近三个稳定版本；本轮不删除任何历史 Release。存档资料的历史预发布独立保留，不作为更新目标。
@@ -28,3 +28,6 @@
 维护者如需撤回玩法改动，发布一个**更高版本号**、包含已知可靠代码的修复版；不要把 Latest 指回低版本并期待自动降级。历史包只用于同一受支持 build 的故障复测，手动降级还需评估该版本能否读取较新存档。只留历史版本不等于承诺任意版本的存档双向兼容。
 
 本次 1.0.2 不改变存档格式与 gameplay 数据。未来涉及格式迁移，必须先增加副本冷读/失败恢复验收，并在 Release 明确兼容范围。
+
+
+1.0.3 增加队伍地图定位，不改变存档格式。发布验收见 `metadata/release-coop-v1.0.3.json`。旧版真实自动升级可用 `test_steam_update_network.py --expect-update --keep-installed-version` 测试：保留夹具的真实旧版本记录，不降级伪造版本号；仍关闭 Steam UI 重启。

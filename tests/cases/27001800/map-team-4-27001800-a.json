@@ -1,0 +1,54 @@
+{
+  "label": "map-team-4-27001800-a",
+  "scope": "Original map inspection and real four-process pose/name replication; controlled positions and lifecycle flags; headless layout checks, not human rendered/cross-PC acceptance.",
+  "port": 26624,
+  "timeout": 200,
+  "mute_audio": true,
+  "args": [
+    "--map-team-case",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "map-team-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "map-team-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "map-team-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "map-team-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "driver_resources": [
+    "scripts/coop/map_team_case.gd",
+    "scripts/coop/full_campaign_material_fixture.gd"
+  ]
+}

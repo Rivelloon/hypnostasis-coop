@@ -986,6 +986,8 @@ func _on_world_exiting(w: Node) -> void :
 @rpc("any_peer", "call_remote", "reliable")
 func _scene_entered(scene: String, door: String) -> void :
 	var id: = multiplayer.get_remote_sender_id()
+	if is_instance_valid(_remotes.get(id)):
+		_remotes[id].set_meta("coop_map_scene", "")
 	_peer_scene[id] = scene
 	_peer_door[id] = door
 	if id == 1 and scene != "":
@@ -1215,7 +1217,7 @@ func _send_player_state(delta: float) -> void :
 		return
 	var cam: Camera3D = p.cam
 	var airborne: bool = not (p.is_on_floor() or p._snapped_to_stairs_last_frame or p._in_water or Util.FL_NOCLIP)
-	_state.rpc(_my_scene, p.global_position, cam.global_position, cam.global_rotation.y, cam.global_rotation.x, _light_energies(p), _held_weapon(p), bool(p._dead), _gun_lights(p), _senses(p), airborne, _arms(p))
+	_state.rpc(_my_scene, p.global_position, cam.global_position, cam.global_rotation.y, cam.global_rotation.x, _light_energies(p), _held_weapon(p), bool(p._dead), _gun_lights(p), _senses(p), airborne, _arms(p), MapPlayerMarker.region_for(p))
 
 
 
@@ -1315,7 +1317,7 @@ func _light_energies(p: Node) -> PackedFloat32Array:
 
 
 @rpc("any_peer", "call_remote", "unreliable_ordered")
-func _state(scene: String, feet: Vector3, eye: Vector3, yaw: float, pitch: float, lights: PackedFloat32Array, held: String, dead: bool, gun_lights: Vector2, senses: Vector3, airborne: bool, arms: int) -> void :
+func _state(scene: String, feet: Vector3, eye: Vector3, yaw: float, pitch: float, lights: PackedFloat32Array, held: String, dead: bool, gun_lights: Vector2, senses: Vector3, airborne: bool, arms: int, map_region: String = "") -> void :
 	var id: = multiplayer.get_remote_sender_id()
 
 
@@ -1331,6 +1333,8 @@ func _state(scene: String, feet: Vector3, eye: Vector3, yaw: float, pitch: float
 	var r: Node3D = _remotes.get(id)
 	if r == null:
 		r = _spawn_remote(id)
+	r.set_meta("coop_map_region", map_region.left(128))
+	r.set_meta("coop_map_scene", scene)
 	r.push_state(feet, eye, yaw, pitch, lights)
 	r.set_held("" if dead else held)
 	r.set_gun_lights(Vector2.ZERO if dead else gun_lights)

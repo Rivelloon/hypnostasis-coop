@@ -1,0 +1,111 @@
+{
+  "release_tag": "coop-v1.0.3",
+  "game_build": "27001800",
+  "date": "2026-11-29",
+  "status": "VALIDATED_READY_TO_PUBLISH",
+  "reviewed_remote_commit": "57e5161",
+  "scope": "Team map markers, names and ongoing movement updates. Only two game scripts changed relative to v1.0.2; no save schema or economy change.",
+  "asset": {
+    "name": "Hypnostasis-Coop-Steam-Windows.zip",
+    "size": 1573319,
+    "sha256": "aa1c5f2956bd95c0cd499e31fb8343ab058ad618c9565fef38f9fa885520857e",
+    "contains_saves": false,
+    "contains_original_game_assets": false
+  },
+  "checks": {
+    "map_team": "metadata/map-team-27001800.json",
+    "cold_restore": {
+      "pass": true,
+      "checks": 30,
+      "source_evidence": ".local/auto-update-d-cold",
+      "evidence": ".local/map-release-cold-a",
+      "scope": "Exact prior roster/profile copies; original slot 2 loads, three players restore unlocked tablet gate, focus/eye/death state and utility operation. Wallet/reward/save scripts are unchanged; this driver does not independently assert every wallet/reward field."
+    },
+    "installation": {
+      "pass": true,
+      "checks": [
+        "installed original-name engine",
+        "original backup exact",
+        "external pack exact",
+        "temporary runtime cleaned",
+        "repeat install idempotent",
+        "running game blocks uninstall",
+        "default executable discovers co-op pack without main-pack argument",
+        "Steam API initializes from installed entry",
+        "production boot has no unexpected engine errors (exact known native exit diagnostics retained)",
+        "changed pack refuses removal",
+        "unknown pack preserved",
+        "missing-pack recovery restores original",
+        "repeat uninstall idempotent",
+        "interrupted staging cleaned without backup",
+        "Steam repaired original cleanup",
+        "unmanaged pack blocks installation",
+        "unmanaged pack preserved",
+        "unsupported game version rejected",
+        "unsupported game unchanged",
+        "real game unchanged"
+      ],
+      "bundle_sha256": "3b3b274d1bd784490ad3a18152a57ea32adb0f871e719728ee3ed8ccad411962",
+      "patch_sha256": "3903581b4db01b7edae1e7afd2beae78e08d2d42996083e86e8194016627dc92",
+      "pck_sha256": "64a58696b947280dfecfa8399eb53ad8b10fb0abca374ad939872c8f6f1cdc80",
+      "original_sha256": "d1549a15940eec6fb8ea9680334ad0751dc0d190a1bd5635a413fb520a523c14",
+      "engine_sha256": "dc3b31ac050e03e52be159e448e9a325403d827b10a300d61fffc51e6b6dfbcd",
+      "actual_steam_ui_launch": false,
+      "headless_no_main_pack": true,
+      "known_native_exit_diagnostics": [
+        "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin",
+        "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+        "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+      ]
+    },
+    "upgrade": {
+      "pass": true,
+      "to_tag": "coop-v1.0.3",
+      "checks": [
+        "Old pack matches the fixture record",
+        "Launcher recognizes committed release",
+        "Committed new bundle",
+        "New PCK matches committed marker",
+        "Updated product inputs changed the PCK",
+        "Retained original backup and engine",
+        "Installed automatic updater matches marker hash",
+        "Repeat install is idempotent",
+        "Uninstall after update restores original"
+      ],
+      "from_tag": "coop-v1.0.2"
+    },
+    "update_protocol": {
+      "checks": [
+        "Matching update nonce accepted",
+        "Wrong nonce refused",
+        "Wrong state refused",
+        "Cancellation replaces update acknowledgement atomically",
+        "Supported game build accepted",
+        "Different game build refused",
+        "Interrupted pre-swap journal resolves previous release tag",
+        "Interrupted journal resolves actual old PCK",
+        "Wrong game process refused before network and writes",
+        "Failed pre-exit check leaves game running",
+        "Failed check preserves exact installed marker"
+      ],
+      "pass": true
+    },
+    "tooling": {
+      "pass": true,
+      "tests": 10,
+      "initial_failure": "Manifest test correctly rejected old acceptance list; updated only to exact D product already verified by source/four-player/cold tests. Historical production-lock retained."
+    }
+  },
+  "network_update": {
+    "status": "PENDING_PUBLIC_RELEASE",
+    "fixture_from": "coop-v1.0.2",
+    "synthetic_version_demotion": false
+  },
+  "known_limits": [
+    "No new GPU map screenshot/manual appearance acceptance.",
+    "Real Steam UI automatic restart remains unverified; isolated update tests explicitly disable Steam restart."
+  ],
+  "real_installation_modified_by_agent": false,
+  "real_profiles_modified": false,
+  "desktop_archive_replaced": false
+}

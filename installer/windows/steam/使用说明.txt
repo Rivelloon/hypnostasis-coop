@@ -2,7 +2,7 @@ Hypnostasis 联机 Mod — Steam 一键安装版
 安装 coop-v1.0.2 一次后，直接在 Steam 点“开始游戏”会自动检查、下载并安装正式 Mod 更新；离线或跳过检查可继续使用已安装版。外部“启动游戏（Steam）.cmd”仍可用。
 适用游戏：Steam build 27001800 / Windows 64 位
 Steam 更新至 27001800 后，可直接运行本包升级旧联机版。
-产品版本：coop-v1.0.2 — Steam 直启自动更新版
+产品版本：coop-v1.0.3 — 队伍地图定位版（保留 Steam 直启自动更新）
 最新正式版：https://github.com/Rivelloon/hypnostasis-coop/releases/latest
 历史版本保留：https://github.com/Rivelloon/hypnostasis-coop/releases
 

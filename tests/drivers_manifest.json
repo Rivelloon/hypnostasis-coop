@@ -83,7 +83,8 @@
     "scripts/coop/sulfur_campaign_case.gd": "4de758dc3fdf9add2a920145c2dc82d5f5443dad6be5e46b9d96c9434a0eeb57",
     "scripts/coop/qualified_endings_case.gd": "fa0b7e4c9bf346af5af459cfdc5a43cf85331e8dc6194368a555d8d9833f39bd",
     "scripts/coop/early_campaign_case.gd": "fade1f420c716a8ea6fdcd74daeedfd590b9f427730206908cae4a5194cefd61",
-    "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f"
+    "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f",
+    "scripts/coop/map_team_case.gd": "21713f339b71191daf85c2b26d59d399430a43d9ea1aebe71d07bb0c8e18f2c9"
   },
   "autoloads": {
     "LootOriginCase": "res://scripts/coop/loot_origin_case.gd",
@@ -128,7 +129,8 @@
     "SewerBoundaryProbe": "res://scripts/coop/sewer_boundary_probe.gd",
     "LibraryWrathFixture": "res://scripts/coop/library_wrath_fixture.gd",
     "CoopBatchSourceAudit": "res://scripts/coop/batch_source_audit.gd",
-    "SewerSlot3Case": "res://scripts/coop/sewer_slot3_case.gd"
+    "SewerSlot3Case": "res://scripts/coop/sewer_slot3_case.gd",
+    "MapTeamCase": "res://scripts/coop/map_team_case.gd"
   },
   "compiled_or_run_after_port": false,
   "unloaded_historical_artifacts": {

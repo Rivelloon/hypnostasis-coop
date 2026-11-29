@@ -5,7 +5,8 @@
   "asset": {
     "name": "Hypnostasis-Coop-Steam-Windows.zip",
     "size": 1566676,
-    "sha256": "adafa35a0cba039c5631cff651152d19e1591bb7ce89fdd849d223501774923b"
+    "sha256": "adafa35a0cba039c5631cff651152d19e1591bb7ce89fdd849d223501774923b",
+    "id": 809155644
   },
   "checks": {
     "upgrade": {
@@ -25,9 +26,26 @@
       "from_tag": "coop-v1.0.3"
     },
     "parking_four_local": ".local/parking-four-test-d/result.json",
-    "updater_and_lobby": ".local/parking-updater-check/result.json"
+    "updater_and_lobby": ".local/parking-updater-check/result.json",
+    "public_upgrade": {
+      "pass": true,
+      "mode": "real_public_download_and_apply",
+      "reply_status": "installed",
+      "installed_tag": "coop-v1.0.4",
+      "save_sentinel_unchanged": true,
+      "original_backup_unchanged": true,
+      "pack_before": "64a58696b947280dfecfa8399eb53ad8b10fb0abca374ad939872c8f6f1cdc80",
+      "pack_after": "423ca7e6fbd46874145f896ac80c78d5be5fd7da54d92725e5ed08dde6d02e0d",
+      "actual_steam_ui": false,
+      "steam_restart_disabled_in_fixture": true,
+      "synthetic_older_version_marker": false,
+      "previous_installed_tag": "coop-v1.0.3"
+    }
   },
   "manual_remaining": [
     "Visual transition through Steam restart on a real desktop"
-  ]
+  ],
+  "status": "PUBLISHED_PUBLIC_AUTO_UPDATE_VERIFIED",
+  "release_commit": "22c8e03b473f18fa8ff797332cd0f436fbaaacd7",
+  "release_id": 462513614
 }

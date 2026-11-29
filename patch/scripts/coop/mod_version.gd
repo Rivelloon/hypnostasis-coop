@@ -20,6 +20,20 @@ static func read_manifest() -> Dictionary:
 		return {}
 	return parsed.data
 
+static func display_version(dev_label: String) -> String:
+	var manifest := read_manifest()
+	var patch_hash := str(manifest.get("patch_sha256", ""))
+	var game := OS.get_executable_path()
+	var path := game.get_base_dir().path_join(".hypnostasis-coop-steam.json")
+	if patch_hash.length() == 64 and FileAccess.file_exists(path):
+		var marker = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if marker is Dictionary and str(marker.get("game", "")).replace("\\", "/").to_lower() == game.replace("\\", "/").to_lower():
+			for prefix in ["", "previous_"]:
+				var tag := str(marker.get(prefix + "release_tag", ""))
+				if tag.begins_with("coop-v") and marker.get(prefix + "patch_sha256") == patch_hash:
+					return tag.trim_prefix("coop-")
+	return ("%s %s" % [dev_label, patch_hash.left(8)]).strip_edges()
+
 static func manifest_error(data: Dictionary) -> String:
 	var schema: Variant = data.get("schema")
 	if not (schema is int or schema is float) or schema != 1:

@@ -889,6 +889,9 @@ func may_die() -> bool:
 func after_die(was_alive: bool, silent: bool) -> void :
 	if not was_alive:
 		return
+	# Reinforcements use the stock empty-corpse response without entering a loot transaction.
+	if npc.has_meta("coop_pressure_extra") and is_instance_valid(npc._loot_hitbox):
+		Util.enable(npc._loot_hitbox)
 	print("NpcNet %s: died (%s) host=%s" % [_tag(), npc._death_animation_selected, is_host()])
 	if is_host() and online():
 		_pressure_broadcast(self, "_net_die", [npc._death_animation_selected, silent, float(npc._health)])

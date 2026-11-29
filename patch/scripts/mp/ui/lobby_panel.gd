@@ -19,6 +19,7 @@
 extends CanvasLayer
 
 const CoopUI = preload("res://scripts/coop/ui_input_guard.gd")
+const ModVersion = preload("res://scripts/coop/mod_version.gd")
 
 const MPSession: = preload("res://scripts/mp/session/mp_session.gd")
 const FONT: = preload("res://resources/fonts/ModernDOS9x16.ttf")
@@ -153,7 +154,7 @@ func _build() -> void :
 	col.add_child(grabber)
 	var bar: = HBoxContainer.new()
 	grabber.add_child(bar)
-	var title: = _label("Co-op", 22, TEXT_COLOR)
+	var title: = _label(_tr("合作战役", "Co-op") + " · " + ModVersion.display_version(_tr("开发版", "Dev")), 22, TEXT_COLOR)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bar.add_child(title)

@@ -226,7 +226,7 @@ func _spawn(id: String, data: Dictionary) -> void:
 func _strip(n: Node) -> void:
 	n.remove_from_group("Persist");n.remove_from_group("PersistLocation");n.remove_from_group("PersistRotation")
 	n.has_loot=false;n._looted_times_remaining=0;n._has_looted=true;n.event_death=null
-	if is_instance_valid(n._loot_hitbox): Util.disable(n._loot_hitbox)
+	if is_instance_valid(n._loot_hitbox) and not n.dead(): Util.disable(n._loot_hitbox)
 
 func ensure(n: Node, force: bool = false) -> void:
 	if not enabled() or not multiplayer.is_server() or (not initialized and not force) or not n.has_node("NpcNet") or n.dead() or n.friendly or bool(n.get("animation_only")): return

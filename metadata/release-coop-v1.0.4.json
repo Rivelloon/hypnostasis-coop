@@ -1,0 +1,33 @@
+{
+  "release_tag": "coop-v1.0.4",
+  "game_build": "27001800",
+  "reviewed_merge": "b9d07639951f744dd5dc289f91575e02134b3b46",
+  "asset": {
+    "name": "Hypnostasis-Coop-Steam-Windows.zip",
+    "size": 1566676,
+    "sha256": "adafa35a0cba039c5631cff651152d19e1591bb7ce89fdd849d223501774923b"
+  },
+  "checks": {
+    "upgrade": {
+      "pass": true,
+      "to_tag": "coop-v1.0.4",
+      "checks": [
+        "Old pack matches the fixture record",
+        "Launcher recognizes committed release",
+        "Committed new bundle",
+        "New PCK matches committed marker",
+        "Updated product inputs changed the PCK",
+        "Retained original backup and engine",
+        "Installed automatic updater matches marker hash",
+        "Repeat install is idempotent",
+        "Uninstall after update restores original"
+      ],
+      "from_tag": "coop-v1.0.3"
+    },
+    "parking_four_local": ".local/parking-four-test-d/result.json",
+    "updater_and_lobby": ".local/parking-updater-check/result.json"
+  },
+  "manual_remaining": [
+    "Visual transition through Steam restart on a real desktop"
+  ]
+}

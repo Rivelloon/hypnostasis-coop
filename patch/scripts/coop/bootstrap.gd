@@ -19,10 +19,14 @@ func _ready() -> void:
 	_start_session.call_deferred()
 
 func _start_session() -> void:
+	var updater=get_node_or_null("/root/SteamAutoUpdate")
+	if updater!=null and updater.waiting: await updater.finished
 	session = SessionScript.get_session(get_tree())
 	load("res://scripts/coop/narrative_journal.gd").install(get_tree())
 
 func _process(delta: float) -> void:
+	var updater=get_node_or_null("/root/SteamAutoUpdate")
+	if updater!=null and updater.waiting: return
 	var scene = get_tree().current_scene
 	if scene != _menu and Util.is_in_main_menu():
 		_menu = scene

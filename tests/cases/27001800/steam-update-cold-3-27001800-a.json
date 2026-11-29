@@ -1,0 +1,54 @@
+{
+  "label": "steam-update-cold-3-27001800-a",
+  "scope": "Cold restore a previously verified 27001800 three-person checkpoint after adding startup updater; compare exact inventories, personal wallets, rewards, opened tablet gate, and control state. No real player profile.",
+  "port": 26207,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--tablet-focus-test",
+    "--tablet-focus-cold"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "corvid-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "corvid-donor",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "corvid-collector",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/tablet_focus_case.gd"
+  ],
+  "resume_case": "tablet-focus-3-27001800-a",
+  "resume_previous_products": {
+    "project.godot": "563636492fe8f6150c79928793d8a38fcf8bf0896d37efe5e3244b31717f1442",
+    "scripts/coop/bootstrap.gd": "7f54a61ea0aa1f9db53f338ba0739d8d4764c320ed3d4944d3936be5a6b5d345",
+    "scripts/coop/steam_auto_update.gd": null,
+    "scripts/scenes/shader_warmup.gd": "a7ab6fb49f44201f50e707a546ed72f3e85dc7ab5c62309858281470aff351ad",
+    "scripts/mp/session/invite_listener.gd": null
+  }
+}

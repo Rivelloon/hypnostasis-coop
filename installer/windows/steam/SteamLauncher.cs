@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -33,7 +33,7 @@ public static class SteamLauncher {
             throw new InvalidDataException("GitHub 安装包缺少有效下载地址、大小或 SHA-256。");
         return asset;
     }
-    sealed class Client : WebClient {
+    public sealed class Client : WebClient {
         protected override WebRequest GetWebRequest(Uri address) {
             var request = base.GetWebRequest(address);
             request.Timeout = 15000;
@@ -41,13 +41,14 @@ public static class SteamLauncher {
             return request;
         }
     }
-    static Client Connect() {
+    public static Client Connect() {
         ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
         var client = new Client();
+        client.Encoding = System.Text.Encoding.UTF8;
         client.Headers[HttpRequestHeader.UserAgent] = "Hypnostasis-Coop-Launcher/" + VersionText;
         return client;
     }
-    static Release Latest() {
+    public static Release Latest() {
         using (var client = Connect()) return new JavaScriptSerializer().Deserialize<Release>(
             client.DownloadString("https://api.github.com/repos/" + Repository + "/releases/latest"));
     }
@@ -78,7 +79,7 @@ public static class SteamLauncher {
         catch (Exception) {
             latest = null;
             string action = play && installed != null ? "启动已安装的联机版" : "使用本地安装包";
-            if (!Ask("暂时无法检查 GitHub 更新。仓库公开后可免登录检查。\n是否" + action + "？")) return;
+            if (!Ask("暂时无法检查 GitHub 更新，请检查网络或稍后重试。\n是否" + action + "？")) return;
         }
         Version target = latest != null && ParseTag(latest.tag_name) > local ? ParseTag(latest.tag_name) : local;
         if (installed != null && installed >= target) {
@@ -107,6 +108,8 @@ public static class SteamLauncher {
         } finally { if (temp != null && Directory.Exists(temp)) Directory.Delete(temp, true); }
     }
     [STAThread] public static void Main(string[] args) {
+        if (Array.IndexOf(args,"--apply-update")>=0) { Environment.ExitCode=SteamAutoUpdate.Apply(args,false); return; }
+        if (Array.IndexOf(args,"--game-start")>=0) { Environment.ExitCode=SteamAutoUpdate.Run(args); return; }
         Application.EnableVisualStyles();
         using (var form = new Form { Text = "Hypnostasis 联机启动器", Width = 440, Height = 115,
                 ControlBox = false, StartPosition = FormStartPosition.CenterScreen, FormBorderStyle = FormBorderStyle.FixedDialog }) {

@@ -32,6 +32,7 @@ LootTable="*res://scripts/loot_table.gd"
 L10n="*res://scripts/localization.gd"
 Cursor="*res://scripts/cursor.gd"
 Discord="*res://scripts/discord.gd"
+SteamAutoUpdate="*res://scripts/coop/steam_auto_update.gd"
 MPInvites="*res://scripts/mp/session/invite_listener.gd"
 CoopBootstrap="*res://scripts/coop/bootstrap.gd"
 

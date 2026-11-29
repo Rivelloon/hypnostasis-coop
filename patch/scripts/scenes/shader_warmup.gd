@@ -65,7 +65,8 @@ const RUNTIME_SCENES: Array[String] = [
 	"res://effects/particles/particle_negative_spawn.tscn", 
 	"res://effects/particles/particle_negative_poison_explosion.tscn", 
 	"res://effects/particles/particle_wrath_teleport.tscn", 
-	"res://effects/particles/particle_wrath_holy_explosion.tscn", 
+	"res://effects/particles/particle_wrath_holy_explosion.tscn",
+	"res://effects/circle_reminder_icon.tscn",
 ]
 
 var scene_path: String

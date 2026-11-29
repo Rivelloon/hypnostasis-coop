@@ -12,7 +12,7 @@ using Microsoft.Win32;
 // Steam still launches its original relative EXE path. Godot loads the matching
 // external PCK beside the stripped original engine. Native libraries stay intact.
 public static class SteamCoopInstaller {
-    public const string ReleaseVersion = "1.0.1";
+    public const string ReleaseVersion = "1.0.2";
     public const string EngineHash = "dc3b31ac050e03e52be159e448e9a325403d827b10a300d61fffc51e6b6dfbcd";
     const string PreviousOriginal = "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a";
     const string PreviousEngine = "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884";
@@ -66,8 +66,25 @@ public static class SteamCoopInstaller {
                     if (!Regex.IsMatch(previous, "^[0-9a-f]{64}$")) throw new IOException("更新记录损坏。");
                     m[key] = previous;
                 }
+                if (m.ContainsKey("previous_release_tag")) m["release_tag"] = m["previous_release_tag"];
             }
         }
+        return m;
+    }
+    static void CheckWorker(string dir, Dictionary<string, object> m, string prefix) {
+        string name=Value(m,prefix+"updater_file"), hash=Value(m,prefix+"updater_sha256");
+        if (name=="" && hash=="") return;
+        if (!Regex.IsMatch(hash,"^[0-9a-f]{64}$") || name!=".hypnostasis-coop-updater-"+hash+".exe") throw new IOException("更新器记录无效。");
+        string file=Path.Combine(dir,name); NoLinks(file); MustMatchIfPresent(file,hash);
+        }
+    static void RemoveWorker(string dir, Dictionary<string, object> m, string prefix) {
+        CheckWorker(dir,m,prefix);
+        string name=Value(m,prefix+"updater_file");
+        if (name!="" && File.Exists(Path.Combine(dir,name))) File.Delete(Path.Combine(dir,name));
+    }
+    public static Dictionary<string,object> InstalledState(string gameInput) {
+        string game=GamePath(gameInput); var m=ReadMarker(game);
+        if (Hash(game)!=EngineHash || !File.Exists(Path.Combine(Path.GetDirectoryName(game),Pack)) || Hash(Path.Combine(Path.GetDirectoryName(game),Pack))!=Value(m,"pck_sha256")) throw new IOException("联机启动文件不完整，请重新安装。");
         return m;
     }
     static void MustMatchIfPresent(string path, string hash) {
@@ -82,6 +99,7 @@ public static class SteamCoopInstaller {
     static void Restore(string game, Action<string> log) {
         string dir = Path.GetDirectoryName(game), marker = Path.Combine(dir, Marker), backup = Path.Combine(dir, Backup), pack = Path.Combine(dir, Pack);
         var m = ReadMarker(game);
+        CheckWorker(dir,m,""); CheckWorker(dir,m,"previous_");
         string current = File.Exists(game) ? Hash(game) : "";
         if (Value(m, "original_sha256") == PreviousOriginal) {
             if (current != CoopLocalBuilder.OriginalHash)
@@ -90,6 +108,7 @@ public static class SteamCoopInstaller {
             MustMatchIfPresent(pack, Value(m, "pck_sha256"));
             if (File.Exists(pack)) File.Delete(pack);
             if (File.Exists(backup)) File.Delete(backup);
+            RemoveWorker(dir,m,""); RemoveWorker(dir,m,"previous_");
             File.Delete(marker);
             log("已识别 Steam 新版并清理上版联机文件。");
             return;
@@ -110,6 +129,7 @@ public static class SteamCoopInstaller {
         if (File.Exists(pack)) File.Delete(pack);
         foreach (string name in new[] { EngineStage, PackStage, RestoreStage }) RemoveStage(Path.Combine(dir, name));
         if (File.Exists(backup)) File.Delete(backup);
+        RemoveWorker(dir,m,""); RemoveWorker(dir,m,"previous_");
         File.Delete(marker);
     }
     static void ReplaceMarker(string staged, string marker, Dictionary<string, object> data) {
@@ -139,13 +159,14 @@ public static class SteamCoopInstaller {
             bool migrateSteamPatch = false;
             if (File.Exists(marker)) {
                 var old = ReadMarker(game);
+                CheckWorker(dir,old,""); CheckWorker(dir,old,"previous_");
                 if (Value(old, "original_sha256") == PreviousOriginal && File.Exists(game) && Hash(game) == CoopLocalBuilder.OriginalHash) {
                     MustMatchIfPresent(backup, PreviousOriginal);
                     MustMatchIfPresent(pack, Value(old, "pck_sha256"));
                     migrateSteamPatch = true;
                     log("已找到旧联机安装，将从 Steam 新版游戏构建更新。");
                 } else if (File.Exists(game) && Hash(game) == EngineHash && File.Exists(pack) && Hash(pack) == Value(old, "pck_sha256") && File.Exists(backup) && Hash(backup) == CoopLocalBuilder.OriginalHash) {
-                    if (Value(old, "bundle_sha256") == bundleHash) {
+                    if (Value(old, "bundle_sha256") == bundleHash && Value(old,"updater_file")!="" && File.Exists(Path.Combine(dir,Value(old,"updater_file")))) {
                         log("此版本已经安装且文件校验通过。直接从 Steam 启动即可。"); return;
                     }
                     installed = old;
@@ -173,11 +194,16 @@ public static class SteamCoopInstaller {
                 if (Hash(engine) != EngineHash) throw new IOException("原引擎指纹不匹配。");
                 NotRunning(game); NoLinks(game);
                 if (Hash(source) != CoopLocalBuilder.OriginalHash || Hash(game) != (installed == null ? CoopLocalBuilder.OriginalHash : EngineHash)) throw new IOException("构建期间游戏发生更新，未安装。");
+                string workerSource=Path.Combine(bundle,"tools/SteamLauncher.exe");
+                string workerHash=Hash(workerSource), workerName=".hypnostasis-coop-updater-"+workerHash+".exe";
+                string workerTarget=Path.Combine(dir,workerName); NoLinks(workerTarget); MustMatchIfPresent(workerTarget,workerHash);
+                if (!File.Exists(workerTarget)) File.Copy(workerSource,workerTarget,false);
                 var m = new Dictionary<string, object> {
                     { "release_tag", "coop-v" + ReleaseVersion }, { "kind", "HypnostasisCoop.SteamInstall.v1" }, { "game", game }, { "game_build", "27001800" },
                     { "original_sha256", CoopLocalBuilder.OriginalHash }, { "engine_sha256", EngineHash },
                     { "pck_sha256", build["pck_sha256"] }, { "patch_sha256", build["patch_sha256"] }, { "bundle_sha256", bundleHash }
                 };
+                m["updater_file"]=workerName; m["updater_sha256"]=workerHash;
                 if (installed != null) {
                     if (Hash(pack) != Value(installed, "pck_sha256")) throw new IOException("旧联机包已变动，更新已停止。");
                     // Publish a recoverable marker, then swap the complete pack atomically.
@@ -190,6 +216,11 @@ public static class SteamCoopInstaller {
                         var prepared = new Dictionary<string, object>(m);
                         foreach (string key in new[] { "pck_sha256", "bundle_sha256", "patch_sha256" })
                             prepared["previous_" + key] = Value(installed, key);
+                        prepared["previous_release_tag"]=Value(installed,"release_tag");
+                        if (installed.ContainsKey("updater_file")) {
+                            prepared["previous_updater_file"]=installed["updater_file"];
+                            prepared["previous_updater_sha256"]=installed["updater_sha256"];
+                        }
                         NotRunning(game);
                         if (Hash(game) != EngineHash) throw new IOException("Steam 已更换启动文件，更新已停止。");
                         ReplaceMarker(stagedMarker, marker, prepared);
@@ -199,6 +230,7 @@ public static class SteamCoopInstaller {
                         if (File.Exists(stagedPack)) File.Delete(stagedPack);
                         if (File.Exists(stagedMarker)) File.Delete(stagedMarker);
                     }
+                    if (Value(installed,"updater_file")!=workerName) RemoveWorker(dir,installed,"");
                     log("联机 Mod 更新完成。原版备份和存档已保留，可从 Steam 启动。");
                     return;
                 }

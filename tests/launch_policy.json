@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-28 user authorized common reward lifecycle fixes, preserved gameplay rules, isolated consolidated batch then Desktop installer refresh; real Steam and player profiles untouched.",
+  "reason": "User authorized Steam-entry automatic updates, public repository and release publication. Tests use isolated installs/profiles; real Steam game and player saves unchanged.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/port-27001800.json",
+  "accepted_increment": "metadata/steam-auto-update-27001800.json",
   "allowed_production_sources": {
     "scripts/mp/world/event_spawn_mp.gd": "136540ab270efd36767d2458425e03121b5e77a0e696bd78cbb58270e4b6f251",
     "scripts/coop/reward_sacrifice.gd": "ceb69e06942f386bccdc603beba843b9af950382c971ae64292f645734f1814c",
@@ -61,7 +61,7 @@
     "scripts/mp/npc/giant_coop.gd": "ca9c2070a4a0948721aba05bc320d3e742b3cd3d80f3b5caeb5f46925e3c9550",
     "scripts/coop/spectator_camera.gd": "db2e2b0c6f9ae3b835ed5277470e0047535205caabe8abaf1b58a889600a51fe",
     "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
-    "project.godot": "a7fd75e317461af68ade9d7e68f09bd55534855ccfaf18804390d6ddb1c34764",
+    "project.godot": "f547ca3acb259b26b013ca86894c5d602963a4e5f234cd3ed023a272e2ef1dea",
     "scripts/clock.gd": "3528bf3b806aeb64b55f79e12aab3039b91df414894a71bc002e3956c10693f8",
     "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
     "scripts/lock_heart.gd": "d2a9c332ac3a16b9145350ab295e6d37f7717b03205397334dc83e287c3be300",
@@ -75,7 +75,7 @@
     "scripts/coop/afflicted_elixir_transactions.gd": "2a6a69387d12165b322ba952deb35fc1c6e9f4375eecb0944b477d8409e2bee2",
     "scripts/coop/alchemy_install_transactions.gd": "aa6ea7c2c6847881ab4d0873da6e15e420be69d58514e8dc68bd6e49d0341632",
     "scripts/coop/apartment_party_phase.gd": "e993eaea19e7e2900b3c2bf9215c5ab866715fdf2aa5d3c098f35151daf718af",
-    "scripts/coop/bootstrap.gd": "7f54a61ea0aa1f9db53f338ba0739d8d4764c320ed3d4944d3936be5a6b5d345",
+    "scripts/coop/bootstrap.gd": "ee483f19a48d82f96d131adebd6ca3248e7686de3e2555626cab58fc66550e74",
     "scripts/coop/boss_loot.gd": "551827b95c7a53b691c3c962f2faabde58be4c7a89b6ffe1d56900543c2a6fe0",
     "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
     "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
@@ -134,7 +134,7 @@
     "scripts/scenes/scene_gehenna.gd": "490771d1271627a4ac192c50f699245ce2bc7b0f89a50d6f654f32eb8efd0bf0",
     "scripts/scenes/scene_owl_room.gd": "909776ad7155430d5a09dbf6d0f9dec6ea3acb88e11cc01068d0ed4a083c3615",
     "scripts/scenes/scene_slaughterhouse4.gd": "6f0841036b30484a8aa0f8899cdd6dfaf173efe759683f67054292f91ca10671",
-    "scripts/scenes/shader_warmup.gd": "02fd00c44bee1e13a85ba0168c2044226d10a2615158d0d74d37f38da3e308f4",
+    "scripts/scenes/shader_warmup.gd": "36f666976675bd13f9e27a534c9ef4629b2311e39f82f8cc1c54f555b45ac5f8",
     "scripts/sequence/sequence_chapel.gd": "1b886ffe574df03284afe194e8b85fbb1b1a0bfd36e18c8ed4009317967306cc",
     "scripts/triggers/trigger_area_paranormal.gd": "23f86c09ec102f87618bad0ce204cb8eb85a29f2be669c5e52603c9c03980237",
     "scripts/vgui/esc_panel.gd": "4224d23ca829f060e8027b4a157cfa854bb18a6a70f455bda1fdf4dd51fa430f",
@@ -204,7 +204,9 @@
     "scripts/mp/world/valve_spin_mp.gd": "c6a115fa322da6ca757a03b70266b8a42b0ddd54fc6341cb49ce2ba589ceef20",
     "scripts/mp/world/venue_fear_trigger_mp.gd": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
     "scripts/mp/world/venue_wrath_mp.gd": "6f05a6105ea4b3dcfa2950deaeafe42b0faac041127ef7eb5fe0739ba8f67215",
-    "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4"
+    "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4",
+    "scripts/coop/steam_auto_update.gd": "3615a86f7c2a07676ab92bf553e39b5f0c24c3889dae6deea166bcfd47655ea5",
+    "scripts/mp/session/invite_listener.gd": "e8ce348cb5aac109fbde6622d46923641e46f5d76cf6d003122c61d49f266e22"
   },
   "checkpoint_migration": {
     "authorized_on": "2026-11-26",
@@ -213,6 +215,9 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
+    "steam-update-cold-3-27001800-a": {"game_build": "27001800", "spec_sha256": "7d724ca88aef0ca744431e7bd5b969ea95ab4ff1dd8f4ea25fed16cad0693ac6"},
+    "recovery-host-loss-27001800-a": {"authorized_on": "2026-11-27", "game_build": "27001800", "spec_sha256": "8ad040df11dfd2762929c1bfa205d1728f6638db97081d8d14ae4cb655d3426b"},
+    "spectator-spectator-4-27001800-a": {"game_build": "27001800", "spec_sha256": "e05cfd00b68161fc9a9ed2a444344114d79a8732d4ee1738bd1eaf325bf45d4b", "authorized_on": "2026-11-27"},
     "loot-origin-3-27001800-a": {"game_build": "27001800", "spec_sha256": "d05f85e8b4f6e91fd4a5f91ed959e31da19f680b885a6fe3dd8b6e9703f72cc6", "reason": "27001800 patch regression, isolated muted original engine."},
     "altar-altar-27001800-a": {"game_build": "27001800", "spec_sha256": "7d843bd4b05aead748b11f216349a0fc41efe2bdbdf2e53272a18a594f9e4608", "reason": "27001800 patch regression, isolated muted original engine."},
     "tablet-focus-3-27001800-a": {"game_build": "27001800", "spec_sha256": "2d71a4c61c5c7b5b8ceda5e26ab25626080e400ed24667a77c18113d907d7378", "reason": "27001800 patch regression, isolated muted original engine."},

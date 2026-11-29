@@ -1,5 +1,17 @@
 # 如何运行、解释和继续测试
 
+## Steam 启动自动更新（coop-v1.0.2）
+
+`tests/tools/test_steam_autoupdate.py` 使用仓库 `.local` 的真实安装副本和独立 profile，替换的只是夹具更新器；验证真实 autoload 的继续、退出交接、错误 nonce、进程退出和确认文件无法写入。退出时恢复原更新器记录，不触碰 Steam 正式目录。
+
+`test_steam_update_protocol.ps1` 验证 nonce、取消、不同 build、错误进程和中断版本记录。`test_steam_update.ps1` 接受旧已安装副本，升级后校验 helper、PCK、备份及卸载；`test_steam_install.ps1` 负责原名无 main-pack 启动及 20 项安装保护。
+
+`test_steam_update_network.py --game <.local 安装副本的 hypnostasis.exe> --output <新 .local 证据目录>` 查询真正的公开 Release；加 `--expect-update` 会把已支持自更新的夹具版本标记降到旧号，以触发真实下载/校验/安装交接。它明确禁止 Steam 重启，不能当作 Steam UI 已验，也不声称真实 1.0.1 自带自动入口。真实 1.0.1→1.0.2 安装升级另测。此工具仅测试当前 Latest 是已安装候选目标时使用，不可拿任意未来 Latest 覆盖未知夹具。
+
+游戏核心不因启动更新改变。`steam-update-cold-3-27001800-a.json` 从前一轮实际通过的三人 checkpoint 副本冷读，保留角色身份；新增源的前序缺失以显式 null 登记，不跳过输入审计。最终 202 产品源/281 脚本加载和三人 30 项冷读结果见 `metadata/steam-auto-update-27001800.json`。旧包、C/D/E 工具差异及失败证据分别记账，不冒充同一二进制的全量通过。
+
+
+
 2026-11-28 石板收尾专项：`tablet-focus-3-26923420-a.json` 使用实际公寓门，分别让客机和房主最后提交，检查 `eye.visible`、环境状态、实际 utility 输入和刀具可见性，并读回完成档。不要仅以 `in_focus()==false` 判断交互已完整清理。运行包见本轮元数据；基线 A 不充分断言、B 真实复现与后续修复回归分别记录。详见 [专题](../docs/game/石板提交与交互目标销毁-2026-11-28.md)。
 
 ## 2026-11-28 共性奖励事务

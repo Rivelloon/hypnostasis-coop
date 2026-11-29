@@ -8,13 +8,13 @@ $ErrorActionPreference = 'Stop'
 & (Join-Path $PSScriptRoot '../Build-SourceBundle.ps1') -Patch $Patch -Index $Index -Destination $Destination
 $root = [IO.Path]::GetFullPath($Destination).TrimEnd('\')
 $toolRoot = Join-Path $root 'tools'
-foreach ($name in @('SteamInstaller.cs', 'SteamSetupProgram.cs', 'SteamLauncher.cs', 'setup.manifest')) {
+foreach ($name in @('SteamInstaller.cs', 'SteamSetupProgram.cs', 'SteamLauncher.cs', 'SteamAutoUpdate.cs', 'setup.manifest')) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $toolRoot
 }
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-& $compiler /nologo /target:winexe /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamCoopSetup.exe')) ('/win32manifest:' + (Join-Path $toolRoot 'setup.manifest')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll (Join-Path $toolRoot 'LocalBuilder.cs') (Join-Path $toolRoot 'SteamInstaller.cs') (Join-Path $toolRoot 'SteamSetupProgram.cs')
+& $compiler /nologo /target:winexe /main:SteamSetupProgram /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamCoopSetup.exe')) ('/win32manifest:' + (Join-Path $toolRoot 'setup.manifest')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $toolRoot 'LocalBuilder.cs') (Join-Path $toolRoot 'SteamInstaller.cs') (Join-Path $toolRoot 'SteamSetupProgram.cs') (Join-Path $toolRoot 'SteamLauncher.cs') (Join-Path $toolRoot 'SteamAutoUpdate.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Steam installer compile failed.' }
-& $compiler /nologo /target:winexe /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamLauncher.exe')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $toolRoot 'LocalBuilder.cs') (Join-Path $toolRoot 'SteamInstaller.cs') (Join-Path $toolRoot 'SteamLauncher.cs')
+& $compiler /nologo /target:winexe /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamLauncher.exe')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $toolRoot 'LocalBuilder.cs') (Join-Path $toolRoot 'SteamInstaller.cs') (Join-Path $toolRoot 'SteamLauncher.cs') (Join-Path $toolRoot 'SteamAutoUpdate.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Launcher compile failed.' }
 foreach ($entry in @(@('一键安装.cmd', '--install'), @('一键卸载恢复单人.cmd', '--uninstall'))) {
     $program = if ($entry[1] -eq '--install') { 'SteamLauncher.exe' } else { 'SteamCoopSetup.exe' }
@@ -32,5 +32,8 @@ foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File | Sort-Object 
     if ($rel -ne 'package.json') { $hashes[$rel] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
 }
 $manifest.files = $hashes
+$releaseVersion = [regex]::Match([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'SteamInstaller.cs')), 'ReleaseVersion = "([0-9]+\.[0-9]+\.[0-9]+)"').Groups[1].Value
+if (!$releaseVersion) { throw 'Missing release version.' }
+$manifest | Add-Member -NotePropertyName release_tag -NotePropertyValue ('coop-v' + $releaseVersion)
 [IO.File]::WriteAllText((Join-Path $root 'package.json'), ($manifest | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding $false))
 Write-Output ('Steam installer bundle ready: ' + $root)

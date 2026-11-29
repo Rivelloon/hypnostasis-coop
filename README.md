@@ -1,6 +1,8 @@
 # Hypnostasis Coop
 
-Windows 最新安装包见 [GitHub Releases](https://github.com/Rivelloon/hypnostasis-coop/releases/latest)。完整解压后双击“一键安装.cmd”，以后用“启动游戏（Steam）.cmd”检查更新并进入游戏。[安装与回退](docs/INSTALL.md)
+**最新稳定版：coop-v1.0.2（Steam build 27001800）。** [下载 Windows 一键安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip) · [历史版本](https://github.com/Rivelloon/hypnostasis-coop/releases) · [安装与更新](docs/INSTALL.md) · [发布规范](docs/RELEASING.md)
+
+完整解压后运行“一键安装.cmd”。升级到此版一次后，**以后直接在 Steam 点“开始游戏”，会自动检查、下载并安装正式 Mod 更新**；离线或跳过检查可使用已安装版。安装与更新保留原来的多人存档。自动更新只追踪 Latest 正式 Release，`main` 的开发提交不等于已发布安装版。Steam 对原游戏的更新若覆盖了 Mod 入口，仍需重新运行适配该游戏版本的安装器。
 
 2026-11-28 打包前复查完成：修复倒地过门再救援、法阵复活倾斜和快照/备份保护等六处边界。12 组专项通过（A/B/C 产品输入相同，私有夹具变化单列），另有 14 项工具测试。当前完整玩法请读 [单人/多人差异](docs/game/多人模式与单人模式完整差异.md)；[复查与验收范围](docs/game/发布前复查-2026-11-28.md)。Steam 安装及真人档未动，真人连续游玩与观感仍属最终验收。
 
@@ -71,4 +73,4 @@ python -m unittest discover -s tests/tools -p test_tooling.py
 
 `main` 持续合入已验收的功能增量，实际源数和字节以 `tests/launch_policy.json` 为准；`archive/installed-26871657` 归档较早的已安装 99 源版本；`handoff/26898169-pre-fix` 固定本次交接点。旧版本的验证不能自动用于当前版本。
 
-仓库不包含原 EXE、PCK、DLL、资产全集、密钥或个人整档。资源索引只是路径/偏移/哈希，不是资源本体；原内容由本机构建工具从合法安装只读获取。源码来源和使用边界见 [PROVENANCE.md](docs/PROVENANCE.md)。这是私有协作仓库，成员需要仓库访问权限。
+仓库不包含原 EXE、PCK、DLL、资产全集、密钥或个人整档。资源索引只是路径/偏移/哈希，不是资源本体；原内容由本机构建工具从合法安装只读获取。源码来源和使用边界见 [PROVENANCE.md](docs/PROVENANCE.md)。本仓库公开，任何人可阅读和下载；仅 Rivelloon 与 yuzkkk 拥有直接写入权限。历史测试资料发布与玩家安装包分开，安装包不附存档。

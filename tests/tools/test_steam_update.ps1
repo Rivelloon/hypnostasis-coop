@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$GameCopy,
-    [Parameter(Mandatory=$true)][string]$Bundle
+    [Parameter(Mandatory=$true)][string]$Bundle,
+    [string]$Output
 )
 $ErrorActionPreference = 'Stop'
 $local = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../.local'))
@@ -14,9 +15,10 @@ $marker = Join-Path $dir '.hypnostasis-coop-steam.json'
 $backup = Join-Path $dir 'hypnostasis.exe.coop-original'
 $bundleRoot = (Resolve-Path -LiteralPath $Bundle).Path
 Add-Type -Path (Join-Path $bundleRoot 'tools/LocalBuilder.cs'),(Join-Path $bundleRoot 'tools/SteamInstaller.cs') -ReferencedAssemblies System.Core,System.Web.Extensions
+$checks=New-Object 'Collections.Generic.List[string]'
 function Assert-Update($condition,$message) {
     if (!$condition) { throw $message }
-    Write-Host "PASS $message"
+    $checks.Add($message); Write-Host "PASS $message"
 }
 $old = Get-Content -LiteralPath $marker -Raw -Encoding UTF8 | ConvertFrom-Json
 $oldPackHash = [CoopLocalBuilder]::HashFile($pack)
@@ -26,6 +28,8 @@ $backupHash = [CoopLocalBuilder]::HashFile($backup)
 $log = [Action[string]]{param($message) Write-Host $message}
 # A prepared update record may exist while the old PCK is still current.
 $pending = $old.PSObject.Copy()
+$pending | Add-Member -NotePropertyName previous_release_tag -NotePropertyValue $old.release_tag
+$pending.release_tag = "coop-v9.0.0"
 foreach ($key in @('pck_sha256','bundle_sha256','patch_sha256')) {
     $pending | Add-Member -NotePropertyName ('previous_' + $key) -NotePropertyValue $old.$key
     $pending.$key = 'a' * 64
@@ -42,6 +46,7 @@ if ($new.patch_sha256 -ne $old.patch_sha256) {
     Assert-Update ($new.pck_sha256 -eq $oldPackHash) 'Installer-only update retained exact PCK bytes'
 }
 Assert-Update ($backupHash -eq [CoopLocalBuilder]::HashFile($backup) -and $engineHash -eq [CoopLocalBuilder]::HashFile($game)) 'Retained original backup and engine'
+Assert-Update ([CoopLocalBuilder]::HashFile((Join-Path $dir $new.updater_file)) -eq $new.updater_sha256) 'Installed automatic updater matches marker hash'
 $record = [IO.File]::ReadAllText($marker)
 [SteamCoopInstaller]::Install($game,$bundleRoot,$log)
 Assert-Update ($record -eq [IO.File]::ReadAllText($marker)) 'Repeat install is idempotent'
@@ -52,3 +57,5 @@ foreach ($key in @('pck_sha256','bundle_sha256','patch_sha256')) {
 [IO.File]::WriteAllText($marker,($new | ConvertTo-Json))
 [SteamCoopInstaller]::Uninstall($game,$log)
 Assert-Update ([CoopLocalBuilder]::HashFile($game) -eq $backupHash -and !(Test-Path $marker) -and !(Test-Path $pack)) 'Uninstall after update restores original'
+
+if ($Output) { [IO.File]::WriteAllText([IO.Path]::GetFullPath($Output),(@{pass=$true;checks=@($checks);from_tag=$old.release_tag;to_tag=("coop-v"+[SteamCoopInstaller]::ReleaseVersion)}|ConvertTo-Json -Depth 5)) }

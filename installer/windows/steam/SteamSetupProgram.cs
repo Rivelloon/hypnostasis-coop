@@ -54,6 +54,7 @@ public class SteamSetupForm : Form {
 }
 public static class SteamSetupProgram {
     [STAThread] public static void Main(string[] args) {
+        if (Array.IndexOf(args,"--apply-update")>=0) { Environment.ExitCode=SteamAutoUpdate.Apply(args,true); return; }
         Environment.ExitCode = 1;
         Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         Application.Run(new SteamSetupForm(Array.IndexOf(args, "--uninstall") >= 0));

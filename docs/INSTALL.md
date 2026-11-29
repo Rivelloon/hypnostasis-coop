@@ -1,10 +1,20 @@
 # 构建、安装和回退
 
-## GitHub 更新启动器
+## 安装和自动更新（coop-v1.0.2 起）
 
-三个玩家完整解压同一份 ZIP，保留解压目录。双击“一键安装.cmd”会检查正式版并安装。之后双击“启动游戏（Steam）.cmd”会先检查更新，再启动 Steam。直接从 Steam 库启动可沿用已安装的版本。
+**最新稳定安装包：[一键下载](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)**；[发布记录与历史版本](https://github.com/Rivelloon/hypnostasis-coop/releases)。当前正式版本 **coop-v1.0.2**，适配 Steam build **27001800**。`main` 是开发源码；自动更新只获取标为 Latest 的正式 Release，不跟随每次源码提交，也不安装预发布包。
 
-发布新版时，递增 `SteamCoopInstaller.ReleaseVersion`（三段数字），构建并验收 Windows 安装包。在本仓库用同一版本号创建 `coop-vX.Y.Z` 标签，把 ZIP 作为名为 `Hypnostasis-Coop-Steam-Windows.zip` 的附件上传，发布为最新正式 Release。启动器向 GitHub 匿名查询，使用 GitHub 提供的 SHA-256 核对整个 ZIP 后运行安装器。私有仓库或网络不可用时可选择使用本地版本。玩家电脑无需 GitHub 账号或写权限。
+首次完整解压 ZIP，退出游戏并运行“一键安装.cmd”。此前安装的 1.0.0／1.0.1 需要升级这一次，才能获得游戏内更新入口。以后**直接在 Steam 库点“开始游戏”就会自动检查 Mod 更新**，不需要另开启动器、GitHub 账号、Git 或 Python；可以删除解压目录，保留一份卸载工具更方便。全队升级到同一版本再入房。
+
+有新版时，在主菜单开放前下载并核对 GitHub 提供的大小和 SHA-256，核对游戏 build，游戏自行退出后安装器才替换完整 PCK，完成后请求 Steam 重新启动。不会在正在游玩的会话中更新。不兼容当前游戏 build 时不强装；断网、GitHub 限流或跳过检查时，继续已安装版。游戏目录可写时无需提权；受保护目录可能仍出现 Windows 管理员确认，取消后保留现有有效安装。不会修改防火墙或关闭系统安全提示。
+
+“启动游戏（Steam）.cmd”和“一键安装.cmd”仍保留检查更新功能。直接 Steam 启动已包含检查。旧 `--main-pack` / `--path` 自定义启动参数需清空，否则可能绕开安装入口。
+
+Steam 更新**原游戏**或“验证文件完整性”可能恢复原 EXE，使 Mod 入口被覆盖；这种情况需要完成 Steam 更新后重跑适配该 build 的安装器，不能承诺任何未来原版补丁都自动兼容。更新出现问题时保留 `.hypnostasis-coop-steam.json` 和 `hypnostasis.exe.coop-original`，不要手动混拼文件。重复运行安装器会检查和恢复已知的中断状态；更新失败且安装不完整时不会强行重启。
+
+存档位置仍为 `%APPDATA%\HypnostasisCoop`。这次更新不改变存档格式、角色身份、奖励账本或经济规则，安装/卸载不读取、不改写、不删除玩家存档；由原房主、原 Steam 账号读取原来的整队槽位继续。不会自动补发旧档中历史漏发的物品。
+
+仓库公开供阅读和下载。只有维护者 Rivelloon（管理员）和 yuzkkk（写入）能直接推送；其他人可以报告问题或在自己的 fork 提出改动，不能直接改本仓库。发布流程、保留和回退规则见 [版本管理](RELEASING.md)。
 
 ## 玩家用：Steam 直启一键安装包（2026-11-29）
 

@@ -2,7 +2,7 @@
   "release_tag": "coop-v1.0.3",
   "game_build": "27001800",
   "date": "2026-11-29",
-  "status": "VALIDATED_READY_TO_PUBLISH",
+  "status": "PUBLISHED_PUBLIC_AUTO_UPDATE_VERIFIED",
   "reviewed_remote_commit": "57e5161",
   "scope": "Team map markers, names and ongoing movement updates. Only two game scripts changed relative to v1.0.2; no save schema or economy change.",
   "asset": {
@@ -97,9 +97,21 @@
     }
   },
   "network_update": {
-    "status": "PENDING_PUBLIC_RELEASE",
-    "fixture_from": "coop-v1.0.2",
-    "synthetic_version_demotion": false
+    "evidence": ".local/map-release-network-upgrade-a",
+    "pass": true,
+    "mode": "real_public_download_and_apply",
+    "reply_status": "installed",
+    "installed_tag": "coop-v1.0.3",
+    "save_sentinel_unchanged": true,
+    "original_backup_unchanged": true,
+    "pack_before": "e9ce1888c82a6020c73cd01920b36932806286fb20a15d3b5e6c0ed1a8dc1f55",
+    "pack_after": "64a58696b947280dfecfa8399eb53ad8b10fb0abca374ad939872c8f6f1cdc80",
+    "actual_steam_ui": false,
+    "steam_restart_disabled_in_fixture": true,
+    "synthetic_older_version_marker": false,
+    "previous_installed_tag": "coop-v1.0.2",
+    "matches_prepublication_tested_pack": true,
+    "matches_published_bundle": true
   },
   "known_limits": [
     "No new GPU map screenshot/manual appearance acceptance.",
@@ -107,5 +119,32 @@
   ],
   "real_installation_modified_by_agent": false,
   "real_profiles_modified": false,
-  "desktop_archive_replaced": false
+  "desktop_archive_replaced": false,
+  "publication": {
+    "release_id": 462388590,
+    "tag": "coop-v1.0.3",
+    "commit": "a83827291e5f151484560351c6c07f9945a52599",
+    "sha256": "aa1c5f2956bd95c0cd499e31fb8343ab058ad618c9565fef38f9fa885520857e",
+    "size": 1573319,
+    "status": "PUBLISHED",
+    "asset_id": 808565079,
+    "asset_digest": "sha256:aa1c5f2956bd95c0cd499e31fb8343ab058ad618c9565fef38f9fa885520857e",
+    "html_url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.3",
+    "published_at": "2026-11-29T13:56:03Z"
+  },
+  "network_noop": {
+    "evidence": ".local/map-release-network-current-a",
+    "pass": true,
+    "mode": "real_public_latest_no_update",
+    "reply_status": "continue",
+    "installed_tag": "coop-v1.0.3",
+    "save_sentinel_unchanged": true,
+    "original_backup_unchanged": true,
+    "pack_before": "64a58696b947280dfecfa8399eb53ad8b10fb0abca374ad939872c8f6f1cdc80",
+    "pack_after": "64a58696b947280dfecfa8399eb53ad8b10fb0abca374ad939872c8f6f1cdc80",
+    "actual_steam_ui": false,
+    "steam_restart_disabled_in_fixture": true,
+    "synthetic_older_version_marker": false,
+    "previous_installed_tag": "coop-v1.0.3"
+  }
 }

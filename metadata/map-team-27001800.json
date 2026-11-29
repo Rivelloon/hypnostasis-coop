@@ -1,5 +1,5 @@
 {
-  "status": "MECHANISM_VERIFIED_RELEASE_HANDOFF",
+  "status": "PUBLISHED_MECHANISM_VERIFIED_VISUAL_PENDING",
   "date": "2026-11-29",
   "game_build": "27001800",
   "base_commit": "5aeffe4d1f3e984a98dff776c3799f17c82520de",
@@ -258,6 +258,6 @@
   "installation_modified": false,
   "player_saves_modified": false,
   "desktop_zip_modified": false,
-  "github_pushed": false,
+  "github_pushed": true,
   "publication_record": "metadata/release-coop-v1.0.3.json"
 }

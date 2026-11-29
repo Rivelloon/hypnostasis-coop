@@ -1,14 +1,14 @@
 # 构建、安装和回退
 
-## 玩家用：Steam 直启一键安装包（2026-11-28）
+## 玩家用：Steam 直启一键安装包（2026-11-29）
 
-现在提供 `installer/windows/steam/Build-SteamBundle.ps1` 制作的 ZIP。玩家完整解压后运行“一键安装.cmd”，安装器自动找 Steam，校验 build 26923420，从本机正版资源构建联机 PCK；保留原 EXE 备份，用同一个原引擎的无内嵌包版本替换 Steam 原启动文件，放置同目录 `hypnostasis.pck`。此后直接从 Steam 正常启动，无需自定义启动参数。旧的 `--main-pack` / `--path` 启动参数需由使用者清除。
+现在提供 `installer/windows/steam/Build-SteamBundle.ps1` 制作的 ZIP。玩家完整解压后运行“一键安装.cmd”，安装器自动找 Steam，校验 build 27001800，从本机正版资源构建联机 PCK；保留原 EXE 备份，用同一个原引擎的无内嵌包版本替换 Steam 原启动文件，放置同目录 `hypnostasis.pck`。此后直接从 Steam 正常启动，无需自定义启动参数。旧的 `--main-pack` / `--path` 启动参数需由使用者清除。
 
 安装器需要 Windows 自带 .NET Framework 和管理员权限，不需要 Python。原 DLL 不改，Steam 账号配置不改。压缩包只含 Mod 源、审计索引、自己编译的安装工具、中文说明和[多人差异文档](game/多人模式与单人模式完整差异.md)，不附原游戏资源、测试驱动、存档、身份或日志。安装需约 6 GB 临时空间，完成后净增约 1.7 GB；临时完整构建自动清理。
 
-卸载使用“一键卸载恢复单人.cmd”，校验安装记录、原备份和现有文件后恢复 EXE，删除自己安装的 PCK，保留所有存档。重复安装同一包可识别已安装；换 Mod 包应先卸载。安装中断后可运行安装或卸载恢复；若文件被其他软件修改或游戏升级到未知版本，拒绝覆盖。Steam 更新前请先卸载。
+卸载使用“一键卸载恢复单人.cmd”，校验安装记录、原备份和现有文件后恢复 EXE，删除自己安装的 PCK，保留所有存档。重复安装同一包可识别已安装；同一受支持游戏 build 换 Mod 包时，直接运行新包的“一键安装.cmd”。安装器用已校验的原版备份构建，完成后替换联机 PCK。安装中断后可运行安装或卸载恢复；若文件被其他软件修改或游戏升级到未知版本，拒绝覆盖。Steam 更新到 27001800 后，直接运行新版安装器即可识别并迁移旧安装。
 
-直启时多人存档使用 `%APPDATA%\HypnostasisCoop`，与下文开发者隔离 profile 不同；安装器不迁移或清空任一存档。所有人同一包、固定身份、新游戏开档。
+直启时多人存档使用 `%APPDATA%\HypnostasisCoop`，与下文开发者隔离 profile 不同；安装器不迁移或清空任一存档。全队使用同一包，沿用原 Steam 账号即可读原队伍档。
 
 开发者制作安装目录，然后压缩整个目录内的内容：
 
@@ -20,7 +20,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/steam/
 
 下文是独立运行目录的开发者流程；它与上面的 Steam 安装方式并存。
 
-这是开发候选；已通过记录的本机原引擎专项，真人跨网和最终合作通关仍需验收。每台电脑须有自己的正版游戏和正常 Steam 环境。当前只接受 `metadata/game-version.json` 记录的 build **26923420**，不是“兼容任何最新版”；Steam 更新后哈希不符必须先审更新，不能删校验继续装。
+这是开发候选；已通过记录的本机原引擎专项，真人跨网和最终合作通关仍需验收。每台电脑须有自己的正版游戏和正常 Steam 环境。当前只接受 `metadata/game-version.json` 记录的 build **27001800**，不是“兼容任何最新版”；Steam 更新后哈希不符必须先审更新，不能删校验继续装。
 
 仓库包含完整 Mod 覆盖源码和装配工具，**不包含原游戏 EXE、PCK、DLL、贴图、声音、原个人存档或解包密钥**。下述开发者工具从自己的游戏只读复制资源，在另一个新目录生成运行版；上面的一键安装工具则将验证后的运行文件接入 Steam 目录。未修改的原代码和资产由这份游戏提供，因此不能直接把 `patch/` 当完整 Godot 项目运行，也不能用普通下载的 Godot 替代作者自定义引擎。
 
@@ -28,7 +28,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/steam/
 
 ## 两台电脑首次联机
 
-两人各自登录自己的 Steam 账号并互加好友，准备 Windows x64、Python 3.11+ 和正式版 Hypnostasis build **26923420**。两台电脑都执行下面的命令。把 `--game` 后的路径换成本机游戏 EXE。已有仓库且有本地开发改动时，可在另一目录克隆这份候选。
+两人各自登录自己的 Steam 账号并互加好友，准备 Windows x64、Python 3.11+ 和正式版 Hypnostasis build **27001800**。两台电脑都执行下面的命令。把 `--game` 后的路径换成本机游戏 EXE。已有仓库且有本地开发改动时，可在另一目录克隆这份候选。
 
 ~~~powershell
 git clone --branch main https://github.com/Rivelloon/hypnostasis-coop.git hypnostasis-two-pc
@@ -54,7 +54,7 @@ python tools/check_repo.py --allow-product-changes
 python tools/build_local.py --game "D:\SteamLibrary\steamapps\common\Hypnostasis\hypnostasis\hypnostasis.exe" --runtime ".local\runtime-dev"
 ```
 
-`--index` 默认 `metadata/game-index-26923420.json`，`--patch` 默认 `patch/`。测试工具可以传入自己的私有 overlay patch。运行目录必须是新的、与源码和游戏目录分开的路径；工具不覆盖已有运行版。输出的 `build.json` 和 PCK 内 `coop_build_manifest.json` 记录原游戏、引擎、原生库和补丁指纹。两端必须由同一源码/游戏组合构建；版本相同但补丁字节不同也会拒绝入队。
+`--index` 默认 `metadata/game-index-27001800.json`，`--patch` 默认 `patch/`。测试工具可以传入自己的私有 overlay patch。运行目录必须是新的、与源码和游戏目录分开的路径；工具不覆盖已有运行版。输出的 `build.json` 和 PCK 内 `coop_build_manifest.json` 记录原游戏、引擎、原生库和补丁指纹。两端必须由同一源码/游戏组合构建；版本相同但补丁字节不同也会拒绝入队。
 
 启动使用独立存档：
 
@@ -72,13 +72,13 @@ Python 启动器等待游戏退出，日志和存档位于 `.local/profiles/<pro
 使用 **Windows PowerShell 5.1**（`powershell.exe`，不是 `pwsh`），系统 .NET Framework 即可。首先在开发者电脑从仓库打包：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/Build-SourceBundle.ps1 -Patch patch -Index metadata/game-index-26923420.json -Destination .local/source-bundle
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/Build-SourceBundle.ps1 -Patch patch -Index metadata/game-index-27001800.json -Destination .local/source-bundle
 ```
 
 如需中文图形安装/启动/卸载入口：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/ui/Build-UiBundle.ps1 -Patch patch -CoreTools installer/windows -Index metadata/game-index-26923420.json -Destination .local/source-bundle-ui
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/ui/Build-UiBundle.ps1 -Patch patch -CoreTools installer/windows -Index metadata/game-index-27001800.json -Destination .local/source-bundle-ui
 ```
 
 这会在新包本地编译管理工具，并生成 `安装合作版.cmd` / `启动合作版.cmd` / `卸载合作版.cmd`。打包结果在忽略目录里，GitHub 不提交编译 EXE；开发者可以在确认版本之后分发**源码安装包**，不把本机已装配的原游戏资源包上传。
@@ -110,7 +110,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Coop-Local.ps1 -Ac
 
 ## 查看原资源
 
-`metadata/game-index-26923420.json` 只含原资源路径、偏移、大小和校验值（19,091 项），不含资源正文。需要检查某个原资源时：
+`metadata/game-index-27001800.json` 只含原资源路径、偏移、大小和校验值（19,214 项），不含资源正文。需要检查某个原资源时：
 
 ```powershell
 python tools/extract_resource.py --game "D:\...\hypnostasis.exe" --resource "res://scripts/example.gdc" --output ".local/reference/example.gdc"

@@ -16,6 +16,12 @@ var _luna_target_back_path: String = ""
 var event_draw: EventEmit
 var event_emit_save_game: EventEmit
 var event_open_storage: EventEmit
+const CIRCLE_REMINDER_ENABLED: bool = true
+const CIRCLE_REMINDER_PATH: String = "res://scripts/effects/circle_reminder.gd"
+const CIRCLE_REMINDER_READY_GRACE: float = 1.5
+var _reminder_armed: bool = false
+var touched: bool = false
+
 var event_luna_touch: EventEmit
 var event_attune: EventEmit
 var event_attune_confirm: EventEmit
@@ -83,6 +89,10 @@ func _ready() -> void :
 		set_state()
 	add_to_group("Persist")
 	add_to_group("TransformationCircle")
+	if CIRCLE_REMINDER_ENABLED:
+		area_effect.body_entered.connect(_on_area_effect_body_entered)
+		get_tree().create_timer(CIRCLE_REMINDER_READY_GRACE, false, true).timeout.connect(_arm_reminder)
+		load(CIRCLE_REMINDER_PATH).prepare_icons()
 	event_draw = EventEmit.new()
 	event_draw.emit_string = "draw"
 	event_draw.target = self
@@ -126,6 +136,9 @@ func emit(s: String) -> void :
 		return
 	match s:
 		"touch":
+			touched = true
+			if CIRCLE_REMINDER_ENABLED:
+				load(CIRCLE_REMINDER_PATH).show_from(self, true)
 			if drawn_symbol != Symbol.NONE:
 				var message: String = ""
 				var triggers: Array[Event] = []
@@ -240,6 +253,13 @@ func emit(s: String) -> void :
 			Util.Player().sync_orb_stat_caps()
 			Util.screen_fade_in_out()
 			Util.timer(self, 1.0, func(): Util.simple_message(L10n.tr_msg("tc_attuned_success")))
+
+func _on_area_effect_body_entered(body: Node3D) -> void:
+	if body == Util.Player() and _reminder_armed:
+		load(CIRCLE_REMINDER_PATH).show_from(self)
+
+func _arm_reminder() -> void:
+	_reminder_armed = true
 
 func _can_attune() -> bool:
 	return drawn_symbol != Symbol.NONE and Util.Player().alchemy_symbols.has(drawn_symbol)
@@ -389,11 +409,13 @@ func save_vars(node_data) -> void :
 	if pre_drawn_symbol != Symbol.NONE:
 		if pre_drawn_symbol == Symbol.LUNA:
 			node_data["luna_target_back_path"] = _luna_target_back_path
+		node_data["touched"] = touched
 		return
 	node_data["drawn_symbol"] = drawn_symbol
 
 func load_vars(node_data) -> void :
 	if pre_drawn_symbol != Symbol.NONE:
+		touched = bool(node_data.get("touched", false))
 		if pre_drawn_symbol == Symbol.LUNA and node_data.has("luna_target_back_path"):
 			_luna_target_back_path = node_data["luna_target_back_path"]
 			_luna_target_back = null

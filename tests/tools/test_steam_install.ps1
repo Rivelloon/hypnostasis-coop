@@ -4,6 +4,8 @@ param(
     [Parameter(Mandatory=$true)][string]$Game,
     [Parameter(Mandatory=$true)][string]$Bundle,
     [Parameter(Mandatory=$true)][string]$Workspace,
+    [string]$PreviousSteamFiles,
+    [string]$VanillaBootLog,
     [switch]$ResumeInstalled
 )
 $ErrorActionPreference = 'Stop'
@@ -42,6 +44,19 @@ function Expect-Refusal([scriptblock]$Action, [string]$Name) {
 $marker = Join-Path $gameDir '.hypnostasis-coop-steam.json'
 $backup = Join-Path $gameDir 'hypnostasis.exe.coop-original'
 $pack = Join-Path $gameDir 'hypnostasis.pck'
+if ($PreviousSteamFiles -and !$ResumeInstalled) {
+    $previous = (Resolve-Path -LiteralPath $PreviousSteamFiles).Path
+    $old = Get-Content -LiteralPath (Join-Path $previous '.hypnostasis-coop-steam.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    Assert-Check ($old.game_build -eq '26923420') 'previous Steam build marker'
+    $old.game = $fixture
+    [IO.File]::WriteAllText($marker, ($old | ConvertTo-Json))
+    Copy-Item -LiteralPath (Join-Path $previous 'hypnostasis.exe.coop-original') -Destination $backup
+    [IO.File]::WriteAllText($pack, 'foreign-file')
+    Expect-Refusal { [SteamCoopInstaller]::Install($fixture, $bundleRoot, $log) } 'changed previous pack blocks migration'
+    Assert-Check ([IO.File]::ReadAllText($pack) -eq 'foreign-file' -and [CoopLocalBuilder]::HashFile($fixture) -eq $sourceHash) 'foreign pack and patched game preserved'
+    Copy-Item -LiteralPath (Join-Path $previous 'hypnostasis.pck') -Destination $pack -Force
+    Assert-Check ([CoopLocalBuilder]::HashFile($pack) -eq $old.pck_sha256) 'previous installed pack verified'
+}
 [SteamCoopInstaller]::Install($fixture, $bundleRoot, $log)
 $record = Get-Content -LiteralPath $marker -Raw -Encoding UTF8 | ConvertFrom-Json
 $markerText = [IO.File]::ReadAllText($marker)
@@ -77,6 +92,10 @@ Assert-Check ($outText.Contains('steamInitEx raw result:') -and $outText.Contain
 # Exact native shutdown diagnostics also retained by earlier original-engine
 # runs. Do not suppress other resource counts, script errors or loading errors.
 $knownExitLines = @('ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin','ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin','ERROR: 2 resources still in use at exit (run with --verbose for details).')
+$certificateError = 'ERROR: Failed to read the root certificate store.'
+if ($VanillaBootLog -and ((Get-Content -LiteralPath $VanillaBootLog) -contains $certificateError)) {
+    $knownExitLines += $certificateError
+}
 $unexpected = @(($outText + "`n" + $errText) -split "`r?`n" | Where-Object { $_ -match 'SCRIPT ERROR|Parse Error|Failed loading resource|ERROR:' -and $_ -notin $knownExitLines })
 Assert-Check ($unexpected.Count -eq 0) 'production boot has no unexpected engine errors (exact known native exit diagnostics retained)'
 Copy-Item -LiteralPath $marker -Destination (Join-Path $work 'evidence/install-marker.json')

@@ -21,7 +21,7 @@ def main():
     if changed and not a.allow_product_changes:errors.append('Product differs from frozen evidence: '+', '.join(changed))
     if lock['source_count']!=len(lock['files']):errors.append('Invalid frozen source count')
     version=json.loads((ROOT/'metadata/game-version.json').read_text(encoding='utf-8'))
-    index=ROOT/'metadata/game-index-26923420.json'
+    index=ROOT/f"metadata/game-index-{version['game_build']}.json"
     if hashlib.sha256(index.read_bytes()).hexdigest()!=version['index_sha256']:errors.append('Audited game index hash changed')
     if len(json.loads(index.read_text(encoding='utf-8')))!=version['original_resource_count']:errors.append('Wrong indexed resource count')
     banned={'.exe','.dll','.pck','.bin','.save','.dmp','.log','.zip','.pyc','.cache'}

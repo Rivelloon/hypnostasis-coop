@@ -2,7 +2,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$Destination,
     [string]$Patch = 'patch',
-    [string]$Index = 'metadata/game-index-26923420.json'
+    [string]$Index = 'metadata/game-index-27001800.json'
 )
 $ErrorActionPreference = 'Stop'
 & (Join-Path $PSScriptRoot '../Build-SourceBundle.ps1') -Patch $Patch -Index $Index -Destination $Destination

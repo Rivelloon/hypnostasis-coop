@@ -8,14 +8,16 @@ $ErrorActionPreference = 'Stop'
 & (Join-Path $PSScriptRoot '../Build-SourceBundle.ps1') -Patch $Patch -Index $Index -Destination $Destination
 $root = [IO.Path]::GetFullPath($Destination).TrimEnd('\')
 $toolRoot = Join-Path $root 'tools'
-foreach ($name in @('SteamInstaller.cs', 'SteamSetupProgram.cs', 'SteamLauncher.cs', 'SteamAutoUpdate.cs', 'setup.manifest')) {
+foreach ($name in @('SteamInstaller.cs', 'SteamSetupProgram.cs', 'SteamLauncher.cs', 'SteamAutoUpdate.cs', 'SteamBridge.cs', 'SteamBridgeWorker.cs', 'SteamLaunchOptions.cs', 'setup.manifest')) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $toolRoot
 }
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-& $compiler /nologo /target:winexe /main:SteamSetupProgram /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamCoopSetup.exe')) ('/win32manifest:' + (Join-Path $toolRoot 'setup.manifest')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $toolRoot 'LocalBuilder.cs') (Join-Path $toolRoot 'SteamInstaller.cs') (Join-Path $toolRoot 'SteamSetupProgram.cs') (Join-Path $toolRoot 'SteamLauncher.cs') (Join-Path $toolRoot 'SteamAutoUpdate.cs')
+& $compiler /nologo /target:winexe /main:SteamSetupProgram /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamCoopSetup.exe')) ('/win32manifest:' + (Join-Path $toolRoot 'setup.manifest')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.IO.Compression.dll (Join-Path $toolRoot 'LocalBuilder.cs') (Join-Path $toolRoot 'SteamInstaller.cs') (Join-Path $toolRoot 'SteamSetupProgram.cs') (Join-Path $toolRoot 'SteamLauncher.cs') (Join-Path $toolRoot 'SteamAutoUpdate.cs') (Join-Path $toolRoot 'SteamBridge.cs') (Join-Path $toolRoot 'SteamBridgeWorker.cs') (Join-Path $toolRoot 'SteamLaunchOptions.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Steam installer compile failed.' }
-& $compiler /nologo /target:winexe /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamLauncher.exe')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $toolRoot 'LocalBuilder.cs') (Join-Path $toolRoot 'SteamInstaller.cs') (Join-Path $toolRoot 'SteamLauncher.cs') (Join-Path $toolRoot 'SteamAutoUpdate.cs')
+& $compiler /nologo /target:winexe /main:SteamLauncher /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamLauncher.exe')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.IO.Compression.dll (Join-Path $toolRoot 'LocalBuilder.cs') (Join-Path $toolRoot 'SteamInstaller.cs') (Join-Path $toolRoot 'SteamLauncher.cs') (Join-Path $toolRoot 'SteamAutoUpdate.cs') (Join-Path $toolRoot 'SteamBridge.cs') (Join-Path $toolRoot 'SteamBridgeWorker.cs') (Join-Path $toolRoot 'SteamLaunchOptions.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Launcher compile failed.' }
+& $compiler /nologo /target:winexe /main:SteamBridge /optimize+ ('/out:' + (Join-Path $toolRoot 'SteamBridge.exe')) /reference:System.Core.dll /reference:System.Web.Extensions.dll /reference:System.Windows.Forms.dll (Join-Path $toolRoot 'SteamBridge.cs')
+if ($LASTEXITCODE -ne 0) { throw 'Bridge compile failed.' }
 foreach ($entry in @(@('一键安装.cmd', '--install'), @('一键卸载恢复单人.cmd', '--uninstall'))) {
     $program = if ($entry[1] -eq '--install') { 'SteamLauncher.exe' } else { 'SteamCoopSetup.exe' }
     $content = '@echo off' + "`r`n" + 'start "" "%~dp0tools\' + $program + '" ' + $entry[1] + "`r`n"

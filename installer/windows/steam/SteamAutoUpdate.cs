@@ -42,16 +42,13 @@ public static class SteamAutoUpdate {
     public static int Apply(string[] args, bool elevated) {
         string game=Path.GetFullPath(Arg(args,"--apply-update"));
         string report=Arg(args,"--result");
-        try {
-            // Request elevation before touching an installed file, if needed.
-            string probe=Path.Combine(Path.GetDirectoryName(game),".coop-write-"+Guid.NewGuid().ToString("N"));
-            using (new FileStream(probe,FileMode.CreateNew,FileAccess.Write,FileShare.None,1,FileOptions.DeleteOnClose)) {}
-            SteamCoopInstaller.Install(game,Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"..")),delegate(string s) {});
-            WriteReply(report,"","installed",""); return 0;
-        } catch (UnauthorizedAccessException e) {
-            WriteReply(report,"","failed",e.Message); return elevated ? 1 : 5;
-        } catch (Exception e) { WriteReply(report,"","failed",e.Message); return 1; }
+        // v1.0.6's in-game updater cannot configure Steam's persistent entry while
+        // Steam is running, nor validate the new original-EXE layout. Do not claim
+        // migration succeeded through that legacy protocol.
+        WriteReply(report,"","failed","1.0.7 首次迁移需要配置 Steam 启动入口。请下载并解压最新版，运行一键安装；无需先卸载，存档保留。");
+        return 1;
     }
+
     static void PruneSessions() {
         string root=Path.Combine(Path.GetTempPath(),"HypnostasisCoopUpdater");
         if (!Directory.Exists(root) || (File.GetAttributes(root)&FileAttributes.ReparsePoint)!=0) return;

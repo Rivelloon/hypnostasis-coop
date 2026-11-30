@@ -23,6 +23,9 @@ static func read_manifest() -> Dictionary:
 static func display_version(dev_label: String) -> String:
 	var manifest := read_manifest()
 	var patch_hash := str(manifest.get("patch_sha256", ""))
+	var bridge_tag := OS.get_environment("HYPNOSTASIS_COOP_RELEASE")
+	if bridge_tag.begins_with("coop-v") and patch_hash.length() == 64 and OS.get_environment("HYPNOSTASIS_COOP_PATCH") == patch_hash:
+		return bridge_tag.trim_prefix("coop-")
 	var game := OS.get_executable_path()
 	var path := game.get_base_dir().path_join(".hypnostasis-coop-steam.json")
 	if patch_hash.length() == 64 and FileAccess.file_exists(path):

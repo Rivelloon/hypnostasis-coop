@@ -12,7 +12,7 @@ using Microsoft.Win32;
 // Steam still launches its original relative EXE path. Godot loads the matching
 // external PCK beside the stripped original engine. Native libraries stay intact.
 public static class SteamCoopInstaller {
-    public const string ReleaseVersion = "1.0.6";
+    public const string ReleaseVersion = "1.0.7";
     public const string EngineHash = "c771f20451cd166b37462334af216820b185e07c2cd7c70b0897fe66e505cbcd";
     const string PreviousOriginal = "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a";
     const string PreviousEngine = "2e640e781021d040936a6dc552b084271735d2bf1399a4fd56822a336266e884";

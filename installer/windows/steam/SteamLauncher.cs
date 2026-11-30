@@ -57,6 +57,8 @@ public static class SteamLauncher {
             throw new InvalidDataException("下载不完整或校验失败，请重试。");
     }
     static Version Installed() {
+        string active=Path.Combine(SteamBridgeWorker.Home,"active.json");
+        if(File.Exists(active) && File.Exists(Path.Combine(SteamBridgeWorker.Home,"launch.json"))) return ParseTag(SteamBridgeWorker.Read<SteamBridgeWorker.Active>(active).release_tag);
         var games = SteamCoopInstaller.DiscoverGames();
         if (games.Length != 1) return null;
         string dir = Path.GetDirectoryName(games[0]), marker = Path.Combine(dir, ".hypnostasis-coop-steam.json");
@@ -72,6 +74,9 @@ public static class SteamLauncher {
     static bool Ask(string message) { return MessageBox.Show(message, "Hypnostasis 联机", MessageBoxButtons.OKCancel) == DialogResult.OK; }
     static void Play() { Process.Start("steam://rungameid/3611760"); }
     static void Run(bool play, IProgress<string> status) {
+        if(!play) {
+            using(var setup=Process.Start(new ProcessStartInfo(Path.Combine(LocalBundle,"tools/SteamCoopSetup.exe"),"--install --from-launcher"){UseShellExecute=true})){setup.WaitForExit();Environment.ExitCode=setup.ExitCode;}return;
+        }
         var local = new Version(VersionText);
         var installed = Installed();
         Release latest = null;
@@ -82,7 +87,7 @@ public static class SteamLauncher {
             if (!Ask("暂时无法检查 GitHub 更新，请检查网络或稍后重试。\n是否" + action + "？")) return;
         }
         Version target = latest != null && ParseTag(latest.tag_name) > local ? ParseTag(latest.tag_name) : local;
-        if (installed != null && installed >= target) {
+        if (play && installed != null && installed >= target) {
             if (play) Play(); else MessageBox.Show("当前已安装联机版 " + installed + "。", "已是最新可用版本");
             return;
         }
@@ -108,6 +113,15 @@ public static class SteamLauncher {
         } finally { if (temp != null && Directory.Exists(temp)) Directory.Delete(temp, true); }
     }
     [STAThread] public static void Main(string[] args) {
+        if(args.Length==2 && args[0]=="--bridge-uninstall") {
+            using(var p=Process.Start(new ProcessStartInfo(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"SteamCoopSetup.exe"),"--uninstall"){UseShellExecute=true})){p.WaitForExit();Environment.ExitCode=p.ExitCode;}return;
+        }
+        if (args.Length>=3 && args[0]=="--bridge-run") {Environment.ExitCode=SteamBridgeWorker.Run(args);return;}
+        if (args.Length==4 && args[0]=="--bridge-prepare") {
+            try {var active=SteamBridgeWorker.Prepare(args[1],args[2],LocalBundle,delegate(string s){});SteamBridgeWorker.Atomic(args[3],active);Environment.ExitCode=0;}
+            catch(Exception e){File.WriteAllText(args[3],e.Message);Environment.ExitCode=1;}return;
+        }
+
         if (Array.IndexOf(args,"--apply-update")>=0) { Environment.ExitCode=SteamAutoUpdate.Apply(args,false); return; }
         if (Array.IndexOf(args,"--game-start")>=0) { Environment.ExitCode=SteamAutoUpdate.Run(args); return; }
         Application.EnableVisualStyles();

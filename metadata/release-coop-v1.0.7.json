@@ -1,0 +1,21 @@
+{
+  "release_tag": "coop-v1.0.7",
+  "game_build": "27020976",
+  "status": "VALIDATED_PENDING_PUBLICATION",
+  "assets": {
+    "compatibility.json": {
+      "local_path": ".local/bridge-v107/release/compatibility.json",
+      "size": 180,
+      "sha256": "369b6fca382eb1cdf7cb96bf1911d04f02b7171a784ecfcd692b6f6902c77abd"
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "local_path": ".local/bridge-v107/release/Hypnostasis-Coop-Steam-Windows.zip",
+      "size": 1650006,
+      "sha256": "610f575c691945be593ef344f8d5052e50df43c76a55e1bb99defa098477fc97"
+    }
+  },
+  "validation": "metadata/steam-bridge-27020976.json",
+  "save_format_changed": false,
+  "real_install_modified": false,
+  "real_save_modified": false
+}

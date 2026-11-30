@@ -1,52 +1,45 @@
 # 构建、安装和回退
 
-## 安装和自动更新（coop-v1.0.2 起）
+## 玩家：Steam 直接启动安装版 1.0.7
 
-**最新稳定安装包：[一键下载](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)**；[发布记录与历史版本](https://github.com/Rivelloon/hypnostasis-coop/releases)。当前正式版本 **coop-v1.0.6**，适配 Steam build **27020976**。`main` 是开发源码；自动更新只获取标为 Latest 的正式 Release，不跟随每次源码提交，也不安装预发布包。
+**[下载最新 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)** · [历史正式版](https://github.com/Rivelloon/hypnostasis-coop/releases)。当前包适配 Steam build **27020976**。源码 main 与正式 Release 分开；提交代码本身不会触发玩家更新。
 
-**本次 Steam 27020976 补丁若已覆盖游戏 EXE，需要所有人安装一次最新版。旧入口已被原版覆盖时，直接点 Steam 不会运行 Mod 更新器。装好后仍可从 Steam 启动并自动获取后续同游戏版本的 Mod 更新。**
+1. 更新正版 Hypnostasis，退出游戏，完整解压 ZIP。安装需要 Windows x64、系统自带 .NET Framework，按系统提示授予安装权限；不需要 Python、Git 或 GitHub 账号。
+2. 双击“一键安装.cmd”。旧 1.0.2／1.0.3／1.0.4／1.0.5／1.0.6 不必先卸载；安装器校验已知旧安装后迁移。Steam 更新已覆盖旧入口的情况也由已知版本迁移规则处理；未知或被其他软件改动的文件会拒绝覆盖。
+3. 设置时需要退出 Steam，防止 Steam 退出时覆盖配置。先结束其他游戏和下载，再按安装窗口提示退出 Steam；安装器不会强杀 Steam。
+4. 安装完成后重新打开 Steam，点正常的“开始游戏”。合作大厅应显示 **v1.0.7**。全队升级到相同版本再入房。
 
-**已安装 1.0.5 且游戏仍为 27020976，可直接从 Steam 启动自动升级到 1.0.6，无需再次手动安装。** 1.0.6 修复仓库拖动物品期间的整队漏存保护，不改变个人仓库归属、时停禁用政策或存档格式。
+首次配置 1.0.7 必须运行一次安装器；旧版的游戏内自动更新不能完成 Steam 入口迁移。**安装后可以删除 ZIP 和解压文件夹，不创建桌面快捷方式。** 正常运行需要保留安装器放入 `%LOCALAPPDATA%\HypnostasisCoopLauncher` 的维护程序和缓存。
 
-首次完整解压 ZIP，退出游戏并运行“一键安装.cmd”。此前安装的 1.0.0／1.0.1 需要升级这一次，才能获得游戏内更新入口。以后**直接在 Steam 库点“开始游戏”就会自动检查 Mod 更新**，不需要另开启动器、GitHub 账号、Git 或 Python；可以删除解压目录，保留一份卸载工具更方便。全队升级到同一版本再入房。
+## 自动更新与原游戏更新
 
-1.0.4 起可在联机大厅标题核对本机模组版本。下次启动遇到新版时，下载阶段显示百分比，安装和 Steam 重启期间由独立窗口显示状态。
+Steam 启动选项会变为指向持久 `SteamBridge.exe` 的包装命令，转交 Steam 原来的 `%command%` 和普通参数。不要手动清空这条选项；清空会直接启动单人版。其他启动器、已有 `%command%`、`--main-pack` 或 `--path` 有冲突时会拒绝覆盖，需要先处理原自定义配置。
 
-有新版时，在主菜单开放前下载并核对 GitHub 提供的大小和 SHA-256，核对游戏 build，游戏自行退出后安装器才替换完整 PCK，完成后请求 Steam 重新启动。不会在正在游玩的会话中更新。不兼容当前游戏 build 时不强装；断网、GitHub 限流或跳过检查时，继续已安装版。游戏目录可写时无需提权；受保护目录可能仍出现 Windows 管理员确认，取消后保留现有有效安装。不会修改防火墙或关闭系统安全提示。
+入口按原 EXE SHA-256、Steam build 和原生组件校验当前缓存，查询公开正式 Releases 的 `compatibility.json`，只选择匹配当前原游戏的版本。下载 ZIP 并核对大小、SHA，调用新版自带构建器从本机正版资源生成外置 PCK，校验完成才切换；随后用真实原 EXE 加载它。不会递归请求 Steam 再启动，也不在游玩中更新。
 
-“启动游戏（Steam）.cmd”和“一键安装.cmd”仍保留检查更新功能。直接 Steam 启动已包含检查。旧 `--main-pack` / `--path` 自定义启动参数需清空，否则可能绕开安装入口。
+**Steam 原游戏更新或验证完整性可以正常进行。** 新架构不再依赖改写原 EXE，维护程序不在游戏更新管理的目录内。若已有对应适配版，下一次启动会自动获取；若尚未适配，提示等待，不拿旧 Mod 强行运行。断网只允许继续仍匹配本机原游戏的有效缓存。未来仍需维护者发布适配包，不能承诺所有未知原版改动自动兼容。
 
-Steam 更新**原游戏**或“验证文件完整性”可能恢复原 EXE，使 Mod 入口被覆盖；这种情况需要完成 Steam 更新后重跑适配该 build 的安装器，不能承诺任何未来原版补丁都自动兼容。更新出现问题时保留 `.hypnostasis-coop-steam.json` 和 `hypnostasis.exe.coop-original`，不要手动混拼文件。重复运行安装器会检查和恢复已知的中断状态；更新失败且安装不完整时不会强行重启。
+本轮实测 Steam 正常启动、账号初始化、大厅 v1.0.7 和创建/离开 Steam 房间通过。Overlay 的 Shift+Tab 没有观察到打开，跨电脑邀请、第二账号加入没有在本轮重验；不能把本机测试当作这些项目已通过。详细边界见 [验收记录](game/Steam持久启动入口验收-2026-11-29.md)。
 
-存档位置仍为 `%APPDATA%\HypnostasisCoop`。这次更新不改变存档格式、角色身份、奖励账本或经济规则，安装/卸载不读取、不改写、不删除玩家存档；由原房主、原 Steam 账号读取原来的整队槽位继续。不会自动补发旧档中历史漏发的物品。
+## 文件、存档与卸载
 
-仓库公开供阅读和下载。只有维护者 Rivelloon（管理员）和 yuzkkk（写入）能直接推送；其他人可以报告问题或在自己的 fork 提出改动，不能直接改本仓库。发布流程、保留和回退规则见 [版本管理](RELEASING.md)。
+- 原游戏 EXE、DLL 留给 Steam 管理。首次迁移会通过原有校验逻辑恢复旧 Mod 替换的 EXE、移除旧同目录 PCK；不是覆盖新版原游戏以维持旧 Mod。
+- 维护程序、已验证安装源和 PCK 缓存位于 `%LOCALAPPDATA%\HypnostasisCoopLauncher`。预留约 6 GB 临时空间；正常保留当前与上一代完整缓存，单代约 1.7 GB。旧执行器仍运行时所在代也暂留，之后校验清理更旧的自有文件。
+- 合作存档仍为 `%APPDATA%\HypnostasisCoop`。本版不改变存档格式、身份、奖励、经济或禁用时停政策。安装和卸载不读取、改写、删除战役存档；原房主、原账号、原队伍槽位继续。压缩包不附存档。
+- 卸载可用解压包里的“一键卸载恢复单人.cmd”，或按 Win+R 打开 `%LOCALAPPDATA%\HypnostasisCoopLauncher` 后运行“卸载联机Mod.cmd”。按提示退出 Steam，恢复此前启动选项；用户后来手动改过的设置不会强制覆盖。缓存保留供重装复用，存档保留。
+- 更换 Windows 用户、使用此前未配置的 Steam 账号、重装 Steam 或手动删除启动选项时，重新运行安装器配置。游戏库路径由 Steam 每次传入，不写死旧位置。
 
-## 玩家用：Steam 直启一键安装包（2026-11-29）
+仓库公开可阅读和下载；直接写入仍仅限维护者。发布、兼容元数据与回退见 [版本管理](RELEASING.md)。
 
-现在提供 `installer/windows/steam/Build-SteamBundle.ps1` 制作的 ZIP。玩家完整解压后运行“一键安装.cmd”，安装器自动找 Steam，校验 build 27020976，从本机正版资源构建联机 PCK；保留原 EXE 备份，用同一个原引擎的无内嵌包版本替换 Steam 原启动文件，放置同目录 `hypnostasis.pck`。此后直接从 Steam 正常启动，无需自定义启动参数。旧的 `--main-pack` / `--path` 启动参数需由使用者清除。
-
-安装器需要 Windows 自带 .NET Framework 和管理员权限，不需要 Python。原 DLL 不改，Steam 账号配置不改。压缩包只含 Mod 源、审计索引、自己编译的安装工具、中文说明和[多人差异文档](game/多人模式与单人模式完整差异.md)，不附原游戏资源、测试驱动、存档、身份或日志。安装需约 6 GB 临时空间，完成后净增约 1.7 GB；临时完整构建自动清理。
-
-卸载使用“一键卸载恢复单人.cmd”，校验安装记录、原备份和现有文件后恢复 EXE，删除自己安装的 PCK，保留所有存档。重复安装同一包可识别已安装；同一受支持游戏 build 换 Mod 包时，直接运行新包的“一键安装.cmd”。安装器用已校验的原版备份构建，完成后替换联机 PCK。安装中断后可运行安装或卸载恢复；若文件被其他软件修改或游戏升级到未知版本，拒绝覆盖。Steam 更新到 27020976 后，直接运行新版安装器即可识别并迁移旧安装。
-
-直启时多人存档使用 `%APPDATA%\HypnostasisCoop`，与下文开发者隔离 profile 不同；安装器不迁移或清空任一存档。全队使用同一包，沿用原 Steam 账号即可读原队伍档。
-
-开发者制作安装目录，然后压缩整个目录内的内容：
+## 开发者：制作与验证安装包
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/steam/Build-SteamBundle.ps1 -Destination .local/steam-bundle
 ```
 
-验证入口为 `tests/tools/test_steam_install.ps1`，必须传新的仓库 `.local` 测试目录。它复制正版游戏作隔离夹具，验证真实原引擎无 `--main-pack` 启动、Steam API、幂等、恢复、未知文件保护和原安装未变；不等于在 Steam UI 中点击了启动，也不替代跨机真人通关。
+ZIP 根层放一键入口和 package.json；只分发 Mod 源、索引及自制工具，不上传原游戏资源。`tests/tools/test_steam_bridge.ps1` 验证隔离安装、旧版迁移、外置原引擎启动与卸载；`tests/tools/test_steam_bridge_update.ps1` 验证兼容选择、失败保留与实际下载执行器构建。后者需要前者生成的 active.json 以及待发布 ZIP。使用 Windows PowerShell 5.1；只在 `.local` 夹具内运行。旧 `test_steam_install.ps1` 面向 1.0.6 及以前，不可作为新架构的完整验收。
 
-下文是独立运行目录的开发者流程；它与上面的 Steam 安装方式并存。
-
-这是开发候选；已通过记录的本机原引擎专项，真人跨网和最终合作通关仍需验收。每台电脑须有自己的正版游戏和正常 Steam 环境。当前只接受 `metadata/game-version.json` 记录的 build **27020976**，不是“兼容任何最新版”；Steam 更新后哈希不符必须先审更新，不能删校验继续装。
-
-仓库包含完整 Mod 覆盖源码和装配工具，**不包含原游戏 EXE、PCK、DLL、贴图、声音、原个人存档或解包密钥**。下述开发者工具从自己的游戏只读复制资源，在另一个新目录生成运行版；上面的一键安装工具则将验证后的运行文件接入 Steam 目录。未修改的原代码和资产由这份游戏提供，因此不能直接把 `patch/` 当完整 Godot 项目运行，也不能用普通下载的 Godot 替代作者自定义引擎。
-
-当前 `main` 已增加大厅内房主选择 2／3／4 人上限（含房主）；两端需用同一新版构建。历史双机候选分支不自动包含这项功能；下文命令使用 main。[设置规则](game/房间人数设置.md)。
+下文为独立开发运行目录，不是玩家安装必须步骤。每台电脑有自己的正版游戏；不使用普通 Godot 替代作者自定义引擎。不包含原游戏 EXE/PCK/DLL、资源、原个人档或解包密钥。
 
 ## 两台电脑首次联机
 

@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "Remote Aether four-person verification and common held-storage-item checkpoint protection; isolated profiles only.",
+  "reason": "Authorized 1.0.7 persistent Steam entry and original-game update compatible Mod selection; isolated profiles, temporary Steam launch-option probes restored.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/remote-aether-27020976.json",
+  "accepted_increment": "metadata/steam-bridge-27020976.json",
   "allowed_production_sources": {
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "project.godot": "f547ca3acb259b26b013ca86894c5d602963a4e5f234cd3ed023a272e2ef1dea",
@@ -32,7 +32,7 @@
     "scripts/coop/judgement_sequence.gd": "5ee07114c64a8d24cea4225908170ac0ea42f2e86b28d5d187bd25d0279e4fb0",
     "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
     "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
-    "scripts/coop/mod_version.gd": "1518c9377c9148dabe18a2337011d3d7a3a3835091611289e29bf4bc4add9d1b",
+    "scripts/coop/mod_version.gd": "ad544bd4b8e3bc50419b0a6b4bd58e4f8df2130c783e868083b2ea4e73a615bc",
     "scripts/coop/narrative_journal.gd": "8594cd4d690a7cf3a8b978b9d3f18910ef3fdac19a8461c1e8dc9f0d0e4cac88",
     "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
     "scripts/coop/offering_transactions.gd": "e9899ea9bf4524f027be53957188bf8342f59211a3f898d04c114ffc49f13ac2",

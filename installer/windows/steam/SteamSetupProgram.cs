@@ -16,7 +16,7 @@ public class SteamSetupForm : Form {
         Text = remove ? "Hypnostasis 联机 Mod · 恢复单人版" : "Hypnostasis 联机 Mod · Steam 安装";
         Font = new Font("Microsoft YaHei UI", 10F); ClientSize = new Size(740, 460);
         AutoScaleMode = AutoScaleMode.Dpi; MinimumSize = new Size(740, 460); StartPosition = FormStartPosition.CenterScreen;
-        var intro = new Label { Text = remove ? "恢复原版启动文件，保留全部存档。请先关闭游戏。" : "首次安装或更新已有联机版。更新后直接从 Steam 启动，继续使用原存档。\r\n适用 Steam build 27020976；请先关闭游戏，并留出 6 GB 临时空间。", AutoSize = false, Bounds = new Rectangle(20, 18, 700, 60) };
+        var intro = new Label { Text = remove ? "恢复原版启动文件，保留全部存档。请先关闭游戏。" : "首次安装或更新已有联机版。更新后直接从 Steam 启动，继续使用原存档。\r\n适用 Steam build 27020976；请先关闭游戏；首次配置需退出 Steam。系统盘请留出 6 GB 空间。", AutoSize = false, Bounds = new Rectangle(20, 18, 700, 60) };
         path.SetBounds(20, 88, 590, 30); path.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         browse.Text = "浏览…"; browse.SetBounds(620, 87, 100, 32); browse.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         run.Text = remove ? "卸载并恢复" : "安装 / 更新"; run.SetBounds(20, 137, 155, 36);
@@ -38,9 +38,15 @@ public class SteamSetupForm : Form {
     async void StartWork() {
         if (busy || String.IsNullOrWhiteSpace(path.Text)) return;
         string game = path.Text.Trim(), bundle = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".."));
+        if (SteamLaunchOptions.Running() && MessageBox.Show(this,"安装需要正常退出 Steam，以保存联机启动选项。请先结束其他 Steam 游戏和下载。\n现在退出 Steam 并继续吗？","首次配置启动入口",MessageBoxButtons.OKCancel)!=DialogResult.OK) return;
         busy = true; run.Enabled = browse.Enabled = path.Enabled = false; progress.Style = ProgressBarStyle.Marquee;
         try {
-            await Task.Run(delegate { if (uninstall) SteamCoopInstaller.Uninstall(game, Log); else SteamCoopInstaller.Install(game, bundle, Log); });
+            await Task.Run(delegate {
+                string steam=SteamLaunchOptions.SteamRoot();
+                if(SteamLaunchOptions.Running())SteamLaunchOptions.CloseSteam(steam);
+                if(uninstall)SteamBridgeWorker.Uninstall(game,SteamBridgeWorker.Home,Log);
+                else SteamBridgeWorker.Install(game,bundle,SteamBridgeWorker.Home,steam,Log);
+            });
             progress.Style = ProgressBarStyle.Continuous; progress.Value = 100;
             Environment.ExitCode = 0;
             run.Text = "已完成";

@@ -1,36 +1,31 @@
 # 版本发布与回退
 
-玩家的固定入口：[Latest 安装包](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。自动检查使用 `https://api.github.com/repos/Rivelloon/hypnostasis-coop/releases/latest`，匿名访问，无令牌随包分发。
+玩家固定入口：[最新安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。当前稳定版 **coop-v1.0.7**，适配原游戏 **27020976**。
 
-## 版本约定
+## 版本与更新协议
 
-- 每次交付玩家更新时，同步上传 Windows 安装 ZIP 到 GitHub Releases，并用自动更新的公开下载入口核对附件。
-- 当前稳定版本 `coop-v1.0.6`，原游戏 build `27020976`；发布标签必须为 `coop-vX.Y.Z`。原游戏 build 和 Mod 版本是两个独立字段。
-- `installer/windows/steam/SteamInstaller.cs` 的 `ReleaseVersion` 是编译版本来源；构建器写入 `package.json.release_tag`，安装记录也写同一标签。新版本只增不减。
-- 每次发布固定一个 Git 提交、一个标签、一个同名附件 `Hypnostasis-Coop-Steam-Windows.zip`；记录附件 SHA-256、大小、受支持游戏 build、验证范围与已知限制。
-- 已发布的标签和附件不覆盖重传；修复需要递增补丁号。保留现有 1.0.0、1.0.1，以及以后至少最近三个稳定版本；本轮不删除任何历史 Release。存档资料的历史预发布独立保留，不作为更新目标。
-- `main` 可继续开发。候选版设为 prerelease 且不设 Latest；只有通过检查的正式安装包才设为 Latest。公共下载者没有推送权限。
+- Mod 标签为 `coop-vX.Y.Z`；`SteamInstaller.cs` 的 ReleaseVersion 与 package.json、兼容元数据必须一致。新版本递增，不覆盖已发布标签或附件。
+- 1.0.7 持久入口查询公开 `releases?per_page=100`，过滤草稿和预发布，选择与本机原 EXE SHA 和 Steam build 匹配的最高版本，而不是盲装全局 Latest。只保留历史版不等于任意旧游戏永久支持；目录扫描当前最多 100 个 Release。
+- 每个新正式 Release 必须有两个附件：`Hypnostasis-Coop-Steam-Windows.zip` 和 `compatibility.json`。元数据包括 `release_tag`、`game_build`、`original_sha256`、`bridge_protocol`（当前 1）。两者使用 GitHub 提供的 SHA-256 digest 和大小验证；元数据上限 16 KB。
+- 固定 SteamBridge 通过 worker.json 选择并校验版本化执行器。后续兼容版本须保留协议 1 的 `--bridge-run`、`--bridge-prepare` 和 `--bridge-uninstall` 合约；新游戏必须由下载的新执行器及其资源索引构建，不能让旧执行器硬编码旧游戏索引。若必须更改引导协议，另设计显式迁移，不能假称旧入口自动支持。
+- 首次从 1.0.6 或更早进入此架构需要一键安装一次。之后每次 Steam 正常启动自动检查。公开仓库不含令牌，玩家无需 GitHub 账号。
+- 至少保留最近三个稳定版本及必要游戏 build 的适配版，本轮不删除任何旧 Release。main 日常开发不会触发更新。
 
 ## 发布步骤
 
-1. 拉取并核对队友最新提交；合并后再构建，不能把旧包标成新标签。审查源码差异及许可/来源，不上传原游戏、密钥或真实玩家档。
-2. 递增版本，更新 README、安装说明和版本化验收记录。用 `Build-SteamBundle.ps1` 在新目录构建一次；ZIP 根层直接放一键入口和 package.json。
-3. 验证：安装/重复安装/卸载、旧安装升级与中断记录、未知文件保护、启动更新握手/取消、匿名 Release 下载大小及 SHA、原引擎脚本加载、受影响存读回归。使用隔离 profile，不把测试档打进安装包。
-4. 将实际验收代码推送到 main，按精确提交创建草稿 Release 和新标签，上传已验 ZIP。复核附件 digest、包内 tag、build、文件清单，无原资源/存档。
-5. 发布并明确 `make_latest=true`。匿名查询 latest，下载附件复核 SHA。记录 Git 提交/标签、Release/asset ID、校验值和本机证据路径。
-6. 保留失败测试证据；退役重复完整运行包，保留复测输入、日志和关键隔离档。不要每个测试重新复制游戏。
+1. fetch 并核对合作者提交，整合后构建；递增版本并更新说明。用同一冻结包完成相关验收，不能拿未验构建替换发布包。
+2. 隔离验证 VDF 保存/恢复、旧安装迁移、原 EXE 外置加载、安装幂等、未知文件拒绝、兼容选择和新执行器构建；原游戏变更时还需资源/脚本及受影响玩法和存读回归。Steam UI 和跨电脑验收分别记录。
+3. ZIP 清单逐项校验，无游戏资产、存档、账号和测试资料。生成独立 compatibility.json，记录两附件大小与 SHA；验收来源、失败历史及未覆盖项写清楚。
+4. 推送已验源码到 main，以精确提交创建新标签/草稿 Release，上传两个附件，核对服务器 digest 后发布并设 Latest。
+5. 匿名查询、下载两附件，复核 SHA。用真正公开更新传输再验证安装选择，记录来源与夹具边界；发布后记录另行提交，不改已发布标签。
+6. 清理重复完整测试包，保留一份当前运行包、必要固定参考、测试输入与证据。不为每个用例重复制完整游戏。
 
-## 异常与回退
+## 失败与回退
 
-更新前下载完成并校验，游戏主动退出、进程确认结束后才改文件。安装记录先写可恢复的前后指纹，再原子替换 PCK；旧 EXE 备份不被更新覆盖。旧包仍在时读回旧版本号，允许下次重试。无确认、游戏未退出或文件校验不符均不强改。已损坏且不能确认有效安装时不自动重启。
+下载和构建先完成并校验，再原子提交 active/worker 指针，保留 previous。游戏运行时不更新；原文件构建前后重复校验。未知游戏或无对应包时停止并解释；离线仅可运行仍匹配实际游戏的已验证缓存。不能让原游戏升级后回退加载旧游戏的 Mod 包。
 
-普通玩家出错先退出游戏，运行当前受支持包重试；需要恢复单人时运行卸载入口，存档保留。原游戏更新到未知 build 时等待适配，禁止把旧 EXE 覆盖新版。
+缓存清理只处理所有权、文件清单和哈希均正确的旧目录；用户额外文件保留。安装器保留原 Steam 启动选项，卸载恢复仍属于我们的选项，不覆盖用户后改值。存档不由启动器读取或改写。
 
-维护者如需撤回玩法改动，发布一个**更高版本号**、包含已知可靠代码的修复版；不要把 Latest 指回低版本并期待自动降级。历史包只用于同一受支持 build 的故障复测，手动降级还需评估该版本能否读取较新存档。只留历史版本不等于承诺任意版本的存档双向兼容。
+撤回玩法改动需发布更高版本号修复版，不将 Latest 指向低版并期待降级。旧版读新版存档需要另评估；本版没有存档格式迁移。
 
-本次 1.0.2 不改变存档格式与 gameplay 数据。未来涉及格式迁移，必须先增加副本冷读/失败恢复验收，并在 Release 明确兼容范围。
-
-
-1.0.3 增加队伍地图定位，不改变存档格式。发布验收见 `metadata/release-coop-v1.0.3.json`。旧版真实自动升级可用 `test_steam_update_network.py --expect-update --keep-installed-version` 测试：保留夹具的真实旧版本记录，不降级伪造版本号；仍关闭 Steam UI 重启。
-
-1.0.5 整合本地 Boss 共性修复和合作者 1.0.4，并适配 27020976。旧候选 1.0.4 是历史本地证据，不能替代合作者正式 1.0.4 的发布记录。新增远程铜绿法阵沿用整队事务存档；存档格式不变。验收与边界见 `metadata/integration-27020976.json`；已发布标签、附件均保留。
+本轮证据：[Steam 入口验收](game/Steam持久启动入口验收-2026-11-29.md)、`metadata/steam-bridge-27020976.json`、`metadata/release-coop-v1.0.7.json`。1.0.5 的 Boss 修复与游戏适配、1.0.6 的以太仓库存档保护仍保留，不以本次启动器测试代替历史玩法验收。

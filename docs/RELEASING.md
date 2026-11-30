@@ -5,7 +5,7 @@
 ## 版本约定
 
 - 每次交付玩家更新时，同步上传 Windows 安装 ZIP 到 GitHub Releases，并用自动更新的公开下载入口核对附件。
-- 当前稳定版本 `coop-v1.0.5`，原游戏 build `27020976`；发布标签必须为 `coop-vX.Y.Z`。原游戏 build 和 Mod 版本是两个独立字段。
+- 当前稳定版本 `coop-v1.0.6`，原游戏 build `27020976`；发布标签必须为 `coop-vX.Y.Z`。原游戏 build 和 Mod 版本是两个独立字段。
 - `installer/windows/steam/SteamInstaller.cs` 的 `ReleaseVersion` 是编译版本来源；构建器写入 `package.json.release_tag`，安装记录也写同一标签。新版本只增不减。
 - 每次发布固定一个 Git 提交、一个标签、一个同名附件 `Hypnostasis-Coop-Steam-Windows.zip`；记录附件 SHA-256、大小、受支持游戏 build、验证范围与已知限制。
 - 已发布的标签和附件不覆盖重传；修复需要递增补丁号。保留现有 1.0.0、1.0.1，以及以后至少最近三个稳定版本；本轮不删除任何历史 Release。存档资料的历史预发布独立保留，不作为更新目标。

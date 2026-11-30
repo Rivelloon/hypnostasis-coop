@@ -1,0 +1,16 @@
+{
+  "release_tag": "coop-v1.0.6",
+  "game_build": "27020976",
+  "status": "LOCAL_VALIDATED_PENDING_PUBLICATION",
+  "asset": {
+    "name": "Hypnostasis-Coop-Steam-Windows.zip",
+    "local_path": ".local/remote-aether-release-v106/Hypnostasis-Coop-Steam-Windows.zip",
+    "size": 1614293,
+    "sha256": "f95cf22f46d9e12742561c063a7c14013d25f8c8cafe99662037290326c3ef2f",
+    "files": 229
+  },
+  "validation": "metadata/remote-aether-27020976.json",
+  "save_format_changed": false,
+  "real_install_modified": false,
+  "real_save_modified": false
+}

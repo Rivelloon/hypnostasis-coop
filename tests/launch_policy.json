@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "Authorized v1.0.5 integration and game build 27020976 adaptation; private static/engine/install validation then publication.",
+  "reason": "Remote Aether four-person verification and common held-storage-item checkpoint protection; isolated profiles only.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/integration-27020976.json",
+  "accepted_increment": "metadata/remote-aether-27020976.json",
   "allowed_production_sources": {
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "project.godot": "f547ca3acb259b26b013ca86894c5d602963a4e5f234cd3ed023a272e2ef1dea",
@@ -21,7 +21,7 @@
     "scripts/coop/campaign_items.gd": "d10f9e097cac6f928adc3ab4a490d4c59c684cd1e894b207be31b40ae166a488",
     "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
     "scripts/coop/checkpoint_store.gd": "f76cb72cd5ed6670a982faaaf49b2b967eb7fa696cd18c7892e6a0a80c75ebfd",
-    "scripts/coop/checkpoint_validation.gd": "0a607c7b7a86644818baa6c1046d0da123181d7bc25ff31b60364cc23625b1eb",
+    "scripts/coop/checkpoint_validation.gd": "e59edb59d12fbd223a006d1cf7b0e24b8fdaa234a36fa9f8196888955dfdbeb6",
     "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
     "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
     "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
@@ -120,7 +120,7 @@
     "scripts/mp/session/item_gifts.gd": "06e5263b0fc45c8333a65326d74c27e0a64fba26fb90d22da33a821f1821cbd5",
     "scripts/mp/session/level_injector.gd": "5310f6b186e0b284eefb5fbaabf4c0b17b45479417fdae738b930634a3e95cda",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "bff88e1cef4d07deade750f9196823d123f8add3da9489bda61b045f9825105b",
+    "scripts/mp/session/mp_saves.gd": "e08c0b0b813f03a107e2ba4ae80e1ffe25263437c353d91fc38a4a61fc34dc47",
     "scripts/mp/session/mp_session.gd": "385cc0dad861bc0bc574df15812205d12df0c95f9d849df7dd4de2041f82ceb1",
     "scripts/mp/session/remote_player.gd": "7a829184b1e8c352ba6eb6596fcbe1549bd38406751d9592a8f7237d9c199f2e",
     "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
@@ -133,10 +133,10 @@
     "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
     "scripts/mp/ui/lobby_panel.gd": "e684472bfabd3337cc9c2bf8be05711bc47ad5a419aec90819bba8c6f104646c",
     "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
-    "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
-    "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
     "scripts/mp/world/abyss_truth_area.gd": "3407327c3fb6cfa0cb06b8377aff8346df8cfe8c0e73fd08e9ba5833b70a4f68",
     "scripts/mp/world/abyss_truth_door.gd": "ee25b4302c35334c918854ff410698e1b48444abbbc83579cb8e04e17a8ac9fd",
+    "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
+    "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
     "scripts/mp/world/afflicted_mp.gd": "a24efcea187dfde8bd34e67dca682b70fe275f6fa5439614127c4c052c149f28",
     "scripts/mp/world/cave1_intro_dolores_mp.gd": "dea20a9308a4ae787c308c1e32f7126fed7113ec23c09bd5c021db5c1f1ce69d",
     "scripts/mp/world/cave1_intro_fall_mp.gd": "3e739279243e1e5010bfdabe48309ffc49aa37aeb26c43a6e18b44729ae660fd",
@@ -3780,6 +3780,14 @@
       "spec_sha256": "e2b1e954e548b060e9f6327144062117d75c9de3c4bd73159759de97727572c6",
       "game_build": "27020976",
       "scope": "Private current four-player save copy; local identity and profile manifest not published."
+    },
+    "remote-aether-four-27020976": {
+      "game_build": "27020976",
+      "spec_sha256": "bf9c92d0704c7a56c1ec3ad2364cc625f1d87d695a25adc34b34e881e6dbd389"
+    },
+    "remote-aether-four-cold-27020976": {
+      "game_build": "27020976",
+      "spec_sha256": "f7be1bfa221f1fdbcd0416a44fc11287195e1e4d4d551ff6a9d34f686e9fbc73"
     }
   }
 }

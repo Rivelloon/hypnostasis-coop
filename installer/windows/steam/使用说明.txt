@@ -1,8 +1,9 @@
+1.0.6 补充：远程以太仓库四人存取与冷读核验；修复普通/远程仓库拖动物品时整队存档可能漏存的问题。请先放回鼠标上的物品再保存。
 Hypnostasis 联机 Mod — Steam 一键安装版
 安装 coop-v1.0.2 一次后，直接在 Steam 点“开始游戏”会自动检查、下载并安装正式 Mod 更新；离线或跳过检查可继续使用已安装版。外部“启动游戏（Steam）.cmd”仍可用。
 适用游戏：Steam build 27020976 / Windows 64 位
 Steam 更新至 27020976 后，可直接运行本包升级旧联机版。
-产品版本：coop-v1.0.5 — Boss 奖励与死亡同步修复版（保留队伍地图及 Steam 直启自动更新）
+产品版本：coop-v1.0.6 — Boss 奖励与死亡同步修复版（保留队伍地图及 Steam 直启自动更新）
 最新正式版：https://github.com/Rivelloon/hypnostasis-coop/releases/latest
 历史版本保留：https://github.com/Rivelloon/hypnostasis-coop/releases
 

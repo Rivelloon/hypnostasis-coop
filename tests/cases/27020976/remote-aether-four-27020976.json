@@ -1,0 +1,54 @@
+{
+  "label": "remote-aether-four-27020976",
+  "scope": "Four isolated original-engine clients, actual remote Aether storage UI and transfer callbacks, personal pages, online time-stop guards, save/reload. Declared symbols/placement/material seeds/frozen combat, not natural route or mouse visual acceptance.",
+  "port": 26801,
+  "timeout": 350,
+  "mute_audio": true,
+  "args": [
+    "--remote-aether-test",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "remote-aether-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "remote-aether-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "remote-aether-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "remote-aether-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/remote_aether_case.gd"
+  ]
+}

@@ -87,7 +87,8 @@
     "scripts/coop/map_team_case.gd": "21713f339b71191daf85c2b26d59d399430a43d9ea1aebe71d07bb0c8e18f2c9",
     "scripts/coop/boss_closure_case.gd": "7b5883a44ccb7afacb820abd5e1fc489151e0654dbf61c171b7c8b81495afbd8",
     "scripts/coop/boss_loot_fault.gd": "9ac248fbdea47f6f1aee7184172364f3a470a76969e718715f2432f054b0d536",
-    "scripts/coop/parking_search_case.gd": "bd528628374dc5aac022735cef76bd8276669b58312dbacf7737113dc7aac2a5"
+    "scripts/coop/parking_search_case.gd": "bd528628374dc5aac022735cef76bd8276669b58312dbacf7737113dc7aac2a5",
+    "scripts/coop/remote_aether_case.gd": "141942cbe9e43be5632283ab6ee98e626d3c1831c712f53649962b30b5318055"
   },
   "autoloads": {
     "LootOriginCase": "res://scripts/coop/loot_origin_case.gd",
@@ -135,7 +136,8 @@
     "SewerSlot3Case": "res://scripts/coop/sewer_slot3_case.gd",
     "MapTeamCase": "res://scripts/coop/map_team_case.gd",
     "BossClosureCase": "res://scripts/coop/boss_closure_case.gd",
-    "ParkingSearchCase": "res://scripts/coop/parking_search_case.gd"
+    "ParkingSearchCase": "res://scripts/coop/parking_search_case.gd",
+    "RemoteAetherCase": "res://scripts/coop/remote_aether_case.gd"
   },
   "compiled_or_run_after_port": false,
   "unloaded_historical_artifacts": {

@@ -1348,8 +1348,7 @@ func _inventory_busy() -> bool:
 	if _transactions_busy(): return true
 	if _wallet() == null or _wallet().serialize_campaign().is_empty() and _is_host(): return true
 	var player = Util.Player()
-	var control = player.get("inventory_control") if player != null else null
-	return control != null and control.grabbed_item_data != null
+	return CheckpointValidation.inventory_in_flight(player)
 
 static func _valid_journal(value, campaign: bool) -> bool:
 	if not value is Dictionary: return false

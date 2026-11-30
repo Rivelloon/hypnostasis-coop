@@ -2,9 +2,11 @@
 
 ## 安装和自动更新（coop-v1.0.2 起）
 
-**最新稳定安装包：[一键下载](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)**；[发布记录与历史版本](https://github.com/Rivelloon/hypnostasis-coop/releases)。当前正式版本 **coop-v1.0.5**，适配 Steam build **27020976**。`main` 是开发源码；自动更新只获取标为 Latest 的正式 Release，不跟随每次源码提交，也不安装预发布包。
+**最新稳定安装包：[一键下载](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)**；[发布记录与历史版本](https://github.com/Rivelloon/hypnostasis-coop/releases)。当前正式版本 **coop-v1.0.6**，适配 Steam build **27020976**。`main` 是开发源码；自动更新只获取标为 Latest 的正式 Release，不跟随每次源码提交，也不安装预发布包。
 
-**本次 Steam 27020976 补丁若已覆盖游戏 EXE，需要所有人安装一次 1.0.5。旧入口已被原版覆盖时，直接点 Steam 不会运行 Mod 更新器。装好后仍可从 Steam 启动并自动获取后续同游戏版本的 Mod 更新。**
+**本次 Steam 27020976 补丁若已覆盖游戏 EXE，需要所有人安装一次最新版。旧入口已被原版覆盖时，直接点 Steam 不会运行 Mod 更新器。装好后仍可从 Steam 启动并自动获取后续同游戏版本的 Mod 更新。**
+
+**已安装 1.0.5 且游戏仍为 27020976，可直接从 Steam 启动自动升级到 1.0.6，无需再次手动安装。** 1.0.6 修复仓库拖动物品期间的整队漏存保护，不改变个人仓库归属、时停禁用政策或存档格式。
 
 首次完整解压 ZIP，退出游戏并运行“一键安装.cmd”。此前安装的 1.0.0／1.0.1 需要升级这一次，才能获得游戏内更新入口。以后**直接在 Steam 库点“开始游戏”就会自动检查 Mod 更新**，不需要另开启动器、GitHub 账号、Git 或 Python；可以删除解压目录，保留一份卸载工具更方便。全队升级到同一版本再入房。
 

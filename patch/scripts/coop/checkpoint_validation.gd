@@ -31,11 +31,22 @@ static func rows(text: String) -> Array:
 static func same(a: Variant,b: Variant) -> bool:
 	return JSON.parse_string(JSON.stringify(a))==JSON.parse_string(JSON.stringify(b))
 
+## A dragged item is temporarily owned by a UI control, outside either grid.
+## Check both controls even when hidden: visibility alone does not prove that
+## an outstanding drag has been returned to its inventory.
+static func inventory_in_flight(p: Player) -> bool:
+	if not is_instance_valid(p): return false
+	var backpack = p.get("inventory_control")
+	if is_instance_valid(backpack) and backpack.get("grabbed_item_data") != null: return true
+	var gui = Util.GUI()
+	var storage = gui.get_node_or_null("ScalingNode/InventoryStorage") if gui != null else null
+	return is_instance_valid(storage) and storage.get("grabbed_item_data") != null
+
 ## Original SaveGame returns a header without checking every write. Compare
 ## its files to the frozen in-memory inventory, so a truncated-but-valid JSON
 ## prefix cannot become a new valid co-op checkpoint. No original FS override.
 static func captured_files(files: Dictionary,p: Player) -> bool:
-	if p==null or not files.has("data") or not world(files.data):return false
+	if p==null or inventory_in_flight(p) or not files.has("data") or not world(files.data):return false
 	var expected: Array=[]
 	for uuid in p.inventory_data.item_datas:
 		var item=p.inventory_data.item_datas[uuid]

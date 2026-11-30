@@ -20,6 +20,56 @@
 5. 匿名查询、下载两附件，复核 SHA。用真正公开更新传输再验证安装选择，记录来源与夹具边界；发布后记录另行提交，不改已发布标签。
 6. 清理重复完整测试包，保留一份当前运行包、必要固定参考、测试输入与证据。不为每个用例重复制完整游戏。
 
+## 合作者制作后续版本
+
+以下步骤适用于所有后续版本，不绑定某个补丁号。玩家已安装 1.0.7 时，正常的协议 1 更新不再要求他们重新下载 ZIP；维护者仍需发布完整 ZIP 和兼容元数据，启动器才能自动获取。只推 main、只改版本文字、只上传 ZIP 都不算完成发布。
+
+### 先区分 Mod 改动与原游戏更新
+
+仅 Mod 改动：更新 `installer/windows/steam/SteamInstaller.cs` 的 `ReleaseVersion`，完成代码改动与对应回归，更新 README、安装说明和本次版本验收记录。保持原游戏指纹和资源索引不变，不能为了绕过校验改掉它们。
+
+原游戏也更新：先审查新 EXE 中的脚本、场景及资源差异并完成适配。同步核对 `metadata/game-version.json`、新的 `metadata/game-index-<build>.json`、`installer/windows/tools/LocalBuilder.cs` 的构建指纹与版本、`Build-SourceBundle.ps1` 的索引 SHA/包版本、`Build-SteamBundle.ps1` 的默认索引、`SteamInstaller.cs` 的引擎指纹和旧安装恢复规则，以及 `tools/build_local.py` 等开发入口。用 `rg` 搜旧 build/hash 查漏，但保留明确用于旧版迁移和历史验收的值，不能全仓替换。
+
+`SteamBridge.cs` 是已安装在玩家电脑上的固定入口，正常更新不会换掉它。兼容协议必须继续支持旧入口的参数转发；下载到的新 `SteamLauncher.exe` 承担 `--bridge-prepare <root> <game> <report>`，不能依赖玩家旧执行器识别新游戏。`worker.json`/`active.json` 及协议 1 的结构要保持兼容；变更这些合约前另做迁移方案。
+
+### 构建并生成两个附件
+
+在仓库根目录、Windows PowerShell 5.1 中运行，构建目录必须是本轮新目录。下面从生成的 package.json 取版本与指纹，不手写第二套容易不一致的值：
+
+```powershell
+$bundleDir = '.local/release-candidate/bundle'
+$releaseDir = '.local/release-candidate/assets'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/windows/steam/Build-SteamBundle.ps1 -Destination $bundleDir
+if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+$package = Get-Content (Join-Path $bundleDir 'package.json') -Raw | ConvertFrom-Json
+New-Item -ItemType Directory -Path $releaseDir -Force | Out-Null
+$compatibility = [ordered]@{
+    release_tag = $package.release_tag
+    game_build = $package.game_build
+    original_sha256 = $package.original_sha256
+    bridge_protocol = 1
+}
+$metadataPath = [IO.Path]::GetFullPath((Join-Path $releaseDir 'compatibility.json'))
+[IO.File]::WriteAllText($metadataPath, ($compatibility | ConvertTo-Json), (New-Object Text.UTF8Encoding $false))
+$zipPath = Join-Path $releaseDir 'Hypnostasis-Coop-Steam-Windows.zip'
+if (Test-Path $zipPath) { throw 'Use a new candidate directory; do not overwrite a validated archive' }
+Compress-Archive -Path (Join-Path $bundleDir '*') -DestinationPath $zipPath -CompressionLevel Optimal
+Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath,$metadataPath
+```
+
+ZIP 内直接是 package.json、一键入口、patch 和 tools，不多套一层目录。成包后验证清单、产品源与候选提交一致；测试和发布必须使用这份冻结包。测试中改了产品或工具，重新构建并补受影响检查，不能沿用旧测试哈希。
+
+### 必须留下的验证与发布记录
+
+1. 使用真正的已发布旧包建立隔离安装，验证新包迁移与卸载；模拟 Steam 更新原 EXE 后验证匹配选择。原档副本与玩家实际存档严格分开。
+2. 用新包的构建器验证安装结果；更新路径额外从**已发布旧版本的执行器**出发，下载/调用新执行器并提交新状态。只用新执行器测自己不证明旧用户可更新。覆盖断网、下载损坏、无兼容包、准备失败，以及仍兼容时继续旧版。
+3. `tests/tools/test_steam_bridge.ps1` 与 `SteamBridgeUpdateTests.cs` 是 1.0.7 的可复现测试，里面有历史版本断言和旧游戏夹具；为后续版本扩展时显式记录输入版本和旧执行器来源，保留历史证据，不只改预期版本号冒充实际升级。
+4. 游戏发生变化或玩法改动涉及存读时，补对应原引擎加载、旧档副本冷读与受影响多人机制回归。Steam 按钮启动、大厅版本和账号初始化要核验；跨机邀请/Overlay 未实际验证时如实标注。
+5. 推送候选提交后，在 GitHub Releases 创建草稿：新 tag 固定到已验提交、非 prerelease，上传上述两个附件；核对 digest/大小，再发布为 Latest。保留历史 Release。发布说明写明支持的原游戏 build、存档兼容范围、变化与已知边界。
+6. 匿名下载两个附件并核对本地 SHA，再让旧执行器从真实公开地址执行一次更新；把结果写入新的 `metadata/release-coop-v<版本>.json` 和对应验收文档。发布记录可后续另提交，已发布标签与附件不改。
+
+参考当前 `metadata/release-coop-v1.0.7.json` 的两个 assets、固定提交、公开下载与更新结果结构。`.local/` 下的个人发布脚本和凭据不属于协作依赖；合作者可以用自己的 GitHub 发布权限完成同样步骤，不能要求复制本机 `.local` 或令牌。
+
 ## 失败与回退
 
 下载和构建先完成并校验，再原子提交 active/worker 指针，保留 previous。游戏运行时不更新；原文件构建前后重复校验。未知游戏或无对应包时停止并解释；离线仅可运行仍匹配实际游戏的已验证缓存。不能让原游戏升级后回退加载旧游戏的 Mod 包。

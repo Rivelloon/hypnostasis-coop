@@ -1,5 +1,17 @@
 # 联机架构与代码入口
 
+## Steam 安装与更新入口（1.0.7 起）
+
+运行链路为：Steam 正常开始按钮 → `%LOCALAPPDATA%\HypnostasisCoopLauncher\SteamBridge.exe` → 当前版本的 `SteamLauncher.exe` → 校验/更新外置 PCK → Steam 传入的原游戏 EXE。此层负责安装和资源选择，不参与游戏内的世界、物品或存档裁决。
+
+- [SteamLaunchOptions](../installer/windows/steam/SteamLaunchOptions.cs)：按 Steam 账号读取、保存和恢复该游戏启动选项；保留原普通参数。第一次迁移需要退出 Steam 后配置，后续普通更新不重写选项。
+- [SteamBridge](../installer/windows/steam/SteamBridge.cs)：固定引导器，通过带 SHA 的 worker.json 转发原 EXE 与启动参数；玩家电脑上这份入口不随普通 Mod 更新替换。协议当前为 1。
+- [SteamBridgeWorker](../installer/windows/steam/SteamBridgeWorker.cs)：按原 EXE/build/原生组件校验缓存，读取公开 Release 的 compatibility.json，下载匹配包，调用**新包执行器**构建，验证后提交 active/worker 指针，保留 previous。资源来自玩家本机正版安装。
+- 原游戏 EXE/DLL 留给 Steam 管理，外置 bundles/runtimes 不在 Steam 游戏更新目录内；真实存档仍位于 `%APPDATA%\HypnostasisCoop`，更新器不读取或改写它。缓存和解压安装包是不同目录，装好后解压包可以删除。
+- 旧 1.0.6 及以前首次用安装器迁移，已知旧文件经校验恢复；未知原游戏没有适配版时拒绝加载旧 Mod，不能靠移除校验强装。
+
+后续开发者先读 [通用发布步骤、构建命令与兼容合约](RELEASING.md#合作者制作后续版本)。只推 main 不会推送到玩家；正式 Release 必须同时提供 ZIP 和 compatibility.json，并用已发布旧执行器验证更新。实现边界见 [验收记录](game/Steam持久启动入口验收-2026-11-29.md)。
+
 2026-11-28 经济架构更新：`PurchaseCoordinator/TeamWallet v2` 在房主持有按稳定身份区分的银币、圣甲虫、交易和商店账；`CampaignItems` 管逐来源物资、固定随机结果、暗球资格及个人炼金/饮品状态；`SharedItems` 继续管首次流程装备与待领。世界账与个人回执一起由 `MPSaves` 提交；`NetWorldState` 不得覆盖这些专管的个人字段。[协议、迁移及证据](game/独立构筑经济收尾.md)。历史团队钱包描述已被本段取代。
 
 这是把 Hypnostasis 原单人流程适配为 2–4 人合作的工程。它在原游戏的 Godot 运行环境中加载覆盖脚本和联机节点，目标是实际游戏内共同推进；不是重新实现一个独立游戏，也不是只同步几个人形模型的演示。当前实现与验收边界见[当前状态与路线图](../docs/status-roadmap.md)。

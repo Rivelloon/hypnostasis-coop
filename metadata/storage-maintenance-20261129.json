@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-29",
+  "scope": "repository .local only; no installed game or player save changes",
+  "deleted_bytes": 4318690540,
+  "deleted_files": 245,
+  "categories": {
+    "retired_previous_test_runtime": 1750685366,
+    "old_install_copy_duplicate_test_executables_python_graphics_caches": 2568005174
+  },
+  "retained": [
+    "current published 1.0.7 ZIP and frozen bundle",
+    "current 1.0.7 runtime",
+    "pinned altar reference and its documented engine backup",
+    "all saves, logs, test source, build records, packed inputs and failure evidence",
+    "all GitHub releases and Git history"
+  ],
+  "local_evidence": [
+    ".local/cleanup-20261129-runtime-retirement.json",
+    ".local/cleanup-20261129-deleted-files.json"
+  ],
+  "desktop_and_release_zip_sha_verified": true,
+  "note": "Retirement succeeded; a following wrapper checked stale LASTEXITCODE and reported failure. retirement.json and absence of retired files were inspected to confirm applied=true."
+}

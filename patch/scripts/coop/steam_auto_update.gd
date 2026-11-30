@@ -11,6 +11,7 @@ var _ack := ""
 var _worker_pid := -1
 var _overlay: CanvasLayer
 var _label: Label
+var _progress: ProgressBar
 
 func _json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path): return {}
@@ -79,7 +80,7 @@ func _show_overlay() -> void:
 	_overlay.layer = 1000
 	add_child(_overlay)
 	var background := ColorRect.new()
-	background.color = Color(0.025, 0.025, 0.025, 1)
+	background.color = Color(0.025, 0.025, 0.025, 0.82)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_overlay.add_child(background)
 	var box := VBoxContainer.new()
@@ -91,6 +92,11 @@ func _show_overlay() -> void:
 	_label.text = "正在检查联机 Mod 更新…"
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_label)
+	_progress = ProgressBar.new()
+	_progress.indeterminate = true
+	_progress.show_percentage = false
+	_progress.custom_minimum_size.y = 18
+	box.add_child(_progress)
 	var offline := Button.new()
 	offline.text = "跳过本次检查，直接启动"
 	offline.pressed.connect(_cancel)
@@ -127,7 +133,17 @@ func _process(delta: float) -> void:
 			"continue":
 				_release(); return
 			"downloading":
-				if is_instance_valid(_label): _label.text = "正在下载并校验联机更新…"
+				if is_instance_valid(_progress):
+					var percent := int(reply.get("percent", -1))
+					_progress.indeterminate = percent < 0
+					_progress.show_percentage = percent >= 0
+					_progress.value = clampi(percent, 0, 100)
+					_label.text = "正在下载联机更新…"
+			"verifying":
+				if is_instance_valid(_progress):
+					_progress.indeterminate = true
+					_progress.show_percentage = false
+					_label.text = "正在校验更新，完成后将自动重启游戏…"
 			"ready":
 				if not _answer("update"):
 					_cancel(); return

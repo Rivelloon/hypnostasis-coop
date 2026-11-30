@@ -730,7 +730,7 @@
       }
     }
   },
-  "release_record": "metadata/release-coop-v1.0.4.json",
+  "release_record": "metadata/boss-local-candidate-v1.0.4.json",
   "final_tooling_check": {
     "pass": true,
     "tests": 10,

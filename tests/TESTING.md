@@ -2,7 +2,7 @@
 
 ## Boss 奖励与死亡同步：本地候选 1.0.4
 
-最终 B 批次复用同一运行包 `.local/boss-closure-runtime-b` 和输入 `.local/boss-closure-overlay-b`：295 个脚本加载通过；10 组机制回归合计 862 条检查通过。另有 20 项安装、9 项升级、11 项更新协议检查。完整场景、故障注入及证据边界见 [验收记录](../docs/game/Boss奖励与死亡同步修复验收-2026-11-29.md) 与 [版本记录](../metadata/release-coop-v1.0.4.json)。未发布。
+最终 B 批次复用同一运行包 `.local/boss-closure-runtime-b` 和输入 `.local/boss-closure-overlay-b`：295 个脚本加载通过；10 组机制回归合计 862 条检查通过。另有 20 项安装、9 项升级、11 项更新协议检查。完整场景、故障注入及证据边界见 [验收记录](../docs/game/Boss奖励与死亡同步修复验收-2026-11-29.md) 与 [版本记录](../metadata/boss-local-candidate-v1.0.4.json)。未发布。
 
 用例在 `tests/cases/27001800/boss-closure-*.json`。复测先验证输入哈希，再运行 `python -B tests/tools/run_case.py --spec <用例> --runtime .local/boss-closure-runtime-b --inputs .local/boss-closure-overlay-b --output <新的证据目录> --execute`。四人冷读依赖本轮停车场四人输出；旧三人冷读依赖用例指定的历史副本，不得用别的档冒充。私有驱动只加入测试 overlay，不加入安装包。
 

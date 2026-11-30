@@ -2,9 +2,11 @@
 
 ## 安装和自动更新（coop-v1.0.2 起）
 
-**最新稳定安装包：[一键下载](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)**；[发布记录与历史版本](https://github.com/Rivelloon/hypnostasis-coop/releases)。当前正式版本 **coop-v1.0.3**，适配 Steam build **27001800**。`main` 是开发源码；自动更新只获取标为 Latest 的正式 Release，不跟随每次源码提交，也不安装预发布包。
+**最新稳定安装包：[一键下载](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)**；[发布记录与历史版本](https://github.com/Rivelloon/hypnostasis-coop/releases)。当前正式版本 **coop-v1.0.4**，适配 Steam build **27001800**。`main` 是开发源码；自动更新只获取标为 Latest 的正式 Release，不跟随每次源码提交，也不安装预发布包。
 
 首次完整解压 ZIP，退出游戏并运行“一键安装.cmd”。此前安装的 1.0.0／1.0.1 需要升级这一次，才能获得游戏内更新入口。以后**直接在 Steam 库点“开始游戏”就会自动检查 Mod 更新**，不需要另开启动器、GitHub 账号、Git 或 Python；可以删除解压目录，保留一份卸载工具更方便。全队升级到同一版本再入房。
+
+1.0.4 起可在联机大厅标题核对本机模组版本。下次启动遇到新版时，下载阶段显示百分比，安装和 Steam 重启期间由独立窗口显示状态。
 
 有新版时，在主菜单开放前下载并核对 GitHub 提供的大小和 SHA-256，核对游戏 build，游戏自行退出后安装器才替换完整 PCK，完成后请求 Steam 重新启动。不会在正在游玩的会话中更新。不兼容当前游戏 build 时不强装；断网、GitHub 限流或跳过检查时，继续已安装版。游戏目录可写时无需提权；受保护目录可能仍出现 Windows 管理员确认，取消后保留现有有效安装。不会修改防火墙或关闭系统安全提示。
 

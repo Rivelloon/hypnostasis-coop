@@ -1,5 +1,5 @@
 {
-  "status": "LOCAL_VALIDATED_PUBLICATION_PENDING",
+  "status": "PUBLISHED",
   "game_build": "27020976",
   "release_tag": "coop-v1.0.5",
   "reviewed_remote_commit": "0aa9e581e5a1d55c4017f1ff04220aca5383de5b",
@@ -416,5 +416,46 @@
     "pass": true,
     "path": ".local/integration-27020976/static-final-check.json",
     "sha256": "d90a726622c2ae2b36aba853a09bc617d4be600efa76f11b0415dad1360a2714"
+  },
+  "release_commit": "5fc0abf6324cc6f7c3662b16ea107b6b6bf0faff",
+  "release_id": 462879554,
+  "public_verification": {
+    "pass": true,
+    "anonymous": true,
+    "latest": "coop-v1.0.5",
+    "release_id": 462879554,
+    "asset_id": 810931659,
+    "size": 1613906,
+    "sha256": "3976c0673fe4c67f19f01c15450bc39d394053ce7d23f219e7c3b2d53a9ff593",
+    "url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.5"
+  },
+  "public_latest_check": {
+    "pass": true,
+    "mode": "real_public_latest_no_update",
+    "reply_status": "continue",
+    "installed_tag": "coop-v1.0.5",
+    "save_sentinel_unchanged": true,
+    "original_backup_unchanged": true,
+    "pack_before": "45aab53d1f9396905a5089bf6c02c2c98a44754b8e3bc1aa439dca819233a462",
+    "pack_after": "45aab53d1f9396905a5089bf6c02c2c98a44754b8e3bc1aa439dca819233a462",
+    "actual_steam_ui": false,
+    "steam_restart_disabled_in_fixture": true,
+    "synthetic_older_version_marker": false,
+    "previous_installed_tag": "coop-v1.0.5"
+  },
+  "retention": {
+    "superseded_runtime_binaries_removed": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H"
+    ],
+    "retained_runtime": "F plus pinned historical engine reference",
+    "installation_fixture_uninstalled": true,
+    "duplicate_original_copy_bytes_removed": 1735451448,
+    "logs_and_profiles_retained": true
   }
 }

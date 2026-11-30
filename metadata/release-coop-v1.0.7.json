@@ -1,7 +1,7 @@
 {
   "release_tag": "coop-v1.0.7",
   "game_build": "27020976",
-  "status": "VALIDATED_PENDING_PUBLICATION",
+  "status": "PUBLISHED_PUBLIC_DOWNLOAD_AND_BRIDGE_UPDATE_VERIFIED",
   "assets": {
     "compatibility.json": {
       "local_path": ".local/bridge-v107/release/compatibility.json",
@@ -17,5 +17,45 @@
   "validation": "metadata/steam-bridge-27020976.json",
   "save_format_changed": false,
   "real_install_modified": false,
-  "real_save_modified": false
+  "real_save_modified": false,
+  "release": {
+    "id": 462931492,
+    "commit": "a18579d5b71c5f3c8f9437df646ff7a65c751d46",
+    "url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.7",
+    "published": true,
+    "assets": {
+      "compatibility.json": 811185353,
+      "Hypnostasis-Coop-Steam-Windows.zip": 811185419
+    },
+    "published_at": "2026-11-30T04:54:44Z"
+  },
+  "public_verification": {
+    "pass": true,
+    "anonymous": true,
+    "latest": "coop-v1.0.7",
+    "release_id": 462931492,
+    "assets": {
+      "compatibility.json": {
+        "id": 811185353,
+        "size": 180,
+        "sha256": "369b6fca382eb1cdf7cb96bf1911d04f02b7171a784ecfcd692b6f6902c77abd"
+      },
+      "Hypnostasis-Coop-Steam-Windows.zip": {
+        "id": 811185419,
+        "size": 1650006,
+        "sha256": "610f575c691945be593ef344f8d5052e50df43c76a55e1bb99defa098477fc97"
+      }
+    },
+    "url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.7"
+  },
+  "public_bridge_update": {
+    "real_game_unchanged": true,
+    "scope": "synthetic previous-game bridge state; real downloaded worker reused previously validated build cache",
+    "source": "production public GitHub catalog + compatibility metadata + ZIP download, no injected transport",
+    "pass": true,
+    "pack_sha256": "d1c98fadab93fa7b65170f840ca06537b88044d90822465d5d1ed39e97404409",
+    "release_tag": "coop-v1.0.7",
+    "real_four_player_save_unchanged": true
+  },
+  "desktop_zip": "Hypnostasis联机Mod_Steam安装版_v1.0.7_20261129.zip"
 }

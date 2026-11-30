@@ -1,7 +1,7 @@
 {
   "release_tag": "coop-v1.0.7",
   "game_build": "27020976",
-  "status": "INSTALL_UPDATE_AND_STEAM_UI_PASSED_PENDING_PUBLICATION",
+  "status": "INSTALL_UPDATE_AND_STEAM_UI_VALIDATED_RELEASE_PUBLISHED",
   "production_sources": {
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "project.godot": "f547ca3acb259b26b013ca86894c5d602963a4e5f234cd3ed023a272e2ef1dea",
@@ -310,5 +310,16 @@
     "SteamLauncher.cs": "429fabfcdd4daad7e74ee6388199ce360116852ee422913bfe6a26b5c8a9749a",
     "SteamLaunchOptions.cs": "d759eb19c3ce3911ad45d7e98e49d461abc1801eb64029abce9047336529d268",
     "SteamSetupProgram.cs": "3edb2576062f2710785038dc2ce0c1305c54c8f75d77b1c85f796b9f7bef6f05"
-  }
+  },
+  "public_bridge_update": {
+    "real_game_unchanged": true,
+    "scope": "synthetic previous-game bridge state; real downloaded worker reused previously validated build cache",
+    "source": "production public GitHub catalog + compatibility metadata + ZIP download, no injected transport",
+    "pass": true,
+    "pack_sha256": "d1c98fadab93fa7b65170f840ca06537b88044d90822465d5d1ed39e97404409",
+    "release_tag": "coop-v1.0.7",
+    "real_four_player_save_unchanged": true
+  },
+  "retired_duplicate_bytes": 5079457412,
+  "kept_final_runtime": ".local/bridge-v107/update-home"
 }

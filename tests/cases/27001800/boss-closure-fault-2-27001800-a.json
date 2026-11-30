@@ -1,0 +1,41 @@
+{
+  "label": "boss-closure-fault-2-27001800-a",
+  "scope": "Actual original maps and final product adapters; controlled/frozen combat, ENet, unique reward transactions and checkpoint restore. Not natural fight or cross-PC acceptance.",
+  "port": 26752,
+  "timeout": 350,
+  "mute_audio": true,
+  "args": [
+    "--boss-closure=fault",
+    "--boss-players=2",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "boss-closure-2-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "boss-closure-2-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/boss_closure_case.gd",
+    "scripts/coop/full_campaign_material_fixture.gd",
+    "scripts/coop/boss_loot_fault.gd"
+  ]
+}

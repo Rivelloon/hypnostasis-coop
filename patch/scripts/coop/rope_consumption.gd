@@ -30,7 +30,7 @@ func _capacity() -> int: return 1
 func _committed_count() -> int: return 1 if _generator()._equipped_rope else 0
 func _presentation_ms(_count: int) -> int: return 0
 func _accepts_source(source: Node) -> bool:
-	if source.get_script().resource_path != ADAPTER: return false
+	if not preload("res://scripts/coop/source_identity.gd").has(source, ADAPTER): return false
 	var world = source.get_parent()
 	while world != null and not world is Scene: world = world.get_parent()
 	return world != null and world.scene_file_path == MAP and str(world.get_path_to(source)) == _well_path

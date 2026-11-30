@@ -73,7 +73,7 @@ func _accept(peer: int, world: String, path: String) -> void:
 	if _lesson_event(source):
 		key = "message:" + source.message_code
 		data = {"code":source.message_code, "count":source.messages.size(), "simple":source.simple_message}
-	elif source.get_script() != null and source.get_script().resource_path == "res://scripts/notes/note_symbol.gd":
+	elif preload("res://scripts/coop/source_identity.gd").has(source, "res://scripts/notes/note_symbol.gd"):
 		key = "symbol:" + str(source.symbol)
 		data = {"symbol":int(source.symbol)}
 	else: return

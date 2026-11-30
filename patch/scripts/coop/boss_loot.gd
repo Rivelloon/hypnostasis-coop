@@ -59,11 +59,14 @@ func _cohort() -> String:
 	var serial: int = barrier._epoch if multiplayer.is_server() else barrier._completed_epoch
 	return "%s|%s|%d" % [barrier._scene, barrier._context, serial]
 
-func bind_source(source: Node) -> void:
+func bind_source(source: Node) -> bool:
+	if not is_instance_valid(source): return false
 	# Children become ready before Scene refreshes Util's cached world.
 	var world: Node = source.get_parent()
 	while is_instance_valid(world) and world.scene_file_path != SCENE: world = world.get_parent()
-	if not is_instance_valid(world) or world.scene_file_path != SCENE or source.get_script().resource_path != SOURCE or str(world.get_path_to(source)) != PATH: return
+	if not is_instance_valid(world) or world.scene_file_path != SCENE or not preload("res://scripts/coop/source_identity.gd").has(source, SOURCE) or str(world.get_path_to(source)) != PATH:
+		print("COOP_SOURCE_REJECT boss_loot expected=", SOURCE, " actual=", preload("res://scripts/coop/source_identity.gd").chain(source), " node=", source.get_path())
+		return false
 	if _world_id != 0 and _world_id != world.get_instance_id() and has_active_transactions(): _mark_recovery("world")
 	_source_ref = weakref(source)
 	_world_id = world.get_instance_id()
@@ -84,6 +87,7 @@ func bind_source(source: Node) -> void:
 	var identity: int = source.get_instance_id()
 	var exiting: Callable = _source_exiting.bind(identity)
 	if not source.tree_exiting.is_connected(exiting): source.tree_exiting.connect(exiting, CONNECT_ONE_SHOT)
+	return true
 
 func is_busy() -> bool: return _recovery or has_active_transactions()
 func requires_checkpoint() -> bool: return _recovery
@@ -124,17 +128,22 @@ func _network_ready() -> bool:
 	var saves: Node = _session().get_node("MPSaves")
 	return not saves.loading() and _cohort() != ""
 
-func _blocked() -> bool:
-	if not _network_ready() or not _hello_done or _recovery or get_tree().paused: return true
+func _block_reason() -> String:
+	if not _valid_world(): return "source"
 	var saves: Node = _session().get_node("MPSaves")
-	if saves.saving() or saves.loading(): return true
+	if saves.saving() or saves.loading(): return "save"
+	if not _network_ready() or not _hello_done: return "ready"
+	if _recovery: return "recovery"
+	if get_tree().paused: return "paused"
 	for name in ["TravelCoordinator", "TransitionGate", "RescueCoordinator"]:
 		var other: Node = _session().get_node_or_null(name)
-		if other != null and other.has_method("is_busy") and other.is_busy(): return true
+		if other != null and other.has_method("is_busy") and other.is_busy(): return "wait:" + name
 	for group in ["CoopInventoryTransactions", "CoopNarrativeSequences"]:
 		for other in get_tree().get_nodes_in_group(group):
-			if other != self and other.has_method("is_busy") and other.is_busy(): return true
-	return false
+			if other != self and other.has_method("is_busy") and other.is_busy(): return "wait:" + str(other.name)
+	return ""
+
+func _blocked() -> bool: return _block_reason() != ""
 
 func _actor(peer: int) -> Node:
 	if peer == multiplayer.get_unique_id(): return Util.Player()
@@ -199,8 +208,11 @@ func refresh_peer(peer: int) -> void:
 		_welcome.rpc_id(peer, str(_peers[peer]), _generation, _cohort(), _state_serial, bool(_source()._has_looted), _recovery)
 
 func request(source: Node) -> void:
-	if source != _source() or _blocked() or _ticket != "" or _local_tx != "":
-		_notice("recovery" if _recovery else "busy")
+	var reason := "source" if source != _source() else _block_reason()
+	if reason == "" and (_ticket != "" or _local_tx != ""): reason = "busy"
+	if reason != "":
+		print("COOP_BOSS_LOOT_BLOCK ", reason)
+		_notice(reason)
 		return
 	if not source.dead() or not _near_alive(multiplayer.get_unique_id()):
 		_notice("near")
@@ -373,6 +385,17 @@ func _source_exiting(identity: int) -> void:
 
 func _notice(reason: String) -> void:
 	if Util.Player() == null: return
+	var hints := {
+		"source": ["奖励来源未正确初始化，请保留日志并更新模组；等待不会解决。", "Reward source unavailable. Keep the log and update the mod."],
+		"save": ["队伍正在存档或读档，请完成后重试。", "Party save/load is in progress."],
+		"ready": ["正在等待队员完成当前场景同步，请稍后重试。", "Waiting for party scene synchronization."],
+		"paused": ["请先关闭暂停菜单，再领取奖励。", "Resume the game before collecting the reward."],
+		"wait": ["请先完成队伍正在进行的交互，再领取奖励。", "Complete the party's current interaction before collecting the reward."]
+	}
+	var key := "wait" if reason.begins_with("wait:") else reason
+	if hints.has(key):
+		Util.simple_message(str(hints[key][0 if TranslationServer.get_locale().begins_with("zh") else 1]))
+		return
 	if reason == "claimed": Util.simple_message("NPC_NOTHING_ON_CORPSE"); return
 	var chinese: bool = TranslationServer.get_locale().begins_with("zh")
 	var messages: Dictionary = {

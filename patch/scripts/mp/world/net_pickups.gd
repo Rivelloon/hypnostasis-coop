@@ -106,12 +106,12 @@ func _is_authority() -> bool:
 
 func _adopt(p: Node) -> void :
 	var n: = String(p.name)
-	if p.get_script() != PickupMP:
+	if not preload("res://scripts/coop/source_identity.gd").has(p, "res://scripts/mp/world/pickup_mp.gd"):
 		if p.is_node_ready():
 			push_warning("NetPickups: %s was already ready; left unclaimable" % n)
 		else:
 			MPScripts.swap_script(p, PickupMP)
-	if p.get_script() == PickupMP:
+	if preload("res://scripts/coop/source_identity.gd").has(p, "res://scripts/mp/world/pickup_mp.gd"):
 		p.net = self
 
 

@@ -102,8 +102,7 @@ func _spawn_tentacle_ring():
 	FS.safe_free_timer(t, 15)
 
 func mp_on_health_synced() -> void :
-	if not net.is_host():
-		_custom_on_damage_taken(0, 1)
+	net.sync_boss_presentation()
 
 var _coop_loot: Node
 
@@ -133,8 +132,7 @@ func mp_snapshot_bar(id: int) -> void :
 
 @rpc("authority", "call_remote", "reliable")
 func _net_bar_on() -> void :
-	Util.HUD().enable_boss_healthbar(true, ["Abomination"])
-	_custom_on_damage_taken(0, 1)
+	net.sync_boss_presentation(true)
 
 func mp_snapshot_fight(id: int) -> void :
 	if not head_right.visible:

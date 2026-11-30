@@ -16,7 +16,7 @@ static func install_slot(session: Node, index: int) -> Node:
 	return service
 
 func _accepts_source(source: Node) -> bool:
-	if source.get_script().resource_path != "res://scripts/coop/offering_slot.gd": return false
+	if not preload("res://scripts/coop/source_identity.gd").has(source, "res://scripts/coop/offering_slot.gd"): return false
 	var world: Node = source
 	while world != null and not world is Scene: world = world.get_parent()
 	return world != null and world.scene_file_path == MAP and str(world.get_path_to(source.altar)) == ALTAR and name == "CoopOfferingSlot%d" % (source.slot + 1)

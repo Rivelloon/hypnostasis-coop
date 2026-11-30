@@ -61,8 +61,7 @@ func _net_cast(s: int, screamed: bool) -> void :
 	randomize()
 
 func mp_on_health_synced() -> void :
-	if not net.is_host():
-		_custom_on_damage_taken(0, 1)
+	net.sync_boss_presentation()
 
 func mp_on_engaged(on: bool) -> void :
 	if net.is_host() or not net.online():

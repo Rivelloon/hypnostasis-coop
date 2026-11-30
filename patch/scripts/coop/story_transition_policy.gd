@@ -13,12 +13,7 @@ const NODE_ROUTES: Dictionary = {
 }
 
 static func script_has(node: Node, path: String) -> bool:
-	var script: Script = node.get_script()
-	while script != null:
-		if script.resource_path == path:
-			return true
-		script = script.get_base_script()
-	return false
+	return preload("res://scripts/coop/source_identity.gd").has(node, path)
 
 static func find_source(world: Node, destination: String, door: String, gehenna_return: String = "") -> String:
 	if not is_instance_valid(world) or not destination.begins_with("res://scenes/"):

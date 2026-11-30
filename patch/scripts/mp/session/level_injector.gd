@@ -171,7 +171,7 @@ func _mp_script_for(n: Node) -> Script:
 	var s: Script = n.get_script()
 	if n.has_meta("mp_id") and n.has_meta("mp_net"):
 		var source = n.get_meta("mp_net")
-		if source.online() and source.npc.get_script().resource_path == "res://scripts/mp/npc/vicar_mp.gd":
+		if source.online() and preload("res://scripts/coop/source_identity.gd").has(source.npc, "res://scripts/mp/npc/vicar_mp.gd"):
 			match n.scene_file_path:
 				"res://entities/npc/projectile/projectile_cultist_swarm.tscn":
 					return preload("res://scripts/mp/npc/vicar_swarm_coop.gd")

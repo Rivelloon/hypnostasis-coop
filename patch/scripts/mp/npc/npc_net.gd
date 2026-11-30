@@ -18,6 +18,7 @@ extends Node
 const MPSession: = preload("res://scripts/mp/session/mp_session.gd")
 const RemoteTarget: = preload("res://scripts/mp/npc/remote_target.gd")
 const EventLootMP: = preload("res://scripts/mp/world/event_loot_mp.gd")
+const BossPresentation = preload("res://scripts/coop/boss_presentation.gd")
 const SYNC_INTERVAL: = 1.0 / 20.0
 const FOLLOW_RATE: = 12.0
 const REMOTE_CAPSULE_HEIGHT: = 2.25
@@ -106,6 +107,7 @@ func _net_flags(f: Array) -> void :
 
 func _ready() -> void :
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if BossPresentation.kind(npc) != "": add_to_group(BossPresentation.GROUP)
 
 	MPSession.get_session(get_tree()).peer_entered_scene.connect(_on_peer_entered_scene)
 	multiplayer.peer_disconnected.connect( func(id): if _loot_claimed_by == id: _loot_claimed_by = 0)
@@ -887,6 +889,7 @@ func may_die() -> bool:
 	return is_host() or allow_die or npc.dead()
 
 func after_die(was_alive: bool, silent: bool) -> void :
+	sync_boss_presentation()
 	if not was_alive:
 		return
 	print("NpcNet %s: died (%s) host=%s" % [_tag(), npc._death_animation_selected, is_host()])
@@ -899,12 +902,14 @@ func after_die(was_alive: bool, silent: bool) -> void :
 @rpc("authority", "call_remote", "reliable")
 func _net_die(anim: String, silent: bool, final_health: float) -> void :
 	if npc.dead():
+		sync_boss_presentation()
 		return
 	_net_health = final_health
 	npc._health = final_health
 	npc._death_animation_selected = anim
 	allow_die = true
 	npc.die(silent)
+	sync_boss_presentation()
 
 func after_head_depleted(had_head: bool) -> void :
 	if had_head and is_host() and online():
@@ -1171,12 +1176,16 @@ func _net_state(pos: Vector3, yaw: float, anim: String, health: float, target_id
 
 
 
+func sync_boss_presentation(activate: bool = false) -> bool:
+	return BossPresentation.refresh(npc, activate)
+
 func _apply_health(health: float) -> void :
 	if is_equal_approx(health, _net_health):
+		sync_boss_presentation()
 		return
 	_net_health = health
 	npc._health = health
-	if npc.has_method("mp_on_health_synced"):
+	if not sync_boss_presentation() and npc.has_method("mp_on_health_synced"):
 		npc.mp_on_health_synced()
 
 
@@ -1235,6 +1244,7 @@ func _net_snapshot(pos: Vector3, yaw: float, head_popped: bool, is_dead: bool, d
 		npc._death_animation_selected = death_anim
 		allow_die = true
 		npc.die(true, true)
+	sync_boss_presentation()
 
 # Additions do not exist on a loading/late endpoint until its pressure ACK.
 # Keep the original RPC path for all author NPCs.

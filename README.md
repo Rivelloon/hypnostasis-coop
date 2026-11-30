@@ -37,6 +37,8 @@
 <details>
 <summary>开发、测试与协作资料</summary>
 
+本地候选 **1.0.4** 已完成 Boss 奖励与死亡同步修复验证，尚未推送或发布；上方下载仍为公开正式版。维护者查看 [本轮验收](docs/game/Boss奖励与死亡同步修复验收-2026-11-29.md) 和 [待发布清单](metadata/release-coop-v1.0.4.json)。
+
 - [项目路线与验收条件](docs/design-principles.md) · [验收工作表](docs/联机验收工作表.md) · [历次测试记录](docs/status-roadmap.md)
 - [架构](docs/architecture.md) · [源码导航](docs/SOURCE_INDEX.md) · [源码来源与使用边界](docs/PROVENANCE.md)
 - [地图手册](docs/game/README.md) · [敌人与 Boss 检查表](docs/game/敌人与Boss攻击判定清单.md) · [测试存档索引](docs/存档索引.md)

@@ -1,5 +1,10 @@
 # 版本发布与回退
 
+## 本地准备状态（2026-11-29）
+
+`coop-v1.0.4` 已完成本地修复、回归和安装包准备，**用户明确要求暂不推送或发布**。公开稳定版记录仍为 `coop-v1.0.3`，不得把候选写成已上线。候选清单、ZIP SHA 和安装验证在 [release-coop-v1.0.4.json](../metadata/release-coop-v1.0.4.json)。未来发布须先获准并核对远程新提交，再绑定最终提交/标签；代码若变，重新验证受影响部分。当前候选不由 Steam 自动更新取得，手动安装高版本也不会被较低公开版自动降级。
+
+
 玩家的固定入口：[Latest 安装包](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。自动检查使用 `https://api.github.com/repos/Rivelloon/hypnostasis-coop/releases/latest`，匿名访问，无令牌随包分发。
 
 ## 版本约定

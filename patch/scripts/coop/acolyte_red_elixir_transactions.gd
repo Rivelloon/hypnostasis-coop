@@ -13,7 +13,7 @@ static func install_acolyte(session: Node) -> Node:
 	return service
 
 func _accepts_source(source: Node) -> bool:
-	if source.get_script().resource_path != NPC_SCRIPT: return false
+	if not preload("res://scripts/coop/source_identity.gd").has(source, NPC_SCRIPT): return false
 	var world: Node = source
 	while world != null and not world is Scene: world = world.get_parent()
 	if world == null: return false

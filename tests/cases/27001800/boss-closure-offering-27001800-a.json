@@ -1,0 +1,41 @@
+{
+  "required_markers": [
+    "OPENING_ROUTE_SEGMENT_PASS",
+    "ESCROW_TRACE"
+  ],
+  "failure_markers": [
+    "OPENING_CHECK FAIL",
+    "ESCROW_TEST_TIMEOUT",
+    "OPENING_ROUTE_SEGMENT_FAIL"
+  ],
+  "driver_resources": [
+    "scripts/coop/ordinary_escrow_driver.gd"
+  ],
+  "label": "boss-closure-offering-27001800-a",
+  "scope": "Isolated original item/scene interactions and full party checkpoint restore, with supplied quest items.",
+  "launch_enabled": true,
+  "port": 26781,
+  "timeout": 360,
+  "args": [
+    "--escrow-case=offering",
+    "--escrow-validate-two-slots",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "p0-offering-26923420-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "p0-offering-26923420-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=3"
+      ]
+    }
+  ],
+  "mute_audio": true
+}

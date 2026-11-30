@@ -16,7 +16,7 @@ static func install_afflicted(session: Node) -> Node:
 	return service
 
 func _accepts_source(source: Node) -> bool:
-	if source.get_script().resource_path != NPC_SCRIPT or source.pose == "dead" or source.disable_interact or not is_instance_valid(source.hidden_wall): return false
+	if not preload("res://scripts/coop/source_identity.gd").has(source, NPC_SCRIPT) or source.pose == "dead" or source.disable_interact or not is_instance_valid(source.hidden_wall): return false
 	var world = source.get_parent()
 	while world != null and not world is Scene: world = world.get_parent()
 	return world != null and world.scene_file_path in ["res://scenes/sewer/sewer1.tscn", "res://scenes/sewer/sewer1.scn"] and str(world.get_path_to(source)) == "NPCs/afflicted" and source.hidden_wall == world.get_node_or_null(WALL)

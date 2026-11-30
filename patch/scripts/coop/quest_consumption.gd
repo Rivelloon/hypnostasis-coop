@@ -61,7 +61,7 @@ func _generator() -> Node:
 
 # Narrow specialization points; all transaction/recovery machinery is shared.
 func _item_names() -> Array: return [ITEM]
-func _accepts_source(source: Node) -> bool: return source.get_script().resource_path == SOURCE
+func _accepts_source(source: Node) -> bool: return preload("res://scripts/coop/source_identity.gd").has(source, SOURCE)
 func _capacity() -> int: return CAPACITY
 func _committed_count() -> int: return _generator()._inserted_batteries
 func _presentation_ms(count: int) -> int: return 5200 if count in [1, 3] else 0
@@ -69,7 +69,8 @@ func _apply_commit(token: String, count: int, donor: String, requester: int, _it
 	_generator().coop_apply_commit(token, count, donor, requester)
 
 func bind_generator(source: Node, refresh_handshake: bool = false) -> void:
-	if not _accepts_source(source):
+	if not is_instance_valid(source) or not _accepts_source(source):
+		print("COOP_SOURCE_REJECT ", name, " actual=", preload("res://scripts/coop/source_identity.gd").chain(source))
 		return
 	# Child readiness can precede Scene._ready refreshing Util's cached World.
 	# Bind the source's real owner, never a previous/preview World instance.

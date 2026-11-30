@@ -1,16 +1,46 @@
 {
   "release_tag": "coop-v1.0.6",
   "game_build": "27020976",
-  "status": "LOCAL_VALIDATED_PENDING_PUBLICATION",
+  "status": "PUBLISHED_PUBLIC_DOWNLOAD_AND_REAL_105_UPGRADE_VERIFIED",
   "asset": {
     "name": "Hypnostasis-Coop-Steam-Windows.zip",
     "local_path": ".local/remote-aether-release-v106/Hypnostasis-Coop-Steam-Windows.zip",
     "size": 1614293,
     "sha256": "f95cf22f46d9e12742561c063a7c14013d25f8c8cafe99662037290326c3ef2f",
-    "files": 229
+    "files": 229,
+    "id": 811042679
   },
   "validation": "metadata/remote-aether-27020976.json",
   "save_format_changed": false,
   "real_install_modified": false,
-  "real_save_modified": false
+  "real_save_modified": false,
+  "release_commit": "088a3a48d37bd711caec719120dc168e61b41f11",
+  "release_id": 462902220,
+  "published_at": "2026-11-30T04:05:26Z",
+  "release_url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.6",
+  "public_verification": {
+    "pass": true,
+    "anonymous": true,
+    "latest": "coop-v1.0.6",
+    "release_id": 462902220,
+    "asset_id": 811042679,
+    "size": 1614293,
+    "sha256": "f95cf22f46d9e12742561c063a7c14013d25f8c8cafe99662037290326c3ef2f",
+    "url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.6"
+  },
+  "installed_public_upgrade": {
+    "pass": true,
+    "mode": "real_public_download_and_apply",
+    "reply_status": "installed",
+    "installed_tag": "coop-v1.0.6",
+    "save_sentinel_unchanged": true,
+    "original_backup_unchanged": true,
+    "pack_before": "45aab53d1f9396905a5089bf6c02c2c98a44754b8e3bc1aa439dca819233a462",
+    "pack_after": "53bc8cc4aef21643eb1c4fad0f08460a3f3555efd1e4dde49691bb82c2cad749",
+    "actual_steam_ui": false,
+    "steam_restart_disabled_in_fixture": true,
+    "synthetic_older_version_marker": false,
+    "previous_installed_tag": "coop-v1.0.5"
+  },
+  "desktop_zip": "Hypnostasis联机Mod_Steam安装版_v1.0.6_20261129.zip"
 }

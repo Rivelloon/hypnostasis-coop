@@ -304,5 +304,6 @@
     "pass": true,
     "count": 10
   },
-  "static_check": "PASS"
+  "static_check": "PASS",
+  "script_load_count": 297
 }

@@ -137,7 +137,7 @@ func status_text() -> String:
 		return UI.text("有队员死亡。铜绿法阵成功存档后，倒地和死亡队友都会半血归队。", "A teammate has died. Successfully save at a Verdigris circle to revive downed and dead teammates at half health.")
 	return UI.text("有队员倒地，60 秒内可用 1 份纱布救援，也可在铜绿法阵成功存档使其半血归队。", "A teammate is down. Use 1 gauze within 60 seconds, or successfully save at a Verdigris circle to revive them at half health.")
 
-func altar_context(actor: int, path: String) -> Dictionary:
+func altar_context(actor: int, path: String, origin: String = "") -> Dictionary:
 	var world = Util.World()
 	var p = player_for(actor)
 	if world == null or p == null or path.is_empty() or path.length() > 2048: return {}
@@ -147,7 +147,13 @@ func altar_context(actor: int, path: String) -> Dictionary:
 	var circle = world.get_node_or_null(NodePath(path))
 	if not circle is TransformationCircle or circle.is_queued_for_deletion() or not world.is_ancestor_of(circle): return {}
 	if circle.drawn_symbol != TransformationCircle.Symbol.VERDIGRIS: return {}
-	if p.global_position.distance_to(circle.global_position) > ALTAR_RANGE: return {}
+	var anchor = circle
+	if not origin.is_empty():
+		if origin.begins_with("/") or ".." in origin or ":" in origin or origin.length() > 2048: return {}
+		anchor = world.get_node_or_null(NodePath(origin))
+		if not anchor is TransformationCircle or anchor.is_queued_for_deletion() or not world.is_ancestor_of(anchor): return {}
+		if anchor.drawn_symbol != TransformationCircle.Symbol.SULFUR: return {}
+	if p.global_position.distance_to(anchor.global_position) > ALTAR_RANGE: return {}
 	var origins: Dictionary = {}
 	var members: Array = session().peers_in_scene().duplicate()
 	members.append(multiplayer.get_unique_id())
@@ -160,7 +166,7 @@ func altar_context(actor: int, path: String) -> Dictionary:
 		# party checkpoint grants revival, never opening the circle UI.
 		origins[peer] = p.global_position if down else member.global_position
 		if down: dead[peer] = pid(peer)
-	if dead.is_empty(): return {"path":path, "actor":actor, "revivals":{}}
+	if dead.is_empty(): return {"path":path, "actor":actor, "origin":origin, "revivals":{}}
 	var positions := Placement.plan(Util.Player(), origins)
 	var revivals: Dictionary = {}
 	for peer in dead:
@@ -168,7 +174,7 @@ func altar_context(actor: int, path: String) -> Dictionary:
 		var parent = Util.Player().get_parent()
 		var pos: Vector3 = parent.to_local(positions[peer]) if parent is Node3D else positions[peer]
 		revivals[dead[peer]] = pos
-	return {"path":path, "actor":actor, "revivals":revivals}
+	return {"path":path, "actor":actor, "origin":origin, "revivals":revivals}
 
 func prepare_saved_revivals(players: Dictionary, context: Dictionary) -> bool:
 	for identity in context.revivals:

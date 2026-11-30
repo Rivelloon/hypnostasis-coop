@@ -1,3 +1,13 @@
+## 27020976 / 1.0.5 整合回归
+
+本轮 `tests/cases/27020976/` 包含 12 组明确作用域用例；使用该 build 的原引擎路径，不能沿用旧 build 的固定 EXE。一个产品运行包供整批使用，私有驱动修改另记，废弃包按 `retire_runtime.ps1` 清理，保留结果和 profile。
+
+跨版本旧档用例必须传 `--resume-from` 指向已验前序目录；新 spec 的 `resume_previous_original_sha256` 仅在 spec 指纹经过审查时有效，不关闭原引擎或产品指纹检查。
+
+当前真人四人档的副本验证使用 `--boss-closure=cold4 --boss-players=4`，读取槽位 0。包含原队员身份的 case/profile-map/profile-manifest 只在 `.local/integration-27020976/`，未加入仓库。需要自行提供自己的副本及对应身份；`--profile-manifest` 必须由已审 case 的 `profile_manifest_sha256` 锁定，每个输入文件仍逐项验 hash，运行时再次复制到独立 profile。禁止指向真实 profile 作输出。该用例按原场景恢复而不主动换图；恢复后冻结 NPC/运动再比对个人数据，不代表自然战斗验收。
+
+验收汇总：`metadata/integration-27020976.json`；安装发行记录：`metadata/release-coop-v1.0.5.json`。
+
 # 如何运行、解释和继续测试
 
 ## Boss 奖励与死亡同步：本地候选 1.0.4

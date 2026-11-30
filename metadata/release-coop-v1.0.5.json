@@ -1,0 +1,15 @@
+{
+  "release_tag": "coop-v1.0.5",
+  "game_build": "27020976",
+  "status": "PREPARED_NOT_PUBLISHED",
+  "asset": {
+    "name": "Hypnostasis-Coop-Steam-Windows.zip",
+    "local_path": ".local/integration-release-v105/Hypnostasis-Coop-Steam-Windows.zip",
+    "size": 1613906,
+    "sha256": "3976c0673fe4c67f19f01c15450bc39d394053ce7d23f219e7c3b2d53a9ff593"
+  },
+  "validation": "metadata/integration-27020976.json",
+  "save_format_changed": false,
+  "real_install_modified": false,
+  "real_save_modified": false
+}

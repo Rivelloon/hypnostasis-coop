@@ -114,6 +114,8 @@ func run() -> void:
 	roster=[1]
 	for peer in multiplayer.get_peers(): roster.append(peer)
 	if "--tablet-focus-cold" in OS.get_cmdline_user_args():
+		var cold_body: Dictionary = preload("res://scripts/coop/checkpoint_store.gd").read_one(saves().mp_path(2))
+		print("COLD_DIAGNOSTIC ", JSON.stringify({"body_valid":saves()._valid_body(cold_body),"saved_version":cold_body.get("game_version"),"version":FS.get_version_tag(),"host":saves()._is_host(),"saving":saves().saving(),"loading":saves().loading(),"travel":saves()._travel_busy(true),"transition":str(session().get("_net_transition")),"barrier":saves()._barrier_waiting(),"player_ids":saves()._peer_ids}))
 		if not check(saves().load_slot(2),"old-product unlocked checkpoint accepted"):finish(false);return
 		if not check(await until(settled,80),"old-product three players cold restored"):finish(false);return
 		await gather("old_product_cold")

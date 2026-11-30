@@ -70,7 +70,7 @@ var _pool_cache: Dictionary = {}
 
 func _loot_table_events(npc_name: String) -> Array[LootEntry]:
 	match npc_name:
-		"ghoul", "ghoul2", "ghoul3", "ghoul_female", "cyclops", "infested", "paranoia", "hatred":
+		"ghoul", "ghoul2", "ghoul3", "ghoul_female", "cyclops", "split", "infested", "paranoia", "hatred":
 			return _make_pool("ghoul_common", [
 				{w = 1.0, id = "powder_white", c = 1}, 
 				{w = 1.0, id = "powder_black", c = 1}, 

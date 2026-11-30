@@ -6,7 +6,7 @@
 
 ## 安装与更新
 
-当前正式版 **1.0.4** 适配 **Steam 游戏版本 27001800**，支持 Windows 64 位。房主和队友使用同一个安装包。
+当前正式版 **1.0.5** 适配 **Steam 游戏版本 27020976**，支持 Windows 64 位。房主和队友使用同一个安装包。
 
 1. 每个人先用自己的 Steam 账号安装并更新《Hypnostasis》，退出游戏，给游戏所在磁盘留出约 **6 GB** 临时空间。
 2. 完整解压上方 ZIP，双击 **一键安装.cmd**，按窗口提示完成安装。已有旧联机版也直接运行这一步，安装器会保留合作存档。
@@ -37,7 +37,7 @@
 <details>
 <summary>开发、测试与协作资料</summary>
 
-本地候选 **1.0.4** 已完成 Boss 奖励与死亡同步修复验证，尚未推送或发布；上方下载仍为公开正式版。维护者查看 [本轮验收](docs/game/Boss奖励与死亡同步修复验收-2026-11-29.md) 和 [待发布清单](metadata/boss-local-candidate-v1.0.4.json)。
+**1.0.5** 整合停车场 Boss 奖励与死亡同步修复、合作者的自动更新进度窗口／大厅版本显示／增援尸体修正，并适配新版游戏。见 [整合与验收](docs/game/Steam27020976与联机1.0.5整合验收.md) 和 [版本记录](metadata/release-coop-v1.0.5.json)。
 
 - [项目路线与验收条件](docs/design-principles.md) · [验收工作表](docs/联机验收工作表.md) · [历次测试记录](docs/status-roadmap.md)
 - [架构](docs/architecture.md) · [源码导航](docs/SOURCE_INDEX.md) · [源码来源与使用边界](docs/PROVENANCE.md)

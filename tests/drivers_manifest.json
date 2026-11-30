@@ -2,7 +2,7 @@
   "version": "G-26898169-exact-private-resources",
   "files": {
     "scripts/coop/loot_origin_case.gd": "818d5d1ef20919d8ad93472a1d167caae640af6a4afa98070dbaa93a3f7cc4e6",
-    "scripts/coop/tablet_focus_case.gd": "4268f73dde5710ab62b48ec116a791ad4e94f606d8712c6ca142800b69e9fb8f",
+    "scripts/coop/tablet_focus_case.gd": "518c9b097393fcdc76e7650105517e5690616f7a4181194b93b70a43d8ee5e0d",
     "scripts/coop/reward_sacrifice_case.gd": "6183c93aeead47d81bcdaf93499845f6768c77234c1bc4740c5dd0151becd460",
     "scripts/coop/reward_transaction_fault.gd": "9b63d434c6b7de5a1ddefe100d1a73111170ae436eaa1ea96c4914802b4594e1",
     "scripts/coop/reward_npc_case.gd": "348dcb0ec636d61bb77d18f9f90619dfbddd73836cac9803fafa2e314f162575",
@@ -85,7 +85,7 @@
     "scripts/coop/early_campaign_case.gd": "fade1f420c716a8ea6fdcd74daeedfd590b9f427730206908cae4a5194cefd61",
     "scripts/coop/sewer_slot3_case.gd": "a2a377a88cdf2537ad123b4c623d8134c60dd4e61ae71e96caff5fe137a5062f",
     "scripts/coop/map_team_case.gd": "21713f339b71191daf85c2b26d59d399430a43d9ea1aebe71d07bb0c8e18f2c9",
-    "scripts/coop/boss_closure_case.gd": "f8bfd14f74056910dc446491faa6f1d47feed5ceec26cae7cd6d68639f73a1a3",
+    "scripts/coop/boss_closure_case.gd": "7b5883a44ccb7afacb820abd5e1fc489151e0654dbf61c171b7c8b81495afbd8",
     "scripts/coop/boss_loot_fault.gd": "9ac248fbdea47f6f1aee7184172364f3a470a76969e718715f2432f054b0d536",
     "scripts/coop/parking_search_case.gd": "bd528628374dc5aac022735cef76bd8276669b58312dbacf7737113dc7aac2a5"
   },

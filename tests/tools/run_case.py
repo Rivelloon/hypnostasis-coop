@@ -40,6 +40,7 @@ def main():
  ap.add_argument('--executable',type=Path,help='Stable locally built engine; defaults to runtime/HypnostasisCoop.exe')
  ap.add_argument('--output',type=Path,help='New private evidence directory')
  ap.add_argument('--profile-map',type=Path,help='Local JSON mapping external profile_input keys to complete Roaming directory paths')
+ ap.add_argument('--profile-manifest',type=Path,help='Private profile fingerprints; requires its hash pinned in the reviewed case')
  ap.add_argument('--resume-from',type=Path,help='Completed local run supplying isolated profiles for a reviewed follow-up case')
  ap.add_argument('--execute',action='store_true',help='Still requires launch_policy authorization')
  ap.add_argument('--allow-template',action='store_true',help='Explicitly select a disabled historical/latest template; does not override user pause')
@@ -70,7 +71,9 @@ def main():
  if '--batch-native-diagnostics' in spec.get('args',[]) and not overlay.get('diagnostics_enabled'):raise ValueError('Diagnostic case requires explicit diagnostic overlay; a command flag alone is insufficient')
  if str(build['game_build'])!=scoped.get('game_build','26898169'):raise ValueError('Templates need review for another game build')
  executable=select_executable(runtime,a.executable);native=native_identity(runtime,executable,build)
- profiles=read(a.profile_map) if a.profile_map else {};external=read(TESTS/'external_profiles_manifest.json')
+ profiles=read(a.profile_map) if a.profile_map else {}
+ if a.profile_manifest and (scoped.get('spec_sha256')!=sha(a.spec) or spec.get('profile_manifest_sha256')!=sha(a.profile_manifest)):raise ValueError('Unreviewed private profile manifest')
+ external=read(a.profile_manifest or TESTS/'external_profiles_manifest.json')
  seen=set();profile_sources={}
  if spec.get('resume_case') or a.resume_from:
   if not a.resume_from or not spec.get('resume_case'):raise ValueError('A resume case requires its recorded predecessor')
@@ -86,7 +89,10 @@ def main():
     raise ValueError('Incomplete predecessor without a reviewed checkpoint')
   past=read(previous/'run.json')
   permitted_previous=spec.get('resume_previous_products',{}) if scoped.get('spec_sha256')==sha(a.spec) else {}
-  if past['build']['original_sha256']!=build['original_sha256'] or any(past['inputs'].get(k)!=inputs.get(k) and past['inputs'].get(k)!=permitted_previous.get(k,'') for k in production):raise ValueError('Predecessor game/product differs')
+  # Cross-build save migration requires an explicitly reviewed, fingerprinted
+  # predecessor; ordinary continuations still require the same original game.
+  prior_original=spec.get('resume_previous_original_sha256') if scoped.get('spec_sha256')==sha(a.spec) else None
+  if past['build']['original_sha256'] not in (build['original_sha256'],prior_original) or any(past['inputs'].get(k)!=inputs.get(k) and past['inputs'].get(k)!=permitted_previous.get(k,'') for k in production):raise ValueError('Predecessor game/product differs')
   roster=lambda case:{m['role']:m['identity'] for m in case['members']}
   if roster(source_spec)!=roster(spec):raise ValueError('Checkpoint roster identity changed')
   for role in roster(spec):

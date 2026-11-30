@@ -1,9 +1,9 @@
 {
   "steam_app_id": 3611760,
-  "game_build": "27001800",
+  "game_build": "27020976",
   "engine": "Godot 4.5 custom build",
-  "original_sha256": "d1549a15940eec6fb8ea9680334ad0751dc0d190a1bd5635a413fb520a523c14",
-  "engine_sha256": "dc3b31ac050e03e52be159e448e9a325403d827b10a300d61fffc51e6b6dfbcd",
-  "index_sha256": "948e887b61b22d558e4c15bbcaa26f64ca3b26b4a28f74513c09bec57efda4a6",
-  "original_resource_count": 19214
+  "original_sha256": "3ca3ea8028b3f9ce249a489c114efb84cbd7c28f717667dffc8d8965dae3127a",
+  "engine_sha256": "c771f20451cd166b37462334af216820b185e07c2cd7c70b0897fe66e505cbcd",
+  "index_sha256": "efe4da58f72951744b671a38366e0f2e8f74883cda62c1b6a30e92af2dcca598",
+  "original_resource_count": 19256
 }

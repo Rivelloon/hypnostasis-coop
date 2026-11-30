@@ -1,4 +1,4 @@
-# Original-engine integration; all writes/launch profiles stay in a new .local fixture.
+﻿# Original-engine integration; all writes/launch profiles stay in a new .local fixture.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$Game,
@@ -47,7 +47,7 @@ $pack = Join-Path $gameDir 'hypnostasis.pck'
 if ($PreviousSteamFiles -and !$ResumeInstalled) {
     $previous = (Resolve-Path -LiteralPath $PreviousSteamFiles).Path
     $old = Get-Content -LiteralPath (Join-Path $previous '.hypnostasis-coop-steam.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-    Assert-Check ($old.game_build -eq '26923420') 'previous Steam build marker'
+    Assert-Check ($old.game_build -in @('26923420','27001800')) 'previous Steam build marker'
     $old.game = $fixture
     [IO.File]::WriteAllText($marker, ($old | ConvertTo-Json))
     Copy-Item -LiteralPath (Join-Path $previous 'hypnostasis.exe.coop-original') -Destination $backup

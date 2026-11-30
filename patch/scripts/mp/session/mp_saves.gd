@@ -206,8 +206,20 @@ func _headers_reply(h: Array) -> void :
 
 
 
-func set_altar_source(circle: Node) -> void:
+var _remote_altar_origin: WeakRef
+
+func set_remote_altar_source(circle: Node, origin: Node) -> void:
 	_altar_source = weakref(circle)
+	_remote_altar_origin = weakref(origin)
+
+func set_altar_source(circle: Node) -> void:
+	_remote_altar_origin = null
+	_altar_source = weakref(circle)
+
+func _remote_origin_path(altar: String) -> String:
+	var origin = _remote_altar_origin.get_ref() if _remote_altar_origin != null else null
+	if altar.is_empty() or altar != altar_source_path() or origin == null or Util.World() == null or not Util.World().is_ancestor_of(origin): return ""
+	return str(Util.World().get_path_to(origin))
 
 func altar_source_path() -> String:
 	var circle = _altar_source.get_ref() if _altar_source != null else null
@@ -217,8 +229,9 @@ func altar_source_path() -> String:
 func _life() -> Node: return _session.get_node("PartyLife")
 
 func save(slot: int, done: Callable, altar: String = "") -> void :
+	var origin := _remote_origin_path(altar)
 	if _is_host():
-		_host_save(slot, done, altar, multiplayer.get_unique_id() if _session.is_online() else 1)
+		_host_save(slot, done, altar, multiplayer.get_unique_id() if _session.is_online() else 1, origin)
 		return
 	if not _session.host_in_my_scene():
 		done.call("", "arriving")
@@ -229,7 +242,7 @@ func save(slot: int, done: Callable, altar: String = "") -> void :
 	_save_ticket += 1
 	var ticket: = _save_ticket
 	_save_done = done
-	_session.host_rpc(self, "_req_save", [slot, ticket, altar])
+	_session.host_rpc(self, "_req_save", [slot, ticket, altar, origin])
 	get_tree().create_timer(GATHER_TIMEOUT + 5.0).timeout.connect( func():
 		if _save_ticket == ticket and _save_done.is_valid():
 			print("MPSaves: the host never answered the save")
@@ -239,14 +252,14 @@ func save(slot: int, done: Callable, altar: String = "") -> void :
 	)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _req_save(slot: int, ticket: int, altar: String = "") -> void :
+func _req_save(slot: int, ticket: int, altar: String = "", origin: String = "") -> void :
 	if not multiplayer.is_server():
 		return
 	var from: = multiplayer.get_remote_sender_id()
 	print("MPSaves: peer %d asks to save in slot %d" % [from, slot])
 	_host_save(slot, func(header: String, error: String):
 		if from in multiplayer.get_peers(): _save_reply.rpc_id(from, ticket, header, error)
-	, altar, from)
+	, altar, from, origin)
 
 @rpc("authority", "call_remote", "reliable")
 func _save_reply(ticket: int, header: String, error: String) -> void :
@@ -257,7 +270,7 @@ func _save_reply(ticket: int, header: String, error: String) -> void :
 		_save_done = Callable()
 		d.call(header, error)
 
-func _host_save(slot: int, done: Callable, altar: String = "", actor: int = 1) -> void:
+func _host_save(slot: int, done: Callable, altar: String = "", actor: int = 1, origin: String = "") -> void:
 	if slot != CHECKPOINT_SLOT and (slot < 0 or slot >= G.NUM_SAVE_SLOTS):
 		done.call("", "invalid_slot")
 		return
@@ -272,7 +285,7 @@ func _host_save(slot: int, done: Callable, altar: String = "", actor: int = 1) -
 		return
 	var altar_context: Dictionary = {}
 	if not altar.is_empty():
-		altar_context = _life().altar_context(actor, altar)
+		altar_context = _life().altar_context(actor, altar, origin)
 		if altar_context.is_empty():
 			done.call("", "altar_unavailable")
 			return
@@ -423,7 +436,7 @@ func _finish_save(gid: int) -> void:
 	var altar: Dictionary = g.get("altar", {})
 	var reviving: bool = not altar.get("revivals", {}).is_empty()
 	if reviving:
-		var current = _life().altar_context(int(altar.actor), str(altar.path))
+		var current = _life().altar_context(int(altar.actor), str(altar.path), str(altar.get("origin", "")))
 		if current.is_empty() or current.revivals.keys() != altar.revivals.keys():
 			_abort_save(gid, "altar_unavailable")
 			return

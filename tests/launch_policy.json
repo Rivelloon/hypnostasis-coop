@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "2026-11-29 authorized common Boss/reward fixes, global audit, isolated batch verification and local installer. No GitHub publication or real install/save writes.",
+  "reason": "Authorized v1.0.5 integration and game build 27020976 adaptation; private static/engine/install validation then publication.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/boss-closure-27001800.json",
+  "accepted_increment": "metadata/integration-27020976.json",
   "allowed_production_sources": {
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "project.godot": "f547ca3acb259b26b013ca86894c5d602963a4e5f234cd3ed023a272e2ef1dea",
@@ -25,19 +25,19 @@
     "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
     "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
     "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
-    "scripts/coop/enemy_pressure.gd": "c119d73510a6c86d3fc4f5afee717ac8c4cfb4a6a438ec37efdebfbe20cf2624",
+    "scripts/coop/enemy_pressure.gd": "65dc0f9012c959418fe78963a30233a601b6522ba5e5a55aef3570899cee21e9",
     "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
     "scripts/coop/gehenna_state.gd": "8bd9b2dea169d7a37c907f7904c272639cadec3221cc42bd2e23860978f4aaf6",
     "scripts/coop/item_policy.gd": "58c6b9898ec52fe8b19050fcaf4b1ce618f2d35f4f4006fcbab2dd9d67e878bf",
     "scripts/coop/judgement_sequence.gd": "5ee07114c64a8d24cea4225908170ac0ea42f2e86b28d5d187bd25d0279e4fb0",
     "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
     "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
-    "scripts/coop/mod_version.gd": "2cab4a5d85140c4139063ef0a0124a1187b87612d5cb2a53241e4afa277c96c9",
+    "scripts/coop/mod_version.gd": "1518c9377c9148dabe18a2337011d3d7a3a3835091611289e29bf4bc4add9d1b",
     "scripts/coop/narrative_journal.gd": "8594cd4d690a7cf3a8b978b9d3f18910ef3fdac19a8461c1e8dc9f0d0e4cac88",
     "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
     "scripts/coop/offering_transactions.gd": "e9899ea9bf4524f027be53957188bf8342f59211a3f898d04c114ffc49f13ac2",
     "scripts/coop/owl_party_phase.gd": "09ac33cfbd57e961193472b453d9451391c510e8962287ba2587e1810207d038",
-    "scripts/coop/party_life.gd": "2f21b4379757ed5c2af44bf1554250157ab920530ad36ab5a8f2e1246edbb276",
+    "scripts/coop/party_life.gd": "0093b1d1bdae3cd1eb4c2b5d95394e89b3596d657d8fd06ef6e3a7da429f016e",
     "scripts/coop/personal_alchemy_resource.gd": "9c61ffa178aa586cd09ab5c4cbe72dac135a5d0758598cbe450e9a54da20776e",
     "scripts/coop/personal_dark_orb.gd": "c897467e4049945f95e8612a40f96c390be91338dd0d0e917f8cc72487090755",
     "scripts/coop/personal_servant.gd": "7ffeaba9c878b7d6a49ba1d7689f6195f091f4e85fb38c089ccc211465a1f6c5",
@@ -65,7 +65,7 @@
     "scripts/coop/spawn_placement.gd": "b930eaccb38d8456ab3db40eaec91b23ea173d47b651f39d818e36aaacb7f433",
     "scripts/coop/spectator_camera.gd": "db2e2b0c6f9ae3b835ed5277470e0047535205caabe8abaf1b58a889600a51fe",
     "scripts/coop/spectator_feed.gd": "0970528c0fa5c5a67d7f2737ab10188b94a2c5f0a346613020c46c89b49d8862",
-    "scripts/coop/steam_auto_update.gd": "3615a86f7c2a07676ab92bf553e39b5f0c24c3889dae6deea166bcfd47655ea5",
+    "scripts/coop/steam_auto_update.gd": "182bcb4268a000b4c73c8fc833e945418feb74f8c811ed8935f686793e0c3612",
     "scripts/coop/story_transition_policy.gd": "b3c9bec5fe531ebaf0af50b2b8627ff1e1f525e82a0b7a9ed3ec3eda29ab9837",
     "scripts/coop/survivor_rig.gd": "10623a7011b69a04c51f824b6571cda26bd152be5d14842d86188edfb15b9c29",
     "scripts/coop/team_chat.gd": "45771eda03513d83cfdf202a05949b3727465bb294bbe35333a63dfa58253778",
@@ -84,12 +84,12 @@
     "scripts/coop/water_machine_transactions.gd": "7ba3ab42773e95890ae49b07ef05fa2d8512a67671c08a81b1d5108a0d665fb7",
     "scripts/coop/world_readiness.gd": "5c7acfa465913cacac855611abb19f72f1b00fc6b4ccf497febb00b3106a20ed",
     "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
-    "scripts/effects/sulfur_projection.gd": "d41aa051b2207a4b57200fb6750c1b463d921d81360f9e5c8c7cc41dcc273b15",
+    "scripts/effects/sulfur_projection.gd": "97185f472fae2e38b06c1bf373adc5ace075feaf3a1394aeb6ace94589c1a5a0",
     "scripts/events/event_camera.gd": "1afff8e2e7205adbec97ee351201bf0f65f1a918001afa66e5e3b3f4cd99f3a9",
     "scripts/events/event_message.gd": "7719cc569fc22fef3dac990805853d0b5ee7bf5e90c354a564745362ccf5290c",
     "scripts/events/event_transform.gd": "34debb8e2201a80a021cc656c60e872adf74e50bde8547106981091071983438",
     "scripts/lock_heart.gd": "d2a9c332ac3a16b9145350ab295e6d37f7717b03205397334dc83e287c3be300",
-    "scripts/loot_table.gd": "9fd0a5eea1aaa62f81fa87cdd59457b71e66c1d538c15f4c6bde85061e8065c5",
+    "scripts/loot_table.gd": "c7924d5fc99a92941194ebc3dff3525ec6c82492d5e9e377d2d490a746c80f6e",
     "scripts/mp/npc/abomination_mp.gd": "3228a8e86ceae130fbc0b43c67a03c6cd338d6e67af449b16f863df3cf67b021",
     "scripts/mp/npc/abomination_tentacles_coop.gd": "2cbbb662dcb4dbe065df49fd289e1b287320484264dc9cda9fdf33c65d90af0c",
     "scripts/mp/npc/anemone_hand_coop.gd": "a62d2c93a5254b8ca996ec8e61f3408545f93d456f9cc2eca01236e63ddc0e18",
@@ -108,7 +108,7 @@
     "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
     "scripts/mp/npc/masked_wrath_mp.gd": "029bb5a4a62396897f2b1f69e5415280193e32ad4399b6744fe0b22e5edbe98d",
     "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
-    "scripts/mp/npc/npc_net.gd": "caf2663bcde040fdf5f7ba964089d5f191d56429ce00b4300c63fe94c7c09e03",
+    "scripts/mp/npc/npc_net.gd": "cca180211223435dd9c53df3eb525a83d15053b681b3660ca91b6bea65bb7ea1",
     "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
     "scripts/mp/npc/surgeon_arena_mp.gd": "d0546e8e60e1224a20f6796369ee9fc1016d91f9fe753a71a2b1fbf6425823ac",
     "scripts/mp/npc/surgeon_mp.gd": "a2c1f359924979d45934ac2c3db02a92a0e0b89acaad3119a464e1d913827789",
@@ -120,7 +120,7 @@
     "scripts/mp/session/item_gifts.gd": "06e5263b0fc45c8333a65326d74c27e0a64fba26fb90d22da33a821f1821cbd5",
     "scripts/mp/session/level_injector.gd": "5310f6b186e0b284eefb5fbaabf4c0b17b45479417fdae738b930634a3e95cda",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "1a52d97b872895f847869ec53d74db02aee8279b7cd7457a136bab78d31fb57d",
+    "scripts/mp/session/mp_saves.gd": "bff88e1cef4d07deade750f9196823d123f8add3da9489bda61b045f9825105b",
     "scripts/mp/session/mp_session.gd": "385cc0dad861bc0bc574df15812205d12df0c95f9d849df7dd4de2041f82ceb1",
     "scripts/mp/session/remote_player.gd": "7a829184b1e8c352ba6eb6596fcbe1549bd38406751d9592a8f7237d9c199f2e",
     "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
@@ -131,7 +131,7 @@
     "scripts/mp/session/viewmodel_arms.gd": "cabe9573f7956d67fc8365a08a931631e12de6be6c31e211f1f64f7c1cae2ee4",
     "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
     "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
-    "scripts/mp/ui/lobby_panel.gd": "e7d9a9c102a624b1531168bc0a95e902b4d1be8801f8983f17de76d3152b9a2c",
+    "scripts/mp/ui/lobby_panel.gd": "e684472bfabd3337cc9c2bf8be05711bc47ad5a419aec90819bba8c6f104646c",
     "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
     "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
     "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
@@ -190,7 +190,7 @@
     "scripts/npc/masked.gd": "4b8d59432add0fdbeff48a914eb9f5cd72aa229eb87564015e4036e17899553a",
     "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
     "scripts/npc/visage.gd": "7b78792ede01c85251cafbe087522d54cc10f2dc361e5fa8d5ce4e5ec83bad04",
-    "scripts/player/player.gd": "6fad020632977b7e3445515bf4738293b1e08e8db6825d5e685e54fdee3439b2",
+    "scripts/player/player.gd": "eb7189e47ae007c6e2be63edef4d56b910751054a4c112c8f72e52f69fbc9040",
     "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
     "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
     "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
@@ -212,7 +212,7 @@
     "scripts/steamworks.gd": "e2720477786fc4b945985a018e7c1bfc87a7ab7c734e1f8445d41f4a3b9ecb73",
     "scripts/transformation_circle.gd": "454c98e561d3f3330c76f86e4b446427344a3a2ee5ab495f53e5bafcec9f540d",
     "scripts/triggers/trigger_area_paranormal.gd": "23f86c09ec102f87618bad0ce204cb8eb85a29f2be669c5e52603c9c03980237",
-    "scripts/util.gd": "c29b4b7af462324794cd873bb6c938b012607f40a29aea56ace941572e7d4299",
+    "scripts/util.gd": "7fe19decdbcfd16f19650b5e069b767e5ad132c4be43b3ae0c890eb271c875e1",
     "scripts/vgui/esc_panel.gd": "4224d23ca829f060e8027b4a157cfa854bb18a6a70f455bda1fdf4dd51fa430f",
     "scripts/vgui/loading.gd": "cede9ba98acc6626d40e1c6d097df18a8fd2b424e96a46e6f65ba6f6d6448c68",
     "scripts/vgui/menu/button_menu_continue.gd": "907803f4b990838a981d3cd693f99ba6650d73add4017f3a1b951b5d920fedd2",
@@ -3716,6 +3716,70 @@
     "parking-search-four": {
       "game_build": "27001800",
       "spec_sha256": "6778ebb4c62f801960cde26efc4543c9b150cb7f2b1c612347251818ccff5622"
+    },
+    "boss-closure-parking-4-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "f40391217e4f2f283549c190f81fd6908e710ce2000f9ef8c49cd520cac6852e",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "boss-closure-fault-2-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "90bfb0f76c40b43168f8180ea1f72df80dd9ee690f87418c964c1a6d5bea1c68",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "boss-closure-bosses-3-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "686401720f1311d8c05b39d3f85dada7659cd55f87291a8915d3afba6899f86e",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "boss-closure-contracts-2-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "ecbb6d49636e078222953d39817181379bbb924648613592749919d4002268c0",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "boss-closure-old-cold-3-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "2c489a75235680cf7bff70aa1c70ea4e3b7afa7878a0970ee0b0f1e5ab008000",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "boss-closure-red-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "ae02f1c407de93994afb0a85eeddfdf4a345523d68ebd06fc9e6f5f46e7fefa6",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "boss-closure-green-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "6880f0004530fca3bc0322c36df3b40f8c27d5e320913cf45ce9056a3ad07394",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "boss-closure-offering-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "233514d40501a77d119881c865ed215b39eb3c383d59815793ee952d0c98eb64",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "parking-search-four-27020976": {
+      "game_build": "27020976",
+      "spec_sha256": "17360d06b978b144f8b8a3f5e79794adbcb1605f30959899cbc471ffcf94b57b",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "loot-origin-3-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "44345a136c931ca898b47eb22baea02092bf09420e9027467099c1423b0b5871",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "altar-source-audit-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "b353c5b323bff464d09a229218178b1a2724283ffa3a7a26042976918e402364",
+      "scope": "Integrated v1.0.5 controlled original-engine regression; prior evidence not reused as pass"
+    },
+    "update-features-27020976-a": {
+      "game_build": "27020976",
+      "spec_sha256": "43ecd43f54f2747b5e5e20da7356104653ec75a626e1835ab9250e194aca5a74"
+    },
+    "current-four-cold-27020976": {
+      "spec_sha256": "e2b1e954e548b060e9f6327144062117d75c9de3c4bd73159759de97727572c6",
+      "game_build": "27020976",
+      "scope": "Private current four-player save copy; local identity and profile manifest not published."
     }
   }
 }

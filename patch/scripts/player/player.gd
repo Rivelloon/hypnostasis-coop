@@ -484,11 +484,60 @@ func _notification(what: int) -> void :
 		if _submerged_in_water:
 			AudioServer.set_bus_effect_enabled(master_bus_index, water_low_pass_effect_index, false)
 
+
+
+
+
+
+const MOVE_LEFT: StringName = &"_move_left_no_weapon_buttons"
+const MOVE_RIGHT: StringName = &"_move_right_no_weapon_buttons"
+const WEAPON_PICK_ACTIONS: Array[StringName] = [&"slot1", &"slot2", &"slot3", &"slot4", &"slot_throwable", &"next_weapon", &"prev_weapon"]
+var _move_bindings_src: Array = []
+
+func get_move_input() -> Vector2:
+	_sync_move_actions()
+	return Input.get_vector(MOVE_LEFT, MOVE_RIGHT, &"forward", &"backward")
+
+func _sync_move_actions() -> void :
+	var src: Array = InputMap.action_get_events(&"left") + InputMap.action_get_events(&"right")
+	for a in WEAPON_PICK_ACTIONS:
+		if InputMap.has_action(a):
+			src += InputMap.action_get_events(a)
+	if src == _move_bindings_src and InputMap.has_action(MOVE_LEFT) and InputMap.has_action(MOVE_RIGHT):
+		return
+	_move_bindings_src = src
+	var weapon_buttons: Array[int] = []
+	for a in WEAPON_PICK_ACTIONS:
+		if InputMap.has_action(a):
+			for e in InputMap.action_get_events(a):
+				if e is InputEventJoypadButton:
+					weapon_buttons.append(e.button_index)
+	for pair in [[&"left", MOVE_LEFT], [&"right", MOVE_RIGHT]]:
+		var events: Array = InputMap.action_get_events(pair[0]).filter( func(e):
+			return not (e is InputEventJoypadButton and e.button_index in weapon_buttons))
+
+
+		var existed: = InputMap.has_action(pair[1])
+		if existed and InputMap.action_get_events(pair[1]) == events\
+		and is_equal_approx(InputMap.action_get_deadzone(pair[1]), InputMap.action_get_deadzone(pair[0])):
+			continue
+		if existed:
+			InputMap.erase_action(pair[1])
+		InputMap.add_action(pair[1], InputMap.action_get_deadzone(pair[0]))
+		for e in events:
+			InputMap.action_add_event(pair[1], e)
+
+
+
+		if existed or not Input.is_action_pressed(pair[0]):
+			Input.action_release(pair[1])
+
 func _ready() -> void :
 	add_to_group("Persist")
 	add_to_group("PersistLocation")
 	add_to_group("PersistRotation")
 	Cursor.set_mode(Cursor.MODE_CAPTURED)
+	_sync_move_actions()
 	animation.connect("animation_finished", _on_animation_finish)
 	Util.disable(weapon_glock17)
 	Util.disable(weapon_m3_super_90)
@@ -578,7 +627,7 @@ func _update_sprint_toggle() -> void :
 		_sprint_toggled = !_sprint_toggled
 
 
-	if Input.get_vector("left", "right", "forward", "backward") == Vector2.ZERO or get_stamina() <= 0\
+	if get_move_input() == Vector2.ZERO or get_stamina() <= 0\
 	or Input.is_action_pressed("crouch") or Input.is_action_pressed("crouch_jump"):
 		_sprint_toggled = false
 
@@ -717,6 +766,8 @@ func _input(event: InputEvent) -> void :
 		_using_controller = true
 	elif event is InputEventJoypadMotion and abs(event.axis_value) > 0.1:
 		_using_controller = true
+	elif Cursor.is_stick_pointer_event(event):
+		pass
 	elif event is InputEventMouseMotion or event is InputEventMouseButton or event is InputEventKey:
 		_using_controller = false
 	if event.is_action_pressed("crouch"):
@@ -1809,7 +1860,7 @@ func _physics_process(delta) -> void :
 	if _is_crouched:
 		_is_sprinting = false
 	else:
-		if is_sprint_input_active() and !_is_inventory_open() and get_stamina() > 0 and is_on_floor() and Input.get_vector("left", "right", "forward", "backward") != Vector2.ZERO and not has_equipment("body_tuxedo"):
+		if is_sprint_input_active() and !_is_inventory_open() and get_stamina() > 0 and is_on_floor() and get_move_input() != Vector2.ZERO and not has_equipment("body_tuxedo"):
 			if weapon and weapon.is_sighted():
 				weapon.sight()
 			if has_equipment("head_oxygen_mask"):
@@ -1838,7 +1889,7 @@ func _physics_process(delta) -> void :
 
 
 
-	var input_dir = Input.get_vector("left", "right", "forward", "backward")
+	var input_dir = get_move_input()
 	if _control_is_disabled_delay > 0 or _reading_messages or _is_inventory_open():
 		input_dir = Vector2.ZERO
 		direction = Vector3.ZERO

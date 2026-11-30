@@ -1,0 +1,736 @@
+{
+  "scope": "static merged-original-and-patch identity consumer inventory and original HUD family coverage",
+  "merged_script_count": 819,
+  "consumers": [
+    {
+      "path": "tools/merge_static_meshes.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 102,
+          "text": "if node.get_class() != \"StaticBody3D\" or node.get_script() != null\\"
+        }
+      ]
+    },
+    {
+      "path": "scripts/effects/sulfur_projection.gd",
+      "disposition": "family-aware treasure classification fixes injected antique chest",
+      "checks": [
+        {
+          "line": 446,
+          "text": "return node.get_script() != null"
+        }
+      ]
+    },
+    {
+      "path": "scripts/filesystem/fs.gd",
+      "disposition": "loading-screen scene-resource identity; not NPC adapter classification",
+      "checks": [
+        {
+          "line": 136,
+          "text": "return scene != null and scene.scene_file_path == Util.loading_screen.resource_path"
+        }
+      ]
+    },
+    {
+      "path": "scripts/notes/map_player_marker.gd",
+      "disposition": "map resource equality, not actor script identity",
+      "checks": [
+        {
+          "line": 96,
+          "text": "if note.map_scene != null and note.map_scene.resource_path == overlay.scene_file_path:"
+        },
+        {
+          "line": 99,
+          "text": "if current_map == null or current_map.map_scene == null or current_map.map_scene.resource_path != overlay.scene_file_path:"
+        }
+      ]
+    },
+    {
+      "path": "scripts/scenes/scene_gehenna.gd",
+      "disposition": "authored DiscoBall script equality; no injected replacement/descendant",
+      "checks": [
+        {
+          "line": 73,
+          "text": "if node.get_script() == DiscoBall:"
+        }
+      ]
+    },
+    {
+      "path": "scripts/scenes/scene_venue.gd",
+      "disposition": "authored Dolores haunt equality; no injected replacement/descendant",
+      "checks": [
+        {
+          "line": 80,
+          "text": "if child.get_script() == DOLORES_HAUNT_SCRIPT:"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/npc/npc_net.gd",
+      "disposition": "script path used for diagnostic tag, entity resource comparison is not script authorization",
+      "checks": [
+        {
+          "line": 127,
+          "text": "return \"%s(%s)\" % [npc.name, npc.get_script().resource_path.get_file().get_basename()]"
+        },
+        {
+          "line": 700,
+          "text": "if entity_path != \"\" and (entity == null or entity.resource_path != entity_path) and ResourceLoader.exists(entity_path):"
+        },
+        {
+          "line": 1103,
+          "text": "if a is AudioStream and a.resource_path != \"\":"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/session/item_gifts.gd",
+      "disposition": "EXACT original inventory-control injection; prevents repeated swap",
+      "checks": [
+        {
+          "line": 605,
+          "text": "if ctl.get_script() == STOCK_INVENTORY_CONTROL:"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/session/level_injector.gd",
+      "disposition": "EXACT injection map intentional; Vicar capability uses inheritance",
+      "checks": [
+        {
+          "line": 132,
+          "text": "var s: Script = c.get_script()"
+        },
+        {
+          "line": 133,
+          "text": "if s and s.resource_path in UI_SWAPS:"
+        },
+        {
+          "line": 152,
+          "text": "var s: Script = n.get_script()"
+        },
+        {
+          "line": 171,
+          "text": "var s: Script = n.get_script()"
+        },
+        {
+          "line": 191,
+          "text": "if intro_path == \"NPCs/TriggerArea\" and s.resource_path == \"res://scripts/triggers/trigger_area.gd\":"
+        },
+        {
+          "line": 193,
+          "text": "if intro_path == \"NPCs/AnimationPlayerFall\" and s.resource_path == \"res://scripts/animation_player_dynamic.gd\":"
+        },
+        {
+          "line": 195,
+          "text": "if intro_path == \"NPCs/dolores\" and s.resource_path == \"res://scripts/npc/dolores.gd\":"
+        },
+        {
+          "line": 203,
+          "text": "if _level.scene_file_path == \"res://scenes/garden/arena_surgery_room.tscn\" and s.resource_path == \"res://scripts/npc/surgeon.gd\" and str(_level.get_path_to(n)) == \"surgeon\":"
+        },
+        {
+          "line": 205,
+          "text": "if _level.scene_file_path == \"res://scenes/garden/garden1.scn\" and s.resource_path == \"res://scripts/triggers/trigger_interact.gd\":"
+        },
+        {
+          "line": 209,
+          "text": "if s.resource_path == \"res://scripts/clock.gd\" and n.has_node(\"Focus\") and n.has_node(\"Interactable/EventFocus\"):"
+        },
+        {
+          "line": 214,
+          "text": "if s.resource_path == \"res://scripts/rope_access_descent.gd\" and _level.scene_file_path == \"res://scenes/garden/garden1.scn\" and String(_level.get_path_to(n)) in [\"WellInteract1\", \"WellInteract2\"]:"
+        },
+        {
+          "line": 217,
+          "text": "if s.resource_path == \"res://scripts/triggers/trigger_area.gd\" and _level.scene_file_path in [\"res://scenes/sewer/sewer2a.tscn\", \"res://scenes/sewer/sewer2a.scn\"] and String(_level.get_path_to(n)) == \"NPCs/TriggerArea3\":"
+        },
+        {
+          "line": 219,
+          "text": "if s.resource_path == \"res://scripts/button_3d_spin.gd\" and n.emit_target != null and n.emit_target.has_method(\"coop_can_spin\") and n.emit_target.get_script().resource_path == \"res://scripts/mp/world/prop_contraption_occult_spin_mp.gd\":"
+        },
+        {
+          "line": 222,
+          "text": "if s.resource_path == \"res://scripts/npc/afflicted.gd\" and _level.scene_file_path in [\"res://scenes/sewer/sewer1.tscn\", \"res://scenes/sewer/sewer1.scn\"] and String(_level.get_path_to(n)) == \"NPCs/afflicted\" and n.pose != \"dead\" and not n.disable_interact and is_instance_valid(n.hidden_wall) and n.hidden_wall == _level.get_node_or_null(\"ViewportContainer/Viewport/NavigationRegion3D/Map/sewer_straight6/hidden2\"):"
+        },
+        {
+          "line": 227,
+          "text": "if s.resource_path == \"res://scripts/button_3d_spin.gd\" and n.get_parent() is ValveControl:"
+        },
+        {
+          "line": 231,
+          "text": "if s.resource_path == \"res://scripts/props/prop_pressure_plate.gd\" and n.target != null:"
+        },
+        {
+          "line": 232,
+          "text": "var target_script: Script = n.target.get_script()"
+        },
+        {
+          "line": 234,
+          "text": "if target_script.resource_path == \"res://scripts/props/prop_vertical_platform.gd\":"
+        },
+        {
+          "line": 236,
+          "text": "target_script = target_script.get_base_script()"
+        },
+        {
+          "line": 241,
+          "text": "if s.resource_path == \"res://scripts/triggers/trigger_area.gd\" and local_path in [\"ViewportContainer/Viewport/TriggerAreaLeft\", \"ViewportContainer/Viewport/TriggerAreaRight\"]:"
+        },
+        {
+          "line": 243,
+          "text": "if s.resource_path == \"res://scripts/events/event_emit.gd\" and local_path in [\"ViewportContainer/Viewport/NavigationRegion3D/Map/abyss2/abyss_button_left/EventDisableAmbush\", \"ViewportContainer/Viewport/NavigationRegion3D/Map/abyss2/abyss_button_right/EventDisableAmbush\"]:"
+        },
+        {
+          "line": 254,
+          "text": "var s: Script = c.get_script()"
+        },
+        {
+          "line": 257,
+          "text": "if s.resource_path == SYNC_NODES[\"NetThrowables\"]:"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/session/mp_saves.gd",
+      "disposition": "EXACT authorized loading scene intentional",
+      "checks": [
+        {
+          "line": 394,
+          "text": "var script = scene.get_script() if scene != null else null"
+        },
+        {
+          "line": 395,
+          "text": "var authorized_loader: bool = script != null and script.resource_path == \"res://scripts/vgui/loading.gd\""
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/session/mp_scripts.gd",
+      "disposition": "EXACT original script-to-MP injection; chain conversion is adapter installation",
+      "checks": [
+        {
+          "line": 7,
+          "text": "var s: Script = node.get_script()"
+        },
+        {
+          "line": 8,
+          "text": "if s == null or not s.resource_path.begins_with(\"res://scripts/npc/\"):"
+        },
+        {
+          "line": 35,
+          "text": "if ev is EventLoot and ev.item_pool != G.ItemPool.NONE and ev.get_script() != loot_host_only:"
+        },
+        {
+          "line": 37,
+          "text": "elif ev is EventItem and ev.get_script() != item_host_only:"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/session/mp_session.gd",
+      "disposition": "EXACT transition/subtitle scene recognition; resource-path map metadata",
+      "checks": [
+        {
+          "line": 1143,
+          "text": "var script: Script = world.get_script()"
+        },
+        {
+          "line": 1144,
+          "text": "if script != null and script.resource_path == \"res://scripts/scenes/transition.gd\":"
+        },
+        {
+          "line": 1151,
+          "text": "script = label.get_script()"
+        },
+        {
+          "line": 1153,
+          "text": "if script.resource_path == \"res://scripts/vgui/subtitle_text.gd\" and str(label.get(\"next_scene\")).begins_with(\"res://scenes/\"):"
+        },
+        {
+          "line": 1155,
+          "text": "script = script.get_base_script()"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/session/shared_progress.gd",
+      "disposition": "nonempty knowledge resource path, not script identity",
+      "checks": [
+        {
+          "line": 314,
+          "text": "if d and d.resource_path != \"\":"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/test/door_sound_test_driver.gd",
+      "disposition": "original diagnostic driver: script path logging",
+      "checks": [
+        {
+          "line": 30,
+          "text": "print(\"DoorSoundTest: door script %s, NetSounds %s\" % [d.get_script().resource_path.get_file(), Util.World().get_node_or_null(\"NetSounds\") != null])"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/test/gift_test_driver.gd",
+      "disposition": "original diagnostic driver: script path logging",
+      "checks": [
+        {
+          "line": 64,
+          "text": "print(\"GiftTest: menu script=%s rows=%s\" % [menu.get_script().resource_path.get_file(), _rows(menu)])"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/test/level_test_driver.gd",
+      "disposition": "original diagnostic driver: script path logging",
+      "checks": [
+        {
+          "line": 54,
+          "text": "rock._has_rider(), rock.get_script().resource_path.get_file()])"
+        },
+        {
+          "line": 141,
+          "text": "mem.get_script().resource_path.get_file(), mem.get_node(\"core1\").get_script().resource_path.get_file(),"
+        },
+        {
+          "line": 142,
+          "text": "st.get_script().resource_path.get_file(), trap.get_script().resource_path.get_file()])"
+        },
+        {
+          "line": 208,
+          "text": "print(\"LevelTest %s: pull trigger script=%s\" % [who, tr.get_script().resource_path.get_file()])"
+        },
+        {
+          "line": 241,
+          "text": "print(\"LevelTest %s: stasis grid=%s pos=%s script=%s puzzle_solved=%s\" % [who, st._grid_position, st.position.snapped(Vector3.ONE * 0.01), st.get_script().resource_path.get_file(), w.get_node(\"StasisPuzzle\").solved])"
+        },
+        {
+          "line": 242,
+          "text": "print(\"LevelTest %s: elevator open=%s script=%s\" % [who, w.get_node(\"Elevator\")._is_opened, w.get_node(\"Elevator\").get_script().resource_path.get_file()])"
+        },
+        {
+          "line": 247,
+          "text": "picks.append(\"%s(%s)\" % [c.name, c.get_script().resource_path.get_file()])"
+        },
+        {
+          "line": 252,
+          "text": "print(\"LevelTest %s: %s script=%s net=%s anim=%s\" % [who, n, e.get_script().resource_path.get_file(), e.has_node(\"NpcNet\"), e.state_machine.get_current_node()])"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/test/lobby_test_driver.gd",
+      "disposition": "original diagnostic driver: script path logging",
+      "checks": [
+        {
+          "line": 123,
+          "text": "print(\"LobbyTest: host had a flashlight before: %s; picking it up (script %s)\" % [p.has_item_anywhere(\"utility_flashlight\"), pick.get_script().resource_path.get_file()])"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/test/npc_test_driver.gd",
+      "disposition": "original diagnostic driver: script path logging",
+      "checks": [
+        {
+          "line": 78,
+          "text": "print(\"NpcTest: %s: script %s\" % [n, node.get_script().resource_path.get_file() if node.get_script() else \"none\"])"
+        },
+        {
+          "line": 152,
+          "text": "eyes.append(\"%s(%s,hp=%d,peer=%s)\" % [ch.name, ch.get_script().resource_path.get_file(), ch._health, ch.get_meta(\"mp_target_peer\", \"?\")])"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/test/talk_test_driver.gd",
+      "disposition": "original diagnostic driver: script path logging",
+      "checks": [
+        {
+          "line": 33,
+          "text": "print(\"TalkTest: button script %s type %s\" % [b.get_script().resource_path.get_file() if b else \"none\", b.interact_type if b else -1])"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/test/travel_test_driver.gd",
+      "disposition": "original diagnostic driver: script path logging",
+      "checks": [
+        {
+          "line": 35,
+          "text": "print(\"TravelTest: door script \", d.get_script().resource_path.get_file())"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/world/net_throwables.gd",
+      "disposition": "EXACT original-to-MP throwable injection",
+      "checks": [
+        {
+          "line": 74,
+          "text": "var s: Script = node.get_script()"
+        },
+        {
+          "line": 75,
+          "text": "if s == null or not MP_SCRIPTS.has(s.resource_path):"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/world/net_world_state.gd",
+      "disposition": "authored callback suffix plus Script/source identity",
+      "checks": [
+        {
+          "line": 130,
+          "text": "if ev is EventSpawn and ev.get_script() == EventSpawnStock:"
+        },
+        {
+          "line": 671,
+          "text": "var s: Script = ev.target.get_script()"
+        },
+        {
+          "line": 676,
+          "text": "s = s.get_base_script()"
+        },
+        {
+          "line": 721,
+          "text": "or ev is EventInteract or ev.get_script().resource_path.ends_with(\"event_callback.gd\")"
+        },
+        {
+          "line": 734,
+          "text": "var s: Script = ev.target.get_script()"
+        },
+        {
+          "line": 741,
+          "text": "s = s.get_base_script()"
+        },
+        {
+          "line": 745,
+          "text": "var s: Script = n.get_script()"
+        },
+        {
+          "line": 747,
+          "text": "if s.resource_path.get_file().get_basename() in names:"
+        },
+        {
+          "line": 749,
+          "text": "s = s.get_base_script()"
+        },
+        {
+          "line": 877,
+          "text": "var s: Script = n.get_script()"
+        }
+      ]
+    },
+    {
+      "path": "scripts/mp/world/trigger_button_mp.gd",
+      "disposition": "talk classification traverses script inheritance",
+      "checks": [
+        {
+          "line": 27,
+          "text": "var sc: Script = target.get_script()"
+        },
+        {
+          "line": 30,
+          "text": "if sc.resource_path.get_file().get_basename() in NOT_TALK_SCRIPTS: return false"
+        },
+        {
+          "line": 32,
+          "text": "sc=sc.get_base_script()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/scatter.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 84,
+          "text": "var type = node.get_script()"
+        },
+        {
+          "line": 85,
+          "text": "var scatter_type = get_script()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/common/domain.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 274,
+          "text": "var copy = get_script().new()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/documentation/documentation.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 172,
+          "text": "var script: Script = get_script()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/modifiers/base_modifier.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 81,
+          "text": "var script: Script = get_script()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/shapes/box_shape.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 16,
+          "text": "var copy = get_script().new()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/shapes/path_shape.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 93,
+          "text": "var copy = get_script().new()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/stack/modifier_stack.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 68,
+          "text": "var copy = get_script().new()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/stack/inspector_plugin/ui/stack_panel.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 87,
+          "text": "var path: String = get_script().get_path().get_base_dir()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/stack/inspector_plugin/ui/modifier_list_popup/popup.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 104,
+          "text": "var script: Script = get_script()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/stack/inspector_plugin/ui/presets/load_preset.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 64,
+          "text": "var path: String = get_script().get_path().get_base_dir()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/stack/inspector_plugin/ui/presets/save_preset.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 74,
+          "text": "var script: Script = get_script()"
+        }
+      ]
+    },
+    {
+      "path": "addons/proton_scatter/src/shapes/gizmos_plugin/shape_gizmo_plugin.gd",
+      "disposition": "original editor/scatter utility: script construction or editor type filter",
+      "checks": [
+        {
+          "line": 124,
+          "text": "var shape_type = shape_resource.get_script()"
+        }
+      ]
+    },
+    {
+      "path": "scripts/coop/campaign_items.gd",
+      "disposition": "script reward classification traverses base scripts and checks item/quantity",
+      "checks": [
+        {
+          "line": 488,
+          "text": "var script: Script=node.get_script()"
+        },
+        {
+          "line": 490,
+          "text": "if (script.resource_path.ends_with(\"/mannequin.gd\") and item==\"first_aid_kit\") or (script.resource_path.ends_with(\"/masked.gd\") and item==\"scarab\"): valid_source=quantity==1"
+        },
+        {
+          "line": 491,
+          "text": "script=script.get_base_script()"
+        }
+      ]
+    },
+    {
+      "path": "scripts/coop/enemy_pressure_rules.gd",
+      "disposition": "scene resource or inheritance classification, unchanged balance table",
+      "checks": [
+        {
+          "line": 26,
+          "text": "var script: Script = n.get_script()"
+        },
+        {
+          "line": 31,
+          "text": "script = script.get_base_script()"
+        }
+      ]
+    },
+    {
+      "path": "scripts/coop/narrative_journal.gd",
+      "disposition": "public NPC name classification traverses base scripts",
+      "checks": [
+        {
+          "line": 159,
+          "text": "var script: Script = node.get_script()"
+        },
+        {
+          "line": 161,
+          "text": "if script.resource_path.get_file().get_basename() in PUBLIC_NPCS:"
+        },
+        {
+          "line": 163,
+          "text": "script = script.get_base_script()"
+        },
+        {
+          "line": 485,
+          "text": "var script: Script = node.get_script()"
+        },
+        {
+          "line": 489,
+          "text": "script = script.get_base_script()"
+        }
+      ]
+    },
+    {
+      "path": "scripts/coop/purchase_coordinator.gd",
+      "disposition": "original injection exact; purchase authorization traverses base scripts",
+      "checks": [
+        {
+          "line": 87,
+          "text": "var script: Script = node.get_script()"
+        },
+        {
+          "line": 88,
+          "text": "if script != null and SWAPS.has(script.resource_path):"
+        },
+        {
+          "line": 89,
+          "text": "var was_host_only := script.resource_path == \"res://scripts/mp/world/event_item_host_only.gd\""
+        },
+        {
+          "line": 302,
+          "text": "var script: Script = owner.get_script()"
+        },
+        {
+          "line": 304,
+          "text": "if script.resource_path == base: return true"
+        },
+        {
+          "line": 305,
+          "text": "script = script.get_base_script()"
+        }
+      ]
+    },
+    {
+      "path": "scripts/coop/reward_sources.gd",
+      "disposition": "EXACT original-to-adapter injection, do not inject again into descendants",
+      "checks": [
+        {
+          "line": 11,
+          "text": "return load(EARLY[script.resource_path]) if script!=null and EARLY.has(script.resource_path) else null"
+        }
+      ]
+    },
+    {
+      "path": "scripts/coop/source_identity.gd",
+      "disposition": "canonical inheritance traversal",
+      "checks": [
+        {
+          "line": 6,
+          "text": "var script: Script = node.get_script()"
+        },
+        {
+          "line": 8,
+          "text": "if script.resource_path == base: return true"
+        },
+        {
+          "line": 9,
+          "text": "script = script.get_base_script()"
+        },
+        {
+          "line": 15,
+          "text": "var script: Script = node.get_script()"
+        },
+        {
+          "line": 18,
+          "text": "script = script.get_base_script()"
+        }
+      ]
+    },
+    {
+      "path": "scripts/coop/travel_coordinator.gd",
+      "disposition": "EXACT allowlist intentional; truth door uses separate consent service; wallet_greed explicitly included",
+      "checks": [
+        {
+          "line": 150,
+          "text": "var path: String = source.get_script().resource_path"
+        },
+        {
+          "line": 225,
+          "text": "var script: Script = source.get_script()"
+        },
+        {
+          "line": 226,
+          "text": "return script != null and script.resource_path in ALLOWED_SOURCES"
+        },
+        {
+          "line": 229,
+          "text": "var script_path: String = source.get_script().resource_path"
+        },
+        {
+          "line": 248,
+          "text": "if source.get_script().resource_path.ends_with(\"elevator_mp.gd\"):"
+        }
+      ]
+    }
+  ],
+  "boss_types": [
+    "abomination",
+    "butcher",
+    "butcher_frog",
+    "butcher_rabbit",
+    "dark_beast",
+    "masked_wrath",
+    "surgeon",
+    "vicar"
+  ],
+  "unclassified_consumers": [],
+  "missing_boss_families": [],
+  "damage_callbacks_used_for_replica_display": [],
+  "pass": true
+}

@@ -1,4 +1,4 @@
-# Developer packaging helper. Copies only reviewed text source + audited metadata.
+﻿# Developer packaging helper. Copies only reviewed text source + audited metadata.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$Patch,
@@ -6,7 +6,7 @@ param(
     [Parameter(Mandatory=$true)][string]$Destination
 )
 $ErrorActionPreference = 'Stop'
-$indexExpected = '948E887B61B22D558E4C15BBCAA26F64CA3B26B4A28F74513C09BEC57EFDA4A6'
+$indexExpected = 'EFE4DA58F72951744B671A38366E0F2E8F74883CDA62C1B6A30E92AF2DCCA598'
 if ((Get-FileHash -LiteralPath $Index -Algorithm SHA256).Hash -ne $indexExpected) { throw 'Audited index hash differs.' }
 if (Test-Path -LiteralPath $Destination) { throw 'Bundle destination must not exist.' }
 $patchRoot = [IO.Path]::GetFullPath($Patch).TrimEnd('\')
@@ -30,6 +30,6 @@ $hashes = [ordered]@{}
 foreach ($p in Get-ChildItem -LiteralPath $destRoot -Recurse -File | Sort-Object FullName) {
     $hashes[$p.FullName.Substring($destRoot.Length + 1).Replace('\','/')] = (Get-FileHash -LiteralPath $p.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
 }
-$manifest = [ordered]@{ kind='HypnostasisCoop.SourceBundle.v1'; game_build='27001800'; original_sha256='d1549a15940eec6fb8ea9680334ad0751dc0d190a1bd5635a413fb520a523c14'; files=$hashes }
+$manifest = [ordered]@{ kind='HypnostasisCoop.SourceBundle.v1'; game_build='27020976'; original_sha256='3ca3ea8028b3f9ce249a489c114efb84cbd7c28f717667dffc8d8965dae3127a'; files=$hashes }
 [IO.File]::WriteAllText((Join-Path $destRoot 'package.json'), ($manifest | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
 Write-Output ('Source-only bundle: ' + $destRoot)

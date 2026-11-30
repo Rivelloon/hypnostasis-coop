@@ -1,0 +1,45 @@
+{
+  "label": "loot-origin-3-27020976-a",
+  "scope": "Actual apartment head-death corpse claims and chest jade reward; rejected requests, source provenance, inventory drops, full bags, dead recipient and whole checkpoint. Explicit placement/key/loot-roll/safety fixtures.",
+  "port": 26216,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--loot-origin-test"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "corvid-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "corvid-donor",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "corvid-collector",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/loot_origin_case.gd"
+  ]
+}

@@ -33,6 +33,12 @@ extends Node
 
 
 
+
+
+
+
+
+
 const SCREEN_SHADER: Shader = preload("res://effects/shaders/sulfur_projection_screen.gdshader")
 const SOUL_SHADER: Shader = preload("res://effects/shaders/sulfur_projection_soul.gdshader")
 const MARKER_SHADER: Shader = preload("res://effects/shaders/sulfur_projection_marker.gdshader")
@@ -146,6 +152,17 @@ const CULLING_LAYER_MASK: int = 2
 
 const MAX_DISTANCE_FROM_CIRCLE: float = 2.5
 
+
+
+const REVEAL_ENEMIES_ENABLED: bool = false
+
+
+const REMOTE_USE_SANITY_COST: int = 30
+const REMOTE_USE_ACTIONS: Dictionary = {
+	TransformationCircle.Symbol.VERDIGRIS: ["save_game", "Save Game"], 
+	TransformationCircle.Symbol.AETHER: ["open_storage", "Access Storage"], 
+}
+
 var circle: Node3D
 
 var _grade_quad: MeshInstance3D
@@ -195,6 +212,9 @@ var _utility_was_on: bool = false
 var _tactical_light_weapon: Node = null
 var _lights_restored: bool = false
 
+var _event_remote_use: EventEmit
+var _event_return: EventEmit
+
 func _init(source_circle: Node3D) -> void :
 	circle = source_circle
 
@@ -206,6 +226,8 @@ func _ready() -> void :
 	player.set_sulfur_projection(self)
 	_last_health = player.get_health()
 	_switch_off_lights(player)
+	_event_remote_use = _make_event("remote_use")
+	_event_return = _make_event("return")
 
 	_wisp_texture = _make_wisp_texture()
 	_wisp_mat = ShaderMaterial.new()
@@ -254,14 +276,21 @@ func _process(delta: float) -> void :
 	_last_health = player.get_health()
 	if not _switching:
 		_update_aim()
+
+
+	if player.is_reading_messages():
+		_armed = false
 	if not _armed:
 		if not Input.is_action_pressed("use") and not Input.is_action_pressed("enter"):
 			_armed = true
 	elif not _switching and Input.is_action_just_pressed("use") and not player.is_reading_messages():
 
 
+
 		if _aimed_circle:
 			_look_from(_aimed_circle)
+		elif _view_circle and _remote_action(_view_circle) != "":
+			_offer_remote_use()
 		elif _view_circle:
 			_look_from(circle)
 		else:
@@ -395,7 +424,8 @@ func _consider_node(node: Node) -> void :
 	if not (node is Node3D):
 		return
 	if node is NPCBase or _is_actor_scene(node):
-		_npc_roots[node.get_instance_id()] = node
+		if REVEAL_ENEMIES_ENABLED:
+			_npc_roots[node.get_instance_id()] = node
 	elif node is PickUp:
 		var item: InventoryItemData = node.item_data
 		if item == null:
@@ -784,8 +814,66 @@ func _look_from(target: Node3D) -> void :
 				Util.simple_message(L10n.tr_msg("tc_sulfur_projection_leave"))
 			else:
 				_move_view_to(target)
-				Util.simple_message(L10n.tr_msg("tc_projection_return"))
+				if _remote_action(target) != "":
+					Util.simple_message(L10n.tr_msg("tc_projection_remote_hint"))
+				else:
+					Util.simple_message(L10n.tr_msg("tc_projection_return"))
 	)
+
+
+
+
+
+func _remote_action(target: Node3D) -> String:
+	if not Util.is_valid(target) or not REMOTE_USE_ACTIONS.has(target.drawn_symbol):
+		return ""
+	var player = Util.Player()
+	if not Util.is_valid(player) or not player.alchemy_symbols.has(target.drawn_symbol):
+		return ""
+	return REMOTE_USE_ACTIONS[target.drawn_symbol][0]
+
+func _offer_remote_use() -> void :
+	var label: String = REMOTE_USE_ACTIONS[_view_circle.drawn_symbol][1]
+	Util.multiple_messages([L10n.tr_msg("tc_projection_remote_prompt")], true, 
+		[_event_remote_use, _event_return, null], 
+		[L10n.tr_msg(label), L10n.tr_msg("tc_projection_return_choice"), L10n.tr_msg("Done")])
+
+
+func emit(s: String) -> void :
+	if _ending or _switching:
+		return
+	match s:
+		"remote_use":
+			_use_remote()
+		"return":
+			if _view_circle:
+				_look_from(circle)
+
+func _use_remote() -> void :
+	var target: Node3D = _view_circle
+	var action: String = _remote_action(target)
+	var player = Util.Player()
+	if action == "" or not Util.is_valid(player):
+		return
+	if player.get_sanity() < REMOTE_USE_SANITY_COST:
+		Util.simple_message(L10n.tr_msg("tc_projection_remote_no_sanity"))
+		return
+	player.add_sanity( - REMOTE_USE_SANITY_COST)
+
+
+	end()
+	target.emit(action)
+	var session = preload("res://scripts/mp/session/mp_session.gd").current()
+	if action == "save_game" and session != null and session.is_online():
+		session.get_node("MPSaves").set_remote_altar_source(target, circle)
+
+func _make_event(emit_string: String) -> EventEmit:
+	var event: = EventEmit.new()
+	event.target = self
+	event.emit_string = emit_string
+	event.persist = false
+	add_child(event)
+	return event
 
 func _move_view_to(target: Node3D) -> void :
 	var player = Util.Player()

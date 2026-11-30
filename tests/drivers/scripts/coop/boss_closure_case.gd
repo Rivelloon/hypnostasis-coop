@@ -128,6 +128,9 @@ func enter(scene: String) -> bool:
 
 func run() -> void:
 	roster = [1] + Array(multiplayer.get_peers())
+	if case_name == "cold4":
+		await cold_four_player_save()
+		finish(not failed); return
 	if case_name == "cold":
 		if not check(saves().load_slot(2), "cold saved reward accepted"): finish(false); return
 		if not check(await until(func(): return ready(PARK), 80), "cold world restored"): finish(false); return
@@ -144,7 +147,156 @@ func run() -> void:
 	if case_name in ["parking", "fault"]: await parking()
 	elif case_name == "bosses": await other_bosses()
 	elif case_name == "contracts": await contracts()
+	elif case_name == "update": await update_features()
 	finish(not failed)
+
+var update_reply: Array = []
+
+func same_saved(a: Variant, b: Variant) -> bool:
+	if (a is float or a is int) and (b is float or b is int): return float(a) == float(b)
+	if a is Dictionary and b is Dictionary:
+		if a.size() != b.size(): return false
+		for key in a:
+			if not b.has(key) or not same_saved(a[key], b[key]): return false
+		return true
+	if a is Array and b is Array:
+		if a.size() != b.size(): return false
+		for i in a.size():
+			if not same_saved(a[i], b[i]): return false
+		return true
+	return a == b
+
+@rpc("authority", "call_local", "reliable")
+func cold_part(expected: Dictionary) -> void:
+	var actual: Dictionary = saves()._player_part()
+	check(not actual.is_empty(), "loaded personal snapshot can be captured")
+	for key in ["receipts", "wallet_receipts", "narrative"]:
+		check(same_saved(actual.get(key,{}),expected.get(key,{})), "saved personal state retained " + key)
+	var files: Dictionary = actual.get("files",{})
+	for key in expected.files:
+		var want: Array = []
+		var got: Array = []
+		for line in str(expected.files[key]).split("\n",false): want.append(JSON.parse_string(line))
+		for line in str(files.get(key,"")).split("\n",false): got.append(JSON.parse_string(line))
+		# Original InventoryData assigns new runtime instance IDs when restoring;
+		# item row order is not slot order (slot fields remain in every record).
+		var seen: Dictionary = {}
+		for row in got:
+			if row.has("uuid"):
+				check(not seen.has(str(row.uuid)), "restored inventory runtime IDs remain unique")
+				seen[str(row.uuid)] = true
+		for row in want + got: row.erase("uuid")
+		want.sort_custom(func(a,b):return JSON.stringify(a)<JSON.stringify(b))
+		got.sort_custom(func(a,b):return JSON.stringify(a)<JSON.stringify(b))
+		check(same_saved(want,got), "saved inventory/storage retained " + str(key))
+	for key in ["inventory_extra_rows", "_orb_damage_upgrades", "_orb_health_upgrades", "_orb_stamina_upgrades", "_symbol_levels"]:
+		check(same_saved(actual.player.get(key),expected.player.get(key)), "saved growth retained " + key)
+	if failed:
+		var debug_file = FileAccess.open("user://cold-compare.json",FileAccess.WRITE)
+		debug_file.store_string(JSON.stringify({"expected":expected,"actual":actual}))
+	if multiplayer.is_server(): actions["cold:1"] = not failed
+	else: cold_part_ack.rpc_id(1,not failed)
+
+@rpc("any_peer", "call_remote", "reliable")
+func cold_part_ack(ok: bool) -> void:
+	if multiplayer.is_server(): actions["cold:"+str(multiplayer.get_remote_sender_id())] = ok
+
+func cold_four_player_save() -> void:
+	var before: Dictionary = saves()._read_body(0)
+	if not check(not before.is_empty() and before.players.size()==4, "four-person original checkpoint recognized"): return
+	check(not Util.IsGameBuildDemo(), "verified retail build uses retail save tag")
+	if not check(saves().load_slot(0), "four-person checkpoint load accepted"): return
+	if not check(await until(func():return ready(before.scene),80), "four original members restored to saved scene"): return
+	await all_action("freeze")
+	for peer in roster:
+		var part: Dictionary = before.players[saves().player_id_for_peer(peer)]
+		if peer==1: cold_part(part)
+		else: cold_part.rpc_id(peer,part)
+	check(await until(func():
+		for peer in roster:
+			if not actions.has("cold:"+str(peer)): return false
+		return true,20), "all four checkpoint audits returned")
+	for peer in roster: check(actions.get("cold:"+str(peer),false), "individual checkpoint data retained")
+	check(same_saved(saves()._wallet().serialize_campaign(),before.team_wallet), "all personal wallets and shop transactions retained")
+	check(same_saved(saves()._shared().serialize_ledger(),before.reward_ledger), "campaign reward ledger retained")
+
+@rpc("any_peer", "call_remote", "reliable")
+func update_result(error: String) -> void:
+	update_reply.assign([error])
+
+@rpc("authority", "call_local", "reliable")
+func update_action(code: String, origin_path: String, target_path: String) -> void:
+	var p = Util.Player()
+	var origin = Util.World().get_node(origin_path)
+	var target = Util.World().get_node(target_path)
+	if code == "setup":
+		# Explicit fixture: original circle instances, authored paths, chosen symbols.
+		origin.drawn_symbol = TransformationCircle.Symbol.SULFUR
+		target.drawn_symbol = TransformationCircle.Symbol.VERDIGRIS
+		origin.set_state(); target.set_state()
+		p.global_position = origin.global_position + Vector3(0, 1, 0)
+		p.set_physics_process(false); p.set_sanity(100)
+		for symbol in [TransformationCircle.Symbol.SULFUR, TransformationCircle.Symbol.VERDIGRIS, TransformationCircle.Symbol.AETHER]:
+			p.alchemy_symbols[symbol] = true # pre-existing knowledge fixture; no first-learning tutorial
+		p._sync_move_actions()
+		check(not Util.IsGameBuildDemo(), "verified retail game remains retail")
+		check(InputMap.has_action(p.MOVE_LEFT) and InputMap.has_action(p.MOVE_RIGHT), "new movement actions installed")
+		check(Cursor.has_method("drive_stick_pointer") and p.inventory.has_method("get_tab_focus_target"), "upstream controller inventory interfaces retained")
+	elif code == "down": p.die()
+	elif code == "use":
+		var projection = load("res://scripts/effects/sulfur_projection.gd").new(origin)
+		p.add_child(projection)
+		projection._move_view_to(target) # direct route fixture, real camera/action/cost/save below
+		print("UPDATE_REMOTE before=",p.get_sanity()," symbol=",target.drawn_symbol," knowledge=",p.alchemy_symbols," action=",projection._remote_action(target)," origin=",origin_path," target=",target_path)
+		projection._use_remote()
+		print("UPDATE_REMOTE after=",p.get_sanity()," screen=",p.hud.save_screen.visible)
+		check(is_equal_approx(p.get_sanity(), 70), "remote action costs only caller 30 sanity")
+		check(p.hud.save_screen.visible and saves().altar_source_path() == target_path, "remote action opens original save UI")
+		await delay(1.0)
+		clear_dialogue()
+		print("UPDATE_SAVE source=",saves().altar_source_path()," origin=",saves()._remote_origin_path(saves().altar_source_path())," pos=",p.global_position," busy=",saves()._inventory_busy())
+		saves().save(3, func(_header, error):
+			print("UPDATE_SAVE_RESULT ",error)
+			check(error in ["", "revival_restore"], "remote whole-party save commits")
+			if multiplayer.is_server(): update_reply.assign([error])
+			else: update_result.rpc_id(1, error)
+		, saves().altar_source_path())
+	elif code == "revived":
+		check(not p._dead and p.alive(), "remote checkpoint restores alive player")
+		check(not p.is_in_sulfur_projection(), "projection not resurrected by save")
+
+func update_features() -> void:
+	var scene := "res://scenes/apartment/apartment1.scn"
+	if not await enter(scene): return
+	var circles: Array = []
+	for n in get_tree().get_nodes_in_group("TransformationCircle"):
+		if Util.World().is_ancestor_of(n): circles.append(str(Util.World().get_path_to(n)))
+	if not check(circles.size() >= 2, "original scene provides two circle anchors"): return
+	var origin: String = circles[0]
+	var target: String = circles[1]
+	for actor in roster:
+		await all_action("freeze")
+		update_action.rpc("setup", origin, target)
+		await delay(1)
+		clear_dialogue.rpc()
+		await until(quiet, 10)
+		var life = session().get_node("PartyLife")
+		check(not life.altar_context(actor, target, origin).is_empty(), "host validates remote source for either actor")
+		check(life.altar_context(actor, target, "../../bad").is_empty(), "invalid remote origin rejected")
+		check(life.altar_context(actor, target, target).is_empty(), "non-sulfur origin rejected")
+		var victim: int = roster[1] if actor == 1 else 1
+		if victim == 1: update_action("down", origin, target)
+		else: update_action.rpc_id(victim, "down", origin, target)
+		await delay(1)
+		update_reply.clear()
+		var old = weakref(Util.World())
+		if actor == 1: update_action("use", origin, target)
+		else: update_action.rpc_id(actor, "use", origin, target)
+		if not check(await until(func(): return not update_reply.is_empty(), 35), "remote save callback resolves"): return
+		if not update_reply[0] in ["", "revival_restore"]: return
+		if not check(await until(func(): return ready(scene) and Util.World() != old.get_ref(), 65), "remote revival restores complete party world"): return
+		update_action.rpc("revived", origin, target)
+		await delay(.5)
 
 func parking() -> void:
 	if not await enter(PARK): return

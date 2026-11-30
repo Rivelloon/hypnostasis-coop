@@ -273,8 +273,12 @@ func _input(event: InputEvent) -> void :
 		return
 	if is_joypad_nav_event(event):
 		last_input_was_joypad = true
+	elif Cursor.is_stick_pointer_event(event):
+		pass
 	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
 		last_input_was_joypad = false
+		if event is InputEventMouseMotion:
+			Cursor.note_real_mouse_moved()
 
 
 # The private mod runtime uses an isolated application name/user directory.
@@ -294,6 +298,8 @@ func _coop_is_verified_release_build() -> bool:
 			return original_sha == "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b"
 		"27001800":
 			return original_sha == "d1549a15940eec6fb8ea9680334ad0751dc0d190a1bd5635a413fb520a523c14"
+		"27020976":
+			return original_sha == "3ca3ea8028b3f9ce249a489c114efb84cbd7c28f717667dffc8d8965dae3127a"
 		"26923420":
 			return original_sha == "3e9352951fbad708e9f0df97c6ddbb07eab83ab4cd89898121badd0eca0dca1a"
 	return false

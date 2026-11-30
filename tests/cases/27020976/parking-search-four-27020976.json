@@ -1,0 +1,53 @@
+{
+  "label": "parking-search-four-27020976",
+  "scope": "Two parking floors, four peers, stock deaths and multiplayer extras. Fixed positions and first gauze reward.",
+  "port": 26514,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--parking-search"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "corvid-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "corvid-donor",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "corvid-collector",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "parking-fourth",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/parking_search_case.gd"
+  ]
+}

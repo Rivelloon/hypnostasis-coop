@@ -1,7 +1,7 @@
 {
   "release_tag": "coop-v1.0.8",
   "game_build": "27020976",
-  "status": "LOCAL_VALIDATED_READY_FOR_PUBLICATION",
+  "status": "PUBLISHED_PUBLIC_DOWNLOAD_AND_PREVIOUS_WORKER_UPGRADE_VERIFIED",
   "assets": {
     "compatibility.json": {
       "local_path": ".local/release-v108/release/compatibility.json",
@@ -51,5 +51,102 @@
     "accepted_production_inputs": 213,
     "actual_pack_inputs_verified": 213,
     "pass": true
+  },
+  "release": {
+    "id": 464746100,
+    "commit": "ce204a56898e62fbdb62db4471802ce7f7071c24",
+    "url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.8",
+    "published": true,
+    "assets": {
+      "compatibility.json": 817350608,
+      "Hypnostasis-Coop-Steam-Windows.zip": 817350683
+    },
+    "published_at": "2026-12-01T12:33:31Z"
+  },
+  "public_verification": {
+    "pass": true,
+    "anonymous": true,
+    "latest": "coop-v1.0.8",
+    "release_id": 464746100,
+    "assets": {
+      "compatibility.json": {
+        "id": 817350608,
+        "size": 182,
+        "sha256": "708e4ba9d42ce750108459da26dc1c2b93562a9a48207ac5c89ade7286bb587a"
+      },
+      "Hypnostasis-Coop-Steam-Windows.zip": {
+        "id": 817350683,
+        "size": 1651363,
+        "sha256": "c5424d8556c041a8266c3c9f74166b90207929cea5a340489d819d2fb7a230e4"
+      }
+    },
+    "url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.8"
+  },
+  "public_bridge_update": {
+    "source": "genuine published 1.0.7 executor; production public GitHub catalog, compatibility metadata and ZIP download",
+    "pass": true,
+    "actual_steam_ui": false,
+    "release_tag": "coop-v1.0.8",
+    "real_four_player_save_unchanged": true,
+    "original_game_unchanged": true,
+    "previous_release": "coop-v1.0.7",
+    "scope": "reuses target runtime already built by controlled upgrade; no injected transport",
+    "old_executor_sha256": "1c5516c4f5892bdc4870b691fd9c24a48f802507ba0844da70fa784256fb5968",
+    "pack_sha256": "80cb3b3fbde302ac3484a9b253dbd68b92c327b768fbe89a5677f466dc559a5b"
+  },
+  "desktop_verification": {
+    "pass": true,
+    "path": "C:\\Users\\ASUS\\Desktop\\Hypnostasis联机Mod_Steam安装版_v1.0.8_20261201.zip",
+    "size": 1651363,
+    "sha256": "c5424d8556c041a8266c3c9f74166b90207929cea5a340489d819d2fb7a230e4"
+  },
+  "public_catalog_initial_attempt": {
+    "result": "remained at compatible 1.0.7 immediately after release; no corruption or mutation",
+    "evidence": ".local/release-v108/public-update-first-attempt.log",
+    "followup": "production old-client Releases subsequently returned public 1.0.8 compatibility; repeated real public update passed; no product change or injected catalog"
+  },
+  "fixed_entry_boot": {
+    "exit_code": 0,
+    "pass": true,
+    "actual_steam_ui": false,
+    "game_started": true,
+    "active_release": "coop-v1.0.8",
+    "entry_release": "coop-v1.0.7",
+    "scope": "published 1.0.7 fixed Steam entry invokes upgraded 1.0.8 worker and original EXE in isolated profile",
+    "entry_sha256": "0cbc7dbece2052b989a1dbbe4c21923ac988612e35e14306ec073a30ce83fe37"
+  },
+  "safety": {
+    "real_four_player_save_sha256": "3023ea65936dfbabaf41c13fab87fe4ec6ee507e0e25739396c8a94750f31239",
+    "real_game_unchanged": true,
+    "real_game_sha256": "3ca3ea8028b3f9ce249a489c114efb84cbd7c28f717667dffc8d8965dae3127a",
+    "real_four_player_save_unchanged": true,
+    "pass": true
+  },
+  "retention": {
+    "retired": [
+      {
+        "name": "health validation C",
+        "bytes": 1750721030,
+        "evidence": ".local/pressure-health-fix-20261201/runtime-c/retirement.json"
+      },
+      {
+        "name": "duplicate installation 1.0.8",
+        "bytes": 1749624934,
+        "evidence": ".local\\release-v108\\retire-duplicate.json"
+      },
+      {
+        "name": "isolated original game EXE",
+        "bytes": 1735451448,
+        "evidence": ".local\\release-v108\\retire-fixture-exe.json"
+      }
+    ],
+    "measured_retired_bytes": 5235797412,
+    "additional_historical_pack_retired": ".local/release-v108/retired-historical-pack.json",
+    "kept": [
+      "published 1.0.7 rollback runtime",
+      "verified 1.0.8 auto-update runtime",
+      "source, input hashes, results, original failed logs and key profile copies"
+    ],
+    "historical_releases_deleted": false
   }
 }

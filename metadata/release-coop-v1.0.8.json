@@ -1,0 +1,55 @@
+{
+  "release_tag": "coop-v1.0.8",
+  "game_build": "27020976",
+  "status": "LOCAL_VALIDATED_READY_FOR_PUBLICATION",
+  "assets": {
+    "compatibility.json": {
+      "local_path": ".local/release-v108/release/compatibility.json",
+      "size": 182,
+      "sha256": "708e4ba9d42ce750108459da26dc1c2b93562a9a48207ac5c89ade7286bb587a"
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "local_path": ".local/release-v108/release/Hypnostasis-Coop-Steam-Windows.zip",
+      "size": 1651363,
+      "sha256": "c5424d8556c041a8266c3c9f74166b90207929cea5a340489d819d2fb7a230e4"
+    }
+  },
+  "validation": "metadata/pressure-health-fix-27020976.json",
+  "release_validation": "docs/game/联机1.0.8发布验收-2026-12-01.md",
+  "save_schema_changed": false,
+  "optional_saved_field": "enemy pressure health_revision=1; absent/0 legacy supported",
+  "real_install_modified": false,
+  "real_save_modified": false,
+  "desktop_zip": "Hypnostasis联机Mod_Steam安装版_v1.0.8_20261201.zip",
+  "installation": {
+    "pass": true,
+    "evidence": ".local/release-v108/install/result.json",
+    "checks": 23,
+    "result_sha256": "3a8834a50038f0b80701f3b9daddba30420c65fb54f3de6df3050c902d40d998",
+    "previous_release": "coop-v1.0.6",
+    "active_release": "coop-v1.0.8",
+    "pack_sha256": "80cb3b3fbde302ac3484a9b253dbd68b92c327b768fbe89a5677f466dc559a5b",
+    "actual_steam_ui": false
+  },
+  "previous_worker_upgrade": {
+    "pass": true,
+    "evidence": ".local/release-v108/upgrade/result.json",
+    "checks": 15,
+    "result_sha256": "944dfdb0f24325e515d8fb180d45c95a310f14496aac0fc1e412dfb217ad01f4",
+    "previous_release": "coop-v1.0.7",
+    "active_release": "coop-v1.0.8",
+    "pack_sha256": "80cb3b3fbde302ac3484a9b253dbd68b92c327b768fbe89a5677f466dc559a5b",
+    "actual_steam_ui": false
+  },
+  "tooling": {
+    "pass": true,
+    "tests": 10,
+    "initial_failure": "allowed production baseline still before accepted health fix; advanced only to real accepted 213-source evidence"
+  },
+  "package_verification": {
+    "files": 233,
+    "accepted_production_inputs": 213,
+    "actual_pack_inputs_verified": 213,
+    "pass": true
+  }
+}

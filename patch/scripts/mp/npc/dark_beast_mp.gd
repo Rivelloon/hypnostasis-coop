@@ -310,3 +310,9 @@ func chase_from_noise(force_chase_duration: float = 5):
 
 func _mp_stock_chase_from_noise(force_chase_duration: float) -> void :
 	super.chase_from_noise(force_chase_duration)
+
+func emit(s: String) -> void:
+	var was_started:bool=_fight_started
+	super.emit(s)
+	if s=="start" and not was_started and _fight_started and is_instance_valid(net):
+		net.author_health_reset()

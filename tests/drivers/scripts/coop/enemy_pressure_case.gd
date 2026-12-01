@@ -181,8 +181,11 @@ func late() -> void:
 	var path="CoopExtra_"+str(ids[0])
 	stimulus("kill",path);await delay(.5)
 	check(await until(func():return multiplayer.get_peers().size()==3,65),"fourth endpoint joins actual live room")
+	var incoming:Array=Array(multiplayer.get_peers()).filter(func(peer):return peer not in roster)
+	if not check(incoming.size()==1,"one late endpoint identified"):return
+	var late_peer:int=int(incoming[0])
 	players=4;roster=[1];roster.append_array(multiplayer.get_peers());stimulus.rpc("freeze")
-	check(await until(func():return ready(actual_scene),35),"late arrival completes original admission")
+	if not check(await until(func():return ready(actual_scene) and pressure()._late.has(late_peer) and bool(pressure()._late[late_peer].ready) and not session().get_node("CampaignAdmission").connection_pending(),90),"late arrival completes pressure ACK and original admission"):return
 	await delay(2)
 	var rows=await snap("late_fourth")
 	for row in rows.values():

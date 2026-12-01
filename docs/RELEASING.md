@@ -1,6 +1,6 @@
 # 版本发布与回退
 
-玩家固定入口：[最新安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。当前稳定版 **coop-v1.0.7**，适配原游戏 **27020976**。
+玩家固定入口：[最新安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。当前稳定版 **coop-v1.0.8**，适配原游戏 **27020976**。
 
 ## 版本与更新协议
 
@@ -63,7 +63,9 @@ ZIP 内直接是 package.json、一键入口、patch 和 tools，不多套一层
 
 1. 使用真正的已发布旧包建立隔离安装，验证新包迁移与卸载；模拟 Steam 更新原 EXE 后验证匹配选择。原档副本与玩家实际存档严格分开。
 2. 用新包的构建器验证安装结果；更新路径额外从**已发布旧版本的执行器**出发，下载/调用新执行器并提交新状态。只用新执行器测自己不证明旧用户可更新。覆盖断网、下载损坏、无兼容包、准备失败，以及仍兼容时继续旧版。
-3. `tests/tools/test_steam_bridge.ps1` 与 `SteamBridgeUpdateTests.cs` 是 1.0.7 的可复现测试，里面有历史版本断言和旧游戏夹具；为后续版本扩展时显式记录输入版本和旧执行器来源，保留历史证据，不只改预期版本号冒充实际升级。
+3. `test_steam_bridge.ps1` 读取目标包版本，接受真实旧版 `-OldBundle`，完成安装、幂等和启动后记录 `install-phase.json`。待该 PowerShell 退出后，在新进程运行 `test_steam_bridge_finish.ps1 -Bundle <同包> -Game <原游戏> -Workspace <同一隔离目录>`，验证原 EXE 替换、未知游戏拒绝及卸载，最终生成 `result.json`。拆成两个进程，避免测试宿主的 Windows 模块检查句柄影响 EXE 替换。
+4. 后续版本用 `test_steam_bridge_upgrade.ps1`，参数包括真实已发布的 `-PreviousBundle`、拥有旧 active/worker/运行缓存的 `-ExistingIsolatedHome`、隔离 `-Game`、目标 `-Zip`、直接安装的 `-InstalledState` 和新 `-Evidence`。它在旧执行器上测试失败保留、实际新执行器构建、结果一致、回退指针及不降级。必须先核对旧包与公开附件 SHA；不要用新版二进制改版本号冒充旧版。`SteamBridgeUpdateTests.cs` 另保留 1.0.7 的旧游戏模拟夹具，其覆盖范围不同。
+5. 发布后再用旧版执行器走真正公开的 `SteamBridgeWorker.Update`，验证目录、兼容信息、ZIP 的匿名下载；如果复用已验目标缓存，明确记录。固定入口启动、Steam UI 点击与跨电脑联机分开描述。
 4. 游戏发生变化或玩法改动涉及存读时，补对应原引擎加载、旧档副本冷读与受影响多人机制回归。Steam 按钮启动、大厅版本和账号初始化要核验；跨机邀请/Overlay 未实际验证时如实标注。
 5. 推送候选提交后，在 GitHub Releases 创建草稿：新 tag 固定到已验提交、非 prerelease，上传上述两个附件；核对 digest/大小，再发布为 Latest。保留历史 Release。发布说明写明支持的原游戏 build、存档兼容范围、变化与已知边界。
 6. 匿名下载两个附件并核对本地 SHA，再让旧执行器从真实公开地址执行一次更新；把结果写入新的 `metadata/release-coop-v<版本>.json` 和对应验收文档。发布记录可后续另提交，已发布标签与附件不改。
@@ -76,6 +78,6 @@ ZIP 内直接是 package.json、一键入口、patch 和 tools，不多套一层
 
 缓存清理只处理所有权、文件清单和哈希均正确的旧目录；用户额外文件保留。安装器保留原 Steam 启动选项，卸载恢复仍属于我们的选项，不覆盖用户后改值。存档不由启动器读取或改写。
 
-撤回玩法改动需发布更高版本号修复版，不将 Latest 指向低版并期待降级。旧版读新版存档需要另评估；本版没有存档格式迁移。
+撤回玩法改动需发布更高版本号修复版，不将 Latest 指向低版并期待降级。旧版读新版存档需要另评估；不能将新修复过的档降级到仍含旧缺陷的版本；1.0.8 保留整体存档结构并增加可选压力修订标记。
 
 本轮证据：[Steam 入口验收](game/Steam持久启动入口验收-2026-11-29.md)、`metadata/steam-bridge-27020976.json`、`metadata/release-coop-v1.0.7.json`。1.0.5 的 Boss 修复与游戏适配、1.0.6 的以太仓库存档保护仍保留，不以本次启动器测试代替历史玩法验收。

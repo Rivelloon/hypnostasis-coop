@@ -7,6 +7,10 @@ var entries: Dictionary = {}
 var decisions: Dictionary = {}
 var factors: Dictionary = {}
 var _saved := false
+# Revision 1 stores original persistent body health in already-scaled units.
+# Other NPC/body/head restoration policies remain owned by the author.
+var _health_revision := 0
+var _restored_bodies: Dictionary = {}
 var _token := ""
 var _packet: Dictionary = {}
 var _acks: Dictionary = {}
@@ -57,6 +61,7 @@ func prepare(epoch: int, context: String) -> bool:
 	return false
 
 func _build() -> void:
+	_index_restored_bodies()
 	if members==0: members=clampi(1+multiplayer.get_peers().size(),2,4)
 	if not _saved:
 		_plan_additions()
@@ -108,6 +113,7 @@ func _receive(token: String, packet: Dictionary) -> void:
 	if _running: return
 	if not valid(packet): fail("敌人配置存档无效。");return
 	_running=true;_token=token;members=int(packet.members);entries=packet.entries.duplicate(true);decisions=packet.decisions.duplicate(true);factors=packet.factors.duplicate(true)
+	_health_revision=int(packet.get("health_revision",0))
 	for id in entries:
 		if not bool(entries[id].get("dead",false)): _spawn(id,entries[id])
 	if not await _wait_nets(): return
@@ -228,10 +234,29 @@ func _strip(n: Node) -> void:
 	n.has_loot=false;n._looted_times_remaining=0;n._has_looted=true;n.event_death=null
 	if is_instance_valid(n._loot_hitbox) and not n.dead(): Util.disable(n._loot_hitbox)
 
+func _index_restored_bodies() -> void:
+	_restored_bodies.clear()
+	if not _saved: return
+	var scene:Dictionary=FS.world_state.get(Util.get_simple_filename(world()),{})
+	for row in scene.get("state",[]):
+		if not row is Dictionary or not row.has("_health") or bool(row.get("deleted",false)): continue
+		var full_path:String=str(row.get("path",""))
+		if full_path.is_empty() and row.has("parent") and row.has("name"):
+			full_path=str(row.parent)+"/"+str(row.name)
+		var prefix:String=str(world().get_path())+"/"
+		if not full_path.begins_with(prefix): continue
+		var path:String=full_path.trim_prefix(prefix)
+		# A recorded factor proves the saved body already passed this mod's
+		# scaling. Original single-player / pre-pressure saves have no factor.
+		if not factors.has(path): continue
+		var n=world().get_node_or_null(path)
+		if not n is NPCBase or not n.has_node("NpcNet") or n.has_meta("coop_pressure_extra") or n.dead(): continue
+		_restored_bodies[path]=true
+
 func ensure(n: Node, force: bool = false) -> void:
 	if not enabled() or not multiplayer.is_server() or (not initialized and not force) or not n.has_node("NpcNet") or n.dead() or n.friendly or bool(n.get("animation_only")): return
 	var net=n.get_node("NpcNet")
-	if int(net._pressure_max)==int(n.max_health): return
+	if net._pressure_applied and not net._pressure_body_reset and int(net._pressure_max)==int(n.max_health): return
 	var open:=n.has_meta("coop_pressure_extra")
 	for spec in Rules.ENCOUNTERS.get(world().scene_file_path,[]):
 		if int(decisions.get(spec[0],{}).get("added",0))>0:
@@ -242,19 +267,32 @@ func ensure(n: Node, force: bool = false) -> void:
 	factors[path]=mult
 	var old_max:float=n.max_health
 	if old_max<=0: return
+	var restored:bool= not net._pressure_applied and not net._pressure_body_reset and _restored_bodies.has(path)
+	var current_health:float=n._health
 	if mult>1.0:
 		n.max_health=roundi(old_max*mult)
-		n._health=float(n._health)*float(n.max_health)/old_max
+		if not restored: n._health=current_health*float(n.max_health)/old_max
 		# Mild separate head durability; preserve weakpoint efficiency and author
 		# hard-coded flinch thresholds/cooldowns. No speed/damage/AI modifications.
-		if net._pressure_max==0:
+		if not net._pressure_applied:
 			var head_mult:=sqrt(mult)
 			n.max_head_health=roundi(float(n.max_head_health)*head_mult)
 			n._head_health=float(n._head_health)*head_mult
 			if Rules.kind(n)=="abomination":
 				n._head_left_health*=head_mult;n._head_right_health*=head_mult
+	if restored:
+		# Never scale a restored current HP a second time, even when it is below
+		# maximum. Old oversized living values are bounded once on world load;
+		# we cannot reconstruct historical damage from legacy final HP alone.
+		n._health=current_health
+		if _health_revision==0 and current_health>float(n.max_health):
+			n._health=float(n.max_health)
+			print("COOP_HEALTH_LEGACY_BOUNDED: ",world().scene_file_path," ",path," ",current_health," -> ",n._health)
+	_restored_bodies.erase(path)
 	net._pressure_max=int(n.max_health)
 	net._pressure_factor=mult
+	net._pressure_applied=true
+	net._pressure_body_reset=false
 
 func _stats(n: Node) -> Dictionary:
 	return {"max":int(n.max_health),"health":float(n._health),"head_max":int(n.max_head_health),"head_health":float(n._head_health)}
@@ -271,7 +309,7 @@ func snapshot() -> Dictionary:
 	var stats:Dictionary={}
 	for n in _npcs():
 		if n.has_node("NpcNet"):stats[str(world().get_path_to(n))]=_stats(n)
-	return {"version":Rules.VERSION,"members":members,"entries":extra,"decisions":decisions.duplicate(true),"stats":stats,"factors":factors.duplicate(true)}
+	return {"version":Rules.VERSION,"members":members,"entries":extra,"decisions":decisions.duplicate(true),"stats":stats,"factors":factors.duplicate(true),"health_revision":1}
 
 func save_vars(data: Dictionary) -> void:
 	if enabled() and (initialized or _saved):
@@ -282,10 +320,13 @@ func load_vars(data: Dictionary) -> void:
 	var row:Dictionary=data.coop_pressure.duplicate(true);row["stats"]={}
 	if not valid(row): fail("敌人配置存档损坏。");return
 	members=int(row.members);entries=row.entries;decisions=row.decisions;factors=row.factors;_saved=true
+	_health_revision=int(row.get("health_revision",0))
 
 static func valid(data: Dictionary) -> bool:
 	var version=data.get("version",0)
 	var count=data.get("members",0)
+	var revision=data.get("health_revision",0)
+	if not (revision is int or revision is float) or (revision!=0 and revision!=1): return false
 	if not (version is int or version is float) or version!=Rules.VERSION:return false
 	if not (count is int or count is float) or not is_finite(float(count)) or float(count)!=floorf(float(count)) or int(count)<2 or int(count)>4:return false
 	if not data.get("entries") is Dictionary or not data.get("decisions") is Dictionary or not data.get("stats") is Dictionary:return false

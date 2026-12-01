@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "7353734",
+  "game_build": "27020976",
+  "status": "INVESTIGATION_COMPLETE_PRODUCT_UNFIXED",
+  "production_unchanged": true,
+  "real_save_unchanged": true,
+  "published": false,
+  "npc_current_bytecode_sources": 99,
+  "scene_resources_scanned": 146,
+  "female_instances_by_scene": {
+    "res://scenes/apartment/apartment1.scn": 7,
+    "res://scenes/garden/garden1.scn": 3,
+    "res://scenes/parking_lot/parking_lot1.scn": 5,
+    "res://scenes/slaughterhouse/slaughterhouse3a.scn": 5,
+    "res://scenes/test.tscn": 2
+  },
+  "defects": [
+    {
+      "id": "HP-01",
+      "confirmed": true,
+      "description": "Persisted female ghoul body HP multiplied again after restored scene; cached runtime max guard resets across instances. Hidden NPCs included. Same old checkpoint reload is deterministic; resave or map-state write compounds."
+    },
+    {
+      "id": "HP-02",
+      "confirmed": true,
+      "description": "Two-player Dark Beast with host three orb upgrades rebases author max to 3000, equal to previous scaled max; numeric guard skips expected 4500."
+    }
+  ],
+  "runs": {
+    "two-a": {
+      "runner_pass": false,
+      "result_sha256": "fc0c76a8b286494b6e1c1afe8ca7308b21f4dde9f90d3dfb03b1b86a99f09508",
+      "pck_sha256": "416ff7a1d38eb81155a25e2f1092ce37bf7c797f4de54345427b82c270bd1232",
+      "disposition": "valid HP observations; later transition fixture blocked"
+    },
+    "three-a": {
+      "runner_pass": false,
+      "result_sha256": "bb357bec7a65b1282ee2f825ff1078f7bae357b3d9a3a43aaad1d77e1c52a5cb",
+      "pck_sha256": "416ff7a1d38eb81155a25e2f1092ce37bf7c797f4de54345427b82c270bd1232",
+      "disposition": "valid HP observations; later transition fixture blocked"
+    },
+    "four-b": {
+      "runner_pass": true,
+      "result_sha256": "1202e909f57081848501e4e894678edf38c78afdbefbe9474fab23df362d546e",
+      "pck_sha256": "174a200d9ec10a3a1185ee2a175f8f69c75beddd10ec588d311a709d61b06ed8",
+      "disposition": "diagnostic complete; product defects reproduced"
+    },
+    "phase-b": {
+      "runner_pass": true,
+      "result_sha256": "21c91dead75d69b37185a9b04b0d6537483b7f2002258f5c49ada25fe8dece6a",
+      "pck_sha256": "174a200d9ec10a3a1185ee2a175f8f69c75beddd10ec588d311a709d61b06ed8",
+      "disposition": "diagnostic complete; product defects reproduced"
+    }
+  },
+  "real_save_living_anomalies": 5,
+  "primary_evidence_root": ".local/pressure-audit-20261201",
+  "diagnostic_invariant_checks": 47,
+  "scope_limits": [
+    "Two/three-player A observations valid through resave/reload; final unapproved direct transition fixture blocked. Four-player B uses explicit original FS leaving-map save and isolated entry, not real door voting.",
+    "Fresh wounded stimulus writes host HP/head fields directly; pre-reload replica injury mismatch is fixture behavior. Post-restore values agree on all endpoints.",
+    "Four-player B and phase-B harness pass means diagnostic execution completed, NOT fixed product acceptance.",
+    "Head health default restoration follows original save policy; no blanket persistence change authorized.",
+    "Same session disconnect/late join path reviewed statically; no new cross-PC/late-join run in this investigation."
+  ]
+}

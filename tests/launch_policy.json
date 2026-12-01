@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "Authorized 1.0.7 persistent Steam entry and original-game update compatible Mod selection; isolated profiles, temporary Steam launch-option probes restored.",
+  "reason": "2026-12-01 release coop-v1.0.8 authorized: accepted health fix, isolated install/upgrade and launch validation; main campaign testing remains paused; real saves/install not modified.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/steam-bridge-27020976.json",
+  "accepted_increment": "metadata/pressure-health-fix-27020976.json",
   "allowed_production_sources": {
     "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
     "project.godot": "f547ca3acb259b26b013ca86894c5d602963a4e5f234cd3ed023a272e2ef1dea",
@@ -25,7 +25,7 @@
     "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
     "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
     "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
-    "scripts/coop/enemy_pressure.gd": "65dc0f9012c959418fe78963a30233a601b6522ba5e5a55aef3570899cee21e9",
+    "scripts/coop/enemy_pressure.gd": "edefe7516e88499dad09ab8c7a4b6fb949f0c5acb20121ee49e72ba648ee6c78",
     "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
     "scripts/coop/gehenna_state.gd": "8bd9b2dea169d7a37c907f7904c272639cadec3221cc42bd2e23860978f4aaf6",
     "scripts/coop/item_policy.gd": "58c6b9898ec52fe8b19050fcaf4b1ce618f2d35f4f4006fcbab2dd9d67e878bf",
@@ -97,7 +97,7 @@
     "scripts/mp/npc/butcher_frog_mp.gd": "58bf6bc898b49d13ca9b6390c4ce715076a405a48a22471ced9b74005ebdd9df",
     "scripts/mp/npc/butcher_mp.gd": "824cfad4dee46dc8f8ce76798a934b9f647865d0912210ab9911a4258029efe8",
     "scripts/mp/npc/butcher_rabbit_mp.gd": "864a67d1ff2b48acfa4a687e8dbeb8de274815774618ebc2e8985e45ba9965e0",
-    "scripts/mp/npc/dark_beast_mp.gd": "3f5a5294352c6407d50c0cd01aaced0c9af3807bede4daaffa05850cd7ca12d6",
+    "scripts/mp/npc/dark_beast_mp.gd": "f20b8cc5b3a5b4cbd811682af9141190427191b318b9606ef2509d2a9ba23831",
     "scripts/mp/npc/direct_spit_coop.gd": "3ed9fb3fbf7108f230432a1160eba32ba9cb840bbc61b644b9dba2656965a6c0",
     "scripts/mp/npc/frog_spit_coop.gd": "9bfac5c7c260ad5401c8e28def0cc3b2edee3e55b53ef353eb31ae41144e2429",
     "scripts/mp/npc/froggy_coop.gd": "ee7703817ef2f4e6fb2db23526fd46e24c2aed17330a135e7eb1635545ea92b7",
@@ -106,9 +106,9 @@
     "scripts/mp/npc/hollow_orb_target_coop.gd": "8ac94921944e33dfc0bdeb1e0f662c67125839181d2912e5821fecfa0da26ffa",
     "scripts/mp/npc/holy_sword_coop.gd": "2658aa516c529c92a43497b3277c83782d77361d0cff1ec2827a4ab8fb3b0c3b",
     "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
-    "scripts/mp/npc/masked_wrath_mp.gd": "029bb5a4a62396897f2b1f69e5415280193e32ad4399b6744fe0b22e5edbe98d",
+    "scripts/mp/npc/masked_wrath_mp.gd": "ffdd62a09ab92e45373a8eca55a438c8ca0583e70ec60525da25f42b4dc3d4e0",
     "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
-    "scripts/mp/npc/npc_net.gd": "cca180211223435dd9c53df3eb525a83d15053b681b3660ca91b6bea65bb7ea1",
+    "scripts/mp/npc/npc_net.gd": "282757beeac5f21e0c78e2aee4cb52e3b167912e450405ecd93885c838ea7ab8",
     "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
     "scripts/mp/npc/surgeon_arena_mp.gd": "d0546e8e60e1224a20f6796369ee9fc1016d91f9fe753a71a2b1fbf6425823ac",
     "scripts/mp/npc/surgeon_mp.gd": "a2c1f359924979d45934ac2c3db02a92a0e0b89acaad3119a464e1d913827789",
@@ -133,10 +133,10 @@
     "scripts/mp/ui/inventory_player_mp.gd": "26b7ca575fdaed43242da00183c8a6cfe9fc39f074ff7396185d91b6fd2eadd0",
     "scripts/mp/ui/lobby_panel.gd": "e684472bfabd3337cc9c2bf8be05711bc47ad5a419aec90819bba8c6f104646c",
     "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
-    "scripts/mp/world/abyss_truth_area.gd": "3407327c3fb6cfa0cb06b8377aff8346df8cfe8c0e73fd08e9ba5833b70a4f68",
-    "scripts/mp/world/abyss_truth_door.gd": "ee25b4302c35334c918854ff410698e1b48444abbbc83579cb8e04e17a8ac9fd",
     "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
     "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
+    "scripts/mp/world/abyss_truth_area.gd": "3407327c3fb6cfa0cb06b8377aff8346df8cfe8c0e73fd08e9ba5833b70a4f68",
+    "scripts/mp/world/abyss_truth_door.gd": "ee25b4302c35334c918854ff410698e1b48444abbbc83579cb8e04e17a8ac9fd",
     "scripts/mp/world/afflicted_mp.gd": "a24efcea187dfde8bd34e67dca682b70fe275f6fa5439614127c4c052c149f28",
     "scripts/mp/world/cave1_intro_dolores_mp.gd": "dea20a9308a4ae787c308c1e32f7126fed7113ec23c09bd5c021db5c1f1ce69d",
     "scripts/mp/world/cave1_intro_fall_mp.gd": "3e739279243e1e5010bfdabe48309ffc49aa37aeb26c43a6e18b44729ae660fd",
@@ -3788,6 +3788,96 @@
     "remote-aether-four-cold-27020976": {
       "game_build": "27020976",
       "spec_sha256": "f7be1bfa221f1fdbcd0416a44fc11287195e1e4d4d551ff6a9d34f686e9fbc73"
+    },
+    "four-route-route-27020976-a": {
+      "spec_sha256": "b631116708e438999a7bc8e20ba6cb96621c923bbc0836d31b1d0cd15ae53306",
+      "game_build": "27020976",
+      "scope": "Original four-person slot0 copy, floor placement and frozen ordinary AI; actual authored interaction/save; route"
+    },
+    "four-route-pressure-27020976-a": {
+      "spec_sha256": "f4cc5e53cf59ebd8bb05897732a33e2a43006cd77f5cc43fc1fc1fcc7010866a",
+      "game_build": "27020976",
+      "scope": "Original four-person slot0 copy, floor placement and frozen ordinary AI; actual authored interaction/save; pressure"
+    },
+    "four-laptop-dead-downed-27020976-a": {
+      "spec_sha256": "b78782b2031ba78d65d9728207aa9fab239f5177ad5a8f0e37092d06b4ec90c0",
+      "game_build": "27020976",
+      "scope": "Isolated four-player actual laptop, naturally expired dead host plus downed reader, delayed fourth vote. Supplied charger/position/map; no natural route claim."
+    },
+    "pressure-health-audit-2-27020976": {
+      "spec_sha256": "526130086e23a66058e95f6d103fe6b8fefbe60e994db80a90c80c9afb8f15fd",
+      "game_build": "27020976",
+      "scope": "Diagnostic reproduction of current-health persistence on unchanged production. Fresh profile, declared map/death/injury stimuli. Passing harness is not passing product."
+    },
+    "pressure-health-audit-3-27020976": {
+      "spec_sha256": "51aaa46bd05f8d082df9b39552634fdbe745978a36a4b1e77d630b97cc288414",
+      "game_build": "27020976",
+      "scope": "Diagnostic reproduction of current-health persistence on unchanged production. Fresh profile, declared map/death/injury stimuli. Passing harness is not passing product."
+    },
+    "pressure-health-audit-4-27020976": {
+      "spec_sha256": "577130b0410f57edeceeabd7e68fde09708dd92a85f8181c61f9c6ef1785e71b",
+      "game_build": "27020976",
+      "scope": "Diagnostic reproduction of current-health persistence on unchanged production. Fresh profile, declared map/death/injury stimuli. Passing harness is not passing product."
+    },
+    "pressure-health-phase-2-27020976": {
+      "spec_sha256": "982c39b3d9ffef8efce5a12d1a63804fc5cbfd9a8719dfa63e0eff30f9845f99",
+      "game_build": "27020976",
+      "scope": "Isolated original dark-beast start event with host three-orb stimulus, diagnostic of pressure numeric guard; no product success claim."
+    },
+    "pressure-health-fix-2-27020976": {
+      "spec_sha256": "424fb6587cb9169c634ee96933092a4da6a8c4cf3c92b79b7f7f333c773ba660",
+      "game_build": "27020976",
+      "scope": "Isolated HP preservation and author rebase acceptance; declared injury, frozen AI and scene fixture; no real profiles changed."
+    },
+    "pressure-health-fix-3-27020976": {
+      "spec_sha256": "0be241e5a620db5aa7cb2fbab83ca27d3581b4854cba5ae00a266928bec5fa6c",
+      "game_build": "27020976",
+      "scope": "Isolated HP preservation and author rebase acceptance; declared injury, frozen AI and scene fixture; no real profiles changed."
+    },
+    "pressure-health-fix-4-27020976": {
+      "spec_sha256": "ac19f08c0118e6ea4eb33bc73d9c40c88af44b0b0a0375a95708fc133401ed24",
+      "game_build": "27020976",
+      "scope": "Isolated HP preservation and author rebase acceptance; declared injury, frozen AI and scene fixture; no real profiles changed."
+    },
+    "pressure-health-fix-phase-27020976": {
+      "spec_sha256": "87a9adc3d3d261faa6b3dce4c8d5c0a8de5629bf0ea4f1f72a42d5b443249f46",
+      "game_build": "27020976",
+      "scope": "Isolated HP preservation and author rebase acceptance; declared injury, frozen AI and scene fixture; no real profiles changed."
+    },
+    "pressure-health-fix-maps4-27020976": {
+      "spec_sha256": "b1cce184dfc65a36123debb54d520e4448a4bd81c4e812b819c4d2d030b8a9dd",
+      "game_build": "27020976",
+      "scope": "Original maps and original boss transformation, frozen combat and declared map placement; pressure counts, no drops, save/load consistency. Not natural route or human balance."
+    },
+    "pressure-health-fix-boss2-27020976": {
+      "spec_sha256": "62b5ab9fd2d470691904f05a455c43320012e84c7a6246ba260abbcf8023a726",
+      "game_build": "27020976",
+      "scope": "Original maps and original boss transformation, frozen combat and declared map placement; pressure counts, no drops, save/load consistency. Not natural route or human balance."
+    },
+    "pressure-health-fix-boss4-27020976": {
+      "spec_sha256": "1727c6eb1854c4151d66c97b831084d6bee07dc984db0d1e9b9c56be472661ba",
+      "game_build": "27020976",
+      "scope": "Original maps and original boss transformation, frozen combat and declared map placement; pressure counts, no drops, save/load consistency. Not natural route or human balance."
+    },
+    "pressure-health-fix-late4-27020976": {
+      "spec_sha256": "4252694c7d1c9db647dcff8836dd35ec1d4ddc52c68b0109995c5280e79b66cc",
+      "game_build": "27020976",
+      "scope": "Three-player encounter with living/dead additions; real delayed fourth endpoint admission and frozen configuration, no newcomer compensation."
+    },
+    "pressure-health-fix-legacy4-27020976": {
+      "spec_sha256": "5ae26687ae14c45be642439aee43a1d5adc71bf853461771fb51bde1c04f6a61",
+      "game_build": "27020976",
+      "scope": "Original four-person slot0 copy, floor placement and frozen ordinary AI; actual authored interaction/save; pressure"
+    },
+    "pressure-health-fix-legacy-mixed-27020976": {
+      "spec_sha256": "17a4e70754382e3d3b66f5df8fb6da5b8a18f99ce76b01b87f31d36afbd18cd6",
+      "game_build": "27020976",
+      "scope": "Declared copy of original legacy save with one living female body set to 17.25, to verify legitimate under-cap old HP survives while other oversized bodies are bounded; no live save changes."
+    },
+    "pressure-health-fix-late4-stable-27020976": {
+      "spec_sha256": "fda80628a50f5a11861929dabfce2aededd9d3280455ab3f80a59ae2919cc8ef",
+      "game_build": "27020976",
+      "scope": "Existing late arrival regression after stable original map, delay 90s instead of race with load; wait pressure ACK, frozen cohort and no-loot/dead additions. No product admission changes."
     }
   }
 }

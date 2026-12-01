@@ -26,6 +26,8 @@ const REMOTE_CAPSULE_HEIGHT: = 2.25
 var npc: Node
 var _pressure_max := 0
 var _pressure_factor := 1.0
+var _pressure_applied := false
+var _pressure_body_reset := false
 
 
 var uses_base_damage_multipliers: = true
@@ -1269,3 +1271,10 @@ func _ensure_pressure() -> void:
 	var world=Util.World()
 	var pressure=world.get_node_or_null("CoopEnemyPressure") if world!=null else null
 	if pressure!=null:pressure.ensure(npc)
+
+# Author stage resets are explicit events. Equal numeric maxima do not prove
+# that a freshly assigned author body has already received the party factor.
+func author_health_reset() -> void:
+	if not online() or not is_host(): return
+	_pressure_body_reset=true
+	_ensure_pressure()

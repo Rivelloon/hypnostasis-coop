@@ -6,6 +6,7 @@ $work=[IO.Path]::GetFullPath($Workspace)
 if (!$work.StartsWith((Join-Path $repo '.local')+'\',[StringComparison]::OrdinalIgnoreCase) -or ((Test-Path -LiteralPath $work) -and !$ResumeExisting)) {throw 'New isolated .local fixture required'}
 $bundleRoot=(Resolve-Path -LiteralPath $Bundle).Path
 $source=(Resolve-Path -LiteralPath $Game).Path
+$expectedTag=(Get-Content -LiteralPath (Join-Path $bundleRoot 'package.json') -Raw | ConvertFrom-Json).release_tag
 $null=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Join-Path $bundleRoot 'tools/SteamLauncher.exe')))
 $checks=New-Object 'Collections.Generic.List[string]'
 function Check([bool]$ok,[string]$name){if(!$ok){throw ('FAIL: '+$name)};$checks.Add($name);Write-Host ('PASS: '+$name)}
@@ -40,7 +41,7 @@ if($OldBundle){
 Check ([SteamBridgeWorker]::Hash($fixture) -eq $original) 'original embedded EXE restored and retained'
 Check (!(Test-Path (Join-Path $gameDir 'hypnostasis.pck')) -and !(Test-Path ($fixture+'.coop-original'))) 'legacy pack and backup removed through recognized migration'
 $active=Get-Content (Join-Path $bridgeHome 'active.json') -Raw | ConvertFrom-Json
-Check ($active.release_tag -eq 'coop-v1.0.7') 'active release committed'
+Check ($active.release_tag -eq $expectedTag) 'active release committed'
 Check ([SteamLaunchOptions]::Read([IO.File]::ReadAllText($config)).EndsWith('%command% --windowed')) 'Steam wrapper configured and prior arguments preserved'
 Check ([SteamLaunchOptions]::Read([IO.File]::ReadAllText($config2)).EndsWith('%command%')) 'fresh account Steam wrapper configured'
 Check (Test-Path (Join-Path $bridgeHome '卸载联机Mod.cmd')) 'uninstall entry persists outside extracted ZIP'
@@ -63,17 +64,7 @@ $p.Dispose()
 Check ((Get-Content $boot -Raw).Contains('COOP_BOOT: original campaign mod')) 'original embedded EXE actually loads external co-op pack'
 Refuses {[SteamBridgeWorker]::StartGame($bridgeHome,$fixture,$a,@('--main-pack','other.pck'))} 'conflicting resource override refused'
 Check ([SteamBridgeWorker]::Hash($sentinel) -eq $sentinelHash) 'save sentinel unchanged'
-# A Steam verification/update restoring the same original leaves launch entry intact.
-$copied=$false
-for($attempt=0;$attempt -lt 10;$attempt++){try{Copy-Item -LiteralPath $source -Destination $fixture -Force;$copied=$true;break}catch [IO.IOException]{Start-Sleep -Milliseconds 300}}
-if(!$copied){throw 'Original replacement remained locked after process exit'}
-Check ([SteamLaunchOptions]::Read([IO.File]::ReadAllText($config)).Contains('SteamBridge.exe')) 'Steam original replacement cannot overwrite external entry'
-# Unknown game bytes must never start using the old pack. Restore immediately.
-$stream=[IO.File]::Open($fixture,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite)
-try{$oldByte=$stream.ReadByte();$stream.Position=0;$stream.WriteByte([byte]($oldByte -bxor 1))}finally{$stream.Dispose()}
-try{Refuses {[SteamBridgeWorker]::StartGame($bridgeHome,$fixture,$a,@('--headless'))} 'new unadapted game cannot launch old pack'}finally{$stream=[IO.File]::OpenWrite($fixture);try{$stream.WriteByte([byte]$oldByte)}finally{$stream.Dispose()}}
-[SteamBridgeWorker]::Uninstall($fixture,$bridgeHome,$log,$fakeSteam)
-Check ([SteamLaunchOptions]::Read([IO.File]::ReadAllText($config)) -eq '--windowed') 'uninstall restores original arguments'
-Check ($null -eq [SteamLaunchOptions]::Read([IO.File]::ReadAllText($config2))) 'uninstall removes initially absent launch option'
-Check ([SteamBridgeWorker]::Hash($source) -eq $original -and [SteamBridgeWorker]::Hash($sentinel) -eq $sentinelHash) 'real game and isolated save unchanged'
-@{pass=$true;checks=$checks;previous_release=$oldTag;active=$active;actual_steam_ui=$false;real_install_modified=$false;real_save_modified=$false}|ConvertTo-Json -Depth 8|Set-Content (Join-Path $work 'result.json') -Encoding UTF8
+# Finish replacement checks in a fresh PowerShell process. Windows module inspection
+# can retain mapped EXE handles until this test host exits, after the game has quit.
+@{pass=$true;checks=$checks;previous_release=$oldTag;active=$active;original=$original;sentinel_sha256=$sentinelHash}|ConvertTo-Json -Depth 8|Set-Content (Join-Path $work 'install-phase.json') -Encoding UTF8
+Write-Host 'Install/boot phase passed. Run test_steam_bridge_finish.ps1 in a fresh process.'

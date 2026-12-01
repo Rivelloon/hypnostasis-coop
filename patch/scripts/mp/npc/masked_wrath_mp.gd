@@ -570,3 +570,7 @@ func chase_from_noise(force_chase_duration: float = 5):
 
 func _mp_stock_chase_from_noise(force_chase_duration: float) -> void :
 	super.chase_from_noise(force_chase_duration)
+
+func _set_max_health(health: int) -> void:
+	super._set_max_health(health)
+	if is_instance_valid(net): net.author_health_reset()

@@ -13,6 +13,61 @@ public static class SteamLauncher {
     public const string VersionText = SteamCoopInstaller.ReleaseVersion;
     const string Repository = "Rivelloon/hypnostasis-coop";
     const string Asset = "Hypnostasis-Coop-Steam-Windows.zip";
+    const string MirrorRoot = "https://gitee.com/yu_tragodia/hypnostasis-coop/raw/downloads/";
+    static bool preferMirror;
+
+    static T FromSources<T>(Func<bool,T> read) {
+        bool first = preferMirror;
+        try { return read(first); }
+        catch (Exception e) {
+            if (!(e is WebException || e is IOException || e is InvalidDataException || e is ArgumentException || e is InvalidOperationException)) throw;
+            var result = read(!first);
+            preferMirror = !first;
+            return result;
+        }
+    }
+    public static Release[] Catalog() {
+        return FromSources(delegate(bool mirror) {
+            using (var client = Connect()) {
+                var url = mirror ? MirrorRoot + "releases.json" : "https://api.github.com/repos/" + Repository + "/releases?per_page=100";
+                var rows = new JavaScriptSerializer().Deserialize<Release[]>(client.DownloadString(url));
+                if (rows == null || rows.Length == 0) throw new InvalidDataException("更新列表为空。");
+                return rows;
+            }
+        });
+    }
+    static string AssetUrl(AssetInfo asset, bool mirror) {
+        string prefix = "https://github.com/" + Repository + "/releases/download/";
+        if (asset.browser_download_url == null || !asset.browser_download_url.StartsWith(prefix, StringComparison.Ordinal))
+            throw new InvalidDataException("未知的发布地址。");
+        string path = asset.browser_download_url.Substring(prefix.Length);
+        var parts = path.Split('/');
+        if (parts.Length != 2 || parts[1] != asset.name || (asset.name != Asset && asset.name != "compatibility.json"))
+            throw new InvalidDataException("无效的附件地址。");
+        ParseTag(parts[0]);
+        return mirror ? MirrorRoot + path : asset.browser_download_url;
+    }
+    public static byte[] VerifiedBytes(AssetInfo asset, long limit, Action<int> progress = null) {
+        if (asset.size < 1 || asset.size > limit) throw new InvalidDataException("附件大小无效。");
+        return FromSources(delegate(bool mirror) {
+            using (var client = Connect())
+            using (var input = client.OpenRead(AssetUrl(asset, mirror)))
+            using (var hash = System.Security.Cryptography.SHA256.Create()) {
+                var data = new byte[(int)asset.size];
+                int previous = -1;
+                for (int offset = 0; offset < data.Length;) {
+                    int count = input.Read(data, offset, Math.Min(65536, data.Length - offset));
+                    if (count == 0) throw new EndOfStreamException();
+                    offset += count;
+                    int percent = (int)(100L * offset / data.Length);
+                    if (progress != null && previous != percent) { progress(percent); previous = percent; }
+                }
+                if (input.ReadByte() != -1 || "sha256:" + BitConverter.ToString(hash.ComputeHash(data)).Replace("-", "").ToLowerInvariant() != asset.digest)
+                    throw new InvalidDataException("更新附件校验失败。");
+                return data;
+            }
+        });
+    }
     static readonly string LocalBundle = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".."));
     public class AssetInfo { public string name, digest, browser_download_url; public long size; }
     public class Release { public string tag_name; public bool draft, prerelease; public AssetInfo[] assets; }
@@ -49,8 +104,8 @@ public static class SteamLauncher {
         return client;
     }
     public static Release Latest() {
-        using (var client = Connect()) return new JavaScriptSerializer().Deserialize<Release>(
-            client.DownloadString("https://api.github.com/repos/" + Repository + "/releases/latest"));
+        return Catalog().Where(r => !r.draft && !r.prerelease && (r.tag_name ?? "").StartsWith("coop-v"))
+            .OrderByDescending(r => ParseTag(r.tag_name)).First();
     }
     public static void VerifyArchive(string archive, AssetInfo asset) {
         if (new FileInfo(archive).Length != asset.size || "sha256:" + CoopLocalBuilder.HashFile(archive) != asset.digest)
@@ -100,7 +155,7 @@ public static class SteamLauncher {
                 Directory.CreateDirectory(temp);
                 string zip = Path.Combine(temp, Asset);
                 status.Report("正在下载并校验联机版 " + target + "…");
-                using (var client = Connect()) client.DownloadFile(asset.browser_download_url, zip);
+                File.WriteAllBytes(zip, VerifiedBytes(asset, 64 * 1024 * 1024));
                 VerifyArchive(zip, asset);
                 bundle = Path.Combine(temp, "bundle");
                 ZipFile.ExtractToDirectory(zip, bundle);

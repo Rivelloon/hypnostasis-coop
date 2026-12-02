@@ -158,14 +158,12 @@ public static class SteamBridgeWorker {
         if(File.Exists(Path.Combine(Path.GetDirectoryName(game),".hypnostasis-coop-steam.json")))SteamCoopInstaller.Uninstall(game,log);
         log("已移除 Steam 联机启动入口，恢复原启动选项。存档未修改；维护缓存保留供重新安装复用。");
     }
-    public static SteamLauncher.Release[] Releases() {using(var c=SteamLauncher.Connect())return Json().Deserialize<SteamLauncher.Release[]>(c.DownloadString("https://api.github.com/repos/Rivelloon/hypnostasis-coop/releases?per_page=100"));}
+    public static SteamLauncher.Release[] Releases() {return SteamLauncher.Catalog();}
     public static Compatibility CompatibilityFor(SteamLauncher.Release r) {
         var asset=(r.assets??new SteamLauncher.AssetInfo[0]).SingleOrDefault(x=>x.name==CompatibilityAsset);if(asset==null)return null;
         string url="https://github.com/Rivelloon/hypnostasis-coop/releases/download/"+r.tag_name+"/"+CompatibilityAsset;
         if(asset.browser_download_url!=url || asset.size<1 || asset.size>16384)throw new IOException("兼容信息无效。");
-        byte[] bytes;using(var c=SteamLauncher.Connect())bytes=c.DownloadData(url);
-        string digest;using(var h=System.Security.Cryptography.SHA256.Create())digest="sha256:"+BitConverter.ToString(h.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
-        if(bytes.Length!=asset.size || digest!=asset.digest)throw new IOException("兼容信息校验失败。");
+        byte[] bytes=SteamLauncher.VerifiedBytes(asset,16384);
         var m=Json().Deserialize<Compatibility>(Utf8.GetString(bytes));if(m.release_tag!=r.tag_name || !System.Text.RegularExpressions.Regex.IsMatch(m.original_sha256??"","^[0-9a-f]{64}$"))throw new IOException("兼容信息版本不一致。");return m;
     }
     public static void Extract(string zip,string target) {
@@ -173,7 +171,7 @@ public static class SteamBridgeWorker {
         using(var z=ZipFile.OpenRead(zip)) {long total=0;var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var e in z.Entries){if(e.FullName.EndsWith("/"))continue;total+=e.Length;if(total>128*1024*1024 || !names.Add(e.FullName))throw new IOException("更新包文件清单异常。");string dest=Child(target,e.FullName);Directory.CreateDirectory(Path.GetDirectoryName(dest));e.ExtractToFile(dest,false);}}
     }
     public static Active Update(string root,string game,Action<string> log) {
-        return UpdateCore(root,game,log,Releases,CompatibilityFor,delegate(SteamLauncher.AssetInfo asset,string zip){using(var c=SteamLauncher.Connect())c.DownloadFile(asset.browser_download_url,zip);});
+        return UpdateCore(root,game,log,Releases,CompatibilityFor,delegate(SteamLauncher.AssetInfo asset,string zip){File.WriteAllBytes(zip,SteamLauncher.VerifiedBytes(asset,64*1024*1024));});
     }
     // Transport is injectable for isolated real-archive/build tests. Production
     // always uses the fixed public GitHub endpoints above; no user URL overrides.

@@ -1,12 +1,14 @@
 extends "res://scripts/coop/full_campaign_material_fixture.gd"
 ## PRIVATE: authored maps/puzzles; declared teleport and input-key fixtures.
-## No authored puzzle flags or completion records are written by this driver.
+## Card legacy-save coverage explicitly restores historical cards/receipts;
+## reader fixtures use original scripts outside the authored world/doors.
 const APARTMENT := "res://scenes/apartment/apartment1.scn"
 const CARD_MAP := "res://scenes/slaughterhouse/slaughterhouse2.scn"
 var mode := ""
 var rows: Dictionary={}
 var scene := ""
 var old_context := ""
+var card_reader_results: Dictionary={}
 func _ready() -> void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	started=Time.get_ticks_msec()
@@ -37,12 +39,24 @@ func act(action: String,value: int=0) -> void:
 		"near_card":floor_near(source())
 		"card":
 			source().emit("touch")
-			source().selected_level=value
+			source().interact(15)
 			for c in source().correct_password:source().enter_password(c)
 		"wrong":
 			source().emit("touch")
+			source().interact(15)
 			for c in "!!!!!!":source().enter_password(c)
 		"card_fixture":Util.Player().give_item("security_keycard_lv1")
+		"legacy_card_fixture":
+			# Host-only isolated inventory provenance, not a new level 3 upgrade.
+			if multiplayer.is_server():
+				print("CARD_LEGACY_FIXTURE replace level 2 with historical level 3")
+				Util.Player().remove_item("security_keycard_lv2")
+				Util.Player().give_item("security_keycard_lv3")
+				session().get_node("SharedProgress")._flush_local(Util.Player())
+		"legacy_receipts_fixture":
+			print("CARD_LEGACY_FIXTURE load historical selected_level and receipts ",value)
+			source().load_vars({"correct_password":source().correct_password,"selected_level":3,"_coop_reward_receipts":{"2":true,"3":true} if value==3 else {}})
+		"card_readers":probe_card_readers()
 		"die":Util.Player().set_health(0);Util.Player().die()
 		"remember":old_context=source().get_node("CoopRewardTransaction").context()
 		"stale":
@@ -58,6 +72,7 @@ func act(action: String,value: int=0) -> void:
 func inspect() -> void:
 	var s=source()
 	var row={"state":s.coop_reward_state(),"busy":s.get_node("CoopRewardTransaction").is_busy(),"context":s.get_node("CoopRewardTransaction").context(),"keys":session().get_node("SharedProgress")._read_keychain(Util.Player()),"tablet":item_count("small_tablet_rabbit"),"drops":tablets().size()}
+	row.card_readers=card_reader_results.duplicate(true)
 	var tx=s.get_node("CoopRewardTransaction")
 	# Base ready() also checks a host-only initial-checkpoint flag; clients
 	# leave that flag set. Use the actual per-endpoint product readiness here.
@@ -178,11 +193,66 @@ func card_party_ready() -> bool:
 		await delay(.1)
 	print("CARD_READINESS_FAILED ",JSON.stringify(rows))
 	return check(false,"all peers accepted authoritative card state and idle generation")
+func probe_card_readers() -> void:
+	card_reader_results.clear()
+	var donor: LockCardReader=null
+	for node in Util.World().find_children("*","Node3D",true,false):
+		if node is LockCardReader:donor=node;break
+	if donor==null:return
+	# Reuse the real reader script/material with a real DoorTeleport target.
+	# Keep these nodes under the private driver so no authored door is unlocked.
+	for level in [1,2]:
+		print("CARD_READER_FIXTURE_BEGIN ",role," level=",level," script=",donor.get_script().resource_path)
+		var door=DoorTeleport.new()
+		door.name="CardReaderFixture%d_%d" % [level,get_child_count()]
+		door.persist=false
+		door.is_locked=true
+		var reader: LockCardReader=donor.get_script().new()
+		reader.name="Reader"
+		reader.keycard_name="security_keycard_lv%d" % level
+		reader.locked=true
+		# Copy only the required visual resources, not live-node signal bindings.
+		var mesh=MeshInstance3D.new()
+		mesh.name="Cube_003"
+		mesh.mesh=donor.mesh.mesh
+		mesh.set_surface_override_material(1,donor.mesh.get_surface_override_material(1))
+		reader.add_child(mesh)
+		reader.light_unlocked=SpotLight3D.new()
+		reader.light_locked=SpotLight3D.new()
+		reader.add_child(reader.light_unlocked)
+		reader.add_child(reader.light_locked)
+		door.add_child(reader)
+		door.lock=reader
+		add_child(door)
+		reader.remove_from_group("Persist")
+		reader.set_disabled(true)
+		reader.interact()
+		var disabled_kept=reader.locked and door.is_locked
+		reader.set_disabled(false)
+		reader.interact()
+		card_reader_results[str(level)]={"disabled_kept":disabled_kept,"reader_unlocked":not reader.locked,"door_unlocked":not door.is_locked,"green_light":reader.light_unlocked.visible,"red_light":reader.light_locked.visible}
+		print("CARD_READER_FIXTURE_DONE ",role," level=",level," result=",JSON.stringify(card_reader_results[str(level)]))
+		# The MP reader's NetSounds watcher and sound creation are deferred and
+		# capture this reader. Keep these four tiny non-Persist fixtures alive
+		# under the private driver until exit, rather than freeing their captures.
+func verify_card_readers(label: String,level_owned: int) -> bool:
+	act.rpc("card_readers")
+	if not await gather(label):return false
+	for row in rows.values():
+		check(row.card_readers.size()==2,"both original card reader fixtures exist "+label)
+		for level in [1,2]:
+			var result: Dictionary=row.card_readers.get(str(level),{})
+			var allowed=level<=level_owned
+			check(result.get("disabled_kept",false),"powered-off reader keeps door locked "+label+" level "+str(level))
+			check(result.get("reader_unlocked")==allowed and result.get("door_unlocked")==allowed and result.get("green_light")==allowed and result.get("red_light")== (not allowed),"original card reader access and door/lights agree "+label+" level "+str(level))
+	clear_dialogue.rpc()
+	return not failed
 func run_card() -> void:
 	act.rpc("near_card");send(int(roster[1]),"card_fixture");await delay(2)
 	clear_dialogue.rpc()
 	if not await gather("initial_key"):finish(false);return
 	for row in rows.values():check(row.keys.get("security_keycard_lv1",0)==1,"shared initial card")
+	if not await verify_card_readers("level1_access",1):finish(false);return
 	if not await save_group(0):finish(false);return
 	send(int(roster[1]),"card",2)
 	if not check(await until(func():return source().get_node("CoopRewardTransaction").is_busy(),4),"upgrade begins before interruption"):finish(false);return
@@ -205,15 +275,36 @@ func run_card() -> void:
 	if not await save_group(1) or not await restore_group(1,scene):finish(false);return
 	act.rpc("near_card");await delay(.6)
 	if not await card_party_ready():finish(false);return
-	act.rpc("card",3)
+	act.rpc("card")
 	if not await settled_after():finish(false);return
-	if not await gather("lv3"):finish(false);return
-	for row in rows.values():check(row.keys.get("security_keycard_lv3",0)==1 and not row.keys.has("security_keycard_lv2"),"competing upgrades produce one shared level3 card")
+	if not await gather("repeat_lv2"):finish(false);return
+	for row in rows.values():check(row.keys.get("security_keycard_lv2",0)==1 and not row.keys.has("security_keycard_lv1") and not row.keys.has("security_keycard_lv3") and row.state.receipts.has("2") and not row.state.receipts.has("3"),"competing repeat upgrades retain one shared level2 card")
+	check(not source().coop_reward_quote(1,"upgrade",{"password":source().correct_password,"level":3}).get("ok",false),"host rejects removed level3 upgrade request")
 	if not await save_group(2) or not await restore_group(2,scene):finish(false);return
 	act.rpc("near_card");await delay(.6)
 	if not await card_party_ready():finish(false);return
-	act.rpc("card",3)
+	act.rpc("card")
 	if not await settled_after():finish(false);return
-	if not await gather("restored_lv3"):finish(false);return
-	for row in rows.values():check(row.keys.get("security_keycard_lv3",0)==1 and row.state.receipts.has("2") and row.state.receipts.has("3"),"card and both receipts survive same-map load/retry")
+	if not await gather("restored_lv2"):finish(false);return
+	for row in rows.values():check(row.keys.get("security_keycard_lv2",0)==1 and not row.keys.has("security_keycard_lv1") and not row.keys.has("security_keycard_lv3") and row.state.receipts.has("2") and not row.state.receipts.has("3"),"level2 card and receipt survive same-map load/retry without level3")
+	var legacy_password: String=source().correct_password
+	send(1,"legacy_card_fixture")
+	act.rpc("legacy_receipts_fixture",3)
+	await delay(2)
+	if not await gather("legacy_lv3_fixture"):finish(false);return
+	for row in rows.values():check(row.keys.get("security_keycard_lv3",0)==1 and not row.keys.has("security_keycard_lv1") and not row.keys.has("security_keycard_lv2") and row.state.receipts=={"2":true,"3":true},"declared legacy level3 card and historical receipts installed on every endpoint")
+	if not await save_group(3) or not await restore_group(3,scene):finish(false);return
+	act.rpc("near_card");await delay(.6)
+	if not await card_party_ready():finish(false);return
+	act.rpc("card")
+	if not await settled_after():finish(false);return
+	if not await gather("restored_legacy_lv3"):finish(false);return
+	for row in rows.values():check(row.keys.get("security_keycard_lv3",0)==1 and not row.keys.has("security_keycard_lv1") and not row.keys.has("security_keycard_lv2") and row.state.receipts=={"2":true,"3":true} and row.state.password==legacy_password,"historical level3 card/password/both receipts survive load and retry without downgrade")
+	if not await verify_card_readers("legacy_level3_access",3):finish(false);return
+	# Pre-adapter saves can own level 3 without any co-op reward receipts.
+	act.rpc("legacy_receipts_fixture",0)
+	send(int(roster[1]),"card")
+	if not await settled_after():finish(false);return
+	if not await gather("legacy_lv3_without_receipts"):finish(false);return
+	for row in rows.values():check(row.keys.get("security_keycard_lv3",0)==1 and not row.keys.has("security_keycard_lv1") and not row.keys.has("security_keycard_lv2") and row.state.receipts.is_empty(),"legacy level3 without receipts cannot mint a lower card or upgrade receipt")
 	finish(not failed)

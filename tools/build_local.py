@@ -10,11 +10,11 @@ import json
 from pathlib import Path
 import struct
 
-EXPECTED_SHA256 = "3ca3ea8028b3f9ce249a489c114efb84cbd7c28f717667dffc8d8965dae3127a"
-GAME_BUILD = "27020976"
+EXPECTED_SHA256 = "89853e33f5c2a64f7239d8646f7de8c8a6ad93e032500cdab845b50e4a717509"
+GAME_BUILD = "27079425"
 MANIFEST_RESOURCE = "coop_build_manifest.json"
 ROOT = Path(__file__).resolve().parents[1]
-INDEX_SHA256 = "efe4da58f72951744b671a38366e0f2e8f74883cda62c1b6a30e92af2dcca598"
+INDEX_SHA256 = "13fac028db7d11090c14b34d6b1c244b002c92b30743cfae73b1339b2a2df147"
 
 def align(n: int, unit: int = 16) -> int:
     return (n + unit - 1) // unit * unit
@@ -51,7 +51,7 @@ def hash_prefix(source, size: int) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", type=Path, required=True, help="Your own installed original hypnostasis.exe")
-    ap.add_argument("--index", type=Path, default=ROOT / "metadata/game-index-27020976.json")
+    ap.add_argument("--index", type=Path, default=ROOT / "metadata/game-index-27079425.json")
     ap.add_argument("--runtime", type=Path, default=ROOT / ".local/runtime")
     ap.add_argument("--patch", type=Path, default=ROOT / "patch")
     args = ap.parse_args()

@@ -1,0 +1,75 @@
+{
+  "release_tag": "coop-v1.0.9",
+  "game_build": "27079425",
+  "status": "VALIDATED_READY_TO_PUBLISH",
+  "assets": {
+    "compatibility.json": {
+      "local_path": ".local/release-v109/release/compatibility.json",
+      "size": 158,
+      "sha256": "23349f0ebc4efafdfc69640a4af0c2447be7ac12a8e55cd5da2a2a768c7955d4"
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "local_path": ".local/release-v109/release/Hypnostasis-Coop-Steam-Windows.zip",
+      "size": 1645287,
+      "sha256": "b96d2da7ed40b8f63962774aa0b1a2a87747fd44271fb930fb568b6310e38d62"
+    }
+  },
+  "validation": "metadata/integration-27079425.json",
+  "release_validation": "docs/game/Steam27079425与联机1.0.9适配验收.md",
+  "save_schema_changed": false,
+  "disabled_upstream_features": [
+    "salt automatic save",
+    "sulfur shop"
+  ],
+  "real_install_modified": false,
+  "real_save_modified": false,
+  "desktop_zip": "Hypnostasis联机Mod_Steam安装版_v1.0.9_20261202.zip",
+  "installation": {
+    "pass": true,
+    "evidence": ".local/release-v109/install-c/result.json",
+    "checks": 22,
+    "result_sha256": "9f7c14eb4d475caa98d28837a90675cf96a927dcbb54bb103a3d7abe8dba9e78",
+    "active_release": "coop-v1.0.9",
+    "pack_sha256": "9003221e0f5d72733e291e986392a63c75d00eb38571e69573dfab8d749c67ce",
+    "actual_steam_ui": false
+  },
+  "previous_worker_upgrade": {
+    "pass": true,
+    "evidence": ".local/release-v109/upgrade-c/result.json",
+    "checks": 24,
+    "result_sha256": "274a5a1d135328e9103c9df5f77f214f794876b0d55453178a600e1c5a4020c4",
+    "active_release": "coop-v1.0.9",
+    "pack_sha256": "9003221e0f5d72733e291e986392a63c75d00eb38571e69573dfab8d749c67ce",
+    "actual_steam_ui": false,
+    "previous_release": "coop-v1.0.8",
+    "original_game_changed": true
+  },
+  "package_verification": {
+    "pass": true,
+    "files": 232,
+    "product_files": 212,
+    "pack_sha256": "9003221e0f5d72733e291e986392a63c75d00eb38571e69573dfab8d749c67ce",
+    "zip_sha256": "b96d2da7ed40b8f63962774aa0b1a2a87747fd44271fb930fb568b6310e38d62",
+    "contains_saves": false
+  },
+  "preliminary_runs": {
+    "A": "source compiled; LAN refused due to old ModVersion current-build constants, before loading save",
+    "B_installer": "superseded by final C after ModVersion correction",
+    "gameplay": "A handshake constant mismatch corrected; B card-only private fixture lifecycle crash corrected in C; all 10 selected scopes accepted across identical B/C products."
+  },
+  "cleanup_note": "An automatic approval review rejected deletion of a superseded isolated original EXE (blocked by policy). Retained; no product effect.",
+  "tooling": {
+    "pass": true,
+    "tests": 10,
+    "release_consistency_checks": 13,
+    "initial_failures": "Driver manifest and authorized product baseline were not yet advanced during first tooling probe; final frozen manifest/baseline passes."
+  },
+  "gameplay_validation": {
+    "selected_cases": 10,
+    "accepted_cases": 10,
+    "assertions": 1282,
+    "loaded_scripts": 299,
+    "same_product_inputs": 212,
+    "evidence": "metadata/integration-27079425.json"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "label": "port-27079425-card-three",
+  "scope": "Three-peer card upgrades: guest level2, interrupted delay, wrong password, competing level3, save fences and reload/idempotence. Isolated actual map reward transactions, authored callback stimuli, declared position/input inventory; concurrency, ACK loss, rollback and save fences. Not natural campaign or cross-PC.",
+  "port": 27103,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--reward-mechanisms=card",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "reward-card-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "reward-card-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "reward-card-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/reward_mechanisms_case.gd",
+    "scripts/coop/reward_transaction_fault.gd"
+  ],
+  "historical_case": "reward-card-3-26923420-a",
+  "prepared_from": "tests/cases/26923420/reward-card-3-26923420-a.json",
+  "prepared_for_game_build": "27079425",
+  "prepared_status": "NOT_RUN_REQUIRES_REVIEWED_CASE_AND_FINAL_RUNTIME"
+}

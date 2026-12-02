@@ -86,6 +86,7 @@ func _draw_granted(symbol: Symbol) -> void :
 	if multiplayer.is_server():
 		_claimed_by = 0
 		_session().scene_rpc(self, "_net_drawn", [int(drawn_symbol)])
+		ensure_sulfur_stock()
 	else:
 		_session().host_rpc(self, "_report_drawn", [int(drawn_symbol)])
 
@@ -104,6 +105,7 @@ func _report_drawn(symbol: int) -> void :
 	for id in _session().peers_in_scene():
 		if id != from:
 			_net_drawn.rpc_id(id, symbol)
+	ensure_sulfur_stock()
 
 @rpc("authority", "call_remote", "reliable")
 func _net_drawn(symbol: int) -> void :
@@ -121,6 +123,52 @@ func _show_drawn(symbol: Symbol) -> void :
 func _on_peer_entered_scene(id: int) -> void :
 	if multiplayer.is_server() and drawn_symbol != Symbol.NONE:
 		_net_drawn.rpc_id(id, int(drawn_symbol))
+		if ensure_sulfur_stock():
+			_net_sulfur_stock.rpc_id(id, _sulfur_stock_list())
+
+
+
+
+
+func ensure_sulfur_stock() -> bool:
+	var s: = _session()
+	if s == null or not s.is_online():
+		return super ()
+	if not SULFUR_SHOP_ENABLED or drawn_symbol != Symbol.SULFUR or pre_drawn_symbol != Symbol.NONE:
+		return false
+	if not multiplayer.is_server():
+		return not _sulfur_stock.is_empty()
+	var before: = _sulfur_stock_list()
+	var stocked: = super ()
+	if _sulfur_stock_list() != before:
+		s.scene_rpc(self, "_net_sulfur_stock", [_sulfur_stock_list()])
+	return stocked
+
+@rpc("authority", "call_remote", "reliable")
+func _net_sulfur_stock(items: Array) -> void :
+	_set_sulfur_stock(items)
+	_reopen_sulfur_shop()
+
+
+
+func update_shop(item_name: String, new_limit: int) -> void :
+	super (item_name, new_limit)
+	var s: = _session()
+	if s and s.is_online():
+		s.scene_rpc(self, "_net_sulfur_bought", [item_name])
+
+@rpc("any_peer", "call_remote", "reliable")
+func _net_sulfur_bought(item_name: String) -> void :
+	if _sulfur_stock.has(item_name):
+		super.update_shop(item_name, maxi(0, int(_sulfur_stock[item_name]["limit"]) - 1))
+		_reopen_sulfur_shop()
+
+
+func _reopen_sulfur_shop() -> void :
+	var hud = Util.HUD()
+	if hud and hud.is_shop_open() and hud._shop_owner == self:
+		hud.toggle_shop()
+		hud.toggle_shop()
 
 func _tell_already_drawn() -> void :
 	Util.simple_message("MP_CIRCLE_ALREADY_DRAWN")

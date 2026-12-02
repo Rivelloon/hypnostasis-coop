@@ -49,10 +49,8 @@ func action(code: String, path: String = "", serial: int = 0) -> void:
 		"fault_install":
 			preload("res://scripts/mp/session/mp_scripts.gd").swap_script(service(), load("res://scripts/coop/boss_loot_fault.gd"))
 		"contracts":
-			var projection = load("res://scripts/effects/sulfur_projection.gd").new()
-			projection._consider_node(n)
-			check(projection._treasures.has(n.get_instance_id()), "sulfur projection recognizes MP antique chest")
-			projection.free()
+			check(Identity.has(n, "res://scripts/props/prop_antique_chest.gd"), "source identity recognizes MP antique chest")
+			check(not TransformationCircle.SALT_AUTOSAVE_ENABLED and not TransformationCircle.SULFUR_SHOP_ENABLED, "upstream experimental circle features remain disabled")
 		"terminal_replay":
 			if not multiplayer.is_server():
 				var before = n._health
@@ -234,7 +232,7 @@ func update_action(code: String, origin_path: String, target_path: String) -> vo
 		origin.drawn_symbol = TransformationCircle.Symbol.SULFUR
 		target.drawn_symbol = TransformationCircle.Symbol.VERDIGRIS
 		origin.set_state(); target.set_state()
-		p.global_position = origin.global_position + Vector3(0, 1, 0)
+		p.global_position = target.global_position + Vector3(0, 1, 0)
 		p.set_physics_process(false); p.set_sanity(100)
 		for symbol in [TransformationCircle.Symbol.SULFUR, TransformationCircle.Symbol.VERDIGRIS, TransformationCircle.Symbol.AETHER]:
 			p.alchemy_symbols[symbol] = true # pre-existing knowledge fixture; no first-learning tutorial
@@ -244,26 +242,24 @@ func update_action(code: String, origin_path: String, target_path: String) -> vo
 		check(Cursor.has_method("drive_stick_pointer") and p.inventory.has_method("get_tab_focus_target"), "upstream controller inventory interfaces retained")
 	elif code == "down": p.die()
 	elif code == "use":
-		var projection = load("res://scripts/effects/sulfur_projection.gd").new(origin)
-		p.add_child(projection)
-		projection._move_view_to(target) # direct route fixture, real camera/action/cost/save below
-		print("UPDATE_REMOTE before=",p.get_sanity()," symbol=",target.drawn_symbol," knowledge=",p.alchemy_symbols," action=",projection._remote_action(target)," origin=",origin_path," target=",target_path)
-		projection._use_remote()
-		print("UPDATE_REMOTE after=",p.get_sanity()," screen=",p.hud.save_screen.visible)
-		check(is_equal_approx(p.get_sanity(), 70), "remote action costs only caller 30 sanity")
-		check(p.hud.save_screen.visible and saves().altar_source_path() == target_path, "remote action opens original save UI")
+		# The upstream projection was removed; exercise the live Verdigris entry.
+		var sanity_before: float = p.get_sanity()
+		target.emit("save_game")
+		check(is_equal_approx(p.get_sanity(), sanity_before), "ordinary altar save does not charge sanity")
+		check(p.hud.save_screen.visible and saves().altar_source_path() == target_path, "original altar action opens save UI")
 		await delay(1.0)
 		clear_dialogue()
-		print("UPDATE_SAVE source=",saves().altar_source_path()," origin=",saves()._remote_origin_path(saves().altar_source_path())," pos=",p.global_position," busy=",saves()._inventory_busy())
+		print("UPDATE_SAVE source=",saves().altar_source_path()," pos=",p.global_position," busy=",saves()._inventory_busy())
 		saves().save(3, func(_header, error):
 			print("UPDATE_SAVE_RESULT ",error)
-			check(error in ["", "revival_restore"], "remote whole-party save commits")
+			check(error in ["", "revival_restore"], "altar whole-party save commits")
 			if multiplayer.is_server(): update_reply.assign([error])
 			else: update_result.rpc_id(1, error)
 		, saves().altar_source_path())
 	elif code == "revived":
-		check(not p._dead and p.alive(), "remote checkpoint restores alive player")
-		check(not p.is_in_sulfur_projection(), "projection not resurrected by save")
+		check(not p._dead and p.alive(), "altar checkpoint restores alive player")
+		check(not TransformationCircle.SALT_AUTOSAVE_ENABLED and not TransformationCircle.SULFUR_SHOP_ENABLED, "new circle features remain disabled after restore")
+		check(p.get_node_or_null("SaltAutosave") == null, "checkpoint does not start disabled salt autosave")
 
 func update_features() -> void:
 	var scene := "res://scenes/apartment/apartment1.scn"
@@ -281,9 +277,9 @@ func update_features() -> void:
 		clear_dialogue.rpc()
 		await until(quiet, 10)
 		var life = session().get_node("PartyLife")
-		check(not life.altar_context(actor, target, origin).is_empty(), "host validates remote source for either actor")
-		check(life.altar_context(actor, target, "../../bad").is_empty(), "invalid remote origin rejected")
-		check(life.altar_context(actor, target, target).is_empty(), "non-sulfur origin rejected")
+		check(not life.altar_context(actor, target).is_empty(), "host validates ordinary altar for either actor")
+		check(life.altar_context(actor, "../../bad").is_empty(), "invalid altar path rejected")
+		check(life.altar_context(actor, origin).is_empty(), "non-Verdigris altar rejected")
 		var victim: int = roster[1] if actor == 1 else 1
 		if victim == 1: update_action("down", origin, target)
 		else: update_action.rpc_id(victim, "down", origin, target)
@@ -292,9 +288,9 @@ func update_features() -> void:
 		var old = weakref(Util.World())
 		if actor == 1: update_action("use", origin, target)
 		else: update_action.rpc_id(actor, "use", origin, target)
-		if not check(await until(func(): return not update_reply.is_empty(), 35), "remote save callback resolves"): return
+		if not check(await until(func(): return not update_reply.is_empty(), 35), "altar save callback resolves"): return
 		if not update_reply[0] in ["", "revival_restore"]: return
-		if not check(await until(func(): return ready(scene) and Util.World() != old.get_ref(), 65), "remote revival restores complete party world"): return
+		if not check(await until(func(): return ready(scene) and Util.World() != old.get_ref(), 65), "altar revival restores complete party world"): return
 		update_action.rpc("revived", origin, target)
 		await delay(.5)
 

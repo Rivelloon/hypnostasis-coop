@@ -505,7 +505,7 @@ func late_join() -> void:
 		await delay(.3)
 	var admitted=session().peers_in_scene().size()>=2
 	event("late_last_pair",last_active)
-	for resource in ["res://entities/npc/amalgam.tscn","res://scripts/npc/amalgam.gd","res://scripts/npc/devourer.gd"]:
+	for resource in ["res://entities/npc/amalgam.tscn","res://scripts/npc/amalgam.gd"]:
 		var uid=ResourceLoader.get_resource_uid(resource)
 		event("asset_uid",[resource,ResourceUID.id_to_text(uid) if uid>=0 else "unresolved"])
 	event("late_arrival",[admitted,session().peers_in_scene().size(),saves()._anyone_arriving(),saves()._travel_busy()])

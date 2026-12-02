@@ -207,6 +207,9 @@ var alchemy_symbols: Dictionary[TransformationCircle.Symbol, bool] = {}
 var last_drawn_symbol: TransformationCircle.Symbol = TransformationCircle.Symbol.NONE
 
 
+var sulfur_shops_opened: int = 0
+
+
 
 
 var _attunement_effects_explained: Dictionary[TransformationCircle.Symbol, bool] = {}
@@ -218,9 +221,6 @@ var _sanity: int = MAX_SANITY
 var _stamina: float = 100.0
 var _mouse_input: Vector2
 var _frozen: bool = false
-
-
-var _sulfur_projection: Node = null
 var _invincible: bool = false
 var _no_room_to_move: bool = false
 var _can_play_footstep: bool = false
@@ -1247,12 +1247,6 @@ func _process(delta) -> void :
 				_use()
 		return
 
-
-	if is_in_sulfur_projection():
-		set_crosshair(CrosshairDisplay.NONE)
-		_reload_pad_holding = false
-		return
-
 	if !hand_animating and weapon and !_is_sprinting and !weapon.in_sprint_anim():
 		if Input.is_action_just_pressed("fire1"):
 			if weapon.clip1() <= 0 and !weapon.is_melee and !weapon.is_reloading() and !(weapon is WeaponThrowable):
@@ -1805,15 +1799,6 @@ func _physics_process(delta) -> void :
 		cam.global_rotation.x = lerp_angle(cam.global_rotation.x, _focus_object.global_rotation.x, delta * 10)
 		cam.global_rotation.y = lerp_angle(cam.global_rotation.y, _focus_object.global_rotation.y, delta * 10)
 		cam.global_rotation.z = lerp_angle(cam.global_rotation.z, _focus_object.global_rotation.z, delta * 10)
-		return
-
-
-
-	if is_in_sulfur_projection():
-		velocity.x = 0
-		velocity.z = 0
-		velocity.y -= gravity * delta
-		move_and_slide()
 		return
 
 
@@ -2506,17 +2491,6 @@ func unfreeze() -> void :
 		return
 	_frozen = false
 
-func set_sulfur_projection(sight: Node) -> void :
-	_sulfur_projection = sight
-
-
-func clear_sulfur_projection(sight: Node) -> void :
-	if _sulfur_projection == sight:
-		_sulfur_projection = null
-
-func is_in_sulfur_projection() -> bool:
-	return _sulfur_projection != null and is_instance_valid(_sulfur_projection)
-
 func is_invincible() -> bool:
 	return _invincible
 
@@ -3000,7 +2974,12 @@ func die():
 					Util.change_to_scene("res://scenes/root.tscn")
 					Cursor.set_mode(Cursor.MODE_VISIBLE)
 			)
-			Util.multiple_messages([""], true, [event_load_game, event_main_menu], [tr("Load Game"), tr("Main Menu")])
+			var choices: Array[Event] = [event_load_game]
+			var choice_names: Array[String] = [tr("Load Game")]
+			TransformationCircle.SaltAutosave.add_death_choice(self, choices, choice_names)
+			choices.append(event_main_menu)
+			choice_names.append(tr("Main Menu"))
+			Util.multiple_messages([""], true, choices, choice_names)
 	)
 
 func die_despair():
@@ -3049,7 +3028,12 @@ func die_despair():
 					Util.change_to_scene("res://scenes/root.tscn")
 					Cursor.set_mode(Cursor.MODE_VISIBLE)
 			)
-			Util.multiple_messages([""], true, [event_load_game, event_main_menu], [tr("Load Game"), tr("Main Menu")])
+			var choices: Array[Event] = [event_load_game]
+			var choice_names: Array[String] = [tr("Load Game")]
+			TransformationCircle.SaltAutosave.add_death_choice(self, choices, choice_names)
+			choices.append(event_main_menu)
+			choice_names.append(tr("Main Menu"))
+			Util.multiple_messages([""], true, choices, choice_names)
 	)
 
 func add_knockback(dir: Vector3, force: int) -> void :
@@ -4250,6 +4234,8 @@ func save_vars(node_data):
 	node_data["_heart_lock_unlocked"] = _heart_lock_unlocked
 	node_data["_prophecy_vision_shown"] = _prophecy_vision_shown
 	node_data["last_drawn_symbol"] = last_drawn_symbol
+	node_data["sulfur_shops_opened"] = sulfur_shops_opened
+	TransformationCircle.SaltAutosave.save_to(self, node_data)
 
 
 
@@ -4265,6 +4251,8 @@ func load_vars(node_data):
 	if node_data.is_empty():
 		return
 	last_drawn_symbol = node_data.get("last_drawn_symbol", TransformationCircle.Symbol.NONE)
+	sulfur_shops_opened = int(node_data.get("sulfur_shops_opened", 0))
+	TransformationCircle.SaltAutosave.load_from(self, node_data)
 	_symbol_levels = {}
 	for key in node_data.get("_symbol_levels", {}):
 		_symbol_levels[int(key) as TransformationCircle.Symbol] = int(node_data["_symbol_levels"][key])

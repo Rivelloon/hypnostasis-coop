@@ -25,18 +25,29 @@ var touched: bool = false
 var event_luna_touch: EventEmit
 var event_attune: EventEmit
 var event_attune_confirm: EventEmit
-var event_sulfur_projection: EventEmit
+var event_sulfur_shop: EventShop
 var drawn_symbol: Symbol = Symbol.NONE
 static var sound_draw: AudioStream = load("res://sounds/player/draw.ogg")
 static var sound_drawn: AudioStream = load("res://sounds/player/drawn.ogg")
 
 
 
-const PROJECTION_ENABLED: bool = false
+
+const SULFUR_SHOP_ENABLED: bool = false
+const SulfurShop: = preload("res://scripts/sulfur_shop.gd")
+
+
+const SALT_AUTOSAVE_ENABLED: bool = false
+const SaltAutosave: = preload("res://scripts/salt_autosave.gd")
 
 
 
-const SULFUR_PROJECTION_PATH: String = "res://scripts/effects/sulfur_projection.gd"
+var _sulfur_stock: Dictionary = {}
+
+var _sulfur_attune_events: Dictionary[Symbol, EventEmit] = {}
+
+
+
 
 @onready var symbols: Dictionary[Symbol, Node] = {
 	Symbol.AETHER: $Symbols / AETHER, 
@@ -117,10 +128,11 @@ func _ready() -> void :
 	event_attune_confirm.target = self
 	event_attune_confirm.emit_string = "attune_confirm"
 	event_attune_confirm.persist = false
-	event_sulfur_projection = EventEmit.new()
-	event_sulfur_projection.target = self
-	event_sulfur_projection.emit_string = "sulfur_projection"
-	event_sulfur_projection.persist = false
+	event_sulfur_shop = EventShop.new()
+	event_sulfur_shop.shop_items = _sulfur_stock
+	event_sulfur_shop.shop_owner = self
+	event_sulfur_shop.currency = EventShop.SANITY
+
 
 
 	add_child(event_draw)
@@ -129,10 +141,13 @@ func _ready() -> void :
 	add_child(event_luna_touch)
 	add_child(event_attune)
 	add_child(event_attune_confirm)
-	add_child(event_sulfur_projection)
+	add_child(event_sulfur_shop)
 
 func emit(s: String) -> void :
 	if !Util.Player().alive():
+		return
+	if s.begins_with("sulfur_attune_to_"):
+		_attune_to(symbol_name_to_enum[s.trim_prefix("sulfur_attune_to_")])
 		return
 	match s:
 		"touch":
@@ -156,9 +171,9 @@ func emit(s: String) -> void :
 						triggers = [event_luna_touch]
 						names = [L10n.tr_msg("Teleport")]
 					Symbol.SULFUR:
-						if PROJECTION_ENABLED:
-							triggers = [event_sulfur_projection]
-							names = [L10n.tr_msg("Projection")]
+						if ensure_sulfur_stock():
+							triggers = [event_sulfur_shop]
+							names = [tr("Trade")]
 						else:
 							message = L10n.tr_msg("tc_no_more_symbols")
 
@@ -226,12 +241,6 @@ func emit(s: String) -> void :
 				)
 			Util.timer(Util.Player(), 0.6, func(): Util.Player().unfreeze())
 
-
-		"sulfur_projection":
-			if not PROJECTION_ENABLED or drawn_symbol != Symbol.SULFUR or Util.Player().is_in_sulfur_projection():
-				return
-			add_child(load(SULFUR_PROJECTION_PATH).new(self))
-
 		"attune":
 			if drawn_symbol == Symbol.NONE:
 				return
@@ -249,10 +258,13 @@ func emit(s: String) -> void :
 				Util.simple_message(L10n.tr_msg("tc_no_powder_attune"))
 				return
 			Util.Player().remove_item("powder_crimson")
-			Util.Player().last_drawn_symbol = drawn_symbol
-			Util.Player().sync_orb_stat_caps()
-			Util.screen_fade_in_out()
-			Util.timer(self, 1.0, func(): Util.simple_message(L10n.tr_msg("tc_attuned_success")))
+			_attune_to(drawn_symbol)
+
+func _attune_to(symbol: Symbol) -> void :
+	Util.Player().last_drawn_symbol = symbol
+	Util.Player().sync_orb_stat_caps()
+	Util.screen_fade_in_out()
+	Util.timer(self, 1.0, func(): Util.simple_message(L10n.tr_msg("tc_attuned_success")))
 
 func _on_area_effect_body_entered(body: Node3D) -> void:
 	if body == Util.Player() and _reminder_armed:
@@ -309,8 +321,10 @@ func draw_symbol(selected_symbol) -> void :
 					Util.Player().add_sanity(int(Util.Player().MAX_SANITY * SULFUR_DRAW_RESTORE_RATIO))
 					_remove_random_ailment(SULFUR_AILMENTS)
 					pages = [L10n.tr_msg("tc_drew_sulfur_0"), L10n.tr_msg("tc_drew_sulfur_restore"), L10n.tr_msg("tc_drew_sulfur_1"), L10n.tr_msg("tc_drew_sulfur_2")]
-					if PROJECTION_ENABLED:
-						pages.append(L10n.tr_msg("tc_drew_sulfur_projection"))
+					if ensure_sulfur_stock():
+						pages.append(L10n.tr_msg("tc_drew_sulfur_shop"))
+						pages.append(L10n.tr_msg("tc_sulfur_shop_ends_restore"))
+						page_end_event = event_sulfur_shop
 				Symbol.AETHER:
 					pages = [L10n.tr_msg("tc_drew_aether_0"), L10n.tr_msg("tc_drew_aether_1")]
 				Symbol.LUNA:
@@ -319,11 +333,124 @@ func draw_symbol(selected_symbol) -> void :
 					Util.Player().heal(Util.Player().MAX_HEALTH * SALT_DRAW_RESTORE_RATIO)
 					_remove_random_ailment(SALT_AILMENTS)
 					pages = [L10n.tr_msg("tc_drew_salt_0"), L10n.tr_msg("tc_drew_salt_1"), L10n.tr_msg("tc_drew_salt_2")]
+					if SaltAutosave.start(Util.Player()):
+						pages.append(L10n.tr_msg("tc_drew_salt_autosave"))
 			if attunement_text != "":
 				pages.append(attunement_text)
 			Util.multiple_messages(pages, false, [], [], page_end_event)
 	)
 
+
+
+
+
+func ensure_sulfur_stock() -> bool:
+	if not SULFUR_SHOP_ENABLED or drawn_symbol != Symbol.SULFUR or pre_drawn_symbol != Symbol.NONE:
+		return false
+	if _sulfur_stock.is_empty():
+		var items: Array = SulfurShop.roll(Util.Player().sulfur_shops_opened, _available_sulfur_services())
+		Util.Player().sulfur_shops_opened += 1
+		_set_sulfur_stock(items.map( func(item_name): return [item_name, 1]))
+	return not _sulfur_stock.is_empty()
+
+
+
+
+func _set_sulfur_stock(items: Array) -> void :
+	_sulfur_stock.clear()
+	for entry in items:
+		var item_name: = str(entry[0])
+		if SulfurShop.price_of(item_name) > 0:
+			_sulfur_stock[item_name] = {"price": SulfurShop.price_of(item_name), "limit": int(entry[-1])}
+
+func _sulfur_stock_list() -> Array:
+	var items: Array = []
+	for item_name in _sulfur_stock:
+		items.append([item_name, _sulfur_stock[item_name]["limit"]])
+	return items
+
+
+func _available_sulfur_services() -> Array[String]:
+	var drawn_here: = {}
+	for circle in get_tree().get_nodes_in_group("TransformationCircle"):
+		if not circle.is_queued_for_deletion():
+			drawn_here[circle.drawn_symbol] = true
+	var available: Array[String] = []
+	for service in SulfurShop.SERVICES:
+		var symbol: Symbol = symbol_name_to_enum.get(SulfurShop.SERVICES[service]["symbol"], Symbol.NONE)
+		if symbol != Symbol.NONE and drawn_here.has(symbol):
+			continue
+
+		if service == "sulfur_storage" and Util.get_simple_filename(Util.World()).begins_with("venue"):
+			continue
+
+		if service == "sulfur_attune" and Util.Player().alchemy_symbols.size() < 2:
+			continue
+		available.append(service)
+	return available
+
+
+func _has_sulfur_traded() -> bool:
+	return SULFUR_SHOP_ENABLED and _sulfur_stock.values().any( func(entry): return entry["limit"] <= 0)
+
+func _symbols_to_attune() -> Array[Symbol]:
+	var choices: Array[Symbol] = []
+	for symbol in Util.Player().alchemy_symbols:
+		if symbol != Util.Player().last_drawn_symbol:
+			choices.append(symbol)
+	return choices
+
+
+func can_buy_shop_item(item_name: String) -> bool:
+	var player = Util.Player()
+	match item_name:
+		"sulfur_heal":
+			if player.get_health() >= player.MAX_HEALTH and not SALT_AILMENTS.any( func(a): return player.has_status_effect(a)):
+				Util.simple_message(L10n.tr_msg("tc_sulfur_heal_not_needed"))
+				return false
+		"sulfur_attune":
+			if _symbols_to_attune().is_empty():
+				Util.simple_message(L10n.tr_msg("tc_currently_attuned"))
+				return false
+	return true
+
+
+
+func on_buy_shop_item(item_name: String) -> void :
+	match item_name:
+		"sulfur_save":
+			emit("save_game")
+		"sulfur_storage":
+			emit("open_storage")
+		"sulfur_heal":
+			Util.Player().heal(Util.Player().MAX_HEALTH * SALT_DRAW_RESTORE_RATIO)
+			_remove_random_ailment(SALT_AILMENTS)
+			Util.simple_message(L10n.tr_msg("tc_sulfur_healed"))
+		"sulfur_attune":
+			var choices: = _symbols_to_attune()
+			if choices.size() == 1:
+				_attune_to(choices[0])
+				return
+
+			var events: Array[Event] = []
+			var names: Array[String] = []
+			for symbol in choices:
+				var symbol_name: String = symbol_name_to_enum.find_key(symbol)
+				if not _sulfur_attune_events.has(symbol):
+					var event: = EventEmit.new()
+					event.target = self
+					event.emit_string = "sulfur_attune_to_" + symbol_name
+					event.persist = false
+					add_child(event)
+					_sulfur_attune_events[symbol] = event
+				events.append(_sulfur_attune_events[symbol])
+				names.append(L10n.tr_msg("tc_symbol_name_" + symbol_name.to_lower()))
+			Util.multiple_messages([L10n.tr_msg("tc_sulfur_attune_prompt")], true, events, names)
+
+
+func update_shop(item_name: String, new_limit: int) -> void :
+	if _sulfur_stock.has(item_name):
+		_sulfur_stock[item_name]["limit"] = new_limit
 
 
 static func salt_circle_under_player() -> TransformationCircle:
@@ -355,7 +482,7 @@ func _process(delta: float) -> void :
 	if drawn_symbol == Symbol.SULFUR:
 		if _effect_cooldown > 0:
 			_effect_cooldown -= delta
-		if _effect_cooldown <= 0 and player.get_sanity() <= 50 and area_effect.overlaps_body(player):
+		if _effect_cooldown <= 0 and player.get_sanity() <= 50 and area_effect.overlaps_body(player) and not _has_sulfur_traded():
 			_effect_cooldown = 0.2
 			player.add_sanity(1)
 	if drawn_symbol == Symbol.SALT:
@@ -412,6 +539,8 @@ func save_vars(node_data) -> void :
 		node_data["touched"] = touched
 		return
 	node_data["drawn_symbol"] = drawn_symbol
+	if not _sulfur_stock.is_empty():
+		node_data["sulfur_stock"] = _sulfur_stock_list()
 
 func load_vars(node_data) -> void :
 	if pre_drawn_symbol != Symbol.NONE:
@@ -422,4 +551,5 @@ func load_vars(node_data) -> void :
 		return
 
 	drawn_symbol = int(node_data.get("drawn_symbol", Symbol.NONE)) as Symbol
+	_set_sulfur_stock(node_data.get("sulfur_stock", []))
 	set_state()

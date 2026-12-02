@@ -1,6 +1,6 @@
 # 版本发布与回退
 
-玩家固定入口：[最新安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。当前稳定版 **coop-v1.0.8**，适配原游戏 **27020976**。
+玩家固定入口：[最新安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。当前稳定版 **coop-v1.0.9**，适配原游戏 **27079425**。
 
 ## 版本与更新协议
 
@@ -81,3 +81,11 @@ ZIP 内直接是 package.json、一键入口、patch 和 tools，不多套一层
 撤回玩法改动需发布更高版本号修复版，不将 Latest 指向低版并期待降级。旧版读新版存档需要另评估；不能将新修复过的档降级到仍含旧缺陷的版本；1.0.8 保留整体存档结构并增加可选压力修订标记。
 
 本轮证据：[Steam 入口验收](game/Steam持久启动入口验收-2026-11-29.md)、`metadata/steam-bridge-27020976.json`、`metadata/release-coop-v1.0.7.json`。1.0.5 的 Boss 修复与游戏适配、1.0.6 的以太仓库存档保护仍保留，不以本次启动器测试代替历史玩法验收。
+
+## 原游戏更新时的发行一致性
+
+更新原 EXE / 引擎 / 索引指纹后，运行 `python tools/check_repo.py --allow-product-changes`；当前检查会同时核对握手 `ModVersion`、`Util` 正式档识别、Python/C# 构建器、资源数量与安装器，不可只更新 `metadata/game-version.json`。旧原版识别条目继续保留用于迁移。
+
+跨原游戏版本回归用真实上一版 worker 和 active 记录，配合新版原 EXE；`tests/tools/SteamBridgeUpgradeTests.cs` 在游戏指纹改变时要求断网、无适配或坏包明确拒绝旧缓存，在同原游戏版本时才允许离线继续旧版。新 helper 成功后必须生成与一键安装相同的 PCK；失败时 active/worker 指针不得改变。最终公开发行后另用真实公开目录、兼容附件与 ZIP 验证一次，不能只写受控下载测试通过。
+
+原作未开启的实验机制保持其开关，先满足静态依赖和旧存档兼容，不用为它们另行扩展多人玩法。当前 27079425 的盐自动存档和硫磺商店均关闭。

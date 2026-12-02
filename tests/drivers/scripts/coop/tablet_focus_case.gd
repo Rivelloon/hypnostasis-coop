@@ -41,7 +41,7 @@ func act(action: String, arg: String) -> void:
 			check(p.alive() and p.eye.visible and p.weapon!=null,"living player with visible equipment before insertion")
 		"utility":
 			var previous: bool = p.is_utility_on
-			print("TABLET_UTILITY_BEFORE ",JSON.stringify({"on":previous,"equipment":str(p.equipment_slots_item_data[3]),"mode":p.process_mode,"ready":p._is_ready,"reading":p.is_reading_messages(),"focus":p.in_focus(),"weapon":str(p.weapon),"sulfur":p.is_in_sulfur_projection()}))
+			print("TABLET_UTILITY_BEFORE ",JSON.stringify({"on":previous,"equipment":str(p.equipment_slots_item_data[3]),"mode":p.process_mode,"ready":p._is_ready,"reading":p.is_reading_messages(),"focus":p.in_focus(),"weapon":str(p.weapon),"salt_autosave_enabled":TransformationCircle.SALT_AUTOSAVE_ENABLED}))
 			var press=InputEventAction.new(); press.action="utility"; press.pressed=true
 			Input.parse_input_event(press)
 			for frame in range(4): await get_tree().process_frame

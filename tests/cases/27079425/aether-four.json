@@ -1,0 +1,58 @@
+{
+  "label": "port-27079425-aether-four",
+  "scope": "27079425 actual Aether circle open_storage callback; personal storage and disabled online time-stop. Three authored circle nodes receive explicit two-spoke Luna fixture relations; original luna_touch callbacks and personal return data survive save/reload. Frozen combat, symbols/placement/material seeds are declared; no removed sulfur projection, natural route or mouse-visual acceptance.",
+  "port": 27105,
+  "timeout": 350,
+  "mute_audio": true,
+  "args": [
+    "--remote-aether-test",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "remote-aether-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "remote-aether-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "remote-aether-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "remote-aether-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/remote_aether_case.gd"
+  ],
+  "historical_case": "remote-aether-four-27020976",
+  "prepared_from": "tests/cases/27020976/remote-aether-four-27020976.json",
+  "prepared_for_game_build": "27079425",
+  "prepared_status": "NOT_RUN_REQUIRES_REVIEWED_CASE_AND_FINAL_RUNTIME"
+}

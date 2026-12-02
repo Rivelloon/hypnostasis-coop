@@ -40,6 +40,8 @@ func storage_action(code: String, origin: String, target: String, serial: int) -
 	var ui = Util.InventoryStorage()
 	var page := G.NUM_STORAGE_PAGES - 1
 	if code == "setup":
+		check(not TransformationCircle.SALT_AUTOSAVE_ENABLED,"upstream salt autosave remains disabled")
+		check(not TransformationCircle.SULFUR_SHOP_ENABLED,"upstream sulfur shop remains disabled")
 		var a = Util.World().get_node(origin)
 		var b = Util.World().get_node(target)
 		a.drawn_symbol = TransformationCircle.Symbol.SULFUR
@@ -58,16 +60,11 @@ func storage_action(code: String, origin: String, target: String, serial: int) -
 			for count in range(idx + (2 if id=="powder_white" else 3)):
 				check(p.inventory_data.pick_up_item_data(Items.item_table[id].duplicate(true)),"fixture legal individual material accepted " + id)
 	elif code == "open":
-		var previous: float = p.get_sanity()
-		var projection = load("res://scripts/effects/sulfur_projection.gd").new(Util.World().get_node(origin))
-		p.add_child(projection)
-		projection._move_view_to(Util.World().get_node(target))
-		check(projection._remote_action(Util.World().get_node(target))=="open_storage","authored remote Aether action available")
-		previous=p.get_sanity()
-		projection._use_remote()
-		check(is_equal_approx(p.get_sanity(),previous-30),"only caller pays 30 sanity")
+		# 27079425 removed the disabled projection implementation. Exercise the
+		# actual authored Aether choice, retaining personal storage semantics.
+		Util.World().get_node(target).emit("open_storage")
 		await delay(.3)
-		check(ui.visible and not p.is_in_sulfur_projection(),"remote action opens actual storage and ends projection")
+		check(ui.visible,"authored Aether choice opens actual storage")
 		check(ui.player_inventory.get_inventory_data()==p.inventory_data,"storage UI bound to local backpack")
 	elif code == "deposit":
 		ui._on_tab_pressed(0)
@@ -106,11 +103,45 @@ func storage_action(code: String, origin: String, target: String, serial: int) -
 		check(clock_seconds-before>.6 and Time.get_ticks_msec()-real_before>=1000,"local game clock continues while teammates use storage")
 	elif code == "close":
 		Util.close_external_storage()
-		check(not ui.visible and not p.is_frozen() and not p.is_in_sulfur_projection(),"closing remote storage restores local controls")
+		check(not ui.visible and not p.is_frozen(),"closing personal storage restores local controls")
 	elif code == "ordinary_inventory":
 		p.inventory_viewport.show(); p.toggle_inventory.emit(); p._try_aether_time_stop()
 		check(Engine.time_scale==1.0 and not p._aether_time_stopped and p._aether_time_stop_ready_at_msec==0,"normal backpack still has no online time stop after remote storage")
 		p.force_close_inventory()
+	elif code in ["luna_seed","luna_restore"]:
+		# Explicit local relationship fixture on actual authored circle nodes.
+		# Two spokes use the same hub; each endpoint must retain its own route.
+		var circles: Array=[]
+		for n in get_tree().get_nodes_in_group("TransformationCircle"):
+			if Util.World().is_ancestor_of(n): circles.append(n)
+		circles.sort_custom(func(a,b):return str(a.get_path())<str(b.get_path()))
+		if check(circles.size()>=3,"three authored Luna fixture anchors"):
+			var hub=circles[2]
+			var source=circles[idx%2]
+			var other=circles[(idx+1)%2]
+			for n in circles.slice(0,3):
+				n.drawn_symbol=TransformationCircle.Symbol.LUNA
+				n.set_state()
+			circles[0].luna_target_main=hub
+			circles[1].luna_target_main=hub
+			hub.luna_target_main=null
+			p.alchemy_symbols[TransformationCircle.Symbol.LUNA]=true
+			p.set_physics_process(false)
+			clear_dialogue();p.unfreeze()
+			if code=="luna_seed":
+				print("AETHER_LUNA_FIXTURE actual circle nodes with declared two-spoke relationship; original local callback")
+				source.emit("luna_touch")
+				await delay(.9)
+				check(p.global_position.distance_to(hub.global_position)<.05,"original Luna outbound callback reaches common hub")
+			# A different world-wide legacy return may never override personal data.
+			hub._luna_target_back=other
+			hub._luna_target_back_path=str(other.get_path())
+			check(p.coop_luna_return_target(hub)==source and hub._resolve_luna_back_target()==source,"personal Luna return overrides another endpoint legacy route")
+			if code=="luna_restore":
+				hub.emit("luna_touch")
+				await delay(.9)
+				check(p.global_position.distance_to(source.global_position)<.05 and not p.is_frozen(),"saved personal Luna return survives cold restore and original return callback")
+			check(Engine.time_scale==1.0 and not p._aether_time_stopped,"Luna callbacks never arm online Aether time stop")
 	if multiplayer.is_server(): actions["1:"+str(serial)] = not failed
 	else: action_ack.rpc_id(1,serial,not failed)
 
@@ -166,6 +197,7 @@ func run() -> void:
 
 	await storage_step("close")
 	if not cold:
+		await storage_step("luna_seed")
 		if not await save_group(3):finish(false);return
 		if not await restore_group(3,ROOM):finish(false);return
 		await all_action("freeze")
@@ -175,4 +207,5 @@ func run() -> void:
 	await storage_step("withdraw")
 	await storage_step("close")
 	await storage_step("ordinary_inventory")
+	await storage_step("luna_restore")
 	finish(not failed)

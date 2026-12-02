@@ -1,6 +1,6 @@
 {
   "launch_allowed": false,
-  "reason": "2026-12-01 release coop-v1.0.8 authorized: accepted health fix, isolated install/upgrade and launch validation; main campaign testing remains paused; real saves/install not modified.",
+  "reason": "2026-12-02 authorized port to Steam 27079425 and coop-v1.0.9 publication; scoped isolated regressions only, real saves/install untouched; new upstream feature flags remain disabled.",
   "product_fixes_authorized": true,
   "accepted_increment": "metadata/pressure-health-fix-27020976.json",
   "allowed_production_sources": {
@@ -32,7 +32,7 @@
     "scripts/coop/judgement_sequence.gd": "5ee07114c64a8d24cea4225908170ac0ea42f2e86b28d5d187bd25d0279e4fb0",
     "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
     "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
-    "scripts/coop/mod_version.gd": "ad544bd4b8e3bc50419b0a6b4bd58e4f8df2130c783e868083b2ea4e73a615bc",
+    "scripts/coop/mod_version.gd": "343eae392770f5a9cd5fb172eb27c8c78aedfdc376bf9dd62c860f5fd0c6b31c",
     "scripts/coop/narrative_journal.gd": "8594cd4d690a7cf3a8b978b9d3f18910ef3fdac19a8461c1e8dc9f0d0e4cac88",
     "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
     "scripts/coop/offering_transactions.gd": "e9899ea9bf4524f027be53957188bf8342f59211a3f898d04c114ffc49f13ac2",
@@ -51,7 +51,7 @@
     "scripts/coop/quest_consumption.gd": "319621d0f860c1d0e1fe505ec025f83bec10cf269499a2a0d233dee25ffa7d9b",
     "scripts/coop/recovery_panel.gd": "75099439b69194b64ad78390cf8e83aaf2e239d8ddfef233a88e5aae8b05ca79",
     "scripts/coop/rescue_coordinator.gd": "0e9a893e170d42d6593f34ee8b62b51d2b248baff30e2c52e8bacefeb417c014",
-    "scripts/coop/reward_card_upgrade.gd": "ce30bdcde151589752ba5ebcfb54aca417f1359dc9b4aee6eff9d3bdf8717aa1",
+    "scripts/coop/reward_card_upgrade.gd": "c24cc8d253b65142d50950cf7eb485428621a4055788585411fb8874b27f7593",
     "scripts/coop/reward_ledger.gd": "6de367c9b7a8ae4b7afd3db1b7fb049a078b382c97e2354fcfcd207f0a693433",
     "scripts/coop/reward_rabbit.gd": "d0aa8722234b7b943ff5e1b3845a85a1e6ab228952a324d63aa856c06e42db13",
     "scripts/coop/reward_sacrifice.gd": "ceb69e06942f386bccdc603beba843b9af950382c971ae64292f645734f1814c",
@@ -84,7 +84,6 @@
     "scripts/coop/water_machine_transactions.gd": "7ba3ab42773e95890ae49b07ef05fa2d8512a67671c08a81b1d5108a0d665fb7",
     "scripts/coop/world_readiness.gd": "5c7acfa465913cacac855611abb19f72f1b00fc6b4ccf497febb00b3106a20ed",
     "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
-    "scripts/effects/sulfur_projection.gd": "97185f472fae2e38b06c1bf373adc5ace075feaf3a1394aeb6ace94589c1a5a0",
     "scripts/events/event_camera.gd": "1afff8e2e7205adbec97ee351201bf0f65f1a918001afa66e5e3b3f4cd99f3a9",
     "scripts/events/event_message.gd": "7719cc569fc22fef3dac990805853d0b5ee7bf5e90c354a564745362ccf5290c",
     "scripts/events/event_transform.gd": "34debb8e2201a80a021cc656c60e872adf74e50bde8547106981091071983438",
@@ -177,7 +176,7 @@
     "scripts/mp/world/sequence_slaughter_memories_mp.gd": "df4cc29482506a2304fbb1a07c3d7299cb82bb633b14fb8dc657f3e5ba5257a8",
     "scripts/mp/world/sewer2a_camera_adapter.gd": "5259af2860fc8a20ec11a912293e2ce6e750d8677f995874d04f110c0cd00213",
     "scripts/mp/world/stasis_trap_coop.gd": "e768bbcd397b6a6fb5a574c2c475099c40634a2952560242af7927e512e36927",
-    "scripts/mp/world/transformation_circle_mp.gd": "4bdaeb5cd1fa12792732908c7a1e11503f58a21b2b3439579012b240ae9abd12",
+    "scripts/mp/world/transformation_circle_mp.gd": "8bb7d09ba496b53505e4e3950a1c442975744a0342d75147a56ea61d3dfc13da",
     "scripts/mp/world/travel_confirm.gd": "12c626663009e15593b44ef70eb494b6dec7661d33fc7d48327a31e7f88d7c78",
     "scripts/mp/world/trigger_button_mp.gd": "f069acdbfa3d0737e022488abece4b0edf33d62b70a62a6da6b150ffa4d15047",
     "scripts/mp/world/valve_control_mp.gd": "df2ec4a887259446f7d5e60e311ee285f664ecd9e6c1ffb616ae8748dfda0f57",
@@ -190,7 +189,7 @@
     "scripts/npc/masked.gd": "4b8d59432add0fdbeff48a914eb9f5cd72aa229eb87564015e4036e17899553a",
     "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
     "scripts/npc/visage.gd": "7b78792ede01c85251cafbe087522d54cc10f2dc361e5fa8d5ce4e5ec83bad04",
-    "scripts/player/player.gd": "eb7189e47ae007c6e2be63edef4d56b910751054a4c112c8f72e52f69fbc9040",
+    "scripts/player/player.gd": "e4d3e33748c7c00ce72f3d611c741b6337535e437b4a6b4c2f8bce9b364b2180",
     "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
     "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
     "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
@@ -210,9 +209,9 @@
     "scripts/scenes/shader_warmup.gd": "36f666976675bd13f9e27a534c9ef4629b2311e39f82f8cc1c54f555b45ac5f8",
     "scripts/sequence/sequence_chapel.gd": "1b886ffe574df03284afe194e8b85fbb1b1a0bfd36e18c8ed4009317967306cc",
     "scripts/steamworks.gd": "e2720477786fc4b945985a018e7c1bfc87a7ab7c734e1f8445d41f4a3b9ecb73",
-    "scripts/transformation_circle.gd": "454c98e561d3f3330c76f86e4b446427344a3a2ee5ab495f53e5bafcec9f540d",
+    "scripts/transformation_circle.gd": "8a46383f826f89091e80c52e10195fd1839f74e2b4adc068c73c3b38db3b9070",
     "scripts/triggers/trigger_area_paranormal.gd": "23f86c09ec102f87618bad0ce204cb8eb85a29f2be669c5e52603c9c03980237",
-    "scripts/util.gd": "7fe19decdbcfd16f19650b5e069b767e5ad132c4be43b3ae0c890eb271c875e1",
+    "scripts/util.gd": "50d09853500824d34343ad3a50082d28eb79da5f9d1d2a5c5ea7f5d14b757a1b",
     "scripts/vgui/esc_panel.gd": "4224d23ca829f060e8027b4a157cfa854bb18a6a70f455bda1fdf4dd51fa430f",
     "scripts/vgui/loading.gd": "cede9ba98acc6626d40e1c6d097df18a8fd2b424e96a46e6f65ba6f6d6448c68",
     "scripts/vgui/menu/button_menu_continue.gd": "907803f4b990838a981d3cd693f99ba6650d73add4017f3a1b951b5d920fedd2",
@@ -3878,6 +3877,56 @@
       "spec_sha256": "fda80628a50f5a11861929dabfce2aededd9d3280455ab3f80a59ae2919cc8ef",
       "game_build": "27020976",
       "scope": "Existing late arrival regression after stable original map, delay 90s instead of race with load; wait pressure ACK, frozen cohort and no-loot/dead additions. No product admission changes."
+    },
+    "port-27079425-source": {
+      "spec_sha256": "65e4cedde8e8d1c56b409601cce21468e55b4ad9372c468cd65b1501986b8a08",
+      "game_build": "27079425",
+      "scope": "Compile exact final overlay scripts before gameplay."
+    },
+    "port-27079425-current-four-cold": {
+      "spec_sha256": "7fd21f0e8e389c0cdb9c6681c221a50bdde82c22687e2a512babe5a4cea895e9",
+      "game_build": "27079425",
+      "scope": "Current real slot0 copy: all four original identities; inventory plus all five storage pages, growth, personal receipts, wallet/shop state and reward ledger."
+    },
+    "port-27079425-current-four-health": {
+      "spec_sha256": "93851de253ce3268dd08fae10515c4528c60a43e32984e87e879ad2c7042a3be",
+      "game_build": "27079425",
+      "scope": "Current real slot0 copy: declared apartment revisit, save/reload HP stability and full personal file/campaign ledger preservation; independent legacy health delta review is required."
+    },
+    "port-27079425-card-three": {
+      "spec_sha256": "f44ecb2da0664ee024462afd0925928d343dca1ad626efcefafa3ab4cb8cd32c",
+      "game_build": "27079425",
+      "scope": "Three-peer card upgrades: guest level2, interrupted delay, wrong password, competing level3, save fences and reload/idempotence."
+    },
+    "port-27079425-altar-four": {
+      "spec_sha256": "1e0b38afc54ecef1037be4aeed5ceccc5d8e54f68a63a62f91ac07b9cba66b74",
+      "game_build": "27079425",
+      "scope": "Actual authored Verdigris save UI, mixed downed/dead four-person revival, repeated save/load."
+    },
+    "port-27079425-aether-four": {
+      "spec_sha256": "4b4260f818ecb3d1022c6d4430cbec21d5a8ac91abe740d93b7a4d335e5c4de9",
+      "game_build": "27079425",
+      "scope": "Actual Aether circle personal storage, all peer pages, deposit/withdraw, held-item save refusal, online no-time-stop, salt/sulfur switches disabled, declared Luna spoke/hub relationships and personal return save/reload."
+    },
+    "port-27079425-aether-four-cold": {
+      "spec_sha256": "00acc0073e9e6a76a9becdfacbd0ac9a539b8803f35d653eeb33ced3842f11b8",
+      "game_build": "27079425",
+      "scope": "New processes restore the same batch's aether-four slot3 with the exact same roster, personal storage and individual Luna return."
+    },
+    "port-27079425-wiring-abyss2": {
+      "spec_sha256": "31a31d15dd77edbd94c51591c2a2b79f5c691dd90cd44d1a19b0c7097a989c40",
+      "game_build": "27079425",
+      "scope": "Changed upstream map: original resource boot and two-peer adapter binding only; no door interaction or natural-route claim."
+    },
+    "port-27079425-wiring-cave3": {
+      "spec_sha256": "11c3c68bac7ff9f2ff2287547bc5072412b5162d0be0a74b5531ee34a7851638",
+      "game_build": "27079425",
+      "scope": "Changed upstream map: original resource boot and two-peer adapter binding only; no door interaction or natural-route claim."
+    },
+    "port-27079425-wiring-dark_room": {
+      "spec_sha256": "ba0ceae4373d1eb412db4b5b95e252317b1a672444f490359053bb9170bfff36",
+      "game_build": "27079425",
+      "scope": "Changed upstream map: original resource boot and two-peer adapter binding only; no door interaction or natural-route claim."
     }
   }
 }

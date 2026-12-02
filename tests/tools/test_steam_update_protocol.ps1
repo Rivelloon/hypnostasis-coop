@@ -16,7 +16,8 @@ Check (![SteamAutoUpdate]::Acknowledged($ack,'wrong','update')) 'Wrong nonce ref
 Check (![SteamAutoUpdate]::Acknowledged($ack,'test-nonce','cancel')) 'Wrong state refused'
 [SteamAutoUpdate]::WriteReply($ack,'test-nonce','cancel','')
 Check (![SteamAutoUpdate]::Acknowledged($ack,'test-nonce','update')) 'Cancellation replaces update acknowledgement atomically'
-Check ([SteamAutoUpdate]::CompatibleBundle($bundleRoot,'27020976')) 'Supported game build accepted'
+$supportedBuild=[string](Get-Content (Join-Path $bundleRoot 'package.json') -Raw|ConvertFrom-Json).game_build
+Check ([SteamAutoUpdate]::CompatibleBundle($bundleRoot,$supportedBuild)) 'Supported game build accepted'
 Check (![SteamAutoUpdate]::CompatibleBundle($bundleRoot,'26923420')) 'Different game build refused'
 $marker=Join-Path (Split-Path -Parent $game) '.hypnostasis-coop-steam.json'
 $raw=[IO.File]::ReadAllBytes($marker)

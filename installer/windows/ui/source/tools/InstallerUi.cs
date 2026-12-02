@@ -131,7 +131,7 @@ public static class CoopSetup {
     public static string Friendly(Exception e) {
         string s=e.ToString();
         if(s.Contains("Runtime installed but launcher")) return "合作版已安装，但创建启动入口失败。可切换到“启动”页启动；请检查存档目录的写入权限。";
-        if(s.Contains("Game build differs")) return "当前游戏版本尚不支持。此开发版需要 Steam build 27020976；请向提供 mod 的朋友确认兼容版本。";
+        if(s.Contains("Game build differs")) return "当前游戏版本尚不支持。此开发版需要 Steam build 27079425；请向提供 mod 的朋友确认兼容版本。";
         if(s.Contains("Target already exists")||s.Contains("Target appeared")) return "安装目录已经存在。请选择新的空位置；已有合作版请用“启动”页打开。";
         if(s.Contains("Launcher already exists")||s.Contains("Launcher entry already exists")) return "这个存档文件夹已有合作版入口。请使用其中的管理入口，或为本次安装选择新的文件夹。";
         if(s.Contains("Another operation")) return "这份合作版正在运行或处理操作。请先退出游戏或关闭另一个管理窗口。";

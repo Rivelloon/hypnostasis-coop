@@ -1,7 +1,7 @@
 HypnostasisCoop Windows local assembly tools — development candidate
 
 Purpose
-Build a separate co-op runtime from each friend's own installed Hypnostasis build 27020976.
+Build a separate co-op runtime from each friend's own installed Hypnostasis build 27079425.
 This is an installation/launch validation result, not a claim that the entire mod is ready for a complete campaign.
 No publication, Steam launch-option edit, system installation, or original save migration is performed.
 

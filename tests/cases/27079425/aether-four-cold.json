@@ -1,0 +1,60 @@
+{
+  "label": "port-27079425-aether-four-cold",
+  "scope": "27079425 cold four-peer processes restore original aether-four slot3, compare personal storage pages and saved Luna return. Original Aether open_storage and luna_touch callbacks; declared circle relations reapplied after load without replacing saved personal route data. No removed sulfur projection or natural-route claim.",
+  "port": 27106,
+  "timeout": 350,
+  "mute_audio": true,
+  "args": [
+    "--remote-aether-test",
+    "--remote-aether-cold",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "remote-aether-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "remote-aether-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "remote-aether-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "remote-aether-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/remote_aether_case.gd"
+  ],
+  "resume_case": "port-27079425-aether-four",
+  "historical_case": "remote-aether-four-cold-27020976",
+  "prepared_from": "tests/cases/27020976/remote-aether-four-cold-27020976.json",
+  "prepared_for_game_build": "27079425",
+  "prepared_status": "NOT_RUN_REQUIRES_REVIEWED_CASE_AND_FINAL_RUNTIME"
+}

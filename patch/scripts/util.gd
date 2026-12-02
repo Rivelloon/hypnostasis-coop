@@ -298,6 +298,8 @@ func _coop_is_verified_release_build() -> bool:
 			return original_sha == "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b"
 		"27001800":
 			return original_sha == "d1549a15940eec6fb8ea9680334ad0751dc0d190a1bd5635a413fb520a523c14"
+		"27079425":
+			return original_sha == "89853e33f5c2a64f7239d8646f7de8c8a6ad93e032500cdab845b50e4a717509"
 		"27020976":
 			return original_sha == "3ca3ea8028b3f9ce249a489c114efb84cbd7c28f717667dffc8d8965dae3127a"
 		"26923420":

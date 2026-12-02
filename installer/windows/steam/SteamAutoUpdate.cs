@@ -107,24 +107,13 @@ public static class SteamAutoUpdate {
                 Directory.CreateDirectory(temp);
                 string zip=Path.Combine(temp,"update.zip"), bundle=Path.Combine(temp,"bundle");
                 WriteReply(reply,token,"downloading","正在下载并校验联机更新…");
-                using (var client=SteamLauncher.Connect())
-                using (var input=client.OpenRead(asset.browser_download_url))
-                using (var output=File.Create(zip)) {
-                    byte[] buffer = new byte[65536];
-                    long total = 0;
-                    int count, previous = -1;
-                    while ((count = input.Read(buffer, 0, buffer.Length)) > 0) {
-                        total += count;
-                        if (total > asset.size) throw new InvalidDataException("下载超过发布包大小。");
-                        output.Write(buffer, 0, count);
-                        int percent = (int)(100 * total / asset.size);
-                        if (percent != previous) {
-                            if (Acknowledged(ack,token,"cancel")) return 0;
-                            WriteReply(reply,token,"downloading","",percent);
-                            previous = percent;
-                        }
-                    }
-                }
+                try {
+                    var bytes = SteamLauncher.VerifiedBytes(asset, 64 * 1024 * 1024, delegate(int percent) {
+                        if (Acknowledged(ack,token,"cancel")) throw new OperationCanceledException();
+                        WriteReply(reply,token,"downloading","",percent);
+                    });
+                    File.WriteAllBytes(zip,bytes);
+                } catch (OperationCanceledException) { return 0; }
                 WriteReply(reply,token,"verifying","");
                 SteamLauncher.VerifyArchive(zip,asset);
                 ZipFile.ExtractToDirectory(zip,bundle);

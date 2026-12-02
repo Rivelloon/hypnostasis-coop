@@ -1,0 +1,72 @@
+name: Sync stable installer to Gitee
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gitee-release-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.repository == 'Rivelloon/hypnostasis-coop' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Mirror source and verified installer
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${GITEE_TOKEN:?Set the GITEE_TOKEN repository secret first}"
+          umask 077
+          cat > "$RUNNER_TEMP/askpass" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' yu_tragodia ;;
+            *Password*) printf '%s\n' "$GITEE_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          SH
+          chmod 700 "$RUNNER_TEMP/askpass"
+          export GIT_ASKPASS="$RUNNER_TEMP/askpass" GIT_TERMINAL_PROMPT=0 LC_ALL=C
+          remote=https://gitee.com/yu_tragodia/hypnostasis-coop.git
+          git push "$remote" HEAD:refs/heads/main
+          mirror="$RUNNER_TEMP/downloads"
+          git init -q -b downloads "$mirror"
+          if git ls-remote --exit-code "$remote" refs/heads/downloads >/dev/null; then
+            git -C "$mirror" fetch -q "$remote" refs/heads/downloads
+            git -C "$mirror" merge --ff-only FETCH_HEAD
+          else
+            rc=$?
+            test "$rc" = 2
+          fi
+          if [[ -n "$RELEASE_TAG" ]]; then
+            [[ "$RELEASE_TAG" =~ ^coop-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            endpoint="tags/$RELEASE_TAG"
+          else
+            endpoint=latest
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/$endpoint" > "$RUNNER_TEMP/release.json"
+          python tools/mirror_release.py "$RUNNER_TEMP/release.json" "$mirror"
+          git -C "$mirror" add -- .
+          if ! git -C "$mirror" diff --cached --quiet; then
+            git -C "$mirror" -c user.name="Release mirror" -c user.email="release@users.noreply.github.com" commit -qm "Mirror verified installer"
+            git -C "$mirror" push "$remote" HEAD:refs/heads/downloads
+          fi
+          python - "$mirror" <<'PY'
+          import hashlib, json, pathlib, sys, urllib.request
+          root = pathlib.Path(sys.argv[1])
+          base = 'https://gitee.com/yu_tragodia/hypnostasis-coop/raw/downloads/'
+          for rel in ['releases.json'] + [f"{r['tag_name']}/{a['name']}" for r in json.loads((root/'releases.json').read_bytes())[:1] for a in r['assets']]:
+              with urllib.request.urlopen(base+rel, timeout=60) as response:
+                  assert hashlib.sha256(response.read()).digest() == hashlib.sha256((root/rel).read_bytes()).digest(), rel
+          PY

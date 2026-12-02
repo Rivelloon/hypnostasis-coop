@@ -1,5 +1,11 @@
 # 版本发布与回退
 
+## 国内下载镜像
+
+GitHub 仓库维护者在 Actions 的仓库密钥中设置 `GITEE_TOKEN`。令牌对应 Gitee 账号 `yu_tragodia`，需能写入 `yu_tragodia/hypnostasis-coop`。首次配置后在 Actions 手动运行 **Sync stable installer to Gitee**，补同步当前正式版。以后每次发布稳定 Release 会自动运行，同名附件须通过原始 SHA-256 和大小校验。
+
+镜像的 `main` 分支同步源代码，`downloads` 分支保存版本列表、兼容说明和原样复制的 ZIP。玩家从[国内下载页](https://gitee.com/yu_tragodia/hypnostasis-coop/tree/downloads)选择安装包。同步完成后工作流匿名回读文件。旧启动器遇到 GitHub 无法访问时需先从国内下载页获取支持双源的新版。
+
 玩家固定入口：[最新安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。当前稳定版 **coop-v1.0.8**，适配原游戏 **27020976**。
 
 ## 版本与更新协议

@@ -1,0 +1,99 @@
+{
+  "steam_game_build": 27107930,
+  "mod_candidate": "1.0.12",
+  "scope": "Four local game processes, isolated profiles, LAN transport. Actual game code with controlled inventory and location. Each process uses a distinct simulated Steam account.",
+  "coverage": {
+    "runes": "Each of four members runs one original symbol upgrade. Four Steam II IDs AETHER, SALT, SULFUR, LUNA. Application starts at the main menu; valid matching party slots and account-specific local receipts backfill only genuine level two. Old greenfield guest requires joining a qualifying campaign. Level one, another Steam account and repeated scans do not unlock duplicates.",
+    "corpse": "Physical Esc on a middle page, confirm Cancel, reopen with the original items and take the specifically selected stack once. Host and guest exchange roles. Read-only search does not acquire loot.",
+    "equipment": "Use the inventory Give operation on melee, ranged, worn armor and ring slots. Full receiver refunds the sender. Original bleedout, search, altar revival and transfer back from the looter. The independent 7-round laser and clean 3-round G17 survive team save/reload and stock map-transition inventory state save/restore.",
+    "effigies": "Regression of previous three effigy unlocks, legacy evidence and exactly-once reconciliation through the same shared achievements RPC."
+  },
+  "final_cases": {
+    "source": {
+      "result": ".local/rune-equip112-source-c/result.json",
+      "sha256": "111a33306a29b4223f3e5c54db0c22453a655b9b219536e3f4db51316414012b",
+      "endpoints": 1,
+      "assertions": 0,
+      "passed": true
+    },
+    "rune-awards-four": {
+      "result": ".local/rune-equip112-runes-c/result.json",
+      "sha256": "5573b606c41415ea63fce0cda8f158b2b6c7971f8beb2429bfdbfd496ae4d34b",
+      "endpoints": 4,
+      "assertions": 15,
+      "passed": true
+    },
+    "rune-awards-cold-four": {
+      "result": ".local/rune-equip112-runes-cold-c/result.json",
+      "sha256": "36470b53905b401e646df3e5ec6512573af86463d33a41858730a6d326bee811",
+      "endpoints": 4,
+      "assertions": 6,
+      "passed": true
+    },
+    "corpse-cancel-four": {
+      "result": ".local/rune-equip112-cancel-c/result.json",
+      "sha256": "d4a0d132c015415a759fbeecd88a3f4d9be341f83a81d0e7902ac86f85de94e5",
+      "endpoints": 4,
+      "assertions": 48,
+      "passed": true
+    },
+    "equipment-gifts-four": {
+      "result": ".local/rune-equip112-gifts-c/result.json",
+      "sha256": "5e47613e4311263a81f7531a2ce563832644c46af4065af095dfb295e3f70d5a",
+      "endpoints": 4,
+      "assertions": 75,
+      "passed": true
+    },
+    "effigy-awards-four": {
+      "result": ".local/rune-equip112-effigies-c/result.json",
+      "sha256": "7a2c2e802fa0f59014ac0009848799fdb797b2b1a0d709c495a689812db4e002",
+      "endpoints": 4,
+      "assertions": 11,
+      "passed": true
+    }
+  },
+  "rune_gateway_unit": {
+    "checks": 31,
+    "evidence": ".local/rune-awards-unit-c/unit.log",
+    "writes_to_real_steam": false
+  },
+  "iterations": {
+    "a": "Physical Escape stayed in the search and the stock save collector wrote the same clip size for two G17s. Each was reproduced in a separate four-player test. Logs and inputs retained.",
+    "b": "Functional tests passed; inspection of engine diagnostics caught live typed symbol maps being queried with string keys. C reads existing native keys and the live rune cases treat this diagnostic as a failure."
+  },
+  "installer": {
+    "upgrade_transport": "injected catalog with exact release ZIP; genuine previous worker and real downloaded new helper",
+    "new_zip_sha256": "d3f4fd0598e04f002706a67cbbecabdb5d3d68c622dba8240f4aaaad4ca1618e",
+    "old_tag": "coop-v1.0.11",
+    "old_zip_sha256": "f4fe3ba8baac5b7b2035ed8d27c6ece001d5a349718ddf82fc8b9304e0496bf9",
+    "all_tested_product_sources_equal_archive": 214,
+    "direct_and_upgraded_pack_sha256": "854ee149ac000f2012a567ba7372657ed05bed8e7eae68b6d0b9e7b94e9a0bca",
+    "real_save_modified": false,
+    "real_install_modified": false,
+    "zip_bytes": 1613781,
+    "candidate_c_temporary_large_bytes_removed": 7003566730,
+    "old_worker_upgrade_checks": 24,
+    "new_tag": "coop-v1.0.12",
+    "direct_install_checks": 20,
+    "upgrade_attempt": "Initial sandboxed attempt refused staging directory move. Same fixture and unchanged old active installation passed on retry outside sandbox.",
+    "game_build": "27107930",
+    "compatibility_sha256": "3f6d3432cbed01a0bb33140da88d5908f4bf562880e606b4a0c4c2a8295d9cab",
+    "zip_entries": 234
+  },
+  "test_save_archive": {
+    "index": "docs/存档索引.md",
+    "sha256": "1a4b32d2f8e41f5507cf0c707cd2e38e86bbfbfd5c6aac34116ef0af9b617b37",
+    "build": "B, verified functional party state before typed-key diagnostic cleanup",
+    "nodes": [
+      "01 before rune upgrades",
+      "02 legacy one member sulfur II and three guest witnesses",
+      "03 after revival, before returning equipped gun",
+      "04 after return and equipment trades"
+    ]
+  },
+  "boundaries": [
+    "No production Steam achievement writes or four-PC overlay notification check. A guest who has no local proof must rejoin the host and load an eligible party save.",
+    "The map test runs the genuine inventory transition capture/restore functions. Existing saves already containing overwritten magazine counts do not carry the original counts.",
+    "The isolated updater used the actual previously released worker and a local catalog serving the exact candidate; public update availability follows release."
+  ]
+}

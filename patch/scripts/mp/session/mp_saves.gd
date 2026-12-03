@@ -502,6 +502,7 @@ func _stock_save() -> Dictionary:
 	_clear_temp()
 	if header == "" or not files.has("data") or not CheckpointValidation.captured_files(files, Util.Player()):
 		return {}
+	CheckpointValidation.preserve_weapon_magazines(files, Util.Player())
 	return files
 
 
@@ -578,6 +579,18 @@ func _read_body(slot: int) -> Dictionary:
 		var body: Dictionary = CheckpointStore.read_one(path)
 		if _valid_body(body): return body
 	return {}
+
+# Called once per authenticated Steam account, after Steam initialization.
+func saved_rune_awards(account: String) -> Dictionary:
+	var found := {}
+	var slots := range(G.NUM_SAVE_SLOTS)
+	slots.append(CHECKPOINT_SLOT)
+	for slot in slots:
+		var body := _read_body(slot)
+		if not body.is_empty() and body.players.has(account):
+			found.merge(preload("res://scripts/coop/rune_achievements.gd").from_checkpoint(body))
+			if found.size() == preload("res://scripts/coop/rune_achievements.gd").IDS.size(): break
+	return found
 
 func _hand_part(peer: int, body: Dictionary = {}) -> void:
 	# Never splice an old personal inventory into a newer live world.
@@ -1116,7 +1129,7 @@ func _commit_group_load() -> void:
 	if not _wallet().restore_campaign(_restore_body.team_wallet):
 		_fail_group_load("Invalid shared wallet in checkpoint.")
 		return
-	_shared().restore_effigy_discoveries(_restore_body)
+	_shared().restore_team_discoveries(_restore_body)
 	# Copy a legacy shared remainder only to identities actually in that save.
 	for saved_pid in _restore_body.players:
 		_wallet().account.enroll(str(saved_pid))

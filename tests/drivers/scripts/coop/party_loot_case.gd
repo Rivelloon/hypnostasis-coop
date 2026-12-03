@@ -55,6 +55,24 @@ func act(action: String,data: Variant=null) -> void:
 			dismiss_lessons=false
 			var remote=session().get_remote_players().get(int(data))
 			if remote!=null: remote._revive_body.interact()
+		"corpse_menu_choice":
+			var hud = p.hud
+			var choice := int(data)
+			for i in range(choice): hud.next_choice(true)
+			hud.confirm_choice()
+		"corpse_escape":
+			var key := InputEventKey.new()
+			key.keycode = KEY_ESCAPE
+			key.physical_keycode = KEY_ESCAPE
+			key.pressed = true
+			Input.parse_input_event(key)
+			Input.flush_buffered_events()
+			# Keep the physical key down through the player's polling tick.
+			await delay(.10)
+			var release := key.duplicate() as InputEventKey
+			release.pressed = false
+			Input.parse_input_event(release)
+			Input.flush_buffered_events()
 		"take": gifts().corpse_take(int(data.owner),str(data.uuid),str(data.hash))
 		"gift":
 			for uuid in p.inventory_data.item_datas:
@@ -105,6 +123,12 @@ func probe(id: int,label: String) -> void:
 	for n in Util.World().find_children("CoopClaimedLabel","",true,false): marks.append(str(n.get_parent().get_path()))
 	var row:Dictionary={"pid":saves().player_id,"items":items,"counts":counts,"dead":p._dead,"final":life().is_dead(multiplayer.get_unique_id()),"claims":claims().serialize_player(),"orbs":[p._orb_health_upgrades,p._orb_damage_upgrades,p._orb_stamina_upgrades],"offers":claims()._pending_orbs.duplicate(),"marks":marks,"search_rows":gifts()._corpse_rows.duplicate(true),"search_open":gifts()._corpse_opened,"reading":p.is_reading_messages(),"gift_busy":gifts().is_busy(),"recovery":gifts().requires_checkpoint()}
 	row.weapon_slots=[]
+	row.corpse_labels = []
+	if p.hud.message_container.visible:
+		for i in range(p.hud.message_choices_containers.size()):
+			if p.hud.message_choices_containers[i].visible:
+				row.corpse_labels.append(p.hud.message_choices_text[i].text)
+	row.paused = get_tree().paused or p.hud.esc_menu.visible
 	for item in p.weapon_slots_item_data: row.weapon_slots.append(item.unique_name if item!=null else "")
 	if npc()!=null and npc().has_method("coop_state"): row.npc=npc().coop_state()
 	print("PARTY_LOOT_SAMPLE ",label," ",JSON.stringify(row))
@@ -124,6 +148,7 @@ func run() -> void:
 	if case_name=="rounds": await round_case()
 	elif case_name=="orb": await orb_case()
 	elif case_name in ["corpse","corpse_host"]: await corpse_case()
+	elif case_name == "corpse_cancel": await corpse_cancel_case()
 	else: check(false,"known followup case")
 	finish(not failed)
 
@@ -206,6 +231,58 @@ func orb_case() -> void:
 	if not await restore_group(3,SEWER):return
 	var restored=await capture("orb_restored")
 	check(restored[guest].orbs==[0,1,0] and restored[guest].offers.is_empty(),"claimed pending orb cannot replay after load")
+
+func corpse_cancel_case() -> void:
+	# First a host searches a guest, then a surviving guest searches the host.
+	for peers in [[1,roster[1]],[roster[2],1]]:
+		var actor: int = peers[0]
+		var owner: int = peers[1]
+		for item in ["powder_white","powder_crimson","powder_green","powder_black","gauze","painkiller"]:
+			send(owner,"add",item)
+		await delay(.5)
+		if not await make_dead(owner): return
+		tell(actor,"near_peer",owner)
+		await delay(.7)
+		var before = await capture("before_search")
+		tell(actor,"search",owner)
+		await delay(1)
+		var first = await capture("first_page")
+		if not check(first[actor].search_rows.size() >= 5 and first[actor].corpse_labels.size() == 4, "full corpse opens a bounded original HUD page"): return
+		if not check(first[actor].corpse_labels[0] in ["取消","Cancel"], "default action is cancel"): return
+		tell(actor,"corpse_menu_choice",3)
+		await delay(.7)
+		var middle = await capture("middle_page")
+		if not check(middle[actor].corpse_labels.size() == 5 and middle[actor].corpse_labels[0] in ["取消","Cancel"], "middle page fits both directions and cancel"): return
+		tell(actor,"corpse_escape")
+		await delay(.5)
+		var left = await capture("escape_closed")
+		if not check(not left[actor].search_open and not left[actor].reading and not left[actor].paused, "physical Escape releases the player without opening pause"): return
+		tell(actor,"search",owner)
+		await delay(.8)
+		var reopened = await capture("can_search_again")
+		if not check(reopened[actor].corpse_labels == first[actor].corpse_labels and same_json(reopened[actor].search_rows,first[actor].search_rows), "reopened first page contains the original corpse items"): return
+		tell(actor,"corpse_menu_choice",0)
+		await delay(.5)
+		var closed = await capture("confirmed_cancel")
+		if not check(not closed[actor].search_open and not closed[actor].reading and not closed[actor].paused, "HUD cancel releases the player"): return
+		for peer in roster:
+			if not check(not closed[peer].gift_busy and same_json(closed[peer].items,before[peer].items) and closed[peer].weapon_slots == before[peer].weapon_slots, "two cancels leave every bag and weapon slot intact"): return
+		tell(actor,"search",owner)
+		await delay(.8)
+		var first_item: Dictionary = reopened[actor].search_rows[0]
+		tell(actor,"corpse_menu_choice",1)
+		await delay(1.3)
+		if not check(await until(func(): return not gifts().is_busy(),12), "explicit item transfer settles"): return
+		var picked = await capture("explicit_hud_take")
+		for peer in roster:
+			var delta := int(first_item.count) if peer == actor else (-int(first_item.count) if peer == owner else 0)
+			if not check(_item_quantity(picked[peer].items,first_item.item) == _item_quantity(before[peer].items,first_item.item) + delta, "only confirmed HUD item moves from owner to searcher"): return
+
+func _item_quantity(items: Array, item_name: String) -> int:
+	var count := 0
+	for row in items:
+		if row.item == item_name: count += int(row.count)
+	return count
 
 func corpse_case() -> void:
 	actual_scene=SEWER;_fixture_entry.rpc(SEWER)

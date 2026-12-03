@@ -1,0 +1,55 @@
+{
+  "label": "corpse-cancel-four-27107930",
+  "scope": "Four local peers in the tutorial. Host and guest open a dead teammate's original search interaction; paginate, cancel by Escape or the HUD choice and reopen. Fixture items and accelerated bleedout.",
+  "port": 27851,
+  "timeout": 270,
+  "mute_audio": true,
+  "args": [
+    "--party-loot-case=corpse_cancel",
+    "--party-loot-players=4",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "corpse-cancel-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "corpse-cancel-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "corpse-cancel-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "corpse-cancel-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_loot_case.gd"
+  ]
+}

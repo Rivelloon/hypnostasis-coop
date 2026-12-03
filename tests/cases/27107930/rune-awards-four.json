@@ -1,0 +1,54 @@
+{
+  "label": "rune-awards-four-27107930",
+  "scope": "Four independent fake Steam accounts using original symbol upgrade callbacks; legacy checkpoint and guest receipts preserved for a cold start.",
+  "port": 27841,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--rune-awards-four"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "steam:7000400",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "steam:7000401",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "steam:7000402",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "steam:7000403",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "into a TypedDictionary.Key"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/rune_award_case.gd"
+  ]
+}

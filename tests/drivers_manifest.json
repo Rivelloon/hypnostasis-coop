@@ -1,6 +1,8 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/rune_award_case.gd": "433c3b28303c983da040956cabb2c6831887b58f5afa66577d74de2b5caeae05",
+    "scripts/coop/equipment_gift_case.gd": "b541fbd9bffdab8d56f1a62c9c83bf5cc2785558731e9360e35dd5c39aca87a6",
     "scripts/coop/effigy_award_case.gd": "a14b32618aa7d0b962c5c57d18245c3dc58f46609e0da79c83441926a524c6be",
     "scripts/coop/loot_origin_case.gd": "818d5d1ef20919d8ad93472a1d167caae640af6a4afa98070dbaa93a3f7cc4e6",
     "scripts/coop/tablet_focus_case.gd": "cdef72a84ae35f23acb0a4c293eb7fbd5626a5a8d95a04df918692c97f7ac151",
@@ -12,7 +14,7 @@
     "scripts/coop/pause_load_menu_case.gd": "7274ffa48886d783280854fd218bfb03d816862b40064bfb263db2cbc2e8f0b7",
     "scripts/coop/release_review_case.gd": "0005d525ca8c41e9ff2c502fdfe0e5f642052e967253ad8c1601a0a519f9e3f6",
     "scripts/coop/enemy_pressure_case.gd": "4f84cb10a3039475e4c26c452a4f7f24df195375cea9b4b1582a65f4a3d85e91",
-    "scripts/coop/party_loot_case.gd": "0620448603653d0f7ef56e8b3de546919375d3ad83d7f2b3abdbbbe4c8403607",
+    "scripts/coop/party_loot_case.gd": "74758f4950af8e178cbc7c2550351394105be3d1f0a2f55d9466f250468be8ab",
     "scripts/coop/economy_fault_claims.gd": "46c88265fbb4ddf67e3b31418742ba519110ba80528bdb4584dc1ffab4b7ae19",
     "scripts/coop/economy_case.gd": "7202a00062a3270e1118ace26d13b0460b260977c21f4bcc506bbeb4d76b23b7",
     "scripts/coop/lesson_source_audit.gd": "d9cebcb21640599e00871e7a0a620b2813014e52aefce493751a65cfc6689b33",
@@ -137,6 +139,8 @@
     "CoopBatchMapWiring": "res://scripts/coop/batch_map_wiring.gd",
     "SewerBoundaryProbe": "res://scripts/coop/sewer_boundary_probe.gd",
     "LibraryWrathFixture": "res://scripts/coop/library_wrath_fixture.gd",
+    "RuneAwardCase": "res://scripts/coop/rune_award_case.gd",
+    "CoopEquipmentGiftCase": "res://scripts/coop/equipment_gift_case.gd",
     "CoopBatchSourceAudit": "res://scripts/coop/batch_source_audit.gd",
     "SewerSlot3Case": "res://scripts/coop/sewer_slot3_case.gd",
     "MapTeamCase": "res://scripts/coop/map_team_case.gd",

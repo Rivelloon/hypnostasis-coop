@@ -1713,6 +1713,10 @@ func _physics_process(delta) -> void :
 			Util.GUI().show()
 			Cursor.set_mode(Cursor.MODE_VISIBLE)
 			return
+	if not esc_consumed and (Input.is_action_just_pressed("esc") or Input.is_action_just_pressed("ui_cancel")):
+		var gifts = get_node_or_null("/root/MPSession/ItemGifts")
+		if gifts != null and gifts.consume_corpse_cancel():
+			esc_consumed = true
 	if Input.is_action_just_pressed("esc") and !hud.save_screen.visible and not esc_consumed:
 		if hud.esc_menu.visible:
 			get_tree().paused = false

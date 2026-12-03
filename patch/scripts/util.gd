@@ -1194,13 +1194,26 @@ func change_to_scene(destination_scene: String, destination_scene_door_path: Str
 		var prev_world_name = Util.get_simple_filename(Util.World())
 		if prev_world_name != "tutorial" and !skip_scene_save:
 			FS.save_scene_state(prev_world_name, true)
-			FS.save_player_state()
+			save_transition_player_state()
 		prev_scene_name = prev_world_name
 	if destination_scene_door_path != "":
 		Util.set_spawn_door_path(destination_scene_door_path)
 	Util.next_scene_path = destination_scene
 	get_tree().paused = true
 	call_deferred("change_scene_to_packed")
+
+func save_transition_player_state() -> void:
+	FS.save_player_state()
+	var session := get_node_or_null("/root/MPSession")
+	if session == null or not session.is_online(): return
+	# FS carries the original inventory resources across maps. If a model is
+	# shared, replaying its single name-keyed cache would overwrite each copy's
+	# clip, attachments and firing modes. load_vars rebinds the equipped items.
+	for item in Player().inventory_data.item_datas.values():
+		if item is InventoryItemDataWeapon:
+			var weapon: Weapon = Player().get_weapon(item.unique_name)
+			if weapon == null or weapon._item_data != item:
+				FS.player_weapon_clip_sizes.erase(item.unique_name)
 
 func change_scene_to_packed():
 	keep_resources_shared_with(Util.next_scene_path)

@@ -1,0 +1,63 @@
+{
+  "release_tag": "coop-v1.0.11",
+  "game_build": "27107930",
+  "pull_request": 12,
+  "merge_commit": "7b97f18551c8c8570e2ffa4a84a2dbbb42d154e3",
+  "release_id": 467761850,
+  "published_at": "2026-12-03T13:09:51Z",
+  "latest_at_publication": true,
+  "public_url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.11",
+  "source_verification": {
+    "merge_tree": "e6b7b9f5b3722495afa226cf1d4bd939b9f64842",
+    "production_files_identical_to_four_player_regression": 213,
+    "zip_contents_verified": 233,
+    "gameplay_record": "metadata/rings-effigies-27107930.json"
+  },
+  "public_assets": {
+    "anonymous_latest_download_verified": true,
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "bytes": 1636439,
+      "sha256": "f4fe3ba8baac5b7b2035ed8d27c6ece001d5a349718ddf82fc8b9304e0496bf9"
+    },
+    "compatibility.json": {
+      "bytes": 176,
+      "sha256": "d29cb4bdc8201b9359c668dde74b62a095437e6fb3f26b9836d077c0d8741784"
+    }
+  },
+  "real_install_read_only": {
+    "game_build": "27107930",
+    "installed_release": "coop-v1.0.10",
+    "verified_local_steam_launch_option": true,
+    "verified_installed_bridge_worker_and_pack": true,
+    "real_profiles_modified": false
+  },
+  "public_previous_worker_upgrade": {
+    "previous_release": "coop-v1.0.10",
+    "passed": 4,
+    "profiles": 4,
+    "independent_pcs": 1,
+    "distinct_real_steam_accounts_used": 1,
+    "real_steam_library_button_tested": false,
+    "entry": "Original SteamBridgeWorker.Update followed by StartGame from the official 1.0.10 bundle. Each isolated install used its own Steam launch options, maintenance state and save profile.",
+    "network": "Each worker selected and downloaded the published ZIP from the anonymous GitHub release catalog without injected transport.",
+    "disk": "One cold build. Three subsequent profiles reused hash-verified game PCK resources. All four independently downloaded and activated the update.",
+    "pack_sha256": "b864f32dc8066b70ea26dec4edde1475a3a7a1f0e679060c6c9b1d4cbe471615",
+    "worker_sha256": "6fef4f19c38b07ccb366bccfcd9721f05e54b4761f6139a118f6572e3d597834",
+    "verified_per_profile": [
+      "Official 1.0.10 starting state and Steam build 27107930",
+      "1.0.11 selected and activated with expected worker and PCK hashes",
+      "Original engine loaded the 1.0.11 PCK and exited with code zero",
+      "Previous version record and existing save sentinel preserved"
+    ],
+    "evidence": [
+      ".local/v111-public-four/p1/public-worker-result.json",
+      ".local/v111-public-four/p2/public-worker-result.json",
+      ".local/v111-public-four/p3/public-worker-result.json",
+      ".local/v111-public-four/p4/public-worker-result.json"
+    ]
+  },
+  "initial_failures": {
+    "catalog": "Before the anonymous GitHub limit reset, the production API returned HTTP 403. The original worker kept 1.0.10 active and launched it successfully. The subsequent four upgrades passed after the reset.",
+    "fixed_entry": "Launching the old fixed SteamBridge.exe on a private Windows desktop failed with 0x8007045A before updating. Steam client UI through this fixed executable remains unverified in this release on four real PCs."
+  }
+}

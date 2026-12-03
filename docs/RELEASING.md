@@ -1,6 +1,6 @@
 # 版本发布与回退
 
-玩家固定入口：[最新安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。当前稳定版 **coop-v1.0.9**，适配原游戏 **27079425**。
+玩家固定入口：[最新安装 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)。当前稳定版 **coop-v1.0.10**，适配原游戏 **27107930**。
 
 ## 版本与更新协议
 

@@ -1,0 +1,33 @@
+{
+  "label": "port-27107930-source",
+  "scope": "Compile exact final overlay scripts before gameplay. Load and compile every exact overlay GDScript including the scatter cleanup override. No gameplay acceptance.",
+  "port": 27100,
+  "timeout": 120,
+  "mute_audio": true,
+  "args": [
+    "--coop-source-audit",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "closure-source-audit-host",
+      "gpu": false,
+      "connection": false
+    }
+  ],
+  "required_markers": [
+    "COOP_SOURCE_AUDIT RESULT"
+  ],
+  "failure_markers": [
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "driver_resources": [
+    "scripts/coop/batch_source_audit.gd"
+  ],
+  "historical_case": "altar-source-audit-27020976-a",
+  "prepared_from": "tests/cases/27020976/altar-source-audit-27020976-a.json",
+  "prepared_for_game_build": "27107930",
+  "prepared_status": "NOT_RUN_REQUIRES_REVIEWED_CASE_AND_FINAL_RUNTIME"
+}

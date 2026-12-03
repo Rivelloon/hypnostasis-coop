@@ -1,0 +1,62 @@
+{
+  "label": "port-27107930-altar-four",
+  "scope": "Actual authored Verdigris save UI, mixed downed/dead four-person revival, repeated save/load. Downed Verdigris revival: actual original circle save UI and coherent party restoration; declared death/placement/upgrade stimuli and private failure injection. Headless muted, not natural playthrough or cross-PC.",
+  "port": 27104,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--altar-case=downed",
+    "--altar-players=4",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "altar-downed-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "altar-downed-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "altar-downed-26923420-a-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "altar-downed-26923420-a-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/altar_revival_case.gd"
+  ],
+  "historical_case": "altar-downed-26923420-a",
+  "prepared_from": "tests/cases/26923420/altar-downed-26923420-a.json",
+  "prepared_for_game_build": "27107930",
+  "prepared_status": "NOT_RUN_REQUIRES_REVIEWED_CASE_AND_FINAL_RUNTIME"
+}

@@ -1,0 +1,46 @@
+{
+  "release_tag": "coop-v1.0.10",
+  "game_build": "27107930",
+  "status": "VALIDATED_READY_TO_PUBLISH",
+  "assets": {
+    "compatibility.json": {
+      "local_path": ".local/release-v110/release/compatibility.json",
+      "size": 159,
+      "sha256": "5463e3f1ac041c6be7b0a6acdde9df640e401e748328b1eebbd99495b60daedd"
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "local_path": ".local/release-v110/release/Hypnostasis-Coop-Steam-Windows.zip",
+      "size": 1646502,
+      "sha256": "cd3a6e73d9c760670879f0091ae767062f2820d415fd613aa40f0f85db8bd72c"
+    }
+  },
+  "validation": "metadata/integration-27107930.json",
+  "release_validation": "docs/game/Steam27107930与联机1.0.10适配验收.md",
+  "save_schema_changed": false,
+  "real_install_modified": false,
+  "real_save_modified": false,
+  "desktop_zip": "Hypnostasis联机Mod_Steam安装版_v1.0.10_20261203.zip",
+  "tooling": {
+    "pass": true,
+    "tests": 10,
+    "release_consistency_checks": 13
+  },
+  "installation": {
+    "pass": true,
+    "checks": 22,
+    "evidence": ".local/release-v110/install/result.json",
+    "sha256": "c20320df5706a2224b99fa5c3b2ec9c41a46d59917d586d6c1ff666233498966",
+    "pack_sha256": "8d5e08c42eb14b4b496d04ddc936103966c65b00db71a29da74521cbb09ac8ba",
+    "actual_steam_ui": false
+  },
+  "previous_worker_upgrade": {
+    "pass": true,
+    "checks": 24,
+    "evidence": ".local/release-v110/upgrade/result.json",
+    "sha256": "dacd46d742d5b9dd10c0ae17eae29d30757215c411cf4c186c2f3386f9999626",
+    "pack_sha256": "8d5e08c42eb14b4b496d04ddc936103966c65b00db71a29da74521cbb09ac8ba",
+    "actual_steam_ui": false,
+    "previous_release": "coop-v1.0.9",
+    "original_game_changed": true
+  }
+}

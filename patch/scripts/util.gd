@@ -25,6 +25,7 @@ const LOADING_SPLIT_FRAMES: bool = true
 
 var _kept_next_scene: PackedScene
 var shader_warmup_enabled: bool = true
+var view_prewarm_enabled: bool = true
 
 func keep_next_scene(scene: PackedScene) -> void :
 	_kept_next_scene = scene
@@ -298,6 +299,8 @@ func _coop_is_verified_release_build() -> bool:
 			return original_sha == "9e81520d98abefdc6a6215d6ecf6a68a59067e5e68746144b2742ce63bdae83b"
 		"27001800":
 			return original_sha == "d1549a15940eec6fb8ea9680334ad0751dc0d190a1bd5635a413fb520a523c14"
+		"27107930":
+			return original_sha == "6f7bb771b3dd593a575b9bed0e7cfe8627ba66c07b608f456939d1ee6ed024e8"
 		"27079425":
 			return original_sha == "89853e33f5c2a64f7239d8646f7de8c8a6ad93e032500cdab845b50e4a717509"
 		"27020976":

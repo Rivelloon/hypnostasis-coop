@@ -35,6 +35,7 @@ Discord="*res://scripts/discord.gd"
 SteamAutoUpdate="*res://scripts/coop/steam_auto_update.gd"
 MPInvites="*res://scripts/mp/session/invite_listener.gd"
 CoopBootstrap="*res://scripts/coop/bootstrap.gd"
+CrashDiag="*res://scripts/crash_diag.gd"
 
 [debug]
 

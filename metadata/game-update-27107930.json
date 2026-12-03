@@ -1,0 +1,66 @@
+{
+  "old_count": 19253,
+  "new_count": 19259,
+  "changed": [
+    ".godot/uid_cache.bin",
+    "project.binary",
+    "scripts/lock_heart.gdc",
+    "scripts/scenes/scene.gdc",
+    "scripts/scenes/scene_dark_room.gdc",
+    "scripts/util.gdc",
+    "scripts/vgui/console.gdc",
+    "scripts/vgui/options_panel.gdc"
+  ],
+  "added": [
+    ".godot/exported/1028060487/export-088b69ae7ac14c42ea1fd2d270eec903-cutting_board_haunted.scn",
+    ".godot/imported/cutting_board.glb-bbcaffa7f76cfcad8555144ff77797f0.scn",
+    ".godot/imported/cutting_board_Untitled.png-6a3eee01c9612f6ef63dc095d87fca56.s3tc.ctex",
+    ".godot/imported/dirty_patch.png-78ca12add6042cf1b0b4eec50ee1a315.ctex",
+    ".godot/imported/wood_boarded.png-4a9fe022817d78c3f31117bbbdcbdabe.s3tc.ctex",
+    "entities/props_static/kitchen/cutting_board_haunted.tscn.remap",
+    "models/props_static/kitchen/cutting_board.glb.import",
+    "models/props_static/kitchen/cutting_board_Untitled.png.import",
+    "resources/textures/decals/backalley/dirty_patch.png.import",
+    "resources/textures/world/wood/wood_boarded.png.import",
+    "scripts/crash_diag.gd.remap",
+    "scripts/crash_diag.gdc",
+    "scripts/props/prop_haunted_cutting_board.gd.remap",
+    "scripts/props/prop_haunted_cutting_board.gdc"
+  ],
+  "deleted": [
+    ".godot/imported/fire1.ogg-dfe5385e7d372f642d66d0b5630df571.oggvorbisstr",
+    ".godot/imported/fire2.ogg-20cea7c2aa683f94c43831ec1df3332b.oggvorbisstr",
+    ".godot/imported/v_b92.glb-e580e5d1a7bdb22660d331ebff980bff.scn",
+    ".godot/imported/v_b92_Untitled.png-2aedb2a8b71c2807818dcc1a8585b3bb.s3tc.ctex",
+    "models/v_b92.glb.import",
+    "models/v_b92_Untitled.png.import",
+    "sounds/weapons/b92/fire1.ogg.import",
+    "sounds/weapons/b92/fire2.ogg.import"
+  ],
+  "old_game_build": "27079425",
+  "new_game_build": "27107930",
+  "pre_adaptation_assessment": {
+    "build": "27107930",
+    "previous": "27079425",
+    "original_sha256": "6f7bb771b3dd593a575b9bed0e7cfe8627ba66c07b608f456939d1ee6ed024e8",
+    "engine_sha256": "f3567cb6dfa9e0147ddc11dedd3ff84b1cf3c8287dcb015e104eea789d92ef67",
+    "changed_script_behavior": [
+      "util: view_prewarm_enabled default true",
+      "scene: view prewarm opt-out",
+      "console: temporary prewarm on/off command",
+      "options: set vsync only when changed"
+    ],
+    "bytecode_changed_but_same_decompiled_source": [
+      "lock_heart",
+      "scene_dark_room"
+    ],
+    "new_scripts": [
+      "crash_diag: ENABLED=false",
+      "prop_haunted_cutting_board: proximity sound and temporary decals; no map resource modification in update"
+    ],
+    "mod_impact": "patch Util lacks new view_prewarm_enabled field; build hashes and resource count must be updated; not adapted or runtime tested",
+    "production_modified": false,
+    "game_launched": false,
+    "saves_modified": false
+  }
+}

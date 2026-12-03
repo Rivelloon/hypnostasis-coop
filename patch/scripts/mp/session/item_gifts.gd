@@ -32,6 +32,11 @@ var _corpse_rows: Array = []
 var _corpse_target := 0
 var _corpse_events: Array[Event] = []
 var _corpse_opened := false
+var _corpse_request_id := 0
+var _corpse_message: RefCounted
+# The original HUD has five choice labels. Leave space for cancel and both page controls.
+const CORPSE_PAGE_SIZE := 2
+const CorpseUI = preload("res://scripts/coop/ui_input_guard.gd")
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -86,7 +91,8 @@ func on_checkpoint_restored() -> void:
 	_incoming.clear();_finalizing.clear();_completed.clear();_ready_peers.clear()
 	_recovery=false;_retained_recovery=false
 	_world=null;_generation="";_scene="";_nonce=""
-	_corpse_permits.clear(); _corpse_rows.clear(); _corpse_target=0; _corpse_opened=false
+	_corpse_permits.clear()
+	_close_corpse_search()
 
 func reset_campaign() -> void:
 	on_checkpoint_restored()
@@ -376,14 +382,14 @@ func _on_peer_disconnected(peer: int) -> void:
 		if _received[token].from_peer==peer:_fail("sender_disconnected");return
 
 func _host_lost() -> void:
+	_close_corpse_search()
 	if has_active_transactions() or _recovery:_fail("host_disconnected",false)
 
 func _process(delta: float) -> void:
 	_swap_ready_inventory_control()
 	if not _session().is_online():return
-	if _corpse_opened and (not _corpse_pair(multiplayer.get_unique_id(),_corpse_target) or not _world_ready()):
-		_corpse_opened=false
-		if Util.Player()!=null and Util.Player().is_reading_messages(): Util.end_active_messages()
+	if _corpse_target != 0 and (not _world_ready() or not _corpse_pair(multiplayer.get_unique_id(),_corpse_target)):
+		_close_corpse_search()
 	if multiplayer.is_server():
 		for ticket in _corpse_permits.keys():
 			if int(_corpse_permits[ticket].until)<Time.get_ticks_msec(): _corpse_permits.erase(ticket)
@@ -416,7 +422,7 @@ func _process(delta: float) -> void:
 	var p=Util.Player()
 	if p==null or not p.is_inside_tree() or get_tree().paused:return
 	for item in _owed.duplicate():
-		if p.inventory_data.can_pick_up_item_data(item) and p.inventory_data.pick_up_item_data(item):
+		if _put_in_bag(p, item):
 			_owed.erase(item);_restore_equipped(item,int(_owed_slots.get(item.get_instance_id(),0)),p);_owed_slots.erase(item.get_instance_id());Util.simple_message("Got %s back." % _colored_name(item))
 	for token in _settled:
 		var receipt: Dictionary=_settled[token]
@@ -440,59 +446,99 @@ func _corpse_pair(actor: int,owner: int) -> bool:
 	return not actor_dead and owner_dead and a.global_position.distance_to(b.global_position)<=2.4
 
 func search_corpse(owner: int) -> void:
-	if _blocked() or not _corpse_pair(multiplayer.get_unique_id(),owner): return
-	_send(1,"_corpse_open",[owner,_generation])
+	if _corpse_opened or _blocked() or not _corpse_pair(multiplayer.get_unique_id(),owner): return
+	_corpse_target = owner
+	_corpse_request_id += 1
+	_send(1,"_corpse_open",[owner,_generation,_corpse_request_id])
+
+func _input(event: InputEvent) -> void:
+	if not (event.is_action_pressed("esc") or event.is_action_pressed("ui_cancel")): return
+	consume_corpse_cancel()
+
+func consume_corpse_cancel() -> bool:
+	if _corpse_target == 0 or CorpseUI.text_entry_active(get_tree()): return false
+	var player = Util.Player()
+	if is_instance_valid(player): player.consume_esc_press()
+	get_viewport().set_input_as_handled()
+	_close_corpse_search()
+	return true
+
+func _close_corpse_search() -> void:
+	if _corpse_target == 0: return
+	_corpse_target = 0
+	_corpse_opened = false
+	_corpse_rows = []
+	var p = Util.Player()
+	if _corpse_message != null and is_instance_valid(p) and is_instance_valid(p.hud):
+		var hud = p.hud
+		if hud.current_message == _corpse_message and not hud.messages.is_empty():
+			hud.end_multiple_messages()
+		elif _corpse_message in hud.message_queue:
+			hud.message_queue.erase(_corpse_message)
+			if hud.messages.is_empty() and hud.message_queue.all(func(m): return not m.use_choice and m.message_type != PlayerHUD.DisplayMessageType.MULTIPLE):
+				p.set_reading_messages(false)
+	_corpse_message = null
+	_release_corpse_events()
+
+func _release_corpse_events() -> void:
+	for event in _corpse_events:
+		if is_instance_valid(event): event.queue_free()
+	_corpse_events = []
 
 @rpc("any_peer","call_remote","reliable")
-func _corpse_open(owner: int,generation: String) -> void:
+func _corpse_open(owner: int,generation: String,request_id: int) -> void:
 	if not multiplayer.is_server() or generation!=_generation or _blocked(): return
 	var actor:=_sender()
-	if _corpse_pair(actor,owner): _send(owner,"_corpse_inventory",[actor,generation])
+	if _corpse_pair(actor,owner): _send(owner,"_corpse_inventory",[actor,generation,request_id])
 
 @rpc("authority","call_remote","reliable")
-func _corpse_inventory(actor: int,generation: String) -> void:
+func _corpse_inventory(actor: int,generation: String,request_id: int) -> void:
 	if generation!=_generation or _blocked() or not _corpse_pair(actor,multiplayer.get_unique_id()): return
 	var rows:Array=[]
 	var p=Util.Player()
 	for uuid in p.inventory_data.item_datas:
 		var item=p.inventory_data.item_datas[uuid]
 		if can_search(item): rows.append({"uuid":str(uuid),"hash":_hash(pack(item)),"item":item.unique_name,"count":int(item.quantity)})
-	_send(1,"_corpse_inventory_reply",[actor,generation,rows])
+	_send(1,"_corpse_inventory_reply",[actor,generation,request_id,rows])
 
 @rpc("any_peer","call_remote","reliable")
-func _corpse_inventory_reply(actor: int,generation: String,rows: Array) -> void:
+func _corpse_inventory_reply(actor: int,generation: String,request_id: int,rows: Array) -> void:
 	if not multiplayer.is_server() or generation!=_generation or rows.size()>500 or _blocked(): return
 	var owner:=_sender()
-	if _corpse_pair(actor,owner): _send(actor,"_corpse_show",[owner,generation,rows,0])
+	if _corpse_pair(actor,owner): _send(actor,"_corpse_show",[owner,generation,request_id,rows,0])
 
 @rpc("authority","call_remote","reliable")
-func _corpse_show(owner: int,generation: String,rows: Array,page: int) -> void:
+func _corpse_show(owner: int,generation: String,request_id: int,rows: Array,page: int) -> void:
+	if owner != _corpse_target or request_id != _corpse_request_id: return
 	if generation!=_generation or _blocked() or not _corpse_pair(multiplayer.get_unique_id(),owner): return
 	var p=Util.Player()
-	if p.is_reading_messages() and not _corpse_opened: return
+	if p.is_reading_messages() and not _corpse_opened:
+		_close_corpse_search()
+		return
 	_corpse_rows=rows; _corpse_target=owner; _corpse_opened=true
-	for event in _corpse_events:
-		if is_instance_valid(event): event.queue_free()
-	_corpse_events.clear()
-	var labels:Array[String]=[]
-	for i in range(page*6,mini(rows.size(),page*6+6)):
+	_release_corpse_events()
+	var labels:Array[String]=[CorpseUI.text("取消", "Cancel")]
+	_corpse_events.append(_corpse_event(_close_corpse_search))
+	for i in range(page*CORPSE_PAGE_SIZE,mini(rows.size(),(page+1)*CORPSE_PAGE_SIZE)):
 		var row:Dictionary=rows[i]
 		if not Items.item_table.has(row.get("item","")): continue
 		labels.append("%s ×%d" % [Items.item_table[row.item].get_display_name(),int(row.count)])
-		_corpse_events.append(_corpse_event(func(): corpse_take.call_deferred(owner,str(row.uuid),str(row.hash))))
+		_corpse_events.append(_corpse_event(func(): corpse_take(owner,str(row.uuid),str(row.hash))))
 	if page>0:
-		labels.append("上一页"); _corpse_events.append(_corpse_event(func(): _corpse_show.call_deferred(owner,generation,rows,page-1)))
-	if (page+1)*6<rows.size():
-		labels.append("下一页"); _corpse_events.append(_corpse_event(func(): _corpse_show.call_deferred(owner,generation,rows,page+1)))
-	labels.append("关闭"); _corpse_events.append(_corpse_event(func(): _corpse_opened=false))
-	Util.multiple_messages(["搜取 %s 的背包：选择一件物品或一整叠。取走后从对方背包移除；不会拿走钱包、仓库或待领奖励。" % player_name(owner)],true,_corpse_events,labels)
+		labels.append(CorpseUI.text("上一页", "Previous"))
+		_corpse_events.append(_corpse_event(func(): _corpse_show.call_deferred(owner,generation,request_id,rows,page-1)))
+	if (page+1)*CORPSE_PAGE_SIZE<rows.size():
+		labels.append(CorpseUI.text("下一页", "Next"))
+		_corpse_events.append(_corpse_event(func(): _corpse_show.call_deferred(owner,generation,request_id,rows,page+1)))
+	Util.multiple_messages([CorpseUI.text("搜取 %s 的背包。选择物品取走整叠，或按 Esc 离开。", "Search %s's bag. Choose an item to take the stack, or press Esc to leave.") % player_name(owner)],true,_corpse_events,labels)
+	_corpse_message = p.hud.message_queue.back()
 
 func _corpse_event(action: Callable) -> Event:
 	var event:=Event.new(); event.persist=false; event.one_shot=true; event._callback=action
 	add_child(event); return event
 
 func corpse_take(owner: int,uuid: String,fingerprint: String) -> void:
-	_corpse_opened=false
+	_close_corpse_search()
 	if _blocked() or not _corpse_pair(multiplayer.get_unique_id(),owner): return
 	_send(1,"_corpse_take",[owner,uuid,fingerprint,_generation])
 
@@ -524,12 +570,10 @@ func _part_pending() -> bool:
 static func can_give(item: InventoryItemData) -> bool:
 	if item == null or item.unique_name == "" or item.item_category == G.ItemCategory.KEY_ITEM_KEYCHAIN:
 		return false
-
-
-	return item.item_category == G.ItemCategory.KEY_ITEM or item.is_droppable()
+	return item.item_category == G.ItemCategory.KEY_ITEM or item.is_droppable() or preload("res://scripts/coop/item_policy.gd").equipment(item.unique_name)
 
 static func can_search(item: InventoryItemData) -> bool:
-	return item!=null and (can_give(item) or preload("res://scripts/coop/item_policy.gd").equipment(item.unique_name))
+	return can_give(item)
 
 func teammates() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -555,8 +599,7 @@ func _take_off(item_data: InventoryItemData, p: Player) -> void :
 		return
 	if not item_data is InventoryItemDataEquipment or item_data.equip_slot <= 0:
 		return
-	var worn: InventoryItemData = p.equipment_slots_item_data[item_data.equip_slot - 1]
-	if worn and worn.unique_name == item_data.unique_name:
+	if item_data.equip_slot <= p.equipment_slots_item_data.size() and p.equipment_slots_item_data[item_data.equip_slot - 1] == item_data:
 		p.unequip(item_data.equip_slot, "InventoryItemDataEquipment")
 	item_data.equip_slot = 0
 
@@ -570,7 +613,7 @@ func _receive(item: InventoryItemData, from: int,corpse: bool=false) -> String:
 
 	if p.inventory_control.grabbed_item_data or _part_pending():
 		return "busy"
-	if not p.inventory_data.can_pick_up_item_data(item) or not p.inventory_data.pick_up_item_data(item):
+	if not _put_in_bag(p, item):
 		Util.simple_message("%s tried to give you %s, but your bag is full." % [player_name(from), _colored_name(item)])
 		return "full"
 	if p.weapon == p.weapon_throwable and Util.is_valid(p.weapon):
@@ -578,17 +621,31 @@ func _receive(item: InventoryItemData, from: int,corpse: bool=false) -> String:
 	Util.simple_message("%s gave you %s." % [player_name(from), _colored_name(item)])
 	return ""
 
+func _put_in_bag(p: Player, item: InventoryItemData) -> bool:
+	if not p.inventory_data.can_pick_up_item_data(item):
+		return false
+	# Each weapon model has one runtime node. Auto-equipping a second copy in
+	# another slot would bind the existing model to the newly received magazine.
+	var can_equip := item.can_equip
+	if item is InventoryItemDataWeapon and can_equip:
+		for equipped in p.weapon_slots_item_data:
+			if equipped != null and equipped.unique_name == item.unique_name:
+				item.can_equip = false
+				break
+	var accepted := p.inventory_data.pick_up_item_data(item)
+	item.can_equip = can_equip
+	return accepted
+
 func _restore_equipped(item: InventoryItemData,slot: int,p: Player) -> void:
 	if slot<=0: return
 	if item is InventoryItemDataWeapon and slot<=p.weapon_slots_item_data.size() and p.weapon_slots_item_data[slot-1]==null:
 		p.equip_weapon(slot,item,false)
 	elif item is InventoryItemDataEquipment and slot<=p.equipment_slots_item_data.size() and p.equipment_slots_item_data[slot-1]==null:
-		p.equip_equipment(item)
+		item.equip(slot)
 
 func _give_back(item: InventoryItemData, why: String,slot: int=0) -> void :
 	var p: = Util.Player()
-	if Util.is_valid(p) and p.is_inside_tree() and p.inventory_data.can_pick_up_item_data(item)\
-	and p.inventory_data.pick_up_item_data(item):
+	if Util.is_valid(p) and p.is_inside_tree() and _put_in_bag(p, item):
 		_restore_equipped(item,slot,p)
 		Util.simple_message(why)
 		return

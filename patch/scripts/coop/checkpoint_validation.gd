@@ -20,6 +20,24 @@ static func world(text: String) -> bool:
 				if not Pressure.valid(pressure): return false
 	return true
 
+## Use only after captured_files has matched every original row to the live
+## inventory in save order. Stock SaveGame replaces each magazine with the
+## runtime weapon's count by model name; a spare has its own magazine.
+static func preserve_weapon_magazines(files: Dictionary, p: Player) -> void:
+	var lines := str(files.inventory).split("\n")
+	var index := 0
+	var changed := false
+	for uuid in p.inventory_data.item_datas:
+		var item: InventoryItemData = p.inventory_data.item_datas[uuid]
+		if item.quantity <= 0: continue
+		if item is InventoryItemDataWeapon and item.clip_size != p.get_weapon_clip_size(item.unique_name):
+			var row: Dictionary = FS._item_save_dict(uuid, item)
+			row["is_keychain_item"] = false
+			lines[index] = JSON.stringify(row)
+			changed = true
+		index += 1
+	if changed: files.inventory = "\n".join(lines)
+
 static func rows(text: String) -> Array:
 	var out: Array=[]
 	for line in text.split("\n",false):

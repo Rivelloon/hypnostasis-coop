@@ -2,6 +2,7 @@ extends SceneTree
 
 const SteamScript = preload("res://scripts/steamworks.gd")
 const Effigies = preload("res://scripts/coop/effigy_achievements.gd")
+const Runes = preload("res://scripts/coop/rune_achievements.gd")
 
 class FakeSteam extends RefCounted:
 	var earned := {}
@@ -46,6 +47,7 @@ func _run() -> void:
 	fake.accepts = false
 	check(not service.unlock_achievement(SteamScript.ACH.AETHER) and fake.stores == 1, "failed set does not submit stats")
 	_check_effigies(service, fake)
+	_check_runes()
 	service._steam = null
 	check(not service.unlock_achievement(SteamScript.ACH.AETHER), "Steam unavailable returns safely")
 	service.free()
@@ -89,3 +91,21 @@ func _check_effigies(service: Node, fake: FakeSteam) -> void:
 	for item in Effigies.SCENES:
 		check(Effigies.source_matches(Effigies.SCENES[item],"PickUps/"+str(item),item), "authored pickup "+str(item))
 		check(not Effigies.source_matches(Effigies.SCENES[item],"NetDrop_1",item), "transfer cannot earn "+str(item))
+
+func _check_runes() -> void:
+	var symbols := TransformationCircle.Symbol
+	var levels := {str(symbols.SALT): 2, symbols.LUNA: 2.0, symbols.AETHER: 1, symbols.SULFUR: "2", symbols.VERDIGRIS: 2}
+	check(Runes.from_levels(levels) == {SteamScript.ACH.SALT_II:true, SteamScript.ACH.LUNA_II:true}, "runes use actual level two, support JSON and enum keys, and exclude Verdigris")
+	var live: Dictionary[TransformationCircle.Symbol, int] = {TransformationCircle.Symbol.AETHER: 2, TransformationCircle.Symbol.VERDIGRIS: 2}
+	check(Runes.from_levels(live) == {SteamScript.ACH.AETHER_II:true}, "live typed enum dictionary grants only the actual upgraded rune")
+	var serialized: Dictionary[String, int] = {"2":2, "03":2, "+5":2, "2e0":2, "4.0":2}
+	check(Runes.from_levels(serialized) == {SteamScript.ACH.AETHER_II:true}, "typed save keys accept only the canonical decimal form")
+	var invalid := {"bogus":true, SteamScript.ACH.SALT_II:false, SteamScript.ACH.AETHER_II:1}
+	check(Runes.valid_awards(invalid).is_empty(), "malformed or unknown award flags grant nothing")
+	var body := {"reward_ledger":{}, "players":{
+		"host":{"player":{"last_drawn_symbol":symbols.AETHER}},
+		"absent":{"player":{"_symbol_levels":{str(symbols.SULFUR):2}}}
+	}}
+	check(Runes.from_checkpoint(body) == {SteamScript.ACH.SULFUR_II:true}, "old member upgrade qualifies the party without inferring an upgrade from attunement")
+	body.reward_ledger.rune_upgrades = {SteamScript.ACH.AETHER_II:true}
+	check(Runes.from_checkpoint(body).size() == 2, "confirmed rune flag survives alongside absent member legacy data")

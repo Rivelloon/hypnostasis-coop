@@ -88,6 +88,9 @@ func _input(event: InputEvent) -> void:
 	# The original Player opens Esc from its physics tick, which is suspended
 	# by recovery. Its existing always-processing Esc panel still handles close.
 	if event.keycode == KEY_ESCAPE:
+		# A corpse keeps this panel active even when a living player is looting.
+		var gifts = get_parent().get_node_or_null("ItemGifts")
+		if gifts != null and gifts.consume_corpse_cancel(): return
 		var player = Util.Player()
 		if not _menu_was_visible and player != null:
 			player.hud.esc_menu.show()

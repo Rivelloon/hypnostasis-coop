@@ -16,7 +16,13 @@
       ".local/rings-idols-shop-a/result.json",
       ".local/rings-idols-shop-b/result.json"
     ],
-    "earlier_observation": "The host exited with 0xC0000005 while the test driver jumped straight to sewer2, before shop interaction. Normal traversal to the merchant was not exercised by this test."
+    "earlier_observation": "The host exited with 0xC0000005 while the test driver jumped straight to sewer2, before shop interaction. Normal traversal to the merchant was not exercised by this test.",
+    "baseline_control": {
+      "source": "coop-v1.0.10",
+      "same_original_fixture": true,
+      "evidence": ".local/rings-idols-shop-old-control/result.json",
+      "outcome": "Host also exited 0xC0000005 after the first checkpoint, before trading."
+    }
   },
   "effigies": {
     "case": "tests/cases/27107930/effigy-awards-four.json",

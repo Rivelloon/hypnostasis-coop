@@ -1,15 +1,15 @@
 # 构建、安装和回退
 
-## 玩家：Steam 直接启动安装版 1.0.10
+## 玩家：Steam 直接启动安装版 1.0.11
 
 **[下载最新 ZIP](https://github.com/Rivelloon/hypnostasis-coop/releases/latest/download/Hypnostasis-Coop-Steam-Windows.zip)** · [历史正式版](https://github.com/Rivelloon/hypnostasis-coop/releases)。当前包适配 Steam build **27107930**。源码 main 与正式 Release 分开；提交代码本身不会触发玩家更新。
 
 1. 更新正版 Hypnostasis，退出游戏，完整解压 ZIP。安装需要 Windows x64、系统自带 .NET Framework，按系统提示授予安装权限；不需要 Python、Git 或 GitHub 账号。
 2. 双击“一键安装.cmd”。旧 1.0.2／1.0.3／1.0.4／1.0.5／1.0.6 不必先卸载；安装器校验已知旧安装后迁移。Steam 更新已覆盖旧入口的情况也由已知版本迁移规则处理；未知或被其他软件改动的文件会拒绝覆盖。
 3. 设置时需要退出 Steam，防止 Steam 退出时覆盖配置。先结束其他游戏和下载，再按安装窗口提示退出 Steam；安装器不会强杀 Steam。
-4. 安装完成后重新打开 Steam，点正常的“开始游戏”。合作大厅应显示 **v1.0.10**。全队升级到相同版本再入房。
+4. 安装完成后重新打开 Steam，点正常的“开始游戏”。合作大厅应显示 **v1.0.11**。全队升级到相同版本再入房。
 
-正确安装过 1.0.7／1.0.8：退出游戏后从 Steam 正常启动，联网自动获取 1.0.10，无需重复安装。还在更早版本：直接运行 1.0.10 一键安装完成入口迁移，不用卸载或逐版升级。**安装后可以删除 ZIP 和解压文件夹，不创建桌面快捷方式。** 正常运行需要保留安装器放入 `%LOCALAPPDATA%\HypnostasisCoopLauncher` 的维护程序和缓存。
+正确安装过 1.0.7 至 1.0.10：退出游戏后从 Steam 正常启动，联网自动获取 1.0.11，无需重复安装。还在更早版本：直接运行 1.0.11 一键安装完成入口迁移，不用卸载或逐版升级。**安装后可以删除 ZIP 和解压文件夹，不创建桌面快捷方式。** 正常运行需要保留安装器放入 `%LOCALAPPDATA%\HypnostasisCoopLauncher` 的维护程序和缓存。
 
 ## 自动更新与原游戏更新
 

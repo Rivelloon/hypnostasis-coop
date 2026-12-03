@@ -2,11 +2,15 @@ extends Node
 ## Host-authorized, once-per-campaign equipment entitlements.
 ## A receipt is saved WITH the inventory that received it, never independently.
 const RewardLedger := preload("res://scripts/coop/reward_ledger.gd")
+const Effigies := preload("res://scripts/coop/effigy_achievements.gd")
 const RETRY_INTERVAL := 2.0
 var _ledger = RewardLedger.new()
 var _token: String = ""
 var _campaign: String = ""
 var _local_receipts: Dictionary = {}
+var _effigy_discoveries := {}
+var _effigy_confirmed := {}
+var _effigy_offers := {}
 var _local_owed: Dictionary = {}
 var _no_room_notified: Dictionary = {}
 var _approved: Dictionary = {}
@@ -59,10 +63,12 @@ func reset_campaign() -> void:
 	_ledger.reset(id)
 	_campaign = id if _host() else ""
 	_local_receipts.clear()
+	_effigy_discoveries.clear()
 	_retired_tutorial_world = null
 	_reset_delivery()
 
 func _reset_delivery() -> void:
+	_effigy_offers.clear()
 	_token = "%d-%08x" % [Time.get_ticks_usec(), randi()]
 	_ready_nonce = "%d-%08x" % [Time.get_ticks_usec(), randi()]
 	_local_owed.clear()
@@ -117,6 +123,7 @@ func _announce_local() -> void:
 func serialize_ledger() -> Dictionary:
 	var data:Dictionary = _ledger.serialize() if _host() else {}
 	if _host(): data["economy"] = get_node("../CampaignItems").serialize_campaign()
+	if _host(): data["effigy_discoveries"] = _effigy_discoveries.duplicate()
 	return data
 
 func restore_ledger(data: Dictionary) -> bool:
@@ -276,6 +283,7 @@ func _begin_accepted(campaign: String, token: String, context: String, nonce: St
 	_offer_peer(peer)
 
 func _begin_local(campaign: String, token: String, receipts: Dictionary) -> void:
+	if not _host(): _effigy_discoveries.clear()
 	_campaign = campaign
 	_token = token
 	_local_receipts = receipts.duplicate(true)
@@ -324,6 +332,11 @@ func _offer_peer(peer: int) -> void:
 	var context := _delivery_context()
 	if context.is_empty() or not _peer_confirmed(peer, context):
 		return
+	if peer != _me() and not _effigy_discoveries.is_empty():
+		var offer := [context, _announced[peer].nonce, _effigy_discoveries.size()]
+		if _effigy_offers.get(peer) != offer:
+			_effigy_offer.rpc_id(peer, _ledger.campaign_id, _token, _announced[peer].nonce, _effigy_discoveries.keys())
+			_effigy_offers[peer] = offer
 	var pending: Array[String] = _ledger.pending(_player_id(peer))
 	if pending.is_empty():
 		return
@@ -331,6 +344,20 @@ func _offer_peer(peer: int) -> void:
 		_accept_offer(_ledger.campaign_id, _token, pending)
 	else:
 		_offer.rpc_id(peer, _ledger.campaign_id, _token, pending)
+
+@rpc("authority", "call_remote", "reliable")
+func _effigy_offer(campaign: String, token: String, nonce: String, items: Array) -> void:
+	if campaign != _campaign or token != _token or nonce != _ready_nonce: return
+	for item in items:
+		if Effigies.SCENES.has(item): _effigy_discoveries[item] = true
+
+func host_discovered_effigy(scene: String, path: String, item: String) -> void:
+	if _online() and _host() and Effigies.source_matches(scene, path, item):
+		_effigy_discoveries[item] = true
+		for peer in _begun: _offer_peer(int(peer))
+
+func restore_effigy_discoveries(body: Dictionary) -> void:
+	_effigy_discoveries = Effigies.checkpoint_discoveries(body)
 
 @rpc("authority", "call_remote", "reliable")
 func _offer(campaign: String, token: String, items: Array[String]) -> void:
@@ -396,8 +423,11 @@ func _process(delta: float) -> void:
 		for peer in _begun:
 			_offer_peer(int(peer))
 	_give_owed()
+	if not _effigy_discoveries.is_empty() and _online() and not transaction_context().is_empty():
+		Effigies.reconcile(Steamworks, _effigy_discoveries, _effigy_confirmed)
 
 func _on_disconnected(peer: int) -> void:
+	_effigy_offers.erase(peer)
 	_approved.erase(peer)
 	_announced.erase(peer)
 	_begun.erase(peer)

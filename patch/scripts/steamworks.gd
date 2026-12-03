@@ -63,6 +63,7 @@ const APP_ID: = 3611760
 
 var _steam: Object = null
 var _stats_ready: bool = false
+var _stats_unstored := false
 
 var achievements_enabled: bool = true
 
@@ -170,12 +171,12 @@ func unlock_achievement(api_name: String) -> bool:
 	if _steam == null:
 		return false
 	var result: Dictionary = _steam.getAchievement(api_name)
-	if result.get("ret", false) and result.get("achieved", false):
-		return true
-	var set_ok: bool = _steam.setAchievement(api_name)
-	if set_ok:
-		_steam.storeStats()
-	return set_ok
+	if not result.get("ret", false) or not result.get("achieved", false):
+		if not _steam.setAchievement(api_name): return false
+		_stats_unstored = true
+	if _stats_unstored:
+		_stats_unstored = not _steam.storeStats()
+	return not _stats_unstored
 
 
 func is_achievement_unlocked(api_name: String) -> bool:

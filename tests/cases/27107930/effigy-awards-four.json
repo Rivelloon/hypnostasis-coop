@@ -1,0 +1,53 @@
+{
+  "label": "effigy-awards-four-27107930",
+  "scope": "Four accounts, isolated mock Steam, authored pickups in all three effigy scenes.",
+  "port": 27832,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--effigy-awards-four"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "effigy-awards-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "effigy-awards-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "effigy-awards-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "effigy-awards-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/effigy_award_case.gd"
+  ]
+}

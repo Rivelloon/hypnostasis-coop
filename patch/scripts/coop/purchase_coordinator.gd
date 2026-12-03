@@ -4,6 +4,8 @@ const MPScripts = preload("res://scripts/mp/session/mp_scripts.gd")
 const Policy = preload("res://scripts/coop/item_policy.gd")
 const COIN := "silver_coin"
 const TIMEOUT := 8.0
+const ACOLYTE := "res://scripts/npc/cultist_acolyte.gd"
+const CORVID := "res://scripts/npc/corvid_male.gd"
 const SWAPS := {
 	"res://scripts/npc/masked_servant.gd":"res://scripts/coop/personal_servant.gd",
 	"res://scripts/vgui/hud.gd": "res://scripts/coop/shop_hud.gd",
@@ -306,7 +308,12 @@ static func _script_has(owner: Node, base: String) -> bool:
 	return false
 
 func manages_shop(owner: Node) -> bool:
-	return is_instance_valid(owner) and (_script_has(owner, "res://scripts/npc/anima.gd") or _script_has(owner, "res://scripts/npc/owlman.gd") or _script_has(owner, "res://scripts/npc/mannequin.gd") or _script_has(owner,"res://scripts/npc/masked_servant.gd"))
+	return is_instance_valid(owner) and (_script_has(owner, "res://scripts/npc/anima.gd") or _script_has(owner, "res://scripts/npc/owlman.gd") or _script_has(owner, "res://scripts/npc/mannequin.gd") or _script_has(owner,"res://scripts/npc/masked_servant.gd") or _script_has(owner, ACOLYTE) or _script_has(owner, CORVID))
+
+func _shop_source(owner: Node, item: String) -> String:
+	# The original traveling acolyte persists his shop to the same sewer2 record.
+	if _script_has(owner, ACOLYTE): return "cultist_acolyte|shop|" + item
+	return _source("shop", _path(owner), item)
 
 func _shop_items(owner: Node) -> Dictionary:
 	return owner._shop_items_receptionist if _script_has(owner,"res://scripts/npc/masked_servant.gd") else owner._shop_items
@@ -314,7 +321,7 @@ func _shop_items(owner: Node) -> Dictionary:
 func _offer(owner: Node, kind: String, item: String, peer: int) -> Dictionary:
 	_enroll_members()
 	var path := _path(owner)
-	var source := _source(kind, path, item)
+	var source := _shop_source(owner, item) if kind == "shop" else _source(kind, path, item)
 	var row := {"currency":"scarab" if _script_has(owner,"res://scripts/npc/masked_servant.gd") else "silver_coin","cost": 0, "source": source, "lock": source, "input": "", "credit": 0}
 	match kind:
 		"shop":
@@ -470,7 +477,7 @@ func _trade_count(owner: Node,pid: String) -> int:
 	return int(stock.bought.get(pid,stock.base))
 
 func _stock(owner: Node,item: String) -> Dictionary:
-	var key := _source("shop",_path(owner),item)
+	var key := _shop_source(owner,item)
 	if not account.stocks.has(key):
 		_enroll_members()
 		var count := clampi(account.balances.size(),1,4)
@@ -598,6 +605,7 @@ func _managed_state(owner: Node) -> Dictionary:
 	return state
 
 func protected_state_keys(owner: Node) -> Array:
+	if _script_has(owner, ACOLYTE) or _script_has(owner, CORVID): return ["_shop_limits", "_shop_items"]
 	if _script_has(owner, "res://scripts/npc/mannequin.gd"): return ["_blood_trades_done", "_secret_bought", "_shop_limits", "_shop_items"]
 	if _script_has(owner, "res://scripts/npc/owlman.gd"): return ["_rewarded_effigies", "_shop_limits", "_shop_items"]
 	if _script_has(owner,"res://scripts/npc/masked_servant.gd"): return ["_shop_limits_receptionist","_shop_items_receptionist"]

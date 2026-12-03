@@ -14,6 +14,8 @@ func _ready() -> void:
 		if arg.begins_with("--economy-case="): case_name=arg.get_slice("=",1)
 		elif arg.begins_with("--economy-players="): players=int(arg.get_slice("=",1))
 	if case_name.is_empty(): set_process(false); return
+	if case_name == "ring-shops":
+		sample_items.append_array(["accessory_basalt_ring", "accessory_dark_feather_ring"])
 	TranslationServer.set_locale("zh_CN")
 	print("ECONOMY_SCOPE original engine actual pickup/shop/checkpoint endpoints; declared location/item stimuli; no cross-PC or natural-route claim")
 
@@ -76,6 +78,34 @@ func op(action: String,data: Variant=null) -> void:
 			p.global_position=target.global_position+Vector3(.5,0,.5);p.velocity=Vector3.ZERO
 		"pickup": Util.World().get_node(str(data)).interact()
 		"buy": wallet().request_purchase(Util.World().get_node(data.path),data.item)
+		"place_ring_merchant":
+			var location = load(data.scene).instantiate()
+			var found: Node
+			for candidate in location.find_children("*", "", true, false):
+				if wallet()._script_has(candidate, data.script):
+					found = candidate
+					break
+			if check(found != null, "authored merchant in " + str(data.scene)):
+				found.get_parent().remove_child(found)
+				found.name = data.name
+				Util.World().add_child(found)
+				found.global_position = p.global_position + Vector3.RIGHT
+			location.free()
+		"buy_ring_hud":
+			var owner = Util.World().get_node(data.path)
+			var shop = owner.event_shop if data.item == "accessory_basalt_ring" else owner._event_shop
+			clear_dialogue()
+			shop.custom_activate()
+			await delay(0.6)
+			var hud = Util.HUD()
+			for index in range(hud.message_shop.get_child_count() - 1):
+				var entry = hud.message_shop.get_child(index)
+				if entry.item_name == data.item:
+					check(entry.limit == 1 and entry.price == 5, "buyer sees original available ring at five coins")
+					hud._shop_item_index = index
+					hud.input_shop("buy")
+					return
+			check(false, "ring in authored shop HUD")
 		"die": p.set_health(0);p.die()
 		"add": p.give_item(str(data))
 		"level": p.add_symbol(TransformationCircle.Symbol.SALT);p.set_symbol_level(TransformationCircle.Symbol.SALT,2)
@@ -161,6 +191,7 @@ func run() -> void:
 	if not check(await until(func():return quiet(),85),"initial party checkpoint ready"):finish(false);return
 	if case_name=="core": await core_case()
 	elif case_name=="shops": await shop_case()
+	elif case_name=="ring-shops": await ring_shop_case()
 	elif case_name=="fault": await fault_case()
 	elif case_name=="legacy": await legacy_case()
 	elif case_name=="personal": await personal_case()
@@ -278,6 +309,39 @@ func shop_case() -> void:
 	await delay(1)
 	check(JSON.parse_string(JSON.stringify(wallet().serialize_campaign()))==saved_wallet,"stock and personal money survive complete rewind")
 	op.rpc("local_validate")
+
+func ring_shop_case() -> void:
+	wallet()._enroll_members()
+	wallet().account.credit("fixture-ring-funds", 20)
+	wallet()._broadcast_balance()
+	for offer in [
+		["res://scenes/sewer/sewer2.tscn", "res://scripts/npc/cultist_acolyte.gd", "accessory_basalt_ring", 15],
+		["res://scenes/cave/cave1.tscn", "res://scripts/npc/corvid_male.gd", "accessory_dark_feather_ring", 10],
+		["res://scenes/sulfur_pit/sulfur_pit3.tscn", "res://scripts/npc/cultist_acolyte.gd", "accessory_basalt_ring", 10],
+	]:
+		var scene: String = offer[0]
+		var node_name := "RingShop_" + scene.get_file().get_basename()
+		op.rpc("place_ring_merchant", {"scene": scene, "script": offer[1], "name": node_name})
+		await delay(1.0)
+		var merchant = Util.World().get_node_or_null(node_name)
+		if not check(merchant != null, "fixture merchant from " + scene): return
+		var path := str(Util.World().get_path_to(merchant))
+		var purchase := {"path": path, "item": offer[2]}
+		op.rpc("near", path)
+		await delay(0.7)
+		if not scene.contains("sulfur_pit"):
+			for peer in roster:
+				send(peer, "buy_ring_hud", purchase)
+			if not check(await until(func(): return wallet()._stock(merchant, offer[2]).bought.size() == players and wallet()._active.is_empty(), 15), "four original HUD purchases settle"): return
+		for peer in roster:
+			check(wallet()._offer(merchant, "shop", offer[2], peer).is_empty(), "spent personal ring eligibility")
+		send(roster.back(), "buy", purchase)
+		await delay(0.7)
+		var result := await snap("ring_" + scene)
+		for peer in roster:
+			check(result[peer].counts[offer[2]] == 1 and wallet().personal_balance(peer) == int(offer[3]), "one ring and exact balance per player")
+		op.rpc("clear")
+		await delay(0.4)
 
 func fault_case() -> void:
 	var node=claims()

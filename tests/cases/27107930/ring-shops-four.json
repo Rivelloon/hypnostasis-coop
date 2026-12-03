@@ -1,0 +1,54 @@
+{
+  "label": "ring-shops-four-27107930",
+  "scope": "Four peers purchase original NPC rings; verify stock, balances and purchase receipts.",
+  "port": 27831,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--economy-case=ring-shops",
+    "--economy-players=4"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "ring-shops-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "ring-shops-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "ring-shops-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "ring-shops-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/economy_case.gd"
+  ]
+}

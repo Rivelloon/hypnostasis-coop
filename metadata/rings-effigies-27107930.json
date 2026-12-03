@@ -1,0 +1,38 @@
+{
+  "game_build": "27107930",
+  "mod_version": "1.0.11",
+  "base_commit": "4d0e415",
+  "ring_shop": {
+    "case": "tests/cases/27107930/ring-shops-four.json",
+    "evidence": ".local/rings-idols-shop-light/result.json",
+    "peers": 4,
+    "passed": true,
+    "source": "Original EventShop and merchant scene nodes in the tutorial room. Each buyer used their own HUD and account. Two different original Acolyte nodes represent the travelling merchant.",
+    "verified": [
+      "The acolyte and male corvid sell a ring to each participant for five coins from their own balance.",
+      "A replay, including at the later acolyte location, yields no duplicate or second debit."
+    ],
+    "earlier_attempts": [
+      ".local/rings-idols-shop-a/result.json",
+      ".local/rings-idols-shop-b/result.json"
+    ],
+    "earlier_observation": "The host exited with 0xC0000005 while the test driver jumped straight to sewer2, before shop interaction. Normal traversal to the merchant was not exercised by this test."
+  },
+  "effigies": {
+    "case": "tests/cases/27107930/effigy-awards-four.json",
+    "evidence": ".local/rings-idols-awards-a/result.json",
+    "peers": 4,
+    "passed": true,
+    "verified": "Actual authored pickups in the original rooms triggered a separate, isolated Steam adapter per participant. Each account received just the corresponding achievement, once.",
+    "legacy_check": ".local/effigy-unit-a",
+    "legacy_scope": "Historical before/after checkpoints and isolated old-format fixtures; no writes to real Steam stats.",
+    "live_steam_popups": "pending"
+  },
+  "release_validation": {
+    "local": ".local/release-v111/evidence/summary.json",
+    "install_checks": 20,
+    "previous_worker_checks": 24,
+    "zip_sha256": "f4fe3ba8baac5b7b2035ed8d27c6ece001d5a349718ddf82fc8b9304e0496bf9",
+    "upgrade_note": "A staging rename was denied once in the isolated test. The old version stayed active. The unchanged installation upgraded on retry."
+  }
+}

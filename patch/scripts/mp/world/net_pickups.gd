@@ -382,6 +382,7 @@ func _host_remove(n: String, by_peer: int) -> void :
 	var shared: Node = _session.get_node_or_null("SharedItems")
 	if pickup != null and shared != null and shared.has_method("host_confirm_pickup") and not n.begins_with("NetDrop_"):
 		shared.host_confirm_pickup(pickup.item_data, by_peer)
+		shared.host_discovered_effigy(_world.scene_file_path.get_file().get_basename(), n, pickup.item_data.unique_name)
 	var wallet: Node = _session.get_node_or_null("PurchaseCoordinator")
 	if pickup != null and wallet != null:
 		wallet.host_record_pickup(pickup, n, by_peer)

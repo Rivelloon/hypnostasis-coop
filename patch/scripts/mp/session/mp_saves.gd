@@ -1116,6 +1116,7 @@ func _commit_group_load() -> void:
 	if not _wallet().restore_campaign(_restore_body.team_wallet):
 		_fail_group_load("Invalid shared wallet in checkpoint.")
 		return
+	_shared().restore_effigy_discoveries(_restore_body)
 	# Copy a legacy shared remainder only to identities actually in that save.
 	for saved_pid in _restore_body.players:
 		_wallet().account.enroll(str(saved_pid))

@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/effigy_award_case.gd": "a14b32618aa7d0b962c5c57d18245c3dc58f46609e0da79c83441926a524c6be",
     "scripts/coop/loot_origin_case.gd": "818d5d1ef20919d8ad93472a1d167caae640af6a4afa98070dbaa93a3f7cc4e6",
     "scripts/coop/tablet_focus_case.gd": "cdef72a84ae35f23acb0a4c293eb7fbd5626a5a8d95a04df918692c97f7ac151",
     "scripts/coop/reward_sacrifice_case.gd": "6183c93aeead47d81bcdaf93499845f6768c77234c1bc4740c5dd0151becd460",
@@ -13,7 +14,7 @@
     "scripts/coop/enemy_pressure_case.gd": "4f84cb10a3039475e4c26c452a4f7f24df195375cea9b4b1582a65f4a3d85e91",
     "scripts/coop/party_loot_case.gd": "0620448603653d0f7ef56e8b3de546919375d3ad83d7f2b3abdbbbe4c8403607",
     "scripts/coop/economy_fault_claims.gd": "46c88265fbb4ddf67e3b31418742ba519110ba80528bdb4584dc1ffab4b7ae19",
-    "scripts/coop/economy_case.gd": "6dcefeed096dd81e1e1c93e4e6e3f41509e4c53137a7bc03192f685dea8f7dee",
+    "scripts/coop/economy_case.gd": "7202a00062a3270e1118ace26d13b0460b260977c21f4bcc506bbeb4d76b23b7",
     "scripts/coop/lesson_source_audit.gd": "d9cebcb21640599e00871e7a0a620b2813014e52aefce493751a65cfc6689b33",
     "scripts/coop/spectator_interaction_case.gd": "5d280623773c723763f560289dd374b852c825134c6eba5acda0f96944335e4a",
     "scripts/coop/party_feedback_case.gd": "0f6baeacb0862c20bab44d36d2d755449f5965dd55f14bd660807f5d2a4a1e01",
@@ -94,6 +95,7 @@
     "scripts/coop/pressure_health_audit.gd": "a2db6e3a640fc7a0dd2f7f1ea821b7ed8457a5c4ebd27253381053b52e8c62f0"
   },
   "autoloads": {
+    "EffigyAwardCase": "res://scripts/coop/effigy_award_case.gd",
     "LootOriginCase": "res://scripts/coop/loot_origin_case.gd",
     "TabletFocusCase": "res://scripts/coop/tablet_focus_case.gd",
     "RewardSacrificeCase": "res://scripts/coop/reward_sacrifice_case.gd",

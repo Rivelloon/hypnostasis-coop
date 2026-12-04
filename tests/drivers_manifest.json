@@ -16,7 +16,7 @@
     "scripts/coop/enemy_pressure_case.gd": "4f84cb10a3039475e4c26c452a4f7f24df195375cea9b4b1582a65f4a3d85e91",
     "scripts/coop/party_loot_case.gd": "74758f4950af8e178cbc7c2550351394105be3d1f0a2f55d9466f250468be8ab",
     "scripts/coop/economy_fault_claims.gd": "46c88265fbb4ddf67e3b31418742ba519110ba80528bdb4584dc1ffab4b7ae19",
-    "scripts/coop/economy_case.gd": "7202a00062a3270e1118ace26d13b0460b260977c21f4bcc506bbeb4d76b23b7",
+    "scripts/coop/economy_case.gd": "9de62da685938890e0dc956e9fc6685e97cb0065d7757d550e294c48452974c5",
     "scripts/coop/lesson_source_audit.gd": "d9cebcb21640599e00871e7a0a620b2813014e52aefce493751a65cfc6689b33",
     "scripts/coop/spectator_interaction_case.gd": "5d280623773c723763f560289dd374b852c825134c6eba5acda0f96944335e4a",
     "scripts/coop/party_feedback_case.gd": "0f6baeacb0862c20bab44d36d2d755449f5965dd55f14bd660807f5d2a4a1e01",

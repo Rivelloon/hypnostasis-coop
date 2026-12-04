@@ -307,8 +307,23 @@ static func _script_has(owner: Node, base: String) -> bool:
 		script = script.get_base_script()
 	return false
 
+const SHOP_SCRIPTS := [
+	"res://scripts/npc/anima.gd",
+	"res://scripts/npc/butcher_friendly.gd",
+	CORVID,
+	ACOLYTE,
+	"res://scripts/npc/mannequin.gd",
+	"res://scripts/npc/masked_servant.gd",
+	"res://scripts/npc/owlman.gd",
+]
+
 func manages_shop(owner: Node) -> bool:
-	return is_instance_valid(owner) and (_script_has(owner, "res://scripts/npc/anima.gd") or _script_has(owner, "res://scripts/npc/owlman.gd") or _script_has(owner, "res://scripts/npc/mannequin.gd") or _script_has(owner,"res://scripts/npc/masked_servant.gd") or _script_has(owner, ACOLYTE) or _script_has(owner, CORVID))
+	if not is_instance_valid(owner): return false
+	var script: Script = owner.get_script()
+	while script != null:
+		if script.resource_path in SHOP_SCRIPTS: return true
+		script = script.get_base_script()
+	return false
 
 func _shop_source(owner: Node, item: String) -> String:
 	# The original traveling acolyte persists his shop to the same sewer2 record.
@@ -605,11 +620,11 @@ func _managed_state(owner: Node) -> Dictionary:
 	return state
 
 func protected_state_keys(owner: Node) -> Array:
-	if _script_has(owner, ACOLYTE) or _script_has(owner, CORVID): return ["_shop_limits", "_shop_items"]
 	if _script_has(owner, "res://scripts/npc/mannequin.gd"): return ["_blood_trades_done", "_secret_bought", "_shop_limits", "_shop_items"]
 	if _script_has(owner, "res://scripts/npc/owlman.gd"): return ["_rewarded_effigies", "_shop_limits", "_shop_items"]
 	if _script_has(owner,"res://scripts/npc/masked_servant.gd"): return ["_shop_limits_receptionist","_shop_items_receptionist"]
 	if _script_has(owner, "res://scripts/npc/anima.gd"): return ["_has_purchased_extra_transformation_circle", "_shop_limits", "_shop_items"]
+	if manages_shop(owner): return ["_shop_limits", "_shop_items"]
 	return []
 
 @rpc("authority", "call_remote", "reliable")

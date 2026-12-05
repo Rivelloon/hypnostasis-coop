@@ -3,6 +3,8 @@ extends "res://scripts/coop/normal_beast_case.gd"
 ## the Beast's death, persisted predicate, votes and HUD callbacks are real.
 const ABYSS := "res://scenes/abyss/abyss4.tscn"
 
+var ladder_world_id := 0
+
 func _ready() -> void:
 	if "--normal-story-four" not in OS.get_cmdline_user_args():
 		set_process(false)
@@ -18,6 +20,7 @@ func judge() -> Node:
 @rpc("authority", "call_local", "reliable")
 func stage_ladder() -> void:
 	var world = Util.World()
+	ladder_world_id = world.get_instance_id()
 	world._coop_branch = "ladder_drop"
 	world._coop_gate_open = true
 	world._coop_restore_geometry()
@@ -65,11 +68,8 @@ func sample(id: int, label: String) -> void:
 				row["branch"] = judge()._hard_policy
 				row.ok = (row.branch == (1 if dead else 2)
 					and h._use_choice == (not dead) and h.messages.size() == (4 if dead else 3))
-		"consent":
-			if h._use_choice:
-				row.ok = await reader.advance_to_choice() and await reader.choose_original(0)
-			else:
-				row.ok = await reader.finish_messages()
+		"cancelled":
+			row.ok = await until(func(): return judge()._mode.is_empty() and not judge().requires_checkpoint() and not p.is_reading_messages() and not p.is_frozen() and Util.World().get_instance_id() == ladder_world_id, 5)
 		"arrived":
 			row.ok = get_tree().current_scene.scene_file_path == ENDING
 	print("STORY_ENDPOINT ", label, " ", JSON.stringify(row))
@@ -80,6 +80,21 @@ func all_checked(label: String) -> bool:
 	var rows = await snap(label)
 	return check(rows.size() == players and rows.values().all(func(row): return row.ok and row.normal), "four normal endpoints " + label)
 
+@rpc("authority", "call_local", "reliable")
+func answer_ladder(accept: bool) -> void:
+	var reader = get_node("/root/VenueStoryFixture")
+	if Util.HUD()._use_choice:
+		check(await reader.advance_to_choice() and await reader.choose_original(0 if accept else 1), "answered ladder choice")
+	else:
+		check(accept and await reader.finish_messages(), "read farewell")
+
+func begin_reading(dead: bool) -> bool:
+	open_ladder.rpc_id(int(roster[2]))
+	if not check(await until(func(): return judge()._mode == "voting", 15), "guest opened ladder and party received vote"): return false
+	await delay(.3)
+	vote_ladder.rpc()
+	return await all_checked("dead" if dead else "alive")
+
 func climb(dead: bool) -> bool:
 	if not await enter(ABYSS): return false
 	stage_ladder.rpc()
@@ -87,13 +102,22 @@ func climb(dead: bool) -> bool:
 	var j = judge()
 	if not check(await until(func(): return not j._blocked() and roster.all(func(peer): return j._near(peer, "ascend")), 15), "four members gathered at original ladder"): return false
 	if not check(Util.has_defeated_dark_beast() == dead, "saved Beast state at ladder"): return false
+	if not check(await until(func(): return saves()._shared().ready_for_checkpoint(), 15), "equipment delivery finished before ladder backup"): return false
 	if not await save_group(3 if dead else 1): return false
-	open_ladder.rpc_id(int(roster[2]))
-	if not check(await until(func(): return j._mode == "voting", 15), "guest opened ladder and party received vote"): return false
-	await delay(.3)
-	vote_ladder.rpc()
-	if not await all_checked("dead" if dead else "alive"): return false
-	if not await all_checked("consent"): return false
+	if not await begin_reading(dead): return false
+	if not dead:
+		for refusing_peer in [int(roster[1]), 1]:
+			# One has accepted, two are still reading when the fourth declines.
+			answer_ladder.rpc_id(int(roster[2]), true)
+			if not check(await until(func(): return j._acks.size() == 1, 5), "first reader accepted"): return false
+			answer_ladder.rpc_id(refusing_peer, false)
+			if not await all_checked("cancelled") or not await begin_reading(false): return false
+	for peer in roster.slice(0, 3):
+		answer_ladder.rpc_id(int(peer), true)
+	if not check(await until(func(): return j._acks.size() == 3, 5), "three completed; fourth reader pending"): return false
+	await delay(2)
+	if not check(j._mode == "exit_reading" and Util.World().scene_file_path == ABYSS, "party waits at ladder for last reader"): return false
+	answer_ladder.rpc_id(int(roster[3]), true)
 	if not check(await until(func(): return ready(ENDING), 60), "ending 3 after all four completed dialogue"): return false
 	return await all_checked("arrived")
 

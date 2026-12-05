@@ -103,7 +103,7 @@
     "scripts/coop/wrath_healthbar_case.gd": "003d58ce55259b9dab16fd7f00b0f65cc8d3f4a2bef0f0b3669fa9a29d58c438",
     "scripts/coop/normal_beast_case.gd": "0830572f09d38f5d82d54c04daab895b0d428de2d650b03c4c51fba1d89d021e",
     "scripts/coop/boss_bars_four.gd": "5cd7338d4cf30e235b67e96857029907dc46e994559b2b12cc93fbfd0ba5d743",
-    "scripts/coop/normal_story_dialogue_case.gd": "2b12a45065d47beed05c4e6911a7a5034258cc8f396a7a22bd798917ba422fc1"
+    "scripts/coop/normal_story_dialogue_case.gd": "5cad100e0937b344c0e0f4e33d3e4d8e0354a37503b873e6770a34be7133c6b7"
   },
   "autoloads": {
     "EffigyAwardCase": "res://scripts/coop/effigy_award_case.gd",

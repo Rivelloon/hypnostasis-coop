@@ -37,7 +37,7 @@
     "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
     "scripts/coop/gehenna_state.gd": "8bd9b2dea169d7a37c907f7904c272639cadec3221cc42bd2e23860978f4aaf6",
     "scripts/coop/item_policy.gd": "58c6b9898ec52fe8b19050fcaf4b1ce618f2d35f4f4006fcbab2dd9d67e878bf",
-    "scripts/coop/judgement_sequence.gd": "59d931e8e397070b27a0bccdc18f0b6be4c337dc8a1eb789a3fdc0ef33e3b119",
+    "scripts/coop/judgement_sequence.gd": "d5c35d1e15fd820d1becfd11b04d34876ff0745a854daad01eb26ee6efc66b39",
     "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
     "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
     "scripts/coop/mod_version.gd": "e1ceb0a5b4bc72ae68f0076625ff6239eded5cb2d535d9deec066ce68fc5fb91",

@@ -92,7 +92,8 @@ func _build_talk_messages() -> Array[String]:
 
 func emit(s: String):
 	if s == "interact":
-		if not Util.is_hard_or_harder():
+		var session = get_node_or_null("/root/MPSession")
+		if not Util.is_hard_or_harder() and (session == null or not session.is_online()):
 			Util.multiple_messages(["NPC_VISAGE_HARD_PATH", "...", "NPC_VISAGE_BORED", "NPC_VISAGE_NOT_HARD"])
 			return
 

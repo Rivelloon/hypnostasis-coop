@@ -1,6 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
+    "scripts/coop/butcher_passage_case.gd": "512256241343be876b61600d07c0b070e650e2fb13dbe4e703b2bc17345482b1",
     "scripts/coop/rune_award_case.gd": "433c3b28303c983da040956cabb2c6831887b58f5afa66577d74de2b5caeae05",
     "scripts/coop/equipment_gift_case.gd": "b541fbd9bffdab8d56f1a62c9c83bf5cc2785558731e9360e35dd5c39aca87a6",
     "scripts/coop/effigy_award_case.gd": "a14b32618aa7d0b962c5c57d18245c3dc58f46609e0da79c83441926a524c6be",
@@ -94,7 +95,12 @@
     "scripts/coop/remote_aether_case.gd": "3949531e040e090282abdb0b002cd37b139f43429d7635120cec64542ac759f3",
     "scripts/coop/four_route_case.gd": "83d17bf50deeaf0aa420d971b7cd9476cf26dafc78cca442c88aed2d0eebd601",
     "scripts/coop/four_presentation_case.gd": "39e75eb4207f642605ec4bf644402df3848971aca561e4a262bb328fe0123e0c",
-    "scripts/coop/pressure_health_audit.gd": "a2db6e3a640fc7a0dd2f7f1ea821b7ed8457a5c4ebd27253381053b52e8c62f0"
+    "scripts/coop/pressure_health_audit.gd": "a2db6e3a640fc7a0dd2f7f1ea821b7ed8457a5c4ebd27253381053b52e8c62f0",
+    "scripts/coop/boss_pursuit_case.gd": "f6eba3da1454207c5717bb211b6a8fbe710a41f602450ee4582d80eae8038c09",
+    "scripts/coop/boss_pursuit_survey.gd": "3efbb75817b6db39048173dec5513a6ce5dc8093d0035ddded8ef4a6db13e0cd",
+    "scripts/coop/vicar_target_swap.gd": "b11563e90bc1fa3e09be63894a2d457c666c3d3ec7763f94d03f49b776657069",
+    "scripts/coop/wrath_spell_exit_case.gd": "937208f652811bab0777eb60eae3aae51f0fddba740ec1c5e755569195341a42",
+    "scripts/coop/wrath_healthbar_case.gd": "003d58ce55259b9dab16fd7f00b0f65cc8d3f4a2bef0f0b3669fa9a29d58c438"
   },
   "autoloads": {
     "EffigyAwardCase": "res://scripts/coop/effigy_award_case.gd",
@@ -139,6 +145,7 @@
     "CoopBatchMapWiring": "res://scripts/coop/batch_map_wiring.gd",
     "SewerBoundaryProbe": "res://scripts/coop/sewer_boundary_probe.gd",
     "LibraryWrathFixture": "res://scripts/coop/library_wrath_fixture.gd",
+    "ButcherPassageCase": "res://scripts/coop/butcher_passage_case.gd",
     "RuneAwardCase": "res://scripts/coop/rune_award_case.gd",
     "CoopEquipmentGiftCase": "res://scripts/coop/equipment_gift_case.gd",
     "CoopBatchSourceAudit": "res://scripts/coop/batch_source_audit.gd",
@@ -149,7 +156,12 @@
     "RemoteAetherCase": "res://scripts/coop/remote_aether_case.gd",
     "FourRouteCase": "res://scripts/coop/four_route_case.gd",
     "FourPresentationCase": "res://scripts/coop/four_presentation_case.gd",
-    "PressureHealthAudit": "res://scripts/coop/pressure_health_audit.gd"
+    "PressureHealthAudit": "res://scripts/coop/pressure_health_audit.gd",
+    "BossPursuitCase": "res://scripts/coop/boss_pursuit_case.gd",
+    "BossPursuitSurvey": "res://scripts/coop/boss_pursuit_survey.gd",
+    "VicarTargetSwap": "res://scripts/coop/vicar_target_swap.gd",
+    "WrathSpellExitCase": "res://scripts/coop/wrath_spell_exit_case.gd",
+    "WrathHealthbarCase": "res://scripts/coop/wrath_healthbar_case.gd"
   },
   "compiled_or_run_after_port": false,
   "unloaded_historical_artifacts": {

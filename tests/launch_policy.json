@@ -6,6 +6,7 @@
   "allowed_production_sources": {
     "scripts/coop/effigy_achievements.gd": "56b1a46eea3537bee23d4f6dcdddec80b31ead635d58102d0b3821786bca6a85",
     "scripts/coop/rune_achievements.gd": "9efb19d165a3c5fd59ad1df5307930223dc317039566ad945fa307f8ed6cc058",
+    "scripts/mp/world/butcher_passage_button.gd": "db7637f9db88c2a07a6c14ba5810098e311a8b92f552c4d8508eaf1b2236554a",
     "project.godot": "510ddc84a8f3496d4a5183cb3a78dc6fec6be2bccc17bc743d1a038a8235ef4b",
     "scripts/clock.gd": "3528bf3b806aeb64b55f79e12aab3039b91df414894a71bc002e3956c10693f8",
     "scripts/door_teleport.gd": "073e8ac0fb509d2832af30b5583f83758f00d6b9fd6f914a0da5190f6e39bdb9",
@@ -138,7 +139,7 @@
     "scripts/mp/npc/hollow_orb_target_coop.gd": "8ac94921944e33dfc0bdeb1e0f662c67125839181d2912e5821fecfa0da26ffa",
     "scripts/mp/npc/holy_sword_coop.gd": "2658aa516c529c92a43497b3277c83782d77361d0cff1ec2827a4ab8fb3b0c3b",
     "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
-    "scripts/mp/npc/masked_wrath_mp.gd": "ffdd62a09ab92e45373a8eca55a438c8ca0583e70ec60525da25f42b4dc3d4e0",
+    "scripts/mp/npc/masked_wrath_mp.gd": "eeab78e6e4beff31b3391443e157704b5fec0788a0999dd2c5b264cfb6bc3996",
     "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
     "scripts/mp/npc/npc_net.gd": "282757beeac5f21e0c78e2aee4cb52e3b167912e450405ecd93885c838ea7ab8",
     "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
@@ -150,7 +151,7 @@
     "scripts/mp/npc/vicar_swarm_coop.gd": "1fd54c392ff3f482606b2499803584f2746dce4bac2bb2022c362182a826cf02",
     "scripts/mp/session/invite_listener.gd": "e8ce348cb5aac109fbde6622d46923641e46f5d76cf6d003122c61d49f266e22",
     "scripts/mp/session/item_gifts.gd": "7f8bf2b7c6771f378547bed8459a9e57557f820d7fe8963e0f86e1927db7f4cc",
-    "scripts/mp/session/level_injector.gd": "5310f6b186e0b284eefb5fbaabf4c0b17b45479417fdae738b930634a3e95cda",
+    "scripts/mp/session/level_injector.gd": "cc24250b21dcd93bd2357ade797cebaae89fb49fa28fc2c01fc6abd08dc2f413",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
     "scripts/mp/session/mp_saves.gd": "392e686860976c8a4c35b831c60ec9ed3060e63bc80e7ea0e3577c82de2534b0",
     "scripts/mp/session/mp_session.gd": "385cc0dad861bc0bc574df15812205d12df0c95f9d849df7dd4de2041f82ceb1",
@@ -226,13 +227,38 @@
     "scope": "Local ENet campaign start, save, exit and cold restore only. Dedicated profiles and a locally built runtime."
   },
   "reviewed_cases": {
-    "corpse-cancel-four-27107930": {"game_build": "27107930", "spec_sha256": "eb6a727871f021b2d6e4ad921141a67aa26c7ebcb18240588fc32cc42dac30cc"},
-    "equipment-gifts-four-27107930": {"game_build": "27107930", "spec_sha256": "4da5184815d193e4918595aab8383c50c505404c4a50362580169a47af8109fe"},
-    "rune-awards-four-27107930": {"game_build": "27107930", "spec_sha256": "107de56bf53213f14eeb9bb72c12f34da630b4cc34106648dd3e2ec021280a59"},
-    "rune-awards-cold-four-27107930": {"game_build": "27107930", "spec_sha256": "adf00998caa1922cfff01646f54a8b95a56aa053df8bd5c300074ec420d0d4f2"},
-    "effigy-awards-four-27107930": {"game_build": "27107930", "spec_sha256": "6000f52247c96dc211b893e19873edf8a62c6bdb72455c2cadf97595fc09b691"},
-    "npc-shops-four-27107930": {"game_build": "27107930", "spec_sha256": "faa8c24c2d983bc1c625e9158c0dea3e96be7021311e4811060c6ac9e2f2deed"},
-    "ring-shops-four-27107930": {"game_build": "27107930", "spec_sha256": "e04cebe3a82b6d193f5dc5a25996cbfe1b711179444a7898ee06c1d290d6af46"},
+    "corpse-cancel-four-27107930": {
+      "game_build": "27107930",
+      "spec_sha256": "eb6a727871f021b2d6e4ad921141a67aa26c7ebcb18240588fc32cc42dac30cc"
+    },
+    "equipment-gifts-four-27107930": {
+      "game_build": "27107930",
+      "spec_sha256": "4da5184815d193e4918595aab8383c50c505404c4a50362580169a47af8109fe"
+    },
+    "rune-awards-four-27107930": {
+      "game_build": "27107930",
+      "spec_sha256": "107de56bf53213f14eeb9bb72c12f34da630b4cc34106648dd3e2ec021280a59"
+    },
+    "rune-awards-cold-four-27107930": {
+      "game_build": "27107930",
+      "spec_sha256": "adf00998caa1922cfff01646f54a8b95a56aa053df8bd5c300074ec420d0d4f2"
+    },
+    "effigy-awards-four-27107930": {
+      "game_build": "27107930",
+      "spec_sha256": "6000f52247c96dc211b893e19873edf8a62c6bdb72455c2cadf97595fc09b691"
+    },
+    "butcher-passage-four-27107930": {
+      "game_build": "27107930",
+      "spec_sha256": "842556605947e03cc8483ca3fb5f9a25a789fa781ddf29d98060e387509a2acf"
+    },
+    "npc-shops-four-27107930": {
+      "game_build": "27107930",
+      "spec_sha256": "faa8c24c2d983bc1c625e9158c0dea3e96be7021311e4811060c6ac9e2f2deed"
+    },
+    "ring-shops-four-27107930": {
+      "game_build": "27107930",
+      "spec_sha256": "e04cebe3a82b6d193f5dc5a25996cbfe1b711179444a7898ee06c1d290d6af46"
+    },
     "boss-closure-red-27001800-a": {
       "game_build": "27001800",
       "spec_sha256": "262dc9b587a1bb6dea1365f5a4f506477e715925412c1ce1487e916f417de75f",
@@ -3956,6 +3982,30 @@
       "spec_sha256": "0529d68999861f618f8254ed91cea2cbdf8ca163db23aaf0cb46d8cf0af32807",
       "game_build": "27107930",
       "scope": "Changed upstream map: original resource boot and two-peer adapter binding only; no door interaction or natural-route claim."
+    },
+    "boss-pursuit-3": {
+      "game_build": "27107930",
+      "spec_sha256": "259997f3b62c66485c0d64ee2c4d086cece4cec8e3fd00bb480efd20dc1e34cd"
+    },
+    "boss-pursuit-4": {
+      "game_build": "27107930",
+      "spec_sha256": "b891e2edbda1a77b5e659a381ce3278a1cde752edb8694e99fd9bf976c30dbc5"
+    },
+    "boss-pursuit-survey": {
+      "game_build": "27107930",
+      "spec_sha256": "9ed8f325208610547eb6f9f355e8245ffe7e1a0d1ba030e5c8fe3251829ad3bf"
+    },
+    "vicar-target-swap": {
+      "game_build": "27107930",
+      "spec_sha256": "d072a03cea9624b1b41e2a0fb3f5ea7254ec3feb50d62dfb2d8929f79cd1a771"
+    },
+    "wrath-spell-exit": {
+      "game_build": "27107930",
+      "spec_sha256": "c54cc20f7408587b2bae0e18eac327b67d4bab9b55976c3b03d533e4911cc57f"
+    },
+    "wrath-healthbar-four": {
+      "game_build": "27107930",
+      "spec_sha256": "17c999e92fb42559e5a954bbb65553cfebc26a1b9f8d462f6f0d66e8d1ffba1c"
     }
   }
 }

@@ -1,0 +1,55 @@
+{
+  "label": "vicar-target-swap",
+  "scope": "Original Vicar arena, four peers swap identical sight lines, trace selection and attacks.",
+  "port": 27906,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--vicar-swap"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "pursuit-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "pursuit-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "pursuit-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "pursuit-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/boss_pursuit_case.gd",
+    "scripts/coop/boss_pursuit_survey.gd",
+    "scripts/coop/vicar_target_swap.gd"
+  ]
+}

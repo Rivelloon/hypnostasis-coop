@@ -82,7 +82,7 @@
     "scripts/coop/venue_incense_fixture.gd": "844c2f5a76e774da871925eb4b42a2374aa4ce79360d0db463f561fab252576b",
     "scripts/coop/venue_puzzle_fixture.gd": "840082a703c3f93f73eb989d6466215dc1c594db5e3e7ea223d6a7c80ee82c62",
     "scripts/coop/venue_campaign_case.gd": "039f6aedcba24ef141cb9cf514b865be745f17ca7a783ebb6dcc5e98cd82c182",
-    "scripts/coop/abyss_campaign_case.gd": "50e9f91a3e09bf5e3caeff766aad13f6ed8230fd3cd0ede425668bb19d8c4ea9",
+    "scripts/coop/abyss_campaign_case.gd": "4a66f6b7d1dff2917037b8338657982c7a8d2ca3a29ae1b8b69596308027b997",
     "scripts/coop/venue_story_fixture.gd": "767ac4e2def4e0506f0a278290c8d22b8d8504c586ea3af9572bd54c183486af",
     "scripts/coop/sulfur_campaign_case.gd": "4de758dc3fdf9add2a920145c2dc82d5f5443dad6be5e46b9d96c9434a0eeb57",
     "scripts/coop/qualified_endings_case.gd": "fa0b7e4c9bf346af5af459cfdc5a43cf85331e8dc6194368a555d8d9833f39bd",
@@ -102,7 +102,8 @@
     "scripts/coop/wrath_spell_exit_case.gd": "937208f652811bab0777eb60eae3aae51f0fddba740ec1c5e755569195341a42",
     "scripts/coop/wrath_healthbar_case.gd": "003d58ce55259b9dab16fd7f00b0f65cc8d3f4a2bef0f0b3669fa9a29d58c438",
     "scripts/coop/normal_beast_case.gd": "0830572f09d38f5d82d54c04daab895b0d428de2d650b03c4c51fba1d89d021e",
-    "scripts/coop/boss_bars_four.gd": "5cd7338d4cf30e235b67e96857029907dc46e994559b2b12cc93fbfd0ba5d743"
+    "scripts/coop/boss_bars_four.gd": "5cd7338d4cf30e235b67e96857029907dc46e994559b2b12cc93fbfd0ba5d743",
+    "scripts/coop/normal_story_dialogue_case.gd": "2b12a45065d47beed05c4e6911a7a5034258cc8f396a7a22bd798917ba422fc1"
   },
   "autoloads": {
     "EffigyAwardCase": "res://scripts/coop/effigy_award_case.gd",
@@ -165,7 +166,8 @@
     "WrathSpellExitCase": "res://scripts/coop/wrath_spell_exit_case.gd",
     "WrathHealthbarCase": "res://scripts/coop/wrath_healthbar_case.gd",
     "NormalBeastCase": "res://scripts/coop/normal_beast_case.gd",
-    "BossBarsFour": "res://scripts/coop/boss_bars_four.gd"
+    "BossBarsFour": "res://scripts/coop/boss_bars_four.gd",
+    "NormalStoryDialogueCase": "res://scripts/coop/normal_story_dialogue_case.gd"
   },
   "compiled_or_run_after_port": false,
   "unloaded_historical_artifacts": {

@@ -37,7 +37,7 @@
     "scripts/coop/enemy_pressure_rules.gd": "3fe5801f6acdb4db4585fb38c965c4d27307162e35c0970813a9348285860049",
     "scripts/coop/gehenna_state.gd": "8bd9b2dea169d7a37c907f7904c272639cadec3221cc42bd2e23860978f4aaf6",
     "scripts/coop/item_policy.gd": "58c6b9898ec52fe8b19050fcaf4b1ce618f2d35f4f4006fcbab2dd9d67e878bf",
-    "scripts/coop/judgement_sequence.gd": "5ee07114c64a8d24cea4225908170ac0ea42f2e86b28d5d187bd25d0279e4fb0",
+    "scripts/coop/judgement_sequence.gd": "59d931e8e397070b27a0bccdc18f0b6be4c337dc8a1eb789a3fdc0ef33e3b119",
     "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
     "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
     "scripts/coop/mod_version.gd": "e1ceb0a5b4bc72ae68f0076625ff6239eded5cb2d535d9deec066ce68fc5fb91",
@@ -99,7 +99,7 @@
     "scripts/npc/mannequin7.gd": "93113de33ff03933adbd33e8525628ce905562efe2fdc571ad9451ce1eb5b5e8",
     "scripts/npc/masked.gd": "4b8d59432add0fdbeff48a914eb9f5cd72aa229eb87564015e4036e17899553a",
     "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
-    "scripts/npc/visage.gd": "7b78792ede01c85251cafbe087522d54cc10f2dc361e5fa8d5ce4e5ec83bad04",
+    "scripts/npc/visage.gd": "d8664fff2a488bd8ff44ade94775fb74261aac8792e5fe041c1b251df63c5bb9",
     "scripts/player/player.gd": "f9c1217bd006fea8f59a280f5f50bd3cfa3ca567b1c192ba15c659fc82879b74",
     "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
     "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
@@ -4025,6 +4025,10 @@
     "boss-bars-four": {
       "game_build": "27107930",
       "spec_sha256": "7179109d66deb56523dd927e233ae8b65a76f2ab1578760609a5df53b554f940"
+    },
+    "normal-story-four": {
+      "game_build": "27107930",
+      "spec_sha256": "c17c31c1590e1d7870e006a2a5b0f523cd7b3b47c9f769d34317bcaf34920e49"
     }
   }
 }

@@ -199,6 +199,7 @@ func judge_action(kind: String) -> bool:
 		return false
 	if kind in ["exit1","exit2"] and not await task(1,"volume",path): return false
 	if not await together("judgement_yes",kind): return false
+	if kind == "ascend" and not await together("ladder_dialogue"): return false
 	if kind in ["arena","judgement"]: return await until(func():return j._mode=="",20)
 	return true
 
@@ -294,6 +295,12 @@ func perform(id: int, op: String, arg: String) -> void:
 				key.keycode=KEY_F6
 				key.pressed=true
 				j._input(key)
+		"ladder_dialogue":
+			ok=await until(func():return judgement()._mode=="exit_reading" and p.is_reading_messages(),8)
+			if ok and Util.HUD()._use_choice:
+				ok=await reader.advance_to_choice() and await reader.choose_original(0)
+			elif ok:
+				ok=await reader.finish_messages()
 		"arena_active":
 			ok=await until(func():return w._has_entered_arena and p.global_position.z < -168.0 and p.alive() and not w.wrath.dead() and w.wrath.can_process(),6)
 			print("ABYSS_ARENA entered=",w._has_entered_arena," actor=",p.global_position," hp=",p.get_health()," boss_alive=",not w.wrath.dead()," enabled=",w.wrath.can_process()," visible=",w.wrath.is_visible_in_tree()," stage=",judgement()._mode," trigger=",w.boss_trigger._disabled)

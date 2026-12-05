@@ -293,7 +293,8 @@ func _host_prepared(peer: int, id: String, ok: bool) -> void:
 	if _acks.size() != _members.size(): return
 	var branch: String = _world()._coop_author_branch() if _kind == "judgement" else ""
 	var hard_policy := 0
-	if _kind == "ascend" and Util.is_hard_or_harder(): hard_policy = 1 if Util.has_defeated_dark_beast() else 2
+	if _kind == "ascend":
+		hard_policy = 1 if Util.has_defeated_dark_beast() else 2
 	_publish("_present", [id, branch, hard_policy])
 
 @rpc("authority", "call_remote", "reliable")

@@ -1,0 +1,91 @@
+{
+  "status": "ACCEPTED_RELEASED_COOP_V1.0.13",
+  "date": "2026-12-04",
+  "base_tag": "coop-v1.0.12",
+  "base_commit": "1ac15bceab1572612b1ebbf8bd2e3db0570fa251",
+  "game_build": "27107930",
+  "scope": "Only remove NORMAL challenge rejection in scene_highway; preserve orb warning, Boss AI/health/party multiplier, world death/salvation, judgement and original extra ending predicates.",
+  "product_files_changed": {
+    "scripts/scenes/scene_highway.gd": "79acb5f709fc508041a00e1b74d834c284e2003fc7afd5ed3e258b060100a03d"
+  },
+  "same_product_inputs": 214,
+  "accepted": [
+    {
+      "name": "source-b",
+      "result": ".local/normal-beast-27107930/source-b/result.json",
+      "sha256": "8dc2dd6c0a44231cdeccfa7f24af1c12377af5a0cef68509c6730ae23bd92786",
+      "endpoints": 1,
+      "checks": 0,
+      "elapsed_seconds": 17.03,
+      "engine_errors_for_review": [
+        "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+        "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+        "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin"
+      ]
+    },
+    {
+      "name": "two-b",
+      "result": ".local/normal-beast-27107930/two-b/result.json",
+      "sha256": "c8324b4be6ecf6e9e113478cb25e7a2ee1c9b6583de248b2894415445c1bb771",
+      "endpoints": 2,
+      "checks": 56,
+      "elapsed_seconds": 48.11,
+      "engine_errors_for_review": [
+        "ERROR: 12 resources still in use at exit (run with --verbose for details).",
+        "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+        "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+        "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin"
+      ]
+    },
+    {
+      "name": "four-a",
+      "result": ".local/normal-beast-27107930/four-a/result.json",
+      "sha256": "030594c06fbfac1b4fcfc3a78b36586de0e749e3c832b000936cf74386a89c08",
+      "endpoints": 4,
+      "checks": 86,
+      "elapsed_seconds": 54.92,
+      "engine_errors_for_review": [
+        "ERROR: 12 resources still in use at exit (run with --verbose for details).",
+        "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+        "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+        "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin"
+      ]
+    },
+    {
+      "name": "cold-four-a",
+      "result": ".local/normal-beast-27107930/cold-four-a/result.json",
+      "sha256": "d1720be4383e14e84d7c9725d907e258cb815e813b9adaa824cb1e90827047be",
+      "endpoints": 4,
+      "checks": 37,
+      "elapsed_seconds": 120.03,
+      "engine_errors_for_review": [
+        "ERROR: 3 resources still in use at exit (run with --verbose for details).",
+        "ERROR: Condition \"!actions.custom_samplers.has(function->arguments[j].tex_builtin)\" is true. Continuing.",
+        "ERROR: Editor plugin is not registered: GifToAnimatedTexturePlugin",
+        "ERROR: Editor plugin is not registered: GifToSpriteFramesPlugin"
+      ]
+    }
+  ],
+  "script_audit": {
+    "compiled_overlay_scripts": 305,
+    "rejected": 0
+  },
+  "first_attempt": {
+    "two-a": "FAILED: initial immediate HUD assertion preceded queued display. All failure evidence retained; not counted as a pass.",
+    "revision_b": "Private driver waits for HUD presentation; only normal_beast_case.gd differs between A/B inputs. Product hashes identical."
+  },
+  "boundaries": [
+    "Original-engine isolated LAN profiles with two/four processes; not four independent PCs.",
+    "Map/orb/placement fixtures, authored entrance callbacks and inner EventProperties chain. Lethal damage fixture calls original take_damage/death. No natural walk or combat balance claim.",
+    "Whole-party save/reload twice, departure/revisit use original FS lifecycle callbacks; not a full door-to-door route replay.",
+    "Four cold processes load the same genuine preceding checkpoint; guest ending trigger and unanimous readiness; full original Chinese extra presentation and credits, no timer acceleration.",
+    "Steam achievements disabled in test processes; no live account achievement popup claim.",
+    "No player saves, installed Steam game, desktop package or GitHub changed.",
+    "Existing shader/plugin/unreleased-resource diagnostics retained in result files; no GDScript errors in accepted cases."
+  ],
+  "protected_save_files_unchanged": 13,
+  "retired_intermediate_runtime_bytes": 1752343894,
+  "release_record": "metadata/release-coop-v1.0.13.json",
+  "historical_kept_runtime": ".local/normal-beast-27107930/runtime-b",
+  "release_cleanup": "Both A/B complete gameplay binaries retired after evidence verification; accepted input snapshots, profiles and logs retained. Release runtime retained separately."
+}

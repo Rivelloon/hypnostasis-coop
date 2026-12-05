@@ -1,8 +1,8 @@
 {
   "launch_allowed": false,
-  "reason": "2026-12-03 authorized 27107930 adaptation and v1.0.10 release; scoped isolated validation; real saves/install untouched.",
+  "reason": "2026-12-04 authorized normal difficulty Dark Beast entry only; isolated entry/death/save/ending validation; no publication or real install/save changes.",
   "product_fixes_authorized": true,
-  "accepted_increment": "metadata/pressure-health-fix-27020976.json",
+  "accepted_increment": "metadata/normal-dark-beast-27107930.json",
   "allowed_production_sources": {
     "scripts/coop/effigy_achievements.gd": "56b1a46eea3537bee23d4f6dcdddec80b31ead635d58102d0b3821786bca6a85",
     "scripts/coop/rune_achievements.gd": "9efb19d165a3c5fd59ad1df5307930223dc317039566ad945fa307f8ed6cc058",
@@ -112,7 +112,7 @@
     "scripts/scenes/scene_community_center.gd": "7412f4ec2b27d42e8b54ba6c7d584f1abc957eba91053574a718307e6b5be0cb",
     "scripts/scenes/scene_ending.gd": "f6a138a831a768991d100f51487462104479024e50d97e718d3e2e1f971963f2",
     "scripts/scenes/scene_gehenna.gd": "490771d1271627a4ac192c50f699245ce2bc7b0f89a50d6f654f32eb8efd0bf0",
-    "scripts/scenes/scene_highway.gd": "c64fd6fd9518f09372e52e6c9b1a000c53975134e6497400d31446f5c0f9e3dc",
+    "scripts/scenes/scene_highway.gd": "79acb5f709fc508041a00e1b74d834c284e2003fc7afd5ed3e258b060100a03d",
     "scripts/scenes/scene_owl_room.gd": "909776ad7155430d5a09dbf6d0f9dec6ea3acb88e11cc01068d0ed4a083c3615",
     "scripts/scenes/scene_slaughterhouse2.gd": "cf7d8d0d7ad196e7381aa8228133677c2e04e5bdf9dd3cd120836f7fd19b1f25",
     "scripts/scenes/scene_slaughterhouse4.gd": "6f0841036b30484a8aa0f8899cdd6dfaf173efe759683f67054292f91ca10671",
@@ -4006,6 +4006,21 @@
     "wrath-healthbar-four": {
       "game_build": "27107930",
       "spec_sha256": "17c999e92fb42559e5a954bbb65553cfebc26a1b9f8d462f6f0d66e8d1ffba1c"
+    },
+    "normal-beast-2-27107930": {
+      "spec_sha256": "239326c2e3cebefa440809e69c7dbbf003f1191c1e3ff3b5951d7119f341b3f2",
+      "game_build": "27107930",
+      "scope": "Original entrance callbacks, host orb scaling, lethal fixture damage, whole-party save/reload/revisit; cold case plays original Chinese extra ending. Isolated profiles, no natural combat or route claim."
+    },
+    "normal-beast-4-27107930": {
+      "spec_sha256": "ddf58f336412e7c572c542ff61aa4b52a6eb07fd9f8f8a7d436b12ee078c4202",
+      "game_build": "27107930",
+      "scope": "Original entrance callbacks, host orb scaling, lethal fixture damage, whole-party save/reload/revisit; cold case plays original Chinese extra ending. Isolated profiles, no natural combat or route claim."
+    },
+    "normal-beast-cold-4-27107930": {
+      "spec_sha256": "6767c67c9fb778160764dacec384e9461930e073c84f403daf0c44745956a1d9",
+      "game_build": "27107930",
+      "scope": "Original entrance callbacks, host orb scaling, lethal fixture damage, whole-party save/reload/revisit; cold case plays original Chinese extra ending. Isolated profiles, no natural combat or route claim."
     }
   }
 }

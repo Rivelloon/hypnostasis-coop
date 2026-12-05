@@ -1,0 +1,56 @@
+{
+  "label": "normal-beast-cold-4-27107930",
+  "scope": "Original entrance callbacks, host orb scaling, lethal fixture damage, whole-party save/reload/revisit; cold case plays original Chinese extra ending. Isolated profiles, no natural combat or route claim.",
+  "port": 27912,
+  "timeout": 540,
+  "mute_audio": true,
+  "args": [
+    "--normal-beast=4",
+    "--beast-orbs=5",
+    "--beast-cold"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "beast-normal-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "beast-normal-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "beast-normal-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "beast-normal-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/normal_beast_case.gd"
+  ],
+  "resume_case": "normal-beast-4-27107930"
+}

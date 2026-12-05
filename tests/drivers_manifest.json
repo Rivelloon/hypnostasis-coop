@@ -100,7 +100,8 @@
     "scripts/coop/boss_pursuit_survey.gd": "3efbb75817b6db39048173dec5513a6ce5dc8093d0035ddded8ef4a6db13e0cd",
     "scripts/coop/vicar_target_swap.gd": "b11563e90bc1fa3e09be63894a2d457c666c3d3ec7763f94d03f49b776657069",
     "scripts/coop/wrath_spell_exit_case.gd": "937208f652811bab0777eb60eae3aae51f0fddba740ec1c5e755569195341a42",
-    "scripts/coop/wrath_healthbar_case.gd": "003d58ce55259b9dab16fd7f00b0f65cc8d3f4a2bef0f0b3669fa9a29d58c438"
+    "scripts/coop/wrath_healthbar_case.gd": "003d58ce55259b9dab16fd7f00b0f65cc8d3f4a2bef0f0b3669fa9a29d58c438",
+    "scripts/coop/normal_beast_case.gd": "0830572f09d38f5d82d54c04daab895b0d428de2d650b03c4c51fba1d89d021e"
   },
   "autoloads": {
     "EffigyAwardCase": "res://scripts/coop/effigy_award_case.gd",
@@ -161,7 +162,8 @@
     "BossPursuitSurvey": "res://scripts/coop/boss_pursuit_survey.gd",
     "VicarTargetSwap": "res://scripts/coop/vicar_target_swap.gd",
     "WrathSpellExitCase": "res://scripts/coop/wrath_spell_exit_case.gd",
-    "WrathHealthbarCase": "res://scripts/coop/wrath_healthbar_case.gd"
+    "WrathHealthbarCase": "res://scripts/coop/wrath_healthbar_case.gd",
+    "NormalBeastCase": "res://scripts/coop/normal_beast_case.gd"
   },
   "compiled_or_run_after_port": false,
   "unloaded_historical_artifacts": {

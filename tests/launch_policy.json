@@ -4029,6 +4029,10 @@
     "normal-story-four": {
       "game_build": "27107930",
       "spec_sha256": "c17c31c1590e1d7870e006a2a5b0f523cd7b3b47c9f769d34317bcaf34920e49"
+    },
+    "story-contention-four": {
+      "game_build": "27107930",
+      "spec_sha256": "defe663bb4fb9b9de2ab0966580769319806a2c9796676470d1b7002be8d0cd6"
     }
   }
 }

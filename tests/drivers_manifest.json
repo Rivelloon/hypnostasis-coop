@@ -103,7 +103,8 @@
     "scripts/coop/wrath_healthbar_case.gd": "003d58ce55259b9dab16fd7f00b0f65cc8d3f4a2bef0f0b3669fa9a29d58c438",
     "scripts/coop/normal_beast_case.gd": "0830572f09d38f5d82d54c04daab895b0d428de2d650b03c4c51fba1d89d021e",
     "scripts/coop/boss_bars_four.gd": "5cd7338d4cf30e235b67e96857029907dc46e994559b2b12cc93fbfd0ba5d743",
-    "scripts/coop/normal_story_dialogue_case.gd": "5cad100e0937b344c0e0f4e33d3e4d8e0354a37503b873e6770a34be7133c6b7"
+    "scripts/coop/normal_story_dialogue_case.gd": "5cad100e0937b344c0e0f4e33d3e4d8e0354a37503b873e6770a34be7133c6b7",
+    "scripts/coop/story_contention_case.gd": "e8a02ce2d8da2cb67126305b747365bca4062af7d1dc1692545ccce7c77271c4"
   },
   "autoloads": {
     "EffigyAwardCase": "res://scripts/coop/effigy_award_case.gd",
@@ -167,7 +168,8 @@
     "WrathHealthbarCase": "res://scripts/coop/wrath_healthbar_case.gd",
     "NormalBeastCase": "res://scripts/coop/normal_beast_case.gd",
     "BossBarsFour": "res://scripts/coop/boss_bars_four.gd",
-    "NormalStoryDialogueCase": "res://scripts/coop/normal_story_dialogue_case.gd"
+    "NormalStoryDialogueCase": "res://scripts/coop/normal_story_dialogue_case.gd",
+    "StoryContentionCase": "res://scripts/coop/story_contention_case.gd"
   },
   "compiled_or_run_after_port": false,
   "unloaded_historical_artifacts": {

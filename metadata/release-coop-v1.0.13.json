@@ -1,5 +1,5 @@
 {
-  "status": "VALIDATED_READY_TO_PUBLISH",
+  "status": "PUBLISHED_VERIFIED",
   "release_tag": "coop-v1.0.13",
   "date": "2026-12-04",
   "game_build": "27107930",
@@ -45,7 +45,49 @@
   "compiled_scripts": 305,
   "previous_executor": "genuine published coop-v1.0.10",
   "scope": "Only normal Dark Beast entrance gate removed. No unpublished colleague PR merged. Installation and upgrade in isolated local home; original-engine headless launch verified; no actual Steam UI or separate-PC claim.",
-  "public_verification": "Pending publication",
+  "public_verification": {
+    "pass": true,
+    "anonymous": true,
+    "latest": "coop-v1.0.13",
+    "release_id": 470084890,
+    "assets": {
+      "compatibility.json": {
+        "id": 835558596,
+        "size": 181,
+        "sha256": "57161b3a3bf62fd8fa1bb3d00e6e8cade0e8ae55d784085cd020eb57a263bbfc"
+      },
+      "Hypnostasis-Coop-Steam-Windows.zip": {
+        "id": 835558654,
+        "size": 1652336,
+        "sha256": "6e5c7c7ba8b4ecc0246e3fedb451101f140cf60e19a7fa215ef2a70f2da1cfdd"
+      }
+    },
+    "url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.13"
+  },
   "source_main_at_review": "1ac15bceab1572612b1ebbf8bd2e3db0570fa251",
-  "colleague_pr_15": "open/unmerged; 521344fc326be4dbf4cacb8fd58ab95f1b0074eb; unpublished version 1.0.13 must be renumbered for future publication"
+  "colleague_pr_15": "open/unmerged; 521344fc326be4dbf4cacb8fd58ab95f1b0074eb; unpublished version 1.0.13 must be renumbered for future publication",
+  "source_commit": "720986f2216a341d61150cfe5f6b4537b82a9713",
+  "release_id": 470084890,
+  "release_url": "https://github.com/Rivelloon/hypnostasis-coop/releases/tag/coop-v1.0.13",
+  "published_at": "2026-12-05T06:35:16Z",
+  "public_old_executor_update": {
+    "source": "genuine published 1.0.10 executor; production public GitHub catalog, compatibility metadata and ZIP download",
+    "actual_steam_manifest_checked": true,
+    "pass": true,
+    "actual_steam_ui": false,
+    "release_tag": "coop-v1.0.13",
+    "real_four_player_save_unchanged": true,
+    "original_game_unchanged": true,
+    "previous_release": "coop-v1.0.10",
+    "scope": "reuses target runtime already built by controlled upgrade; no injected transport",
+    "old_executor_sha256": "c2804d1839d97dd40c0b9a0bba9ed0a5a56d03249e9de5e5a7363e827c8a09d7",
+    "pack_sha256": "ba49d0aff4532f033857b13bdfedad4050d75a15a3b74048f37f987537221cfa"
+  },
+  "protected_original_save_files_unchanged": 13,
+  "retention": {
+    "kept_current_runtime": ".local/bridge-v107/update-home/runtimes/coop-v1.0.13-bfb684996d953112",
+    "retained_previous_published_runtime": "coop-v1.0.10",
+    "retired_this_release_bytes": 5175886612,
+    "evidence_and_profiles_retained": true
+  }
 }

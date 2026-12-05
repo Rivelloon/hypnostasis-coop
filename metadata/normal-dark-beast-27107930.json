@@ -1,5 +1,5 @@
 {
-  "status": "LOCAL_ACCEPTED_RELEASE_AUTHORIZED",
+  "status": "ACCEPTED_RELEASED_COOP_V1.0.13",
   "date": "2026-12-04",
   "base_tag": "coop-v1.0.12",
   "base_commit": "1ac15bceab1572612b1ebbf8bd2e3db0570fa251",

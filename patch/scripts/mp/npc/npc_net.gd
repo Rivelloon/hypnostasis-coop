@@ -46,7 +46,6 @@ var _has_net_state: = false
 var _net_pos: = Vector3.ZERO
 var _net_yaw: = 0.0
 var _net_anim: = ""
-var _net_health: = -1.0
 var allow_die: = false
 var _loot_claimed_by: = 0
 
@@ -909,7 +908,6 @@ func _net_die(anim: String, silent: bool, final_health: float) -> void :
 	if npc.dead():
 		sync_boss_presentation()
 		return
-	_net_health = final_health
 	npc._health = final_health
 	npc._death_animation_selected = anim
 	allow_die = true
@@ -1185,10 +1183,11 @@ func sync_boss_presentation(activate: bool = false) -> bool:
 	return BossPresentation.refresh(npc, activate)
 
 func _apply_health(health: float) -> void :
-	if is_equal_approx(health, _net_health):
+	# An authored client animation can write unscaled HP after a valid packet.
+	# Compare the live body so an unchanged host sample also repairs that write.
+	if is_equal_approx(health, npc._health):
 		sync_boss_presentation()
 		return
-	_net_health = health
 	npc._health = health
 	if not sync_boss_presentation() and npc.has_method("mp_on_health_synced"):
 		npc.mp_on_health_synced()

@@ -1,0 +1,55 @@
+{
+  "label": "wrath-spell-exit",
+  "scope": "Four peers, Archangel failed landing, recovery and judgement gate.",
+  "port": 27907,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--wrath-spell-exit"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "pursuit-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "pursuit-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "pursuit-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "pursuit-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/boss_pursuit_case.gd",
+    "scripts/coop/boss_pursuit_survey.gd",
+    "scripts/coop/wrath_spell_exit_case.gd"
+  ]
+}

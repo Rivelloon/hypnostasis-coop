@@ -242,6 +242,9 @@ func _mp_script_for(n: Node) -> Script:
 			return load("res://scripts/mp/world/abyss2_ambush_trigger_mp.gd")
 		if s.resource_path == "res://scripts/events/event_emit.gd" and local_path in ["ViewportContainer/Viewport/NavigationRegion3D/Map/abyss2/abyss_button_left/EventDisableAmbush", "ViewportContainer/Viewport/NavigationRegion3D/Map/abyss2/abyss_button_right/EventDisableAmbush"]:
 			return load("res://scripts/mp/world/abyss2_release_event_mp.gd")
+	# The original guard disables its entire subtree after admitting one player.
+	if s.resource_path == "res://scripts/triggers/trigger_button.gd" and preload("res://scripts/coop/source_identity.gd").has(n.get_parent(), "res://scripts/npc/butcher_gatekeeper.gd"):
+		return preload("res://scripts/mp/world/butcher_passage_button.gd")
 	if SWAPS.has(s.resource_path):
 		return load(SWAPS[s.resource_path])
 	return MPScripts.npc_mp_script_for(n)

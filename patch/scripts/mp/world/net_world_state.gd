@@ -611,6 +611,8 @@ func _net_shop(path: String, item: String, d: int) -> void :
 func _net_shop_set(path: String, item: String, limit: int) -> void :
 	if item == "backpack_expansion": return
 	var o: = _world.get_node_or_null(NodePath(path))
+	var wallet := _session.get_node_or_null("PurchaseCoordinator")
+	if wallet != null and wallet.manages_shop(o): return
 	if o == null or not _shops.has(o) or _read_shop(o).get(item, limit) == limit:
 		return
 	print("NetWorldState: shop %s: %s now %d (host)" % [path, item, limit])

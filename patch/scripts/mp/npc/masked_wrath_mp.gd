@@ -448,6 +448,10 @@ func _mp_seed_end(st: Array) -> void :
 
 func _physics_process(delta):
 	net.physics(delta)
+	# The host replaces MaskedWrath's physics loop. Its post-teleport pause
+	# must still expire before the original attack selector can run again.
+	if net.is_host() and _spell_teleport_recovery > 0.0:
+		_spell_teleport_recovery = maxf(0.0, _spell_teleport_recovery - delta)
 
 func _mp_stock_physics(delta: float) -> void :
 	super._physics_process(delta)
@@ -572,5 +576,9 @@ func _mp_stock_chase_from_noise(force_chase_duration: float) -> void :
 	super.chase_from_noise(force_chase_duration)
 
 func _set_max_health(health: int) -> void:
+	# Replica transformation timers can run after the host's scaled HP arrives.
+	# The animation still plays, but only the host resets the encounter's HP.
+	if is_instance_valid(net) and net.online() and not net.is_host() and _is_stage_two:
+		return
 	super._set_max_health(health)
 	if is_instance_valid(net): net.author_health_reset()

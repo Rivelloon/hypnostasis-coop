@@ -14,8 +14,9 @@ func _ready() -> void:
 		if arg.begins_with("--economy-case="): case_name=arg.get_slice("=",1)
 		elif arg.begins_with("--economy-players="): players=int(arg.get_slice("=",1))
 	if case_name.is_empty(): set_process(false); return
-	if case_name == "ring-shops":
+	if case_name in ["ring-shops", "all-shops"]:
 		sample_items.append_array(["accessory_basalt_ring", "accessory_dark_feather_ring"])
+	if case_name == "all-shops": sample_items.append_array(["weapon_deagle", "powder_crimson", "attachment_tactical_light"])
 	TranslationServer.set_locale("zh_CN")
 	print("ECONOMY_SCOPE original engine actual pickup/shop/checkpoint endpoints; declared location/item stimuli; no cross-PC or natural-route claim")
 
@@ -69,8 +70,9 @@ func op(action: String,data: Variant=null) -> void:
 			var entity=load(data.resource).instantiate()
 			entity.name=data.name
 			if data.has("type"):entity.servant_type=data.type
+			if data.has("dialogue"):entity.dialogue=data.dialogue
 			Util.World().add_child(entity)
-			entity.global_position=p.global_position+Vector3(1,0,0)
+			entity.global_position=data.get("position",p.global_position+Vector3(1,0,0))
 		"clear": clear_dialogue()
 		"dismiss": dismiss_lessons=true
 		"near":
@@ -78,6 +80,15 @@ func op(action: String,data: Variant=null) -> void:
 			p.global_position=target.global_position+Vector3(.5,0,.5);p.velocity=Vector3.ZERO
 		"pickup": Util.World().get_node(str(data)).interact()
 		"buy": wallet().request_purchase(Util.World().get_node(data.path),data.item)
+		"shop_floor":
+			var floor_body := StaticBody3D.new()
+			var collision := CollisionShape3D.new()
+			var box := BoxShape3D.new()
+			box.size = Vector3(30, 1, 30)
+			collision.shape = box
+			floor_body.add_child(collision)
+			Util.World().add_child(floor_body)
+			floor_body.global_position = Vector3(0, 50, 0)
 		"place_ring_merchant":
 			var location = load(data.scene).instantiate()
 			var found: Node
@@ -89,11 +100,11 @@ func op(action: String,data: Variant=null) -> void:
 				found.get_parent().remove_child(found)
 				found.name = data.name
 				Util.World().add_child(found)
-				found.global_position = p.global_position + Vector3.RIGHT
+				found.global_position = data.get("position", p.global_position + Vector3.RIGHT)
 			location.free()
 		"buy_ring_hud":
 			var owner = Util.World().get_node(data.path)
-			var shop = owner.event_shop if data.item == "accessory_basalt_ring" else owner._event_shop
+			var shop = owner.get(data.get("event", "event_shop" if data.item == "accessory_basalt_ring" else "_event_shop"))
 			clear_dialogue()
 			shop.custom_activate()
 			await delay(0.6)
@@ -101,7 +112,7 @@ func op(action: String,data: Variant=null) -> void:
 			for index in range(hud.message_shop.get_child_count() - 1):
 				var entry = hud.message_shop.get_child(index)
 				if entry.item_name == data.item:
-					check(entry.limit == 1 and entry.price == 5, "buyer sees original available ring at five coins")
+					check(entry.limit > 0 and entry.price == data.get("price", 5), "buyer sees available original offer and exact price")
 					hud._shop_item_index = index
 					hud.input_shop("buy")
 					return
@@ -191,7 +202,9 @@ func run() -> void:
 	if not check(await until(func():return quiet(),85),"initial party checkpoint ready"):finish(false);return
 	if case_name=="core": await core_case()
 	elif case_name=="shops": await shop_case()
-	elif case_name=="ring-shops": await ring_shop_case()
+	elif case_name in ["ring-shops", "all-shops"]:
+		await ring_shop_case()
+		if case_name == "all-shops" and not failed: await other_shop_case()
 	elif case_name=="fault": await fault_case()
 	elif case_name=="legacy": await legacy_case()
 	elif case_name=="personal": await personal_case()
@@ -311,6 +324,7 @@ func shop_case() -> void:
 	op.rpc("local_validate")
 
 func ring_shop_case() -> void:
+	if case_name == "all-shops": op.rpc("shop_floor")
 	wallet()._enroll_members()
 	wallet().account.credit("fixture-ring-funds", 20)
 	wallet()._broadcast_balance()
@@ -321,7 +335,9 @@ func ring_shop_case() -> void:
 	]:
 		var scene: String = offer[0]
 		var node_name := "RingShop_" + scene.get_file().get_basename()
-		op.rpc("place_ring_merchant", {"scene": scene, "script": offer[1], "name": node_name})
+		var fixture := {"scene":scene, "script":offer[1], "name":node_name}
+		if case_name == "all-shops": fixture["position"] = Vector3(-8,51,-4)
+		op.rpc("place_ring_merchant", fixture)
 		await delay(1.0)
 		var merchant = Util.World().get_node_or_null(node_name)
 		if not check(merchant != null, "fixture merchant from " + scene): return
@@ -332,6 +348,8 @@ func ring_shop_case() -> void:
 		if not scene.contains("sulfur_pit"):
 			for peer in roster:
 				send(peer, "buy_ring_hud", purchase)
+				if case_name == "all-shops":
+					if not check(await until(func(): return wallet().personal_balance(peer) == int(offer[3]) and wallet()._active.is_empty(), 12), "individual ring sale settled"): return
 			if not check(await until(func(): return wallet()._stock(merchant, offer[2]).bought.size() == players and wallet()._active.is_empty(), 15), "four original HUD purchases settle"): return
 		for peer in roster:
 			check(wallet()._offer(merchant, "shop", offer[2], peer).is_empty(), "spent personal ring eligibility")
@@ -342,6 +360,53 @@ func ring_shop_case() -> void:
 			check(result[peer].counts[offer[2]] == 1 and wallet().personal_balance(peer) == int(offer[3]), "one ring and exact balance per player")
 		op.rpc("clear")
 		await delay(0.4)
+
+func other_shop_case() -> void:
+	wallet().account.credit("fixture-merchant-coins", 30)
+	wallet().account.credit("fixture-merchant-scarabs", 10, "scarab")
+	wallet()._broadcast_balance()
+	var offers := [
+		["Butcher", "res://scenes/slaughterhouse/slaughterhouse2.scn", "weapon_deagle", 10],
+		["Anima", "res://entities/npc/anima.tscn", "powder_crimson", 1],
+		["Owl", "res://entities/npc/owlman.tscn", "gauze", 1],
+		["Mannequin", "res://entities/npc/mannequin1.tscn", "attachment_tactical_light", 8],
+		["Reception", "res://entities/npc/masked_servant.tscn", "head_hollowed_crown", 5],
+	]
+	for i in offers.size():
+		var offer: Array = offers[i]
+		var fixture := {"name":"TestShop" + str(offer[0]), "resource":offer[1], "position":Vector3(i*3-6,51,0)}
+		if i == 0:
+			fixture["scene"] = offer[1]
+			fixture["script"] = "res://scripts/npc/butcher_friendly.gd"
+			op.rpc("place_ring_merchant", fixture)
+		else:
+			if i == 3: fixture["dialogue"] = 2
+			if i == 4: fixture["type"] = "receptionist"
+			op.rpc("fixture_npc", fixture)
+		await delay(0.9)
+		var merchant = Util.World().get_node_or_null(fixture.name)
+		if not check(merchant != null, "original seller " + str(offer[0])): return
+		var path := str(Util.World().get_path_to(merchant))
+		op.rpc("near", path)
+		await delay(0.5)
+		for item in wallet()._shop_items(merchant):
+			if not check(not wallet()._offer(merchant, "shop", item, 1).is_empty(), "catalog entry " + str(offer[0]) + " " + item): return
+		var before := await snap("before_" + str(offer[0]))
+		var buyers: Array = roster if i == 0 else [roster[i % roster.size()]]
+		var currency := "scarab" if i == 4 else "silver_coin"
+		var balances := {}
+		for peer in roster: balances[peer] = wallet().account.funds(wallet()._pid(peer), currency)
+		for peer in buyers:
+			send(peer, "buy_ring_hud", {"path":path, "item":offer[2], "price":offer[3], "event":"event_shop_receptionist" if i == 4 else "_event_shop"})
+			if not check(await until(func():return wallet().account.funds(wallet()._pid(peer), currency) == balances[peer]-offer[3] and wallet()._active.is_empty(), 12), "settled purchase " + str(offer[0])): return
+		var after := await snap("after_" + str(offer[0]))
+		for peer in roster:
+			var gained := 1 if peer in buyers else 0
+			check(after[peer].counts[offer[2]] == before[peer].counts[offer[2]]+gained, "exact delivery " + str(offer[0]))
+			check(wallet().account.funds(wallet()._pid(peer), currency) == balances[peer]-gained*offer[3], "exact personal cost " + str(offer[0]))
+			if i == 0: check(wallet()._offer(merchant, "shop", offer[2], peer).is_empty(), "pistol cannot be purchased twice")
+		op.rpc("clear")
+		await delay(0.3)
 
 func fault_case() -> void:
 	var node=claims()

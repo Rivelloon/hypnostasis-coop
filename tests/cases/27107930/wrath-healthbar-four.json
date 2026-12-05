@@ -1,0 +1,54 @@
+{
+  "label": "wrath-healthbar-four",
+  "scope": "Four live HUD controls and host health through phase transformation, staged late callback and damage.",
+  "port": 27909,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--wrath-healthbar"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "pursuit-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "pursuit-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "pursuit-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "pursuit-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/boss_pursuit_case.gd",
+    "scripts/coop/wrath_healthbar_case.gd"
+  ]
+}

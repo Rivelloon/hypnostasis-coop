@@ -141,7 +141,7 @@
     "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
     "scripts/mp/npc/masked_wrath_mp.gd": "eeab78e6e4beff31b3391443e157704b5fec0788a0999dd2c5b264cfb6bc3996",
     "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
-    "scripts/mp/npc/npc_net.gd": "282757beeac5f21e0c78e2aee4cb52e3b167912e450405ecd93885c838ea7ab8",
+    "scripts/mp/npc/npc_net.gd": "b1ee9c47a707e786ea335458098cc46a4cf41b35a2a1e3c306797cb6573035e8",
     "scripts/mp/npc/projectile_rupture_spit_coop.gd": "f77cdfc936964b8bff07c4d01acd5104a3b0a83ad36fb404022172788eaf7176",
     "scripts/mp/npc/surgeon_arena_mp.gd": "d0546e8e60e1224a20f6796369ee9fc1016d91f9fe753a71a2b1fbf6425823ac",
     "scripts/mp/npc/surgeon_mp.gd": "a2c1f359924979d45934ac2c3db02a92a0e0b89acaad3119a464e1d913827789",
@@ -4021,6 +4021,10 @@
       "spec_sha256": "6767c67c9fb778160764dacec384e9461930e073c84f403daf0c44745956a1d9",
       "game_build": "27107930",
       "scope": "Original entrance callbacks, host orb scaling, lethal fixture damage, whole-party save/reload/revisit; cold case plays original Chinese extra ending. Isolated profiles, no natural combat or route claim."
+    },
+    "boss-bars-four": {
+      "game_build": "27107930",
+      "spec_sha256": "7179109d66deb56523dd927e233ae8b65a76f2ab1578760609a5df53b554f940"
     }
   }
 }

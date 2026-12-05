@@ -1,0 +1,55 @@
+{
+  "label": "story-contention-four",
+  "scope": "Physical E contention at Visage, transport loss during a ladder warning, three-player restore and four-player rejoin.",
+  "port": 27927,
+  "timeout": 360,
+  "mute_audio": true,
+  "args": [
+    "--story-contention"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "beast-normal-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "beast-normal-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "beast-normal-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "beast-normal-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/normal_beast_case.gd",
+    "scripts/coop/normal_story_dialogue_case.gd",
+    "scripts/coop/story_contention_case.gd"
+  ]
+}

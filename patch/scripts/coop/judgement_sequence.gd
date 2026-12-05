@@ -247,7 +247,10 @@ func _choice(id: String, kind: String, agree: bool) -> void:
 		if multiplayer.is_server(): _host_vote(1, id, agree)
 		else: _vote.rpc_id(1, id, agree)
 	elif _mode == "exit_reading":
-		if not agree: interrupt(); return
+		if not agree:
+			if multiplayer.is_server(): _host_vote(1, id, false)
+			else: _vote.rpc_id(1, id, false)
+			return
 		_local_done = true
 		if multiplayer.is_server(): _host_done(1, id)
 		else: _done.rpc_id(1, id)
@@ -257,7 +260,11 @@ func _vote(id: String, agree: bool) -> void:
 	if multiplayer.is_server(): _host_vote(multiplayer.get_remote_sender_id(), id, agree)
 
 func _host_vote(peer: int, id: String, agree: bool) -> void:
-	if id != _id or _mode != "voting" or peer not in _members or _cohort_id != _cohort(): return
+	if id != _id or peer not in _members or _cohort_id != _cohort(): return
+	if _mode == "exit_reading" and _kind == "ascend" and _hard_policy == 2 and not agree and not _acks.has(peer):
+		_publish("_cancel", [id])
+		return
+	if _mode != "voting": return
 	if not agree: _publish("_cancel", [id]); return
 	if not preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) and not _near(peer, _kind): return
 	_votes[peer] = true; _publish("_progress", [id, _votes.keys()])
@@ -293,7 +300,8 @@ func _host_prepared(peer: int, id: String, ok: bool) -> void:
 	if _acks.size() != _members.size(): return
 	var branch: String = _world()._coop_author_branch() if _kind == "judgement" else ""
 	var hard_policy := 0
-	if _kind == "ascend" and Util.is_hard_or_harder(): hard_policy = 1 if Util.has_defeated_dark_beast() else 2
+	if _kind == "ascend":
+		hard_policy = 1 if Util.has_defeated_dark_beast() else 2
 	_publish("_present", [id, branch, hard_policy])
 
 @rpc("authority", "call_remote", "reliable")
@@ -399,7 +407,11 @@ func _host_interrupt(peer: int, id: String, cohort: String) -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func _cancel(id: String) -> void:
-	if id != _id or _mode not in ["voting", "preparing"]: return
+	if id != _id: return
+	if _mode == "exit_reading" and _kind == "ascend" and _hard_policy == 2:
+		if not _local_done and Util.Player() != null and Util.Player().is_reading_messages():
+			Util.HUD().end_multiple_messages()
+	elif _mode not in ["voting", "preparing"]: return
 	_release_control(); _clear(); _update_ui()
 
 @rpc("authority", "call_remote", "reliable")

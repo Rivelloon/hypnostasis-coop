@@ -1,0 +1,40 @@
+{
+  "game_build": "27107930",
+  "case": "tests/cases/27107930/story-contention-four.json",
+  "transport": "Four local ENet processes; normal difficulty; staged positioning and unlocked ladder.",
+  "passed": true,
+  "elapsed_seconds": 66.37,
+  "result_sha256": "54b4573db004418e961e1daa7f9aa1b67df924d73fbad5cced46522caf3fee93",
+  "slot1_sha256": "a19b70ec076c048461ae53970b99b9fa0e2c3b6a3f86c717ab73cf782f8cc42c",
+  "checks": [
+    "Four physical E events at the same logged millisecond; one reader, three busy requests recorded on host, three successful retries.",
+    "Guest disconnected with two of three warning lines left. Host restored with F10/F6 while guest offline; identity retained.",
+    "After rejoin under a different transport ID, host loaded slot 1 with all four; original backup hash preserved; all four entered ending 3."
+  ],
+  "members": [
+    {
+      "role": "host",
+      "pass": true,
+      "exit_code": 0,
+      "log_sha256": "9b1b0bbea263bb6863287e96072d0f24f44084df12cc30a612e96325fb2b9456"
+    },
+    {
+      "role": "guest",
+      "pass": true,
+      "exit_code": 0,
+      "log_sha256": "c8d1cfc4381970e2d1786154bc942890871e3eb6baf403993f086146cb34cb45"
+    },
+    {
+      "role": "guest2",
+      "pass": true,
+      "exit_code": 0,
+      "log_sha256": "095b43f9d0e49e621fcd1c5fc99a6f24369a93da51be19c83086cc4327c7d28b"
+    },
+    {
+      "role": "guest3",
+      "pass": true,
+      "exit_code": 0,
+      "log_sha256": "adb528d73f258ebc7eabe51e74b54216db40bfb2c268547aa86e4418127b300e"
+    }
+  ]
+}

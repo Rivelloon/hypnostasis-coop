@@ -23,9 +23,7 @@ func emit(s: String):
 		"challenge_beast":
 			if override:
 				return
-			if Util.difficulty() == G.Difficulty.NORMAL:
-				Util.multiple_messages([L10n.tr_msg("msg_highway_beast_not_hard_0"), L10n.tr_msg("msg_highway_beast_not_hard_1")], false, [], [], event_end)
-				return
+			# All difficulties may challenge; retain the original orb warning and consequences.
 
 			if preload("res://scripts/coop/campaign_items.gd").world_orbs(get_tree()) < 5:
 				Util.multiple_messages([L10n.tr_msg("msg_highway_beast_not_ready_0"), L10n.tr_msg("msg_highway_beast_not_ready_1")], true, [event_emit, null], [tr("Yes"), tr("No")], event_end)

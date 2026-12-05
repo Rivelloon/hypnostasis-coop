@@ -1,0 +1,51 @@
+{
+  "status": "VALIDATED_READY_TO_PUBLISH",
+  "release_tag": "coop-v1.0.13",
+  "date": "2026-12-04",
+  "game_build": "27107930",
+  "base_commit": "1ac15bceab1572612b1ebbf8bd2e3db0570fa251",
+  "feature_evidence": "metadata/normal-dark-beast-27107930.json",
+  "product_count": 214,
+  "assets": {
+    "compatibility.json": {
+      "local_path": ".local/release-v113/release/compatibility.json",
+      "size": 181,
+      "sha256": "57161b3a3bf62fd8fa1bb3d00e6e8cade0e8ae55d784085cd020eb57a263bbfc"
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "local_path": ".local/release-v113/release/Hypnostasis-Coop-Steam-Windows.zip",
+      "size": 1652336,
+      "sha256": "6e5c7c7ba8b4ecc0246e3fedb451101f140cf60e19a7fa215ef2a70f2da1cfdd"
+    }
+  },
+  "save_schema_changed": false,
+  "real_install_modified": false,
+  "real_save_modified": false,
+  "actual_steam_ui": false,
+  "validation": {
+    "installation": {
+      "path": ".local/release-v113/install/result.json",
+      "sha256": "6b6c2fadce4ce372217e5d8084cf03b565ef33d557aa2f917734972a94619762",
+      "checks": 22
+    },
+    "previous_worker_upgrade": {
+      "path": ".local/release-v113/upgrade/result.json",
+      "sha256": "c644185b9772e09cd751d42a3e9f8f58feb885ee055fc7b0a060c3e702e6f800",
+      "checks": 24
+    },
+    "package": {
+      "path": ".local/release-v113/package-verification.json",
+      "sha256": "154d92d098d93f5051580f27113b202f5375682a45557849fc2589d5e8a25c1a",
+      "checks": 0
+    }
+  },
+  "release_consistency_checks": 13,
+  "tooling_checks": 10,
+  "gameplay_checks": 179,
+  "compiled_scripts": 305,
+  "previous_executor": "genuine published coop-v1.0.10",
+  "scope": "Only normal Dark Beast entrance gate removed. No unpublished colleague PR merged. Installation and upgrade in isolated local home; original-engine headless launch verified; no actual Steam UI or separate-PC claim.",
+  "public_verification": "Pending publication",
+  "source_main_at_review": "1ac15bceab1572612b1ebbf8bd2e3db0570fa251",
+  "colleague_pr_15": "open/unmerged; 521344fc326be4dbf4cacb8fd58ab95f1b0074eb; unpublished version 1.0.13 must be renumbered for future publication"
+}

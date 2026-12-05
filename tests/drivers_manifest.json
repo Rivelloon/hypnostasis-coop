@@ -94,7 +94,8 @@
     "scripts/coop/remote_aether_case.gd": "3949531e040e090282abdb0b002cd37b139f43429d7635120cec64542ac759f3",
     "scripts/coop/four_route_case.gd": "83d17bf50deeaf0aa420d971b7cd9476cf26dafc78cca442c88aed2d0eebd601",
     "scripts/coop/four_presentation_case.gd": "39e75eb4207f642605ec4bf644402df3848971aca561e4a262bb328fe0123e0c",
-    "scripts/coop/pressure_health_audit.gd": "a2db6e3a640fc7a0dd2f7f1ea821b7ed8457a5c4ebd27253381053b52e8c62f0"
+    "scripts/coop/pressure_health_audit.gd": "a2db6e3a640fc7a0dd2f7f1ea821b7ed8457a5c4ebd27253381053b52e8c62f0",
+    "scripts/coop/normal_beast_case.gd": "0830572f09d38f5d82d54c04daab895b0d428de2d650b03c4c51fba1d89d021e"
   },
   "autoloads": {
     "EffigyAwardCase": "res://scripts/coop/effigy_award_case.gd",
@@ -149,7 +150,8 @@
     "RemoteAetherCase": "res://scripts/coop/remote_aether_case.gd",
     "FourRouteCase": "res://scripts/coop/four_route_case.gd",
     "FourPresentationCase": "res://scripts/coop/four_presentation_case.gd",
-    "PressureHealthAudit": "res://scripts/coop/pressure_health_audit.gd"
+    "PressureHealthAudit": "res://scripts/coop/pressure_health_audit.gd",
+    "NormalBeastCase": "res://scripts/coop/normal_beast_case.gd"
   },
   "compiled_or_run_after_port": false,
   "unloaded_historical_artifacts": {

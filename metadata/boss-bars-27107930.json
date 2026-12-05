@@ -1,0 +1,29 @@
+{
+  "game_build": "27107930",
+  "candidate": "1.0.14",
+  "source_commit": "2f13c3d210cea2f1df6e98866b8330fadcc0b803",
+  "published": false,
+  "gameplay": {
+    "boss-bars-four": {
+      "evidence": ".local/bars-all-run-d",
+      "endpoint_count": 4,
+      "assertions": 695,
+      "result_sha256": "fe4b28e00f2b39e95be68e28766eace637f572321f6510e942cc96e022bb701c"
+    },
+    "wrath-healthbar-four": {
+      "evidence": ".local/bars-114-wrath-d",
+      "endpoint_count": 4,
+      "assertions": 106,
+      "result_sha256": "a4a12fb17c9d2a9857b297022da29bf213832aabd0507596cb5d4dae5a1516a0"
+    }
+  },
+  "installation_checks": 22,
+  "previous_worker_upgrade_checks": 24,
+  "previous_release": "coop-v1.0.13",
+  "upgrade_transport": "injected catalog with exact release ZIP; genuine previous worker and real downloaded new helper",
+  "install_notes": "Direct install, repeated install, headless launch and uninstall on isolated fixtures. Upgrade initially blocked during staging inside the workspace. The same ZIP and old worker passed in a normal temporary directory. No public 1.0.14 Release or across-PC run.",
+  "zip_bytes": 1641668,
+  "zip_sha256": "c6366257b802410c71051edea773f8052246b4ad7488f1f84899abcac86efa54",
+  "verified_patch_files": 215,
+  "installed_pack_sha256": "4131dbdada90d51cf502c7305361a0223ed0276f6577235013c8a52f16dbf3b5"
+}

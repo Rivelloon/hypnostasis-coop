@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([Parameter(Mandatory=$true)][string]$Bundle,[Parameter(Mandatory=$true)][string]$Game,[Parameter(Mandatory=$true)][string]$Workspace,[string]$OldBundle,[switch]$ResumeExisting)
+param([Parameter(Mandatory=$true)][string]$Bundle,[Parameter(Mandatory=$true)][string]$Game,[Parameter(Mandatory=$true)][string]$Workspace,[string]$OldBundle,[switch]$ResumeExisting,[switch]$HeadlessBoot)
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $work=[IO.Path]::GetFullPath($Workspace)
@@ -57,7 +57,11 @@ $boot=Join-Path $work 'boot.log'
 # A real launch session ends its worker before Steam may replace the EXE.
 # Use the actual child worker instead of keeping its .NET module inspection
 # handles alive in this test host across the simulated Steam patch.
-$p=Start-Process -FilePath $cacheWorker -ArgumentList ('--bridge-run "'+$bridgeHome+'" "'+$fixture+'" --headless --quit-after 30 --log-file "'+$boot+'" -- --coop-disable-achievements') -PassThru -WindowStyle Hidden
+if ($HeadlessBoot) {
+    $p=[SteamBridgeWorker]::StartGame($bridgeHome,$fixture,$a,@('--headless','--audio-driver','Dummy','--quit-after','30','--log-file',$boot,'--','--coop-disable-achievements'))
+} else {
+    $p=Start-Process -FilePath $cacheWorker -ArgumentList ('--bridge-run "'+$bridgeHome+'" "'+$fixture+'" --headless --quit-after 30 --log-file "'+$boot+'" -- --coop-disable-achievements') -PassThru -WindowStyle Hidden
+}
 $p.WaitForExit(60000) | Out-Null
 if(!$p.HasExited){$p.Kill();throw 'Boot timed out'}
 $p.Dispose()

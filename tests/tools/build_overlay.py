@@ -34,7 +34,7 @@ def main():
  ap.add_argument('--build-runtime',type=Path,help='Optionally build into a new local runtime; does not launch it')
  ap.add_argument('--reuse-runtime',type=Path,help='Verify and reuse an existing exact build; no package copy or game launch')
  ap.add_argument('--game',type=Path,help='Your legally installed original executable; required for --build-runtime')
- ap.add_argument('--index',type=Path,default=REPO/'metadata/game-index-27107930.json')
+ ap.add_argument('--index',type=Path,default=REPO/'metadata/game-index-27179779.json')
  a=ap.parse_args();src=a.production_patch.resolve();out=a.output.resolve()
  if out==src or out.is_relative_to(src) or src.is_relative_to(out):raise ValueError('Output must be separate from production source')
  if out.exists():raise FileExistsError('Use a new output directory')

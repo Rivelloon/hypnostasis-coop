@@ -1,0 +1,54 @@
+{
+  "label": "elixir-four-27179779",
+  "scope": "Four isolated accounts, real sewer recipes, legacy save fixture and parking spike damage window.",
+  "port": 27841,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--elixir-four"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "steam:7000400",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "steam:7000401",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "steam:7000402",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "steam:7000403",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "into a TypedDictionary.Key"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/elixir_award_case.gd"
+  ]
+}

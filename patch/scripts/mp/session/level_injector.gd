@@ -70,7 +70,7 @@ const SWAPS: = {
 	"res://scripts/props/prop_bhop_rock.gd": "res://scripts/mp/world/prop_bhop_rock_mp.gd", 
 	"res://scripts/props/prop_balloon.gd": "res://scripts/mp/world/prop_balloon_mp.gd", 
 	"res://scripts/props/prop_parking_generator.gd": "res://scripts/mp/world/prop_parking_generator_mp.gd", 
-	"res://scripts/props/prop_parking_spikes.gd": "res://scripts/mp/world/prop_parking_spikes_mp.gd", 
+	"res://scripts/props/prop_parking_spikes.gd": "res://scripts/coop/parking_spikes.gd", 
 
 	"res://scripts/props/prop_membrane_block_core.gd": "res://scripts/mp/world/prop_membrane_block_core_mp.gd", 
 

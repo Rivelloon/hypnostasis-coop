@@ -1,0 +1,44 @@
+{
+  "added": [
+    ".godot/imported/parking_spike_holes.png-17060eaa45f59d5a07dd4d00235d68c1.ctex",
+    ".godot/imported/parking_spike_holes_mask.png-542e2f229bb46e3269841f2ee896059e.ctex",
+    ".godot/imported/parking_spike_holes_normal.png-ba4024e0c52349da0d04804b27cfa690.ctex",
+    ".godot/shader_cache/SceneForwardClusteredShaderRD/58e2a9ab076df3f99437c6c5bd89507685a58c88c86a09d60a3e15ffc1bf61d7/0b101cb4ba84e370d2c011a698b8edd2bcb8933a.vulkan.cache",
+    ".godot/shader_cache/SceneForwardClusteredShaderRD/d80c10b7bc0719bca4bd88fe927c7c6f3bcb42f5c79117523d47e0854b12d4dd/0b101cb4ba84e370d2c011a698b8edd2bcb8933a.vulkan.cache",
+    "resources/textures/decals/parking_spike_holes.png.import",
+    "resources/textures/decals/parking_spike_holes_mask.png.import",
+    "resources/textures/decals/parking_spike_holes_normal.png.import"
+  ],
+  "removed": [
+    ".godot/imported/dirty_patch.png-78ca12add6042cf1b0b4eec50ee1a315.ctex",
+    ".godot/imported/keep_out.png-d654310b929341ed425965193f701f7e.ctex",
+    "resources/textures/decals/backalley/dirty_patch.png.import",
+    "resources/textures/decals/backalley/keep_out.png.import"
+  ],
+  "changed": [
+    ".godot/exported/1028060487/export-2b0f8f6376b9f2fce6c11d099b55da34-hanger.scn",
+    ".godot/exported/1028060487/export-60075faa623c271bb0e88e69078f7c30-bricks1.res",
+    ".godot/global_script_class_cache.cfg",
+    ".godot/imported/concrete23.png-801310924d1778bbf43b1b5b9439621c.s3tc.ctex",
+    ".godot/imported/moss_decal3_normal.png-f58d138815a04d41b401d1e3f76fa7e1.s3tc.ctex",
+    ".godot/imported/plaster8.jpg-0226525028bdd8c78cb8f55555329b1b.s3tc.ctex",
+    ".godot/imported/rug3.png-2c72a041f8f29623b68c7ea781516f35.s3tc.ctex",
+    ".godot/uid_cache.bin",
+    "entities/props_static/parking/parking_spikes.scn",
+    "entities/scenes/cave/cave_2_base.scn",
+    "scenes/parking_lot/parking_lot3.scn",
+    "scenes/parking_lot/parking_lot3_base.scn",
+    "scripts/lock_heart.gdc",
+    "scripts/mp/session/mp_player_body.gdc",
+    "scripts/mp/world/prop_parking_spikes_mp.gdc",
+    "scripts/npc/abomination.gdc",
+    "scripts/npc/ghoul.gdc",
+    "scripts/props/prop_parking_spikes.gdc",
+    "scripts/scenes/scene_b3.gdc",
+    "scripts/scenes/scene_dark_room.gdc",
+    "scripts/triggers/trigger_area_hurt.gdc",
+    "scripts/util.gdc",
+    "scripts/vgui/inventory/inventory_item_menu.gdc",
+    "scripts/vgui/inventory/inventory_player.gdc"
+  ]
+}

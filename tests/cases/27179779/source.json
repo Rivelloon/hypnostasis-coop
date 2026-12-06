@@ -1,0 +1,29 @@
+{
+  "label": "source-27179779",
+  "scope": "Compile all candidate scripts with the new game engine.",
+  "port": 27100,
+  "timeout": 120,
+  "mute_audio": true,
+  "args": [
+    "--coop-source-audit",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "closure-source-audit-host",
+      "gpu": false,
+      "connection": false
+    }
+  ],
+  "required_markers": [
+    "COOP_SOURCE_AUDIT RESULT"
+  ],
+  "failure_markers": [
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "driver_resources": [
+    "scripts/coop/batch_source_audit.gd"
+  ]
+}

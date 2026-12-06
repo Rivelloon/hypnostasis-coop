@@ -43,7 +43,9 @@ func interact(button_id: int) -> void:
 	mixture.set_surface_override_material(0,recipe.final_mat)
 	Util.timer(self,1.0,func():
 		if is_instance_valid(player) and player==Util.Player():
-			if not player.give_item(recipe.reward_item): reset_visuals()
+			if player.give_item(recipe.reward_item):
+				get_node("/root/MPSession/SharedItems").record_brew(recipe.reward_item)
+			else: reset_visuals()
 		mixture.hide()
 		_brewing=false
 	)

@@ -5,7 +5,7 @@
   "accepted_increment": "metadata/normal-dark-beast-27107930.json",
   "allowed_production_sources": {
     "scripts/coop/effigy_achievements.gd": "56b1a46eea3537bee23d4f6dcdddec80b31ead635d58102d0b3821786bca6a85",
-    "scripts/coop/rune_achievements.gd": "9efb19d165a3c5fd59ad1df5307930223dc317039566ad945fa307f8ed6cc058",
+    "scripts/coop/rune_achievements.gd": "9d364c6bb632b20a4fe20ade6a7dfb47f4c9c1e46944847548e0eb35de355832",
     "scripts/mp/world/butcher_passage_button.gd": "db7637f9db88c2a07a6c14ba5810098e311a8b92f552c4d8508eaf1b2236554a",
     "project.godot": "510ddc84a8f3496d4a5183cb3a78dc6fec6be2bccc17bc743d1a038a8235ef4b",
     "scripts/clock.gd": "3528bf3b806aeb64b55f79e12aab3039b91df414894a71bc002e3956c10693f8",
@@ -15,7 +15,7 @@
     "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
     "scripts/steamworks.gd": "b37aeeeb0bf5f229a6c341221e86e05c98c3d6c60f984a3f7885e362d7337dda",
     "scripts/transformation_circle.gd": "8a46383f826f89091e80c52e10195fd1839f74e2b4adc068c73c3b38db3b9070",
-    "scripts/util.gd": "680790eab9269f4df8e786491eb11dd6db76b262522b7db29087c7cb3f1e0ed9",
+    "scripts/util.gd": "7c1863533d37ccc6d91a6e7989a21cc7ecbbf07c6d670b02282cfd34ffd464f7",
     "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
     "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
     "scripts/coop/acolyte_red_elixir_transactions.gd": "b2579f3be88f2d50c963da2b9d677977ebf95c956fb88c5a416cbdc09f96be31",
@@ -40,7 +40,7 @@
     "scripts/coop/judgement_sequence.gd": "d5c35d1e15fd820d1becfd11b04d34876ff0745a854daad01eb26ee6efc66b39",
     "scripts/coop/lan_auth.gd": "500f9efa046da8b2ad168ed9fc2eb9d397191be0fe9ba49d9651fca692bad174",
     "scripts/coop/loading_connection_guard.gd": "53ada76906636d8ea1439edf32589bbef4b2523c1f82e3bd78ae7a05a40fd4b8",
-    "scripts/coop/mod_version.gd": "e1ceb0a5b4bc72ae68f0076625ff6239eded5cb2d535d9deec066ce68fc5fb91",
+    "scripts/coop/mod_version.gd": "48c38e9f38f7b664ceebb84e79b19112a0ac4cb5c1f896e167b9b03ed25ecbc8",
     "scripts/coop/narrative_journal.gd": "8594cd4d690a7cf3a8b978b9d3f18910ef3fdac19a8461c1e8dc9f0d0e4cac88",
     "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
     "scripts/coop/offering_transactions.gd": "e9899ea9bf4524f027be53957188bf8342f59211a3f898d04c114ffc49f13ac2",
@@ -151,14 +151,14 @@
     "scripts/mp/npc/vicar_swarm_coop.gd": "1fd54c392ff3f482606b2499803584f2746dce4bac2bb2022c362182a826cf02",
     "scripts/mp/session/invite_listener.gd": "e8ce348cb5aac109fbde6622d46923641e46f5d76cf6d003122c61d49f266e22",
     "scripts/mp/session/item_gifts.gd": "7f8bf2b7c6771f378547bed8459a9e57557f820d7fe8963e0f86e1927db7f4cc",
-    "scripts/mp/session/level_injector.gd": "cc24250b21dcd93bd2357ade797cebaae89fb49fa28fc2c01fc6abd08dc2f413",
+    "scripts/mp/session/level_injector.gd": "b5960f2fda30964fab58ccc22acb61812c959b55638ff5750000d5741d9b4b04",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "392e686860976c8a4c35b831c60ec9ed3060e63bc80e7ea0e3577c82de2534b0",
+    "scripts/mp/session/mp_saves.gd": "10cfdc0256559c2a6d7e56c05d99cfb938caf8bd429d119f66d8543b4e91f8ef",
     "scripts/mp/session/mp_session.gd": "385cc0dad861bc0bc574df15812205d12df0c95f9d849df7dd4de2041f82ceb1",
     "scripts/mp/session/remote_player.gd": "7a829184b1e8c352ba6eb6596fcbe1549bd38406751d9592a8f7237d9c199f2e",
     "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
     "scripts/mp/session/scoreboard.gd": "fc85f8eda31ad696487e94413fb1cd676fc303c29073d88b79fb55c79815c8c6",
-    "scripts/mp/session/shared_items.gd": "57e38c32bcf20a4cde30828c1c5e76260517520f04789abbaa4d236df0240d9d",
+    "scripts/mp/session/shared_items.gd": "b6082a9973f0d2aceb64f8082df1ec6214061c7d47a7942bd194f5fc69939ebb",
     "scripts/mp/session/shared_progress.gd": "b21c0f6c98fca6624ae5abe138ad3ca9b27fa092bc85d6c83fc00aa24e4bf173",
     "scripts/mp/session/steam_lobby.gd": "60e2549b7c645ab5b7da4889dbb5b4b2ef9125ca7ba574ed6006f97cdc068140",
     "scripts/mp/session/viewmodel_arms.gd": "cabe9573f7956d67fc8365a08a931631e12de6be6c31e211f1f64f7c1cae2ee4",
@@ -188,7 +188,7 @@
     "scripts/mp/world/net_world_state.gd": "459be04fa2af6f1d02e7789e4e24a534df6b4c837705f2c8681a916412bb9fa9",
     "scripts/mp/world/occult_ring_mp.gd": "66ce3d83d603fbff19877986de9125783576f789e5b471ed945d8ab5c1a49153",
     "scripts/mp/world/pickup_mp.gd": "a7448e2383584517046e3e2410830972e9b050b25113feb75082f8e032aabb8b",
-    "scripts/mp/world/prop_alchemy_altar_mp.gd": "ff8e403dd8fb9125430652932d6226ee5f8eb3f630720028c677c886cb81c09e",
+    "scripts/mp/world/prop_alchemy_altar_mp.gd": "c1fe0ad8bd9a1f69c5dd2b944b4530c2d0e572709fbf59a41cc039ae7ec7b5ed",
     "scripts/mp/world/prop_antique_chest_mp.gd": "337c9fde40e454ec4bea94e9b79753bec99cdae0143f0387b153ccaea7912aba",
     "scripts/mp/world/prop_contraption_occult_spin_mp.gd": "a435393fa535638d6ced7fa8cc79ce10a7c348cca691e46a9309951240ccdbfc",
     "scripts/mp/world/prop_incense_mp.gd": "ee8a44c0288061ecd87a3a1099d7a24527d7bae46b0eea4b4cfbbc053df31e61",
@@ -218,7 +218,10 @@
     "scripts/mp/world/venue_fear_trigger_mp.gd": "0d88a457e3b0451592f19d6a2fcf8ada7b5424ee299a2293b980e0bbc78a9064",
     "scripts/mp/world/venue_wrath_mp.gd": "6f05a6105ea4b3dcfa2950deaeafe42b0faac041127ef7eb5fe0739ba8f67215",
     "scenes/mp/player/mp_player_body.tscn": "cb822fc464beaa99b22cca682edf6fee14501e888375e8509a4453ab31ab09d4",
-    "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd"
+    "addons/proton_scatter/src/common/scatter_util.gd": "b42416abae7e9ef33ed7b5132b7358df69303bfe49e722ca2b2f9c587f1fb9bd",
+    "scripts/coop/account_awards.gd": "d2f5520cc366d52258f766a91deeee4f1247eeffb704cd1a457743719aa73fd6",
+    "scripts/coop/elixir_achievements.gd": "4918a85699d6d63527ebc73388165a5826b44171d86e288b1625046eb41b8ef5",
+    "scripts/coop/parking_spikes.gd": "6619c300b5a096cdbd3142ce819c544aef37887a348d50a8362b68965486cd08"
   },
   "checkpoint_migration": {
     "authorized_on": "2026-11-26",
@@ -4033,6 +4036,34 @@
     "story-contention-four": {
       "game_build": "27107930",
       "spec_sha256": "defe663bb4fb9b9de2ab0966580769319806a2c9796676470d1b7002be8d0cd6"
+    },
+    "source-27179779": {
+      "game_build": "27179779",
+      "spec_sha256": "005836dd39180945a68529a49a6626eea9c03eed1fdbee2cdfdf13fe67a5e449"
+    },
+    "elixir-four-27179779": {
+      "game_build": "27179779",
+      "spec_sha256": "0e1bdb1b9c9d9e413ee61afeb80866bb0898d030b3508be0ac16158b6534978f"
+    },
+    "elixir-cold-four-27179779": {
+      "game_build": "27179779",
+      "spec_sha256": "8d9adf5feb3bad6f27aaca56d7469d60739792369a29d0f267f47444dd988d13"
+    },
+    "previous-four-27179779": {
+      "game_build": "27179779",
+      "spec_sha256": "9cf4b3295e723cbd80cb7eabaf057a83b8685a8774ab0492dd551402c8c5fc06"
+    },
+    "equipment-gifts-four-27179779": {
+      "game_build": "27179779",
+      "spec_sha256": "ae9b8bf227cc9b6e44a31daa13fa7283f4201e73da057b15836118d8d67a2c20"
+    },
+    "rune-awards-four-27179779": {
+      "game_build": "27179779",
+      "spec_sha256": "e5b657f904f968dde78c9480c5c8728e01f8fbbafda743b8e0f97f8464764092"
+    },
+    "rune-awards-cold-four-27179779": {
+      "game_build": "27179779",
+      "spec_sha256": "e2612249eaf34ae8a68f725a8923acbf5de36674e7a6b6418367bf0da7e7b6bf"
     }
   }
 }

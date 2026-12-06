@@ -1,0 +1,53 @@
+{
+  "label": "equipment-gifts-four-27179779",
+  "scope": "Four local peers; declared corpse, altar and gear fixtures, original equipment slot and inventory menus, refund and group reload.",
+  "port": 27853,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--equipment-gifts-four"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "equipment-gifts-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "equipment-gifts-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "equipment-gifts-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "equipment-gifts-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/equipment_gift_case.gd"
+  ]
+}

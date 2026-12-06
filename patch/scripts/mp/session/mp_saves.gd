@@ -582,14 +582,20 @@ func _read_body(slot: int) -> Dictionary:
 
 # Called once per authenticated Steam account, after Steam initialization.
 func saved_rune_awards(account: String) -> Dictionary:
+	return _saved_team_awards(account, preload("res://scripts/coop/rune_achievements.gd"))
+
+func saved_elixir_awards(account: String) -> Dictionary:
+	return _saved_team_awards(account, preload("res://scripts/coop/elixir_achievements.gd"))
+
+func _saved_team_awards(account: String, awards: Script) -> Dictionary:
 	var found := {}
 	var slots := range(G.NUM_SAVE_SLOTS)
 	slots.append(CHECKPOINT_SLOT)
 	for slot in slots:
 		var body := _read_body(slot)
 		if not body.is_empty() and body.players.has(account):
-			found.merge(preload("res://scripts/coop/rune_achievements.gd").from_checkpoint(body))
-			if found.size() == preload("res://scripts/coop/rune_achievements.gd").IDS.size(): break
+			found.merge(awards.from_checkpoint(body))
+			if found.size() == awards.IDS.size(): break
 	return found
 
 func _hand_part(peer: int, body: Dictionary = {}) -> void:

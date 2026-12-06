@@ -1,0 +1,103 @@
+{
+  "game_build": "27179779",
+  "candidate": "coop-v1.0.16",
+  "previous_game_build": "27107930",
+  "changed_resources": "game-update-27179779.json",
+  "game_tests": {
+    "final-source": {
+      "result_sha256": "2f35c5f00b0c277b4f469b166056869343c933e34e75c6919e6125ec2ede3f4a",
+      "case": "source-27179779",
+      "accounts": 1,
+      "checks": 0,
+      "logs": [
+        "d38cd0e22f6a723be5912c6fea0cb14dd762be12056f73724cc1c94eb0ae2e8f"
+      ]
+    },
+    "old-four": {
+      "result_sha256": "1213734e518d2f0872f2a58823354ed416154eb94b14e8a67f0e07074452b57b",
+      "case": "previous-four-27179779",
+      "accounts": 4,
+      "checks": 76,
+      "logs": [
+        "591c30a60f26864b97bef46d46d6c430e44c747d13d44d0c2da16fe74253cd95",
+        "fded3246fe89c84f7df110682463f6526bc7e85acb344574896715a5cf28735a",
+        "95ddcab454981623b1ed152d02a4de8083d750889953a6b3b80654da5ae36027",
+        "c4a936fdb55ccc6976c5e1b55dd1c08ff91c61955e2b12ebc13fa245400e42de"
+      ]
+    },
+    "final-live": {
+      "result_sha256": "3b2f16b6ae33310aa08969532404c4a2a3ede6739ede44514902c28ec659cb54",
+      "case": "elixir-four-27179779",
+      "accounts": 4,
+      "checks": 18,
+      "logs": [
+        "3ee23bf5897d65f704ef4bd069788123f818b891cd7d02e5e4859bfe421f34b5",
+        "1e64a1a308fe038a8fe4ee460ee0cc7cdcf1f45642f4ba7f5473e42c36b0c362",
+        "d2cb59f7bf544a044507c879c6b283ec74335826085348ae2038b205b1aa58e4",
+        "8f96d89880693fd820b5648df8ed57aec5c41083e77bc0dfca0f81b128c7a5f8"
+      ]
+    },
+    "final-cold": {
+      "result_sha256": "29fe2c13afe0066dfe90b89391a32f65c3da1727c5ccaecc3e9cb0972de5f03b",
+      "case": "elixir-cold-four-27179779",
+      "accounts": 4,
+      "checks": 3,
+      "logs": [
+        "3d76312fa0f03b530c321d170f8cacd69ab3101a260ec40d78b71aef73fef5f2",
+        "e6c981cca11987f516db84c143303342db0cd524f08fe16b902c6d7713ab6764",
+        "46a5f20f230555e40abab44d9f6ecfb1c41157b1bd6afca2b67f23215ab990b6",
+        "228f9d9e537c8237a324da57a8c95d79151e26e7b804081e4582e8e337719c1e"
+      ]
+    },
+    "final-equipment": {
+      "result_sha256": "596c9771fb1a47e014ce9d933a9d701ec8c8be3a57e5da5f2f75a1684d234be9",
+      "case": "equipment-gifts-four-27179779",
+      "accounts": 4,
+      "checks": 75,
+      "logs": [
+        "1657b4a3f56e89b4d57987ea96c632ad596eb20f85775f3e9b2fc305d237c8f7",
+        "2e43c8ad69166044b43eabb42d1d58d487ba90c56a67b4fd4ec3f535d7ee9631",
+        "651fb938cb75498a383355e55e8e92a21dad81599f8051c183a14719f79b6b32",
+        "12f2688840e0feb8ccd6be943b7410f1e2eaa8a078c51cf6b7dd94a924ac5282"
+      ]
+    },
+    "runes": {
+      "result_sha256": "712c5abe4bb60cec71a9e3e59463e6502ee7b9fd402240ea3bd72c612e264ae1",
+      "case": "rune-awards-four-27179779",
+      "accounts": 4,
+      "checks": 15,
+      "logs": [
+        "a8890b45157133fb1f4d135672e88d53e7e8a562058738c2e8dd52257524674a",
+        "439f977633cc0835296378ac7a454a02495ce155631dd581a29d998ba79c886b",
+        "3a9c67545de0dc228c2b64789c4dae08096b48c1834e2b9fa961ed4ddafc7bdf",
+        "bc70ee5622549193fcddb092cfc7289aa4d2ec6369c4ae1bbc469c59e2c9e45b"
+      ]
+    },
+    "runes-cold": {
+      "result_sha256": "85bcfc159fe2e57cd7f4705e59061bde983c5d244d83e99096cff3dece33dc20",
+      "case": "rune-awards-cold-four-27179779",
+      "accounts": 4,
+      "checks": 6,
+      "logs": [
+        "486dd2f35e30f6aff667429fec35106ac6f29a2e08be925209fd587b120ab35e",
+        "8654ce63f1e314ea2ab7b6cff5f6577e0c5c37055e7dca87857d33aafb8de2ab",
+        "303704ca69f71e1fd2f89c10bfa57bd4dd82850d76ca09b73b9f977750a22cde",
+        "08bf9e244b8637c3b0c8e91b379720d5364ebf9a14267c94be71ec8c3cb6c0f1"
+      ]
+    }
+  },
+  "compiled_scripts": 319,
+  "steam_achievements": "Four independent in-memory Steam account adapters. The game inventory, award reconciliation, persistence, LAN and processes are real.",
+  "install_checks": 22,
+  "upgrade_checks": 24,
+  "upgrade_from": "coop-v1.0.12 genuine worker and active cache copied from the installed version; controlled release catalog and exact candidate ZIP",
+  "upgrade_matches_direct_install": true,
+  "archive_sha256": "0e144d1ea3897b65bc87d979cb6baf3fa371adb6e2bbeab8ca118c005a0a548a",
+  "compatibility_sha256": "39f2140b631bfff5da2213ad5dd89749ab2c6e142a51fcaaf2c4830029950475",
+  "installer_inputs_verified": 237,
+  "limits": [
+    "Steam backend popups, cross-PC sessions and post-publication downloads not exercised.",
+    "In a Steam library fixture with inherited deny-delete-children permissions, staging directory commit returned access denied on the upgrade path. The separate per-user cache fixture passed.",
+    "Original four-member 27107930 highway checkpoint tested from archived normal-story-four; personal profiles not distributed."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "label": "previous-four-27179779",
+  "scope": "Cold-load exact archived four-person 27107930 checkpoint and compare each member, shared wallet and ledger.",
+  "port": 27843,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--boss-closure=cold4",
+    "--boss-players=4"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "beast-normal-0",
+      "gpu": false,
+      "args": [],
+      "profile_input": "previous-four"
+    },
+    {
+      "role": "guest",
+      "identity": "beast-normal-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "beast-normal-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "beast-normal-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL",
+    "into a TypedDictionary.Key"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": true,
+  "driver_resources": [
+    "scripts/coop/boss_closure_case.gd"
+  ],
+  "profile_manifest_sha256": "e27d0c5d022b61c84ad269a407b8c75de26313cbda02da4bb7c9e9061769fda7"
+}

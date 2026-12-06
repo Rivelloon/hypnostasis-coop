@@ -11,6 +11,10 @@ var _local_receipts: Dictionary = {}
 var _effigy_discoveries := {}
 var _effigy_confirmed := {}
 const Runes = preload("res://scripts/coop/rune_achievements.gd")
+const Elixirs = preload("res://scripts/coop/elixir_achievements.gd")
+var _elixir_account := Elixirs.new()
+var _local_brews := {}
+var _team_brews := {}
 var _rune_account := Runes.new()
 var _rune_upgrades := {}
 var _achievement_offers := {}
@@ -67,6 +71,8 @@ func reset_campaign() -> void:
 	_campaign = id if _host() else ""
 	_local_receipts.clear()
 	_effigy_discoveries.clear()
+	_team_brews.clear()
+	_local_brews.clear()
 	_rune_upgrades.clear()
 	_retired_tutorial_world = null
 	_reset_delivery()
@@ -129,6 +135,7 @@ func serialize_ledger() -> Dictionary:
 	if _host(): data["economy"] = get_node("../CampaignItems").serialize_campaign()
 	if _host():
 		data["effigy_discoveries"] = _effigy_discoveries.duplicate()
+		if not _team_brews.is_empty(): data["elixir_brews"] = _team_brews.duplicate()
 		data["rune_upgrades"] = _rune_upgrades.duplicate()
 	return data
 
@@ -143,7 +150,9 @@ func restore_ledger(data: Dictionary) -> bool:
 
 func export_player_receipts() -> Dictionary:
 	var economy = get_node_or_null("../CampaignItems")
-	return {"version": 1, "campaign_id": _campaign, "items": _local_receipts.duplicate(true), "economy":economy.serialize_player() if economy!=null else {}}
+	var receipts := {"version": 1, "campaign_id": _campaign, "items": _local_receipts.duplicate(true), "economy":economy.serialize_player() if economy!=null else {}}
+	if not _local_brews.is_empty(): receipts["elixir_brews"] = _local_brews.duplicate()
+	return receipts
 
 ## peer_id > 0: host reconciles the ledger with that player's SAVED inventory.
 ## peer_id == 0: this process restores its own saved inventory receipts.
@@ -165,6 +174,7 @@ func restore_player_receipts(data: Dictionary, peer_id: int = 0) -> void:
 	_local_owed.clear()
 	_local_receipts.clear()
 	_campaign = campaign
+	_local_brews = Elixirs.valid_awards(data.get("elixir_brews", {}))
 	for item in items:
 		if items[item] == true and _eligible(str(item)):
 			_local_receipts[str(item)] = true
@@ -291,6 +301,8 @@ func _begin_accepted(campaign: String, token: String, context: String, nonce: St
 func _begin_local(campaign: String, token: String, receipts: Dictionary) -> void:
 	if not _host():
 		_effigy_discoveries.clear()
+		_team_brews.clear()
+		if _campaign != campaign: _local_brews.clear()
 		_rune_upgrades.clear()
 	_campaign = campaign
 	_token = token
@@ -336,14 +348,23 @@ func local_picked_up(item: String) -> void:
 	if _eligible(item) and not _campaign.is_empty():
 		_local_receipts[item] = true
 
+func record_brew(item: String) -> void:
+	if not _online() or not Elixirs.IDS.has(item): return
+	_local_brews[Elixirs.IDS[item]] = true
+	if _host(): _team_brews.merge(_local_brews)
+	_announce_local()
+
 func _offer_peer(peer: int) -> void:
 	var context := _delivery_context()
 	if context.is_empty() or not _peer_confirmed(peer, context):
 		return
-	if peer != _me() and (not _effigy_discoveries.is_empty() or not _rune_upgrades.is_empty()):
-		var offer := [context, _announced[peer].nonce, _effigy_discoveries.size(), _rune_upgrades.size()]
+	var receipts: Dictionary = _announced[peer].receipts
+	if receipts.get("campaign_id") == _ledger.campaign_id:
+		_team_brews.merge(Elixirs.valid_awards(receipts.get("elixir_brews", {})))
+	if peer != _me() and (not _effigy_discoveries.is_empty() or not _rune_upgrades.is_empty() or not _team_brews.is_empty()):
+		var offer := [context, _announced[peer].nonce, _effigy_discoveries.size(), _rune_upgrades.size(), _team_brews.size()]
 		if _achievement_offers.get(peer) != offer:
-			_achievement_offer.rpc_id(peer, _ledger.campaign_id, _token, _announced[peer].nonce, _effigy_discoveries.keys(), _rune_upgrades)
+			_achievement_offer.rpc_id(peer, _ledger.campaign_id, _token, _announced[peer].nonce, _effigy_discoveries.keys(), _rune_upgrades, _team_brews)
 			_achievement_offers[peer] = offer
 	var pending: Array[String] = _ledger.pending(_player_id(peer))
 	if pending.is_empty():
@@ -354,11 +375,12 @@ func _offer_peer(peer: int) -> void:
 		_offer.rpc_id(peer, _ledger.campaign_id, _token, pending)
 
 @rpc("authority", "call_remote", "reliable")
-func _achievement_offer(campaign: String, token: String, nonce: String, items: Array, runes: Dictionary) -> void:
+func _achievement_offer(campaign: String, token: String, nonce: String, items: Array, runes: Dictionary, brews: Dictionary) -> void:
 	if campaign != _campaign or token != _token or nonce != _ready_nonce: return
 	for item in items:
 		if Effigies.SCENES.has(item): _effigy_discoveries[item] = true
 	_rune_upgrades.merge(Runes.valid_awards(runes))
+	_team_brews.merge(Elixirs.valid_awards(brews))
 
 func host_discovered_effigy(scene: String, path: String, item: String) -> void:
 	if _online() and _host() and Effigies.source_matches(scene, path, item):
@@ -368,6 +390,7 @@ func host_discovered_effigy(scene: String, path: String, item: String) -> void:
 func restore_team_discoveries(body: Dictionary) -> void:
 	_effigy_discoveries = Effigies.checkpoint_discoveries(body)
 	_rune_upgrades = Runes.from_checkpoint(body)
+	_team_brews = Elixirs.from_checkpoint(body)
 
 @rpc("authority", "call_remote", "reliable")
 func _offer(campaign: String, token: String, items: Array[String]) -> void:
@@ -437,6 +460,7 @@ func _process(delta: float) -> void:
 		for peer in _begun:
 			_offer_peer(int(peer))
 	_give_owed()
+	_elixir_account.reconcile(Steamworks, _saves(), _team_brews if admitted else {})
 	_rune_account.reconcile(Steamworks, _saves(), _rune_upgrades if admitted else {})
 	if not _effigy_discoveries.is_empty() and admitted:
 		Effigies.reconcile(Steamworks, _effigy_discoveries, _effigy_confirmed)

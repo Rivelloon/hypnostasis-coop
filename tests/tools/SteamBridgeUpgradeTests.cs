@@ -18,13 +18,17 @@ public static class SteamBridgeUpgradeTests {
         Check(SteamBridgeWorker.Hash(Path.Combine(root, "active.json")) == before, name + ": active pointer unchanged");
         Check(SteamBridgeWorker.Hash(Path.Combine(root, "worker.json")) == workerBefore, name + ": worker pointer unchanged");
     }
-    public static string Run(string root, string game, string zip, string installedState, string previousTag) {
+    public static string Run(string root, string game, string zip, string installedState, string previousTag, string loadedWorkerHash) {
         root = Path.GetFullPath(root);
-        if (!root.StartsWith(Path.GetFullPath(".local") + "\\", StringComparison.OrdinalIgnoreCase)) throw new IOException("Isolated .local fixture required");
+        Guid fixtureId;
+        string prefix = "HypnostasisCoopUpgradeTest-", leaf = Path.GetFileName(root);
+        bool userFixture = String.Equals(Path.GetDirectoryName(root), Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), StringComparison.OrdinalIgnoreCase)
+            && leaf.StartsWith(prefix, StringComparison.Ordinal) && Guid.TryParseExact(leaf.Substring(prefix.Length), "N", out fixtureId);
+        if (!userFixture && !root.StartsWith(Path.GetFullPath(".local") + "\\", StringComparison.OrdinalIgnoreCase)) throw new IOException("Isolated .local fixture required");
         var old = SteamBridgeWorker.Read<SteamBridgeWorker.Active>(Path.Combine(root, "active.json"));
         var good = SteamBridgeWorker.Read<SteamBridgeWorker.Active>(installedState);
         Check(old.release_tag == previousTag && SteamLauncher.ParseTag(good.release_tag) > SteamLauncher.ParseTag(old.release_tag), "genuine previous active state precedes target release");
-        Check(SteamBridgeWorker.Hash(System.Reflection.Assembly.GetAssembly(typeof(SteamBridgeWorker)).Location) == old.worker_sha256, "test executes the published previous worker bytes");
+        Check(loadedWorkerHash == old.worker_sha256, "test executes the published previous worker bytes");
         Check(SteamBridgeWorker.Hash(SteamBridgeWorker.Child(root, old.pack)) == old.pack_sha256, "previous runtime fingerprint verified");
         string before = SteamBridgeWorker.Hash(Path.Combine(root, "active.json")), original = SteamBridgeWorker.Hash(game);
         var asset = new SteamLauncher.AssetInfo { name = "Hypnostasis-Coop-Steam-Windows.zip", size = new FileInfo(zip).Length, digest = "sha256:" + SteamBridgeWorker.Hash(zip), browser_download_url = "https://github.com/Rivelloon/hypnostasis-coop/releases/download/" + good.release_tag + "/Hypnostasis-Coop-Steam-Windows.zip" };

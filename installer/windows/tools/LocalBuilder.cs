@@ -10,8 +10,8 @@ using System.Diagnostics;
 using System.Threading.Tasks;
 
 public static class CoopLocalBuilder {
-    public const string OriginalHash = "6f7bb771b3dd593a575b9bed0e7cfe8627ba66c07b608f456939d1ee6ed024e8";
-    public const string IndexHash = "ed502a48bdb4454d2b666d773908a34040878d0e31c068fcc9298a1622a024c9";
+    public const string OriginalHash = "467756d52984fb61914163ff76c39a73a7db631f21119959c3ef96213935bc27";
+    public const string IndexHash = "f5481a59c303896ae3485eda2faf0ff5295eb51099f5dfca5e790cf377f91bcf";
     const string MarkerName = ".hypnostasis-coop-install.json";
     const string MarkerKind = "HypnostasisCoop.LocalRuntime.v1";
     static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
@@ -77,7 +77,7 @@ public static class CoopLocalBuilder {
     static Dictionary<string, object> ParseObject(string path) { return Json().Deserialize<Dictionary<string, object>>(File.ReadAllText(path, Utf8)); }
     static string Manifest(string original, string engine, string patch, string native) {
         // Same sorted compact JSON as build_local.py. All values here are ASCII.
-        return "{\"engine_sha256\":" + Quote(engine) + ",\"game_build\":\"27107930\",\"native_sha256\":" + Quote(native) + ",\"original_sha256\":" + Quote(original) + ",\"patch_sha256\":" + Quote(patch) + ",\"schema\":1}";
+        return "{\"engine_sha256\":" + Quote(engine) + ",\"game_build\":\"27179779\",\"native_sha256\":" + Quote(native) + ",\"original_sha256\":" + Quote(original) + ",\"patch_sha256\":" + Quote(patch) + ",\"schema\":1}";
     }
     static void CopyRange(Stream source, Stream target, long count, HashAlgorithm hash) {
         byte[] buffer = new byte[(int)Math.Min(4 * 1024 * 1024, Math.Max(1, count))]; long left = count;
@@ -120,12 +120,12 @@ public static class CoopLocalBuilder {
             if (Path.GetExtension(n).Equals(".dll", StringComparison.OrdinalIgnoreCase) || n == "steam_appid.txt") { NoLinks(f); native.Add(SafeName(n), File.ReadAllBytes(f)); }
         }
         var rows = Json().Deserialize<List<Dictionary<string, object>>>(File.ReadAllText(index, Utf8));
-        if (rows.Count != 19259) throw new InvalidDataException("Unexpected audited resource count");
+        if (rows.Count != 19263) throw new InvalidDataException("Unexpected audited resource count");
         string stage = target + ".building-" + Guid.NewGuid().ToString("N");
         var created = new List<string>(); bool moved = false;
         using (var source = new FileStream(game, FileMode.Open, FileAccess.Read, FileShare.Read)) {
             string gameHash; using (var sha = SHA256.Create()) gameHash = Hex(sha.ComputeHash(source));
-            if (gameHash != OriginalHash) throw new InvalidDataException("Game build differs from audited build 27107930; refusing to install");
+            if (gameHash != OriginalHash) throw new InvalidDataException("Game build differs from audited build 27179779; refusing to install");
             source.Position = source.Length - 12;
             var reader = new BinaryReader(source, Utf8, true);
             ulong packSize = reader.ReadUInt64(); uint magic = reader.ReadUInt32();

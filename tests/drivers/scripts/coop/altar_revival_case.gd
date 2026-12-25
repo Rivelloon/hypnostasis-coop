@@ -71,12 +71,32 @@ func control(action: String,data: Variant=null) -> void:
 			check(circle().can_erase(), "drawn circle can be erased")
 		"erase_try":
 			clear_dialogue()
+			circle().emit("erase")
+			clear_dialogue()
 			circle().emit("erase_confirm")
 		"erase_check":
 			check(circle().drawn_symbol == TransformationCircle.Symbol.NONE, "shared symbol cleared")
 			check(p.has_item("tear_drop") == bool(data), "tear charged only to actor")
 			if p.has_item("tear_drop"): p.remove_item("tear_drop")
 			clear_dialogue()
+		"prompt":
+			clear_dialogue()
+			# Use the same menu callback as the pre-fix reproduction. Do not
+			# open and dismiss the entire touch menu in the same frame.
+			circle().emit("erase")
+			await delay(.35)
+			check(p.is_reading_messages() and circle().event_erase_confirm in p.hud._choice_events, "original erase confirmation open")
+		"confirm_hud":
+			if not check(p.is_reading_messages() and circle().event_erase_confirm in p.hud._choice_events, "confirmation still open"): return
+			for i in p.hud._choice_events.size():
+				if p.hud._message_choice_idx == p.hud._choice_events.find(circle().event_erase_confirm): break
+				p.hud.next_choice(true)
+			await get_node("/root/OrdinaryEscrowCase")._press_use()
+		"circle_read":
+			var row = [int(circle().drawn_symbol), p._count_in_bag("tear_drop"), circle().is_busy(), circle()._circle_revision]
+			print("CIRCLE_SAMPLE ",data," ",row)
+			if multiplayer.is_server(): circle_samples[1] = row
+			else: circle_reply.rpc_id(1,row)
 		"circle": circle_path=str(data)
 		"near": check(floor_near(Util.World().get_node(str(data))),"actual floor/capsule near "+str(data))
 		"hp": p.set_health(float(data))
@@ -156,6 +176,10 @@ func run() -> void:
 	if not check(await until(settled,60),"declared dark-room ready"):finish(false);return
 	command.rpc("setup");await delay(.5)
 	if not await setup_circle():finish(false);return
+	if "--circle-race" in OS.get_cmdline_user_args():
+		await circle_race()
+		finish(not failed)
+		return
 	if "--check-erase" in OS.get_cmdline_user_args():
 		control.rpc("erase_setup")
 		await delay(.5)
@@ -334,3 +358,57 @@ func travel_case() -> void:
 	ctrl(guest,"near",circle_path);await delay(.5)
 	var before=await snap("pre_altar_after_travel")
 	if await ui_revive(guest):await verify_revived(before,dead_peers,original)
+
+var circle_samples := {}
+
+@rpc("any_peer", "call_remote", "reliable")
+func circle_reply(row: Array) -> void:
+	if multiplayer.is_server(): circle_samples[multiplayer.get_remote_sender_id()] = row
+
+func expect_circle(stage: String, symbol: int, remaining: int, keep: int = 0) -> void:
+	circle_samples.clear()
+	control.rpc("circle_read", stage)
+	if not check(await until(func(): return circle_samples.size() == players, 5), stage + " replies"): return
+	var total := 0
+	for peer in roster:
+		var row = circle_samples[peer]
+		check(row[0] == symbol and not row[2] and row[3] == circle()._circle_revision, stage + " shared revision and no pending claim")
+		if peer == keep: check(row[1] == 1, stage + " preserved stale actor's tear")
+		total += int(row[1])
+	check(total == remaining, stage + " team tear count " + str(total))
+
+func circle_race() -> void:
+	control.rpc("erase_setup")
+	await delay(.5)
+	# Three open prompts for the initial symbol. Only the first one is current.
+	for actor in [guest, roster[2], roster[3]]: ctrl(actor,"prompt")
+	await delay(1.3)
+	ctrl(guest,"confirm_hud")
+	await delay(2.2)
+	await expect_circle("guest erased",0,3)
+	Util.Player().give_item("powder_crimson")
+	await delay(.35)
+	circle().draw_symbol(TransformationCircle.Symbol.AETHER)
+	await delay(2.2)
+	clear_dialogue()
+	ctrl(roster[2],"confirm_hud")
+	await delay(1.4)
+	await expect_circle("replacement survived",2,3,roster[2])
+	control("prompt")
+	await delay(1.1)
+	control("confirm_hud")
+	await delay(2.1)
+	await expect_circle("host erased",0,2)
+	Util.Player().give_item("powder_crimson")
+	await delay(.35)
+	circle().draw_symbol(TransformationCircle.Symbol.VERDIGRIS)
+	await delay(2.2)
+	clear_dialogue()
+	ctrl(roster[3],"confirm_hud")
+	await delay(1.4)
+	await expect_circle("same symbol redrawn",1,2,roster[3])
+	for actor in [roster[2],roster[3]]: ctrl(actor,"prompt")
+	await delay(1.2)
+	for actor in [roster[2],roster[3]]: ctrl(actor,"confirm_hud")
+	await delay(2.2)
+	await expect_circle("simultaneous erase",0,1)

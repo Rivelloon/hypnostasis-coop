@@ -307,6 +307,9 @@ func set_state() -> void :
 		symbol.hide()
 	symbols[drawn_symbol].show()
 
+# Runtime only. A circle may be erased and redrawn with the same symbol.
+var _circle_revision := 0
+
 func draw_symbol(selected_symbol) -> void :
 	drawn_symbol = selected_symbol
 	if drawn_symbol == Symbol.NONE:
@@ -315,6 +318,8 @@ func draw_symbol(selected_symbol) -> void :
 		drawn_symbol = Symbol.NONE
 		Util.simple_message(L10n.tr_msg("tc_no_draw_here"))
 		return
+	_circle_revision += 1
+	var drawing := _circle_revision
 	Util.screen_fade_in()
 	Util.Player().freeze()
 	Util.play_sound(sound_draw)
@@ -334,6 +339,8 @@ func draw_symbol(selected_symbol) -> void :
 
 
 
+			# Finish the animation, but don't award a replacement symbol's effect.
+			if drawing != _circle_revision: return
 			var attunement_text: String = Util.Player().take_attunement_explanation(drawn_symbol)
 			var pages: Array[String] = []
 			var page_end_event: Event = null
@@ -390,6 +397,7 @@ func erase_symbol() -> void :
 	)
 
 func _forget_symbol() -> void :
+	_circle_revision += 1
 	drawn_symbol = Symbol.NONE
 	_effect_cooldown = 0.0
 	_sulfur_stock.clear()

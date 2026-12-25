@@ -14,7 +14,7 @@
     "scripts/loot_table.gd": "d6d244ff79b5ea6aac2ad319edbd8b373196bcec5c9ae5618bbf2035e78927f9",
     "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
     "scripts/steamworks.gd": "b37aeeeb0bf5f229a6c341221e86e05c98c3d6c60f984a3f7885e362d7337dda",
-    "scripts/transformation_circle.gd": "ea433b5fa4b1d9aff253d5aba57e68f72ea8193691ef88400654dc1787d25fc2",
+    "scripts/transformation_circle.gd": "7fd86df01193caf675cae3886142579a4ef3ee14eaf6e9ef19f598356d398d51",
     "scripts/util.gd": "d47291fd8323827bf20d7044d88b22191b592647f9c1aa39b969704d84907972",
     "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
     "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
@@ -25,7 +25,7 @@
     "scripts/coop/bootstrap.gd": "ee483f19a48d82f96d131adebd6ca3248e7686de3e2555626cab58fc66550e74",
     "scripts/coop/boss_loot.gd": "07882542868af8b61d973b496f984ada91b4e97994a398c7b504594491d504a4",
     "scripts/coop/boss_presentation.gd": "413c88927e2910647bec8b8ea8d2e4b66f41078aac5f4393bcda27f910f9a8e5",
-    "scripts/coop/campaign_admission.gd": "ce942f486491d02b1b1558c364ef6b683b4c6d8a414981723853c143839e1416",
+    "scripts/coop/campaign_admission.gd": "05ab051c82527b79597789a6cb2fccb84cf0445a8286aa55cd92e9776d64e865",
     "scripts/coop/campaign_items.gd": "d10f9e097cac6f928adc3ab4a490d4c59c684cd1e894b207be31b40ae166a488",
     "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
     "scripts/coop/checkpoint_store.gd": "f76cb72cd5ed6670a982faaaf49b2b967eb7fa696cd18c7892e6a0a80c75ebfd",
@@ -164,7 +164,7 @@
     "scripts/mp/session/viewmodel_arms.gd": "cabe9573f7956d67fc8365a08a931631e12de6be6c31e211f1f64f7c1cae2ee4",
     "scripts/mp/ui/chat_panel.gd": "9ce2f1f0c7c75340c954afb62629f856478a075bafe4b376cf7267b2974f4fbc",
     "scripts/mp/ui/inventory_player_mp.gd": "37cc04d849bb60021f4335fb3ea3c40f6c9e1fef38ecaa035ea4fd868ab7b5f5",
-    "scripts/mp/ui/lobby_panel.gd": "1bd50b880666ccf9ff658aa4eba8c9b1674bdabc75d97cd37508bbb086169cb5",
+    "scripts/mp/ui/lobby_panel.gd": "040f96a7aaf432e58d877f51f84d34b084d597e4e87b45959fa5a087f29bb3c5",
     "scripts/mp/ui/save_slot_mp.gd": "5767b845f0cb943f745072d613e3914c4da3e8034f8e008b04ec48a085e2d263",
     "scripts/mp/world/abyss2_ambush_trigger_mp.gd": "29d585663c31747e7b326571a13e0b863bfe191d17ab1010136c616f61178846",
     "scripts/mp/world/abyss2_release_event_mp.gd": "dfb241725b815dad124e949b11e0d74033dedd70c80bbe97ed49b6906ffd8c6b",
@@ -210,7 +210,7 @@
     "scripts/mp/world/sequence_slaughter_memories_mp.gd": "df4cc29482506a2304fbb1a07c3d7299cb82bb633b14fb8dc657f3e5ba5257a8",
     "scripts/mp/world/sewer2a_camera_adapter.gd": "5259af2860fc8a20ec11a912293e2ce6e750d8677f995874d04f110c0cd00213",
     "scripts/mp/world/stasis_trap_coop.gd": "e768bbcd397b6a6fb5a574c2c475099c40634a2952560242af7927e512e36927",
-    "scripts/mp/world/transformation_circle_mp.gd": "3140cc6c57fa3ec04554a4a8eb840fbb99b2fb254fbc201c5b39826a7ba8f8fa",
+    "scripts/mp/world/transformation_circle_mp.gd": "0717fbcb9a1fd5ad0f890d8ec1362fcdfdc23d0acf15f7f41b1e2481237682d2",
     "scripts/mp/world/travel_confirm.gd": "12c626663009e15593b44ef70eb494b6dec7661d33fc7d48327a31e7f88d7c78",
     "scripts/mp/world/trigger_button_mp.gd": "f069acdbfa3d0737e022488abece4b0edf33d62b70a62a6da6b150ffa4d15047",
     "scripts/mp/world/valve_control_mp.gd": "df2ec4a887259446f7d5e60e311ee285f664ecd9e6c1ffb616ae8748dfda0f57",
@@ -4092,6 +4092,10 @@
     "lobby-four-27614065": {
       "game_build": "27614065",
       "spec_sha256": "af392d4b9cabc40f2c373a776dea4abd19c06a2e377d00836a9a6576378acc0b"
+    },
+    "circle-race-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "dd7f0784b991c7e59ce4f8f939c5199a3b7c67eeedc7619f5bcfeb1b6221ae92"
     }
   }
 }

@@ -114,6 +114,37 @@ func control(action: String,data: Variant=null) -> void:
 			await delay(.3)
 			print("MATERIAL_FINAL guest disconnected intentionally")
 			get_tree().quit(0)
+		"afflict":
+			p.set_sanity(67)
+			p.set_stimulant()
+			p.set_nootropics()
+			p._psychosis_apply_timer = 0.0
+			for effect in TransformationCircle.SALT_AILMENTS + TransformationCircle.SULFUR_AILMENTS:
+				p.set_status_effect(effect,true,30.0)
+				check(p.has_status_effect(effect),"applied " + str(effect))
+			p._slow_multiplier = .3
+			p.set_health(0)
+			p.die()
+		"untouched":
+			p.set_status_effect(G.StatusEffect.MUTILATED)
+			p.set_status_effect(G.StatusEffect.DEPRESSION)
+		"verify_effects":
+			var count := 0
+			for effect in TransformationCircle.SALT_AILMENTS + TransformationCircle.SULFUR_AILMENTS:
+				if p.has_status_effect(effect): count += 1
+			print("REVIVAL_EFFECTS ",data," ailments=",count," hp=",p.get_health(),"/",p.MAX_HEALTH," stamina_cap=",p.MAX_STAMINA," sanity=",p.get_sanity()," lock=",p._paralysis_duration," slow=",p._slow_multiplier," boosts=",p._is_affected_by_stimulant_shot,"/",p._is_affected_by_nootropics_shot)
+			if data == "untouched":
+				check(not p._dead and p._is_mutilated and p._is_depressed,"survivor keeps original debuffs")
+			elif data == "blocked":
+				check(p._dead and count == 10 and p.get_health() == 0,"failed or cancelled revival leaves debuffs")
+			else:
+				check(not p._dead and count == 0,"revival removes all ten debuffs")
+				check(p._paralysis_duration <= 0 and is_equal_approx(p._slow_multiplier,1.0),"movement lock and slow cleared")
+				check(p.MAX_HEALTH == p.get_base_max_health() and p.MAX_STAMINA == p.get_base_max_stamina(),"both caps restored")
+				check(is_equal_approx(p.get_health(),float(data)),"original revival HP with clean cap")
+				check(p._is_affected_by_stimulant_shot and p._is_affected_by_nootropics_shot,"both positive shots retained")
+				check(p.get_sanity() <= 67 and p.get_sanity() >= 60,"sanity not refilled")
+				check(p._ailment_immunity.is_empty(),"no free immunity")
 		"kit":
 			var coat = Items.item_table["body_paramedic_coat"].duplicate()
 			check(coat.set_pocket_item("painkiller") == "", "set coat pocket")
@@ -320,11 +351,12 @@ func run() -> void:
 		for peer in roster: ctrl(peer, "erase_check", peer != guest)
 		await delay(.4)
 		if not await setup_circle():finish(false);return
-	if case_name in ["altar","downed"]:ctrl(roster.back(),"upgrade");await delay(.4)
+	if case_name in ["altar","downed","cleanse"]:ctrl(roster.back(),"upgrade");await delay(.4)
 	control.rpc("hp",73);await delay(.4)
 	if not await save_now(1):finish(false);return
 	baseline=await snap("altar_baseline")
 	match case_name:
+		"cleanse":await cleanse_case()
 		"timer":await timer_case()
 		"altar":await altar_case()
 		"failure":await failure_case()
@@ -610,3 +642,52 @@ func selection_race() -> void:
 	check(await until(func(): return circle()._claimed_by == departing,2),"real pending draw claim")
 	check(await until(func(): return departing not in multiplayer.get_peers(),15),"drawing client disconnected")
 	check(not circle().is_busy() and circle().drawn_symbol == 0,"unpaid draw released without mutation")
+
+func afflict_and_down(peer: int) -> bool:
+	ctrl(peer,"afflict")
+	return check(await until(func(): return life().can_rescue(peer) and rescue()._dead(rescue()._player(peer)),5),"downed actor with debuffs")
+
+func cleanse_case() -> void:
+	await place_rescuers()
+	for target in [guest,1]:
+		var helper: int = 1 if target == guest else guest
+		if not await afflict_and_down(target): return
+		await delay(.5)
+		if helper == 1:
+			rescue().request(target)
+			if not check(not rescue()._local.is_empty(),"gauze channel started"): return
+			rescue().cancel_local()
+			if not check(await until(func(): return not rescue().is_busy(),5) and item_count("gauze")==3,"cancelled without charge"): return
+			ctrl(target,"verify_effects","blocked")
+			await delay(.4)
+		send(helper,"rescue",target)
+		if not check(await until(func(): return not rescue()._dead(rescue()._player(target)) and not rescue().is_busy(),13),"gauze revive completed"): return
+		await delay(1.2)
+		ctrl(target,"verify_effects",10)
+		await delay(.4)
+	if not await save_now(2): return
+	ctrl(roster[2],"untouched")
+	ctrl(guest,"near",circle_path)
+	await delay(.6)
+	if not await afflict_and_down(1) or not await afflict_and_down(roster.back()): return
+	if not await expire([roster.back()]): return
+	var path: String = saves().mp_path(2)
+	var digest := FileAccess.get_sha256(path)
+	if not check(DirAccess.make_dir_absolute(path+".tmp") == OK,"isolated write failure fixture"): return
+	# The saving actor must be alive. Use the guest's normal UI here too.
+	ctrl(guest,"ui_save",2)
+	await delay(3.5)
+	DirAccess.remove_absolute(path+".tmp")
+	check(not saves().saving() and not saves().loading() and FileAccess.get_sha256(path)==digest,"failed altar write preserves previous slot")
+	for actor in [1,roster.back()]: ctrl(actor,"verify_effects","blocked")
+	await delay(.5)
+	ctrl(guest,"dismiss")
+	await delay(1)
+	if not await ui_revive(guest,3): return
+	for attempt in range(2):
+		if attempt == 1 and not await restore_now(3):return
+		await delay(1.2)
+		ctrl(1,"verify_effects",50)
+		ctrl(roster.back(),"verify_effects",55)
+		ctrl(roster[2],"verify_effects","untouched")
+		await delay(.6)

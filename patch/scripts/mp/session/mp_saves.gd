@@ -520,7 +520,10 @@ func _player_part(files: Dictionary = {}) -> Dictionary:
 	var node: Dictionary = {}
 	p.save_vars(node)
 	FS.save_default(p, node)
-	return {"player": _parse_json(JSON.stringify(node)), "max_health": float(p.MAX_HEALTH),
+	# A downed member can only be saved as an altar revival. Compute the
+	# half-health basis on the owning player, before snapshot assembly.
+	var cap: float = p.get_base_max_health() if p._dead and p._is_mutilated else p.MAX_HEALTH
+	return {"player": _parse_json(JSON.stringify(node)), "max_health": cap,
 		"files": inventory_files, "difficulty": int(Util.difficulty()),
 		"scene": Util.World().scene_file_path,
 		"receipts": _shared().export_player_receipts(),

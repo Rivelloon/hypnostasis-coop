@@ -45,13 +45,13 @@
     "scripts/coop/offering_slot.gd": "5d45ae52f757480ea5c416a13be64d7b4987dfa73dc50ea7894b42afc4b2f30c",
     "scripts/coop/offering_transactions.gd": "e9899ea9bf4524f027be53957188bf8342f59211a3f898d04c114ffc49f13ac2",
     "scripts/coop/owl_party_phase.gd": "09ac33cfbd57e961193472b453d9451391c510e8962287ba2587e1810207d038",
-    "scripts/coop/party_life.gd": "0093b1d1bdae3cd1eb4c2b5d95394e89b3596d657d8fd06ef6e3a7da429f016e",
+    "scripts/coop/party_life.gd": "48df5b8775c3d868fe64bc2ccfa257f7b8d34ae7b5a6eea2172343670cf90e7f",
     "scripts/coop/personal_alchemy_resource.gd": "9c61ffa178aa586cd09ab5c4cbe72dac135a5d0758598cbe450e9a54da20776e",
     "scripts/coop/personal_dark_orb.gd": "c897467e4049945f95e8612a40f96c390be91338dd0d0e917f8cc72487090755",
     "scripts/coop/personal_servant.gd": "7ffeaba9c878b7d6a49ba1d7689f6195f091f4e85fb38c089ccc211465a1f6c5",
     "scripts/coop/personal_vending.gd": "66b0b697e4bc6863441946809d4ae5346ad5ab32ee6463bdf49db4ce5a27276c",
     "scripts/coop/personal_vending_loot.gd": "d54998a25c19d5f89289a3b4249642426cdbcd3cc470948dcf07404d75344bd0",
-    "scripts/coop/player_effect_state.gd": "c5f78e1533072345b63ed4c82b97fc6c73350b826da309fc784d81a051666fee",
+    "scripts/coop/player_effect_state.gd": "e8e5a062c8d4907f9bc5f73313ec4d654cf0edc3769a661f16dd83cb10400b7c",
     "scripts/coop/presentation_view.gd": "97d5d3d6eb99d7ee1005f07adce6c30fb63313d0add15c061b4c92ed7059770b",
     "scripts/coop/prophecy_vision_queue.gd": "9982aa479547057990e865ec914986a84a36634a78092b283b9369d06ba5d1e9",
     "scripts/coop/prototype_body.gd": "cd4a70922b967988420e85ea07d28e1c0949684f8a08e77d4f2f5dc14ce6480c",
@@ -153,8 +153,8 @@
     "scripts/mp/session/item_gifts.gd": "7f8bf2b7c6771f378547bed8459a9e57557f820d7fe8963e0f86e1927db7f4cc",
     "scripts/mp/session/level_injector.gd": "b5960f2fda30964fab58ccc22acb61812c959b55638ff5750000d5741d9b4b04",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
-    "scripts/mp/session/mp_saves.gd": "10cfdc0256559c2a6d7e56c05d99cfb938caf8bd429d119f66d8543b4e91f8ef",
-    "scripts/mp/session/mp_session.gd": "385cc0dad861bc0bc574df15812205d12df0c95f9d849df7dd4de2041f82ceb1",
+    "scripts/mp/session/mp_saves.gd": "b4cfcb7ecc48bfea8c833e6dc2bd333c54c0fe2a8d91a6f54412ff3a6a87b558",
+    "scripts/mp/session/mp_session.gd": "cc8ea39cdb2a957726bd2b9eaeccf25f2c493ac999d292930c369895c8f1a179",
     "scripts/mp/session/remote_player.gd": "7a829184b1e8c352ba6eb6596fcbe1549bd38406751d9592a8f7237d9c199f2e",
     "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
     "scripts/mp/session/scoreboard.gd": "fc85f8eda31ad696487e94413fb1cd676fc303c29073d88b79fb55c79815c8c6",
@@ -4116,6 +4116,10 @@
     "boss-bars-four-27614065": {
       "game_build": "27614065",
       "spec_sha256": "52a826dbd25ccea887ba48d7054bb4f7c01ff76c6fe7511fd9e129a668f30263"
+    },
+    "revival-cleanse-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "e632fae3d5b65ad573a03caa9b5e86729ff605a9f2a2cbc3fd6102303331e9c8"
     }
   }
 }

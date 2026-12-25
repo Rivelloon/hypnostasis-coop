@@ -183,6 +183,7 @@ func prepare_saved_revivals(players: Dictionary, context: Dictionary) -> bool:
 		var cap: float = float(part.get("max_health", 0.0))
 		if not is_finite(cap) or cap <= 0.0 or cap > 10000.0: return false
 		var pos: Vector3 = context.revivals[identity]
+		preload("res://scripts/coop/player_effect_state.gd").cleanse_revival_snapshot(part.player)
 		part.player["_health"] = cap * 0.5
 		part.player["pos_x"] = pos.x
 		part.player["pos_y"] = pos.y

@@ -651,6 +651,7 @@ func _revive_local(p: Node) -> void :
 			if is_instance_valid(p) and not p._dead:
 				p.hud.screen_die.hide()
 		, CONNECT_ONE_SHOT)
+	preload("res://scripts/coop/player_effect_state.gd").cleanse_revived(p)
 	p.set_health(REVIVE_HEALTH)
 	p.set_process(true)
 	_dismiss_death_leftovers(p)

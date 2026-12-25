@@ -1,0 +1,102 @@
+{
+  "version": "1.0.19",
+  "game_build": "27614065",
+  "base": "65b5d4cf7ffc224884a4f575ee3ccaccca5ded5f",
+  "issues": [
+    "1.0.18 复现房主和客机在队友绘制后取消旧菜单，图案可见但序列化为空。1.0.19 关闭选择时先解绑菜单，取消不写入，旧选择不能操作新一轮空白法阵。只在实际绘制扣料后设置个人调谐。绘制请求校验图案和变更序号。",
+    "1.0.17 实测旧确认框能擦掉另一人重画的新图案，并扣第二颗泪滴。新版本对同图案重画也按房主维护的变更序号拒绝旧确认。客机重新核验材料，扣料后才由房主广播擦除。存读与切图检查未完成的法阵操作。",
+    "同类保护覆盖调谐和旧法阵菜单。绘制动画期间图案若已改变，不再按替换后的图案结算效果。这些附加分支做了代码审查，未逐一在真人环境验证。",
+    "队伍忙、恢复旧成员及缺少新成员检查点的拒绝提示按大厅语言显示，保留 Steam 和 LAN 前缀。使用实际翻译函数和拒绝消息样本，未连接真实远端 Steam。"
+  ],
+  "circle_samples": [
+    "四人暗室，指定站位、发物和绘制回调，原版擦除弹窗用 use 确认。每人初始一颗泪滴，逐次核对四端图案、序号和交易状态。",
+    "客机擦除后剩 3。换图案后旧确认仍剩 3。房主擦除后剩 2。重画初始图案后旧确认仍剩 2。两名客机同时确认仅扣 1，剩 1。"
+  ],
+  "cases": [
+    {
+      "label": "circle-selection-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 95,
+      "result_sha256": "b1554b0fa4ea5503fb5be50adfba4d7a2aea7adbe74aba40f205091555d3719d"
+    },
+    {
+      "label": "circle-selection-cold-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 29,
+      "result_sha256": "49811413cea1211ce243bc3c57c8c743c9d9ba27701d8f905f56ba49484dd36c"
+    },
+    {
+      "label": "circle-race-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 73,
+      "result_sha256": "f7e6ac508adec061a9cc17e844904f1af31767f70f3f502245f9aa6dc91d875c"
+    },
+    {
+      "label": "lobby-four-27614065",
+      "passed": true,
+      "processes": 5,
+      "checks": 1042,
+      "result_sha256": "b0d42316d43c3d03559e4b1212a5729fa4ee9f2820af7dabb7f76f964a18a6f1"
+    },
+    {
+      "label": "altar-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 97,
+      "result_sha256": "779f59609502329fea67a93b53f0b4a09ec9102387b17d115593804057578dae"
+    },
+    {
+      "label": "previous-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 76,
+      "result_sha256": "8522d6d3a40af31dc150b37a3e930e5bc2387d7d9275840260f5f0553efa57fd"
+    },
+    {
+      "label": "source-27614065",
+      "passed": true,
+      "processes": 1,
+      "checks": 0,
+      "result_sha256": "866c9d20e5b0ab4ac55cfed8203a65738ddec09235a1648e038441fb29b0bf09"
+    }
+  ],
+  "compiled_scripts": 319,
+  "production_files": 218,
+  "test_pck_sha256": "7e73ea517601125056060fd2060e6e619ade3d556637aa83c1f60b47abc2bf27",
+  "selection": [
+    "四端原生菜单同时选择，客机绘制铜绿，房主及另一客机取消，第三人用过期菜单选择同图案。四端均为铜绿、7颗泪滴、7份红粉，仅绘制者改变调谐。槽1保存绘制前，槽3保存绘制后。",
+    "新四进程读取槽3，核验原法阵路径、图案显示、序列化、调谐和消耗分布。",
+    "重绘再擦除后旧选择失效。确认背包无红粉时不能绘制。客机拿到房主预留后断开连接，房主解除预留，法阵仍空白。"
+  ],
+  "caveats": [
+    "A 测试脚本复用过期菜单触发擦除，被正确拦截。B 改用当前法阵直接擦除，缺料测试批量移除未能确保清空。C 取只剩一份的玩家逐件移除，并先确认实际为零。三次产品源一致。",
+    "本机无窗口、静音原引擎多进程，旧档使用副本。安装与真实 1.0.18 执行器升级使用隔离目录及本地模拟下载源，未测试跨机 Steam 或公开源。"
+  ],
+  "from_release": "coop-v1.0.18",
+  "bridge": {
+    "install": {
+      "checks": 22,
+      "passed": true,
+      "sha256": "69e37fd29b608806d90fd2eddaea124749b1411c9a3e81fbccec7938a7f5e102"
+    },
+    "upgrade": {
+      "checks": 24,
+      "passed": true,
+      "sha256": "f36797374b5c5f9274861ba11a74d39eac0b752575057bf366035f5b47fc24c6"
+    }
+  },
+  "save_archive_sha256": "9a856f2c7381bf2c35e832605dff6c065bb6d6071dbbda740a2f41c553a5205e",
+  "assets": {
+    "compatibility.json": {
+      "sha256": "096304caa1be45ff8aa6258f9f3276066ac1b0f34665388771016c8f2a45bced",
+      "size": 177
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "sha256": "d2c1d5074eb1adf5f0cce12f649ae90098ae7739997578ab9086c0d57ff18b62",
+      "size": 1646760
+    }
+  }
+}

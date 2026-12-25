@@ -93,10 +93,70 @@ func control(action: String,data: Variant=null) -> void:
 				p.hud.next_choice(true)
 			await get_node("/root/OrdinaryEscrowCase")._press_use()
 		"circle_read":
-			var row = [int(circle().drawn_symbol), p._count_in_bag("tear_drop"), circle().is_busy(), circle()._circle_revision]
+			var row = [int(circle().drawn_symbol), p._count_in_bag("tear_drop"), circle().is_busy(), circle()._circle_revision, p._count_in_bag("powder_crimson"), int(p.last_drawn_symbol)]
 			print("CIRCLE_SAMPLE ",data," ",row)
 			if multiplayer.is_server(): circle_samples[1] = row
 			else: circle_reply.rpc_id(1,row)
+		"erase_current":
+			circle().erase_symbol()
+		"no_powder":
+			p.remove_item("powder_crimson")
+			await delay(.25)
+			if not check(p._count_in_bag("powder_crimson") == 0,"empty powder prerequisite"): return
+			circle().draw_symbol(TransformationCircle.Symbol.SALT)
+		"drop_drawing":
+			# Stop polling after sending a real request, before the grant arrives.
+			get_tree().multiplayer_poll = false
+			circle().draw_symbol(TransformationCircle.Symbol.SALT)
+			multiplayer.multiplayer_peer.poll()
+			await delay(1.0)
+			multiplayer.multiplayer_peer.close()
+			await delay(.3)
+			print("MATERIAL_FINAL guest disconnected intentionally")
+			get_tree().quit(0)
+		"seed_choices":
+			p.alchemy_symbols[TransformationCircle.Symbol.AETHER] = true
+			p.alchemy_symbols[TransformationCircle.Symbol.VERDIGRIS] = true
+			for item in ["tear_drop","tear_drop","powder_crimson","powder_crimson"]:
+				check(p.give_item(item),"selection fixture " + item)
+			p.last_drawn_symbol = TransformationCircle.Symbol.AETHER
+		"open_choices":
+			clear_dialogue()
+			circle().emit("touch")
+			await delay(.65)
+			var events = p.hud._choice_events
+			if not check(events.has(circle().event_draw),"real draw choice offered"): return
+			for i in events.size():
+				if p.hud._message_choice_idx == events.find(circle().event_draw): break
+				p.hud.next_choice(true)
+			await get_node("/root/OrdinaryEscrowCase")._press_use()
+			await delay(.5)
+			check(p._interacting_transformation_circle == circle() and p.hud.message_symbol_selections.visible,"symbol picker open")
+		"pick":
+			var hud = p.hud
+			if not check(p._interacting_transformation_circle == circle() and hud.message_symbol_selections.visible,"picker still open"): return
+			for i in hud.active_symbols_selections.size():
+				if hud.active_symbols_selections[i].name == data:
+					hud.selected_symbol_index = i
+					await get_node("/root/OrdinaryEscrowCase")._press_use()
+					return
+			check(false,"missing choice " + str(data))
+		"dismiss":
+			clear_dialogue()
+			await delay(.4)
+			if p.hud.save_screen.visible: p.hud.save_screen._on_button_pressed()
+		"verify_choice":
+			var saved := {}
+			circle().save_vars(saved)
+			var visible_count := 0
+			for key in circle().symbols:
+				if circle().symbols[key].visible:
+					visible_count += 1
+					check(key == data.symbol,"matching visible texture")
+			check(visible_count == int(data.symbol != 0) and saved.get("drawn_symbol",-1) == data.symbol,"texture and serialized symbol agree")
+			check(p._interacting_transformation_circle == null and not p.hud.message_symbol_selections.visible,"picker closed")
+			check(p._count_in_bag("powder_crimson") == data.powder and p.last_drawn_symbol == data.last,"only successful drawer paid and attuned")
+			check(not p.is_frozen() and not p.is_reading_messages(),"controls released")
 		"circle": circle_path=str(data)
 		"near": check(floor_near(Util.World().get_node(str(data))),"actual floor/capsule near "+str(data))
 		"hp": p.set_health(float(data))
@@ -170,12 +230,25 @@ func run() -> void:
 	roster=[1]
 	for peer in multiplayer.get_peers():roster.append(peer)
 	guest=roster[1]
+	if "--circle-selection-cold" in OS.get_cmdline_user_args():
+		current_scene = DARK
+		if not check(saves().load_slot(3),"cold slot 3 accepted"): finish(false);return
+		if not check(await until(settled,80),"cold four-person restore"): finish(false);return
+		control.rpc("circle","ViewportContainer/Viewport/dark_room_base/TransformationCircle2")
+		await delay(.6)
+		await verify_selection(true)
+		finish(not failed)
+		return
 	if not check(get_node("/root/CoopBootstrap").start_campaign(TUTORIAL),"new tutorial party"):finish(false);return
 	if not check(await until(func():return ready(TUTORIAL),70),"opening checkpoint ready"):finish(false);return
 	current_scene=DARK;_fixture_entry.rpc(DARK)
 	if not check(await until(settled,60),"declared dark-room ready"):finish(false);return
 	command.rpc("setup");await delay(.5)
 	if not await setup_circle():finish(false);return
+	if "--circle-selection" in OS.get_cmdline_user_args():
+		await selection_race()
+		finish(not failed)
+		return
 	if "--circle-race" in OS.get_cmdline_user_args():
 		await circle_race()
 		finish(not failed)
@@ -412,3 +485,69 @@ func circle_race() -> void:
 	for actor in [roster[2],roster[3]]: ctrl(actor,"confirm_hud")
 	await delay(2.2)
 	await expect_circle("simultaneous erase",0,1)
+
+func verify_selection(cold: bool) -> void:
+	await expect_circle("cold selection" if cold else "cancel selection",1,7)
+	if circle_samples.size() != 4: return
+	var winners := 0
+	for actor in roster:
+		# Peer IDs change after restart. Check each pair and the total.
+		var winner: bool = circle_samples[actor][4] == 1 if cold else actor == roster[3]
+		if winner: winners += 1
+		ctrl(actor,"verify_choice",{"symbol":1,"powder":1 if winner else 2,"last":1 if winner else 2})
+	check(winners == 1, "exactly one drawer")
+	await delay(.6)
+
+func selection_race() -> void:
+	if not check(circle_path == "ViewportContainer/Viewport/dark_room_base/TransformationCircle2","authored blank circle anchor"): return
+	control.rpc("seed_choices")
+	await delay(.65)
+	circle().erase_symbol()
+	await delay(1.7)
+	clear_dialogue()
+	await delay(.5)
+	if not await save_now(1): return
+	for actor in roster: ctrl(actor,"open_choices")
+	await delay(2.0)
+	ctrl(roster[3],"pick","VERDIGRIS")
+	await delay(2.6)
+	ctrl(roster[3],"dismiss")
+	await delay(.9)
+	ctrl(1,"pick","Cancel")
+	ctrl(roster[2],"pick","VERDIGRIS")
+	await delay(.8)
+	ctrl(guest,"pick","Cancel")
+	await delay(.8)
+	control.rpc("dismiss")
+	await delay(.8)
+	await verify_selection(false)
+	if failed or not await save_now(3): return
+	# Blank -> filled -> blank must also invalidate a prior selection.
+	circle().erase_symbol()
+	await delay(1.8)
+	control.rpc("dismiss")
+	await delay(.7)
+	ctrl(guest,"open_choices")
+	ctrl(1,"open_choices")
+	await delay(2)
+	ctrl(1,"pick","VERDIGRIS")
+	await delay(2.6)
+	ctrl(1,"dismiss")
+	await delay(.9)
+	ctrl(roster[2],"erase_current")
+	await delay(2.0)
+	ctrl(guest,"pick","VERDIGRIS")
+	await delay(.9)
+	control.rpc("dismiss")
+	await delay(.9)
+	await expect_circle("stale blank after redraw",0,5)
+	ctrl(guest,"verify_choice",{"symbol":0,"powder":2,"last":2})
+	await delay(.6)
+	ctrl(roster[3],"no_powder")
+	await delay(.8)
+	await expect_circle("no free draw",0,5)
+	var departing: int = roster[2]
+	ctrl(departing,"drop_drawing")
+	check(await until(func(): return circle()._claimed_by == departing,2),"real pending draw claim")
+	check(await until(func(): return departing not in multiplayer.get_peers(),15),"drawing client disconnected")
+	check(not circle().is_busy() and circle().drawn_symbol == 0,"unpaid draw released without mutation")

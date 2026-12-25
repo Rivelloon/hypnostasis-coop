@@ -1,0 +1,61 @@
+{
+  "label": "circle-selection-cold-four-27614065",
+  "scope": "Four cold local processes restore the complete slot 3 team save after concurrent HUD choices and verify the authored circle.",
+  "port": 27106,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--altar-case=downed",
+    "--altar-players=4",
+    "--mp-lobby-lan",
+    "--circle-selection-cold"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "altar-downed-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "altar-downed-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "altar-downed-26923420-a-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "altar-downed-26923420-a-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/altar_revival_case.gd",
+    "scripts/coop/ordinary_escrow_driver.gd"
+  ],
+  "resume_case": "circle-selection-four-27614065"
+}

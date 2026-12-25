@@ -406,6 +406,7 @@ const FLASHLIGHT_BASE_ENERGY: float = 1.0
 const COMPACT_FLASHLIGHT_BASE_ENERGY: float = 0.9
 const WIDE_BEAM_FLASHLIGHT_BASE_ENERGY: float = 1.25
 var _interacting_transformation_circle: TransformationCircle
+var _selection_revision := -1
 var _pma: bool = false
 var _last_teleported_door_position: Vector3
 var _last_used_door: DoorTeleport
@@ -3735,17 +3736,19 @@ func is_in_day_scene() -> bool:
 
 func set_interacting_with_transformation_circle(transformation_cirlce: TransformationCircle) -> void :
 	_interacting_transformation_circle = transformation_cirlce
+	_selection_revision = transformation_cirlce._circle_revision
 	Util.HUD().display_symbol_selections()
 
 func end_interacting_with_transformation_circle(selected_symbol: TransformationCircle.Symbol) -> void :
-	set_reading_messages(false)
-	_interacting_transformation_circle.draw_symbol(selected_symbol)
-	if _interacting_transformation_circle.drawn_symbol != TransformationCircle.Symbol.NONE:
-		last_drawn_symbol = _interacting_transformation_circle.drawn_symbol
-		sync_orb_stat_caps()
-
-		_sulfur_cloak_survive_cooldown = 0.0
+	var circle := _interacting_transformation_circle
+	var revision := _selection_revision
 	_interacting_transformation_circle = null
+	_selection_revision = -1
+	set_reading_messages(false)
+	if selected_symbol == TransformationCircle.Symbol.NONE or not is_instance_valid(circle):
+		return
+	if circle.is_inside_tree() and alchemy_symbols.has(selected_symbol):
+		circle.finish_selection(selected_symbol, revision)
 
 func enable_utility(enable: bool, silent: bool = false) -> void :
 	var utility: = equipment_slots_item_data[3]

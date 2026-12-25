@@ -14,7 +14,7 @@
     "scripts/loot_table.gd": "d6d244ff79b5ea6aac2ad319edbd8b373196bcec5c9ae5618bbf2035e78927f9",
     "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
     "scripts/steamworks.gd": "b37aeeeb0bf5f229a6c341221e86e05c98c3d6c60f984a3f7885e362d7337dda",
-    "scripts/transformation_circle.gd": "7fd86df01193caf675cae3886142579a4ef3ee14eaf6e9ef19f598356d398d51",
+    "scripts/transformation_circle.gd": "020a879cca565ba7da34f3748bbee3c2ea9eb2987eec211132eb0ec719db8ff7",
     "scripts/util.gd": "d47291fd8323827bf20d7044d88b22191b592647f9c1aa39b969704d84907972",
     "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
     "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
@@ -100,7 +100,7 @@
     "scripts/npc/masked.gd": "4b8d59432add0fdbeff48a914eb9f5cd72aa229eb87564015e4036e17899553a",
     "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
     "scripts/npc/visage.gd": "d8664fff2a488bd8ff44ade94775fb74261aac8792e5fe041c1b251df63c5bb9",
-    "scripts/player/player.gd": "630b6c2e38690994f33339b87795990f4b630b83f22465719a39f59312c6e86f",
+    "scripts/player/player.gd": "ba72fe8e21d39597840745abbab7c1b0d278a0cb4a1226dfdb3d24004bdbf483",
     "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
     "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
     "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
@@ -210,7 +210,7 @@
     "scripts/mp/world/sequence_slaughter_memories_mp.gd": "df4cc29482506a2304fbb1a07c3d7299cb82bb633b14fb8dc657f3e5ba5257a8",
     "scripts/mp/world/sewer2a_camera_adapter.gd": "5259af2860fc8a20ec11a912293e2ce6e750d8677f995874d04f110c0cd00213",
     "scripts/mp/world/stasis_trap_coop.gd": "e768bbcd397b6a6fb5a574c2c475099c40634a2952560242af7927e512e36927",
-    "scripts/mp/world/transformation_circle_mp.gd": "0717fbcb9a1fd5ad0f890d8ec1362fcdfdc23d0acf15f7f41b1e2481237682d2",
+    "scripts/mp/world/transformation_circle_mp.gd": "7e0e7d9746a94cadac23da6d222b076ca85a7ceeda4537166b8fd05ffd5a5e78",
     "scripts/mp/world/travel_confirm.gd": "12c626663009e15593b44ef70eb494b6dec7661d33fc7d48327a31e7f88d7c78",
     "scripts/mp/world/trigger_button_mp.gd": "f069acdbfa3d0737e022488abece4b0edf33d62b70a62a6da6b150ffa4d15047",
     "scripts/mp/world/valve_control_mp.gd": "df2ec4a887259446f7d5e60e311ee285f664ecd9e6c1ffb616ae8748dfda0f57",
@@ -4096,6 +4096,14 @@
     "circle-race-four-27614065": {
       "game_build": "27614065",
       "spec_sha256": "dd7f0784b991c7e59ce4f8f939c5199a3b7c67eeedc7619f5bcfeb1b6221ae92"
+    },
+    "circle-selection-cold-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "60f57c8051f4f34d404d31bf947f0c38acde442169169de827fc07c432f76baf"
+    },
+    "circle-selection-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "953a442ae41b3b0f89963e67714fe1da0c98b0adf9eca15455705adef2fb246c"
     }
   }
 }

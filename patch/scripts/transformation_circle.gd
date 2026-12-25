@@ -302,6 +302,7 @@ func _can_attune() -> bool:
 
 func set_state() -> void :
 	if drawn_symbol == Symbol.NONE:
+		_show_blank()
 		return
 	for symbol in symbols.values():
 		symbol.hide()
@@ -310,10 +311,14 @@ func set_state() -> void :
 # Runtime only. A circle may be erased and redrawn with the same symbol.
 var _circle_revision := 0
 
+func finish_selection(selected_symbol: Symbol, revision: int) -> void:
+	if revision == _circle_revision and drawn_symbol == Symbol.NONE:
+		draw_symbol(selected_symbol)
+
 func draw_symbol(selected_symbol) -> void :
-	drawn_symbol = selected_symbol
-	if drawn_symbol == Symbol.NONE:
+	if selected_symbol == Symbol.NONE or not symbols.has(selected_symbol):
 		return
+	drawn_symbol = selected_symbol
 	if drawn_symbol == Symbol.AETHER and Util.get_simple_filename(Util.World()).begins_with("venue"):
 		drawn_symbol = Symbol.NONE
 		Util.simple_message(L10n.tr_msg("tc_no_draw_here"))
@@ -324,6 +329,11 @@ func draw_symbol(selected_symbol) -> void :
 	Util.Player().freeze()
 	Util.play_sound(sound_draw)
 	Util.Player().remove_item("powder_crimson")
+	# Only the player actually paying for this draw becomes attuned.
+	var actor := Util.Player()
+	actor.last_drawn_symbol = drawn_symbol
+	actor.sync_orb_stat_caps()
+	actor._sulfur_cloak_survive_cooldown = 0.0
 	Util.timer(self, 1.6, 
 		func():
 			Util.screen_fade_out()

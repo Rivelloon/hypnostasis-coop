@@ -13,6 +13,9 @@ const MPSession: = preload("res://scripts/mp/session/mp_session.gd")
 const TravelConfirm: = preload("res://scripts/mp/world/travel_confirm.gd")
 
 var _claimed_by: = 0
+var _claim_symbol := Symbol.NONE
+var _waiting_symbol := Symbol.NONE
+var _waiting_revision := -1
 var _erasing := false
 var _waiting_erase := false
 var _menu_revision := -1
@@ -35,10 +38,14 @@ func _peer_left(id: int) -> void:
 	if _claimed_by == id:
 		_claimed_by = 0
 		_erasing = false
-	if id == 1: _waiting_erase = false
+		_claim_symbol = Symbol.NONE
+	if id == 1:
+		_waiting_erase = false
+		_waiting_symbol = Symbol.NONE
+		_waiting_revision = -1
 
 func is_busy() -> bool:
-	return _claimed_by != 0 or _waiting_erase
+	return _claimed_by != 0 or _waiting_erase or _waiting_revision >= 0
 
 func _changing_scene_or_saving() -> bool:
 	var saves = _session().get_node("MPSaves")
@@ -75,79 +82,79 @@ func emit(action) -> void:
 		s.get_node("MPSaves").set_altar_source(self)
 	super(action)
 
-func draw_symbol(selected_symbol) -> void :
-	var s: = _session()
-	if s == null or not s.is_online() or selected_symbol == Symbol.NONE:
-		super (selected_symbol)
+func finish_selection(selected_symbol: Symbol, revision: int) -> void:
+	# A second blank after draw + erase is a different choice, too.
+	if revision != _circle_revision:
+		_changed_notice()
 		return
-	if drawn_symbol != Symbol.NONE:
-		_tell_already_drawn()
+	super(selected_symbol, revision)
+
+func _can_draw(symbol: int) -> bool:
+	var p := Util.Player()
+	return symbols.has(symbol) and pre_drawn_symbol == Symbol.NONE and drawn_symbol == Symbol.NONE \
+		and p != null and p.alive() and p._count_in_bag("powder_crimson") > 0 and not _changing_scene_or_saving()
+
+func draw_symbol(selected_symbol) -> void:
+	if selected_symbol == Symbol.NONE: return
+	var s := _session()
+	if s == null or not s.is_online():
+		super(selected_symbol)
+		return
+	if is_busy() or not _can_draw(selected_symbol):
+		_changed_notice()
 		return
 	if multiplayer.is_server():
-		if is_busy() or _changing_scene_or_saving():
-			_changed_notice()
-			return
 		_draw_granted(selected_symbol)
-		return
-	_session().host_rpc(self, "_req_draw", [int(selected_symbol), _circle_revision])
+	elif 1 in s.peers_in_scene():
+		_waiting_symbol = selected_symbol
+		_waiting_revision = _circle_revision
+		s.host_rpc(self, "_req_draw", [int(selected_symbol), _waiting_revision])
+	else:
+		_changed_notice()
 
 @rpc("any_peer", "call_remote", "reliable")
-func _req_draw(symbol: int, revision: int) -> void :
-	if not multiplayer.is_server():
-		return
-	var from: = multiplayer.get_remote_sender_id()
-	if from not in _session().peers_in_scene(): return
-	var ok := revision == _circle_revision and drawn_symbol == Symbol.NONE and not is_busy() and not _changing_scene_or_saving()
+func _req_draw(symbol: int, revision: int) -> void:
+	if not multiplayer.is_server(): return
+	var from := multiplayer.get_remote_sender_id()
+	var ok: bool = from in _session().peers_in_scene() and symbols.has(symbol) and pre_drawn_symbol == Symbol.NONE \
+		and revision == _circle_revision and drawn_symbol == Symbol.NONE and not is_busy() and not _changing_scene_or_saving()
 	if ok:
 		_claimed_by = from
-	print("TransformationCircleMP: draw claim by %d -> %s" % [from, ok])
-	_draw_result.rpc_id(from, symbol, ok)
+		_claim_symbol = symbol as Symbol
+	_draw_result.rpc_id(from, symbol, revision, ok)
 
 @rpc("authority", "call_remote", "reliable")
-func _draw_result(symbol: int, ok: bool) -> void :
-	if not ok or drawn_symbol != Symbol.NONE:
-		if ok: _session().host_rpc(self, "_release_draw")
-		_tell_already_drawn()
+func _draw_result(symbol: int, revision: int, ok: bool) -> void:
+	var pending := revision == _waiting_revision and symbol == _waiting_symbol
+	if pending:
+		_waiting_revision = -1
+		_waiting_symbol = Symbol.NONE
+	if not ok or not pending or revision != _circle_revision or not _can_draw(symbol):
+		if ok: _session().host_rpc(self, "_report_drawn", [symbol, revision, false])
+		_changed_notice()
 		return
 	_draw_granted(symbol as Symbol)
 
-
-
-func _draw_granted(symbol: Symbol) -> void :
+func _draw_granted(symbol: Symbol) -> void:
+	var revision := _circle_revision
 	super.draw_symbol(symbol)
-	_menu_revision = _circle_revision
-	if drawn_symbol == Symbol.NONE:
-
-		if multiplayer.is_server():
-			_claimed_by = 0
-		else:
-			_session().host_rpc(self, "_release_draw")
-		return
-	var p: = Util.Player()
-	if p and p.last_drawn_symbol != drawn_symbol:
-		p.last_drawn_symbol = drawn_symbol
-		p.sync_orb_stat_caps()
-		p._sulfur_cloak_survive_cooldown = 0.0
-	print("TransformationCircleMP: drew symbol %d" % drawn_symbol)
-	if multiplayer.is_server():
-		_claimed_by = 0
-		_session().scene_rpc(self, "_net_drawn", [int(drawn_symbol), _circle_revision])
-		ensure_sulfur_stock()
-	else:
-		_session().host_rpc(self, "_report_drawn", [int(drawn_symbol)])
-
-@rpc("any_peer", "call_remote", "reliable")
-func _release_draw() -> void :
-	if multiplayer.is_server() and not _erasing and _claimed_by == multiplayer.get_remote_sender_id():
-		_claimed_by = 0
-
-@rpc("any_peer", "call_remote", "reliable")
-func _report_drawn(symbol: int) -> void :
+	var paid := drawn_symbol == symbol and _circle_revision == revision + 1
 	if not multiplayer.is_server():
-		return
-	var from: = multiplayer.get_remote_sender_id()
-	if from != _claimed_by or _erasing: return
+		_session().host_rpc(self, "_report_drawn", [int(symbol), revision, paid])
+	if not paid: return
+	_menu_revision = _circle_revision
+	if multiplayer.is_server():
+		_session().scene_rpc(self, "_net_drawn", [int(symbol), _circle_revision])
+		ensure_sulfur_stock()
+
+@rpc("any_peer", "call_remote", "reliable")
+func _report_drawn(symbol: int, revision: int, paid: bool) -> void:
+	if not multiplayer.is_server(): return
+	var from := multiplayer.get_remote_sender_id()
+	if from != _claimed_by or _erasing or symbol != _claim_symbol or revision != _circle_revision: return
 	_claimed_by = 0
+	_claim_symbol = Symbol.NONE
+	if not paid: return
 	_circle_revision += 1
 	_show_drawn(symbol as Symbol)
 	for id in _session().peers_in_scene():
@@ -227,7 +234,7 @@ func _net_erased(revision: int) -> void:
 	if revision < _circle_revision: return
 	if drawn_symbol != Symbol.NONE:
 		_forget_symbol()
-		_show_blank()
+	_show_blank()
 	_circle_revision = revision
 
 func _on_peer_entered_scene(id: int) -> void:
@@ -278,28 +285,6 @@ func _reopen_sulfur_shop() -> void :
 	if hud and hud.is_shop_open() and hud._shop_owner == self:
 		hud.toggle_shop()
 		hud.toggle_shop()
-
-func _tell_already_drawn() -> void :
-	Util.simple_message("MP_CIRCLE_ALREADY_DRAWN")
-	_keep_attunement()
-
-
-
-
-func _keep_attunement() -> void :
-	var p: = Util.Player()
-	if p == null:
-		return
-	var prev = p.last_drawn_symbol
-	var prev_cooldown: float = p._sulfur_cloak_survive_cooldown
-	( func():
-		if is_instance_valid(p) and p.last_drawn_symbol != prev:
-			p.last_drawn_symbol = prev
-			p.sync_orb_stat_caps()
-			p._sulfur_cloak_survive_cooldown = prev_cooldown
-	).call_deferred()
-
-
 
 func _luna_teleport_to_scene(scene_path: String) -> void :
 	if _mp_travel_ok or not TravelConfirm.needed():

@@ -331,6 +331,7 @@ func draw_symbol(selected_symbol) -> void :
 	Util.Player().remove_item("powder_crimson")
 	# Only the player actually paying for this draw becomes attuned.
 	var actor := Util.Player()
+	var epoch := actor._coop_death_epoch
 	actor.last_drawn_symbol = drawn_symbol
 	actor.sync_orb_stat_caps()
 	actor._sulfur_cloak_survive_cooldown = 0.0
@@ -341,8 +342,11 @@ func draw_symbol(selected_symbol) -> void :
 	)
 	Util.timer(self, 1.8, 
 		func():
+			# Keep the paid world change, but never apply personal effects to a
+			# downed, revived or replaced player.
+			if not is_instance_valid(actor) or not actor.action_still_active(epoch): return
 			Util.play_sound(sound_drawn)
-			Util.Player().unfreeze()
+			actor.unfreeze()
 
 
 
@@ -390,7 +394,9 @@ func can_erase() -> bool:
 
 
 func erase_symbol() -> void :
-	Util.Player().remove_item(ERASE_ITEM)
+	var actor := Util.Player()
+	var epoch := actor._coop_death_epoch
+	actor.remove_item(ERASE_ITEM)
 	Util.Player().freeze()
 	Util.play_sound(sound_erase)
 	Util.screen_fade_in()
@@ -402,7 +408,8 @@ func erase_symbol() -> void :
 	)
 	Util.timer(self, 1.2,
 		func():
-			Util.Player().unfreeze()
+			if not is_instance_valid(actor) or not actor.action_still_active(epoch): return
+			actor.unfreeze()
 			Util.simple_message(L10n.tr_msg("tc_erased"))
 	)
 

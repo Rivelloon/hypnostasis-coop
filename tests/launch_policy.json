@@ -14,7 +14,7 @@
     "scripts/loot_table.gd": "d6d244ff79b5ea6aac2ad319edbd8b373196bcec5c9ae5618bbf2035e78927f9",
     "scripts/puzzle_incense.gd": "7751add4aef5c137db0c655518d7aa61f1e1e1e1905507e583c15072f354685e",
     "scripts/steamworks.gd": "b37aeeeb0bf5f229a6c341221e86e05c98c3d6c60f984a3f7885e362d7337dda",
-    "scripts/transformation_circle.gd": "020a879cca565ba7da34f3748bbee3c2ea9eb2987eec211132eb0ec719db8ff7",
+    "scripts/transformation_circle.gd": "668af903255a2a8d21429992725ed753b94ceb1d1c1f914346be2fb88d74dc57",
     "scripts/util.gd": "d47291fd8323827bf20d7044d88b22191b592647f9c1aa39b969704d84907972",
     "scripts/coop/abyss_truth_sequence.gd": "156ff39cc3d353de2c45d0f3be5995f3a5fcb7ca4a941bc756ed2e284ae1d664",
     "scripts/coop/acolyte_local_commands.gd": "26ccd9a588ce41e11ca282997a6587aacab45ffb93b2c192613231d479a6467c",
@@ -100,7 +100,7 @@
     "scripts/npc/masked.gd": "4b8d59432add0fdbeff48a914eb9f5cd72aa229eb87564015e4036e17899553a",
     "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
     "scripts/npc/visage.gd": "d8664fff2a488bd8ff44ade94775fb74261aac8792e5fe041c1b251df63c5bb9",
-    "scripts/player/player.gd": "ba72fe8e21d39597840745abbab7c1b0d278a0cb4a1226dfdb3d24004bdbf483",
+    "scripts/player/player.gd": "6db5b50a67bf33241ab8d5549e22c026a68e2c1f06bcba9a9d6872de2b1295cc",
     "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
     "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
     "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
@@ -4104,6 +4104,18 @@
     "circle-selection-four-27614065": {
       "game_build": "27614065",
       "spec_sha256": "953a442ae41b3b0f89963e67714fe1da0c98b0adf9eca15455705adef2fb246c"
+    },
+    "interrupted-actions-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "489dd83c0099adbd043d334ff457e8d578dd2c4850053938b27e0e316aae27cd"
+    },
+    "npc-shops-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "46a368c3d4f5be0340fdc63042662e508bce60b382bae23ac7379737f172ea18"
+    },
+    "boss-bars-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "52a826dbd25ccea887ba48d7054bb4f7c01ff76c6fe7511fd9e129a668f30263"
     }
   }
 }

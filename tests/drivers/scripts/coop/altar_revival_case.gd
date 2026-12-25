@@ -114,6 +114,47 @@ func control(action: String,data: Variant=null) -> void:
 			await delay(.3)
 			print("MATERIAL_FINAL guest disconnected intentionally")
 			get_tree().quit(0)
+		"kit":
+			var coat = Items.item_table["body_paramedic_coat"].duplicate()
+			check(coat.set_pocket_item("painkiller") == "", "set coat pocket")
+			check(p.inventory_data.pick_up_item_data(coat) and p.equip_equipment(coat),"wear medical coat")
+			check(p.give_item("painkiller"),"medicine in bag")
+			check(p.give_item("powder_crimson"),"powder in bag")
+			p.set_health(40)
+			p.alchemy_symbols[TransformationCircle.Symbol.SALT] = true
+		"arm":
+			check(p.give_item("weapon_g17"),"pistol for holster interruption")
+			for item in p.inventory_data.item_datas.values():
+				if item.unique_name == "weapon_g17": p.equip_weapon(1,item)
+		"pocket_use":
+			clear_dialogue()
+			p._use_pocket_item()
+			if data == "armed":
+				check(p._is_redrawing_weapon and p._pocket_pending_item != "", "holster started with pending medicine")
+			else:
+				check(p._pocket_holding, "real pocket take-out started")
+			if data:
+				p.set_health(0)
+				p.die()
+		"salt_use":
+			clear_dialogue()
+			circle().draw_symbol(TransformationCircle.Symbol.SALT)
+			if not check(await until(func(): return circle().drawn_symbol == TransformationCircle.Symbol.SALT,1),"salt draw started"): return
+			p.set_health(0)
+			p.die()
+		"kit_check":
+			var amount: int = p._count_in_bag("painkiller")
+			print("KIT_SAMPLE ",data," dead=",p._dead," hp=",p.get_health()," medicine=",amount," powder=",p._count_in_bag("powder_crimson")," reading=",p.is_reading_messages()," holding=",p._pocket_holding)
+			if data == "living":
+				check(not p._dead and amount == 0 and not p._pocket_holding,"living player consumed exactly one dose")
+			elif data in ["armed","pocket"]:
+				check(not p.hand_animating and not p._is_redrawing_weapon and p._pocket_pending_item == "", "no orphaned hand action")
+				check(p._dead and amount == 1 and not p._pocket_holding,"death before use preserves dose and releases hand")
+				check(p.get_health() == 0,"no pocket healing after death")
+			else:
+				check(p._dead and p.get_health() == 0 and not p.is_reading_messages(),"no salt healing or messages after death")
+				check(p._count_in_bag("powder_crimson") == 0,"paid salt still drawn")
+			check(circle().drawn_symbol == TransformationCircle.Symbol.SALT and not circle().is_busy(),"shared salt remains")
 		"seed_choices":
 			p.alchemy_symbols[TransformationCircle.Symbol.AETHER] = true
 			p.alchemy_symbols[TransformationCircle.Symbol.VERDIGRIS] = true
@@ -244,6 +285,24 @@ func run() -> void:
 	current_scene=DARK;_fixture_entry.rpc(DARK)
 	if not check(await until(settled,60),"declared dark-room ready"):finish(false);return
 	command.rpc("setup");await delay(.5)
+	if "--interrupted-actions" in OS.get_cmdline_user_args():
+		control.rpc("circle","ViewportContainer/Viewport/dark_room_base/TransformationCircle2")
+		control.rpc("near",circle_path)
+		control.rpc("kit")
+		await delay(1.1)
+		if not await save_now(1):finish(false);return
+		ctrl(guest,"arm")
+		await delay(1.65)
+		ctrl(1,"pocket_use","pocket")
+		ctrl(guest,"pocket_use","armed")
+		ctrl(roster[2],"pocket_use","")
+		ctrl(roster[3],"salt_use")
+		await delay(3.2)
+		for peer in roster:
+			ctrl(peer,"kit_check","living" if peer == roster[2] else ("salt" if peer == roster[3] else ("armed" if peer == guest else "pocket")))
+		await delay(.6)
+		finish(not failed)
+		return
 	if not await setup_circle():finish(false);return
 	if "--circle-selection" in OS.get_cmdline_user_args():
 		await selection_race()

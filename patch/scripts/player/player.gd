@@ -2890,8 +2890,22 @@ func take_damage(damage: float, slow_multipler = 1, damage_type = G.DamageType.N
 var _coop_death_epoch := 0
 var _coop_death_blur: Tween
 
+func action_still_active(epoch: int) -> bool:
+	return epoch == _coop_death_epoch and alive() and is_inside_tree() and self == Util.Player()
+
 func cancel_death_presentation() -> void:
 	_coop_death_epoch += 1
+	if _pocket_holding or not _pocket_pending_item.is_empty():
+		_pocket_pending_item = ""
+		_pocket_holding = false
+		# Holstering detached the weapon. Restore its owner without starting
+		# a late draw animation over death, spectator or revival.
+		if _is_redrawing_weapon:
+			_is_redrawing_weapon = false
+			hand_animating = false
+			if Util.is_valid(weapon) and weapon_slot > 0 and weapon_slots[weapon_slot - 1] == weapon:
+				Util.enable(weapon)
+				weapon.set_player(self)
 	if _coop_death_blur != null and _coop_death_blur.is_valid(): _coop_death_blur.kill()
 
 func _leave_cutscene_for_death() -> void :
@@ -4092,7 +4106,7 @@ func swap_weapon_ammo(item: InventoryItemDataWeapon, new_ammo_type: int) -> Stri
 
 var _is_redrawing_weapon: bool = false
 func _use_pocket_item() -> void :
-	if _pocket_use_cooldown_timer > 0 or animation.is_playing() or hand_animating or _pocket_holding or _pocket_pending_item != "":
+	if _dead or _pocket_use_cooldown_timer > 0 or animation.is_playing() or hand_animating or _pocket_holding or _pocket_pending_item != "":
 		return
 	var coat: InventoryItemDataEquipment = equipment_slots_item_data[InventoryItemDataEquipment.EquipmentBodyPart.BODY - 1]
 	if coat == null or not coat.has_pocket_item() or not Items.item_table.has(coat.pocket_item):
@@ -4116,6 +4130,7 @@ func _use_pocket_item() -> void :
 
 
 func _take_out_and_use_pocket_item(item_name: String, done: Callable) -> void :
+	var epoch := _coop_death_epoch
 	_pocket_holding = true
 	var take_out_time: = 0.2
 	var item = Items.item_table.get(item_name)
@@ -4125,9 +4140,16 @@ func _take_out_and_use_pocket_item(item_name: String, done: Callable) -> void :
 			take_out_time = clampf(item.sound_pickup.get_length(), 0.2, 0.45)
 	Util.timer(self, take_out_time,
 		func():
+			if not action_still_active(epoch): return
+			var coat = equipment_slots_item_data[InventoryItemDataEquipment.EquipmentBodyPart.BODY - 1]
+			if coat == null or coat.unique_name != "body_paramedic_coat" or coat.pocket_item != item_name or _count_in_bag(item_name) == 0:
+				_pocket_holding = false
+				done.call()
+				return
 			var hold: float = _consume_pocket_item(item_name)
 			Util.timer(self, hold,
 				func():
+					if not action_still_active(epoch): return
 					_pocket_holding = false
 					done.call()
 			)

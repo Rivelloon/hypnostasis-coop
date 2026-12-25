@@ -1,0 +1,113 @@
+{
+  "release": "coop-v1.0.17",
+  "base": "2bb884ba17ac6f0436f551f665071d5b9c141e7e",
+  "steam_from": "27179779",
+  "steam_to": "27614065",
+  "resources": 19185,
+  "delta": {
+    "added": 34,
+    "removed": 112,
+    "changed": 65
+  },
+  "changed_gdc": 23,
+  "scope": [
+    "大厅右上角可切换简体中文和 English，保留各端独立偏好。包含 Steam / LAN 文案、人数权限、友伤、战役菜单和存档标题，不改变原游戏语言或昵称。",
+    "适配急救外套口袋与快捷操作、泪滴擦除法阵和进图同步、门口朝向与 intoxicated 掉落池。沿用合作专用角色骨架和死亡、传送、预言队列。背包、武器、地图等未覆盖文件使用新版原资源。",
+    "本机原引擎静音无窗口，局域网多进程，成就接口使用模拟身份。没有做真人 Steam 跨机、真实成就、主线全通或所有新增道具实战验收。"
+  ],
+  "accepted_scripts": 319,
+  "production_files": 218,
+  "candidate_notes": [
+    "B 的旧四人档恢复通过。相对 C 唯一产品差异是大厅局域网状态翻译。测试版 project.godot 添加私有测试入口，正式 ZIP 使用原产品配置。",
+    "B 首轮地址测试仅发送信号，未填写输入框。法阵检查先于背包数量刷新。修正两项测试时序后 C 通过。安装测试首次复制遇临时文件占用，独立进程重试通过。"
+  ],
+  "cases": [
+    {
+      "label": "source-27614065",
+      "passed": true,
+      "candidate": "C",
+      "profiles": 1,
+      "check_pass_lines": 0,
+      "result_sha256": "8c36394cb92724bf8ded8165d811d495ea641ceea599214554c76495e1721c7b",
+      "pck_sha256": "4e7b4fa98d9fdfb02847ce4f4629e83b33c35cfe64ba843d18287292828bf163"
+    },
+    {
+      "label": "lobby-four-27614065",
+      "passed": true,
+      "candidate": "C",
+      "profiles": 5,
+      "check_pass_lines": 466,
+      "result_sha256": "8d5ae586e3ae545ff9f7a21209c35a8a400ce026b9daa680c2b28719d5631ccc",
+      "pck_sha256": "4e7b4fa98d9fdfb02847ce4f4629e83b33c35cfe64ba843d18287292828bf163"
+    },
+    {
+      "label": "altar-four-27614065",
+      "passed": true,
+      "candidate": "C",
+      "profiles": 4,
+      "check_pass_lines": 97,
+      "result_sha256": "238becf6eb248c7aa68056d421a23bc205e06830ad4fc84df2f05c79ea0c6c57",
+      "pck_sha256": "4e7b4fa98d9fdfb02847ce4f4629e83b33c35cfe64ba843d18287292828bf163"
+    },
+    {
+      "label": "previous-four-27614065",
+      "passed": true,
+      "candidate": "B",
+      "profiles": 4,
+      "check_pass_lines": 76,
+      "result_sha256": "aab3a24b5a5126c68f2864fa14073aa9ed97d1cdf95ad34b52f99a40baa96c19",
+      "pck_sha256": "60cd647ea69801457aa475173b70d1a712e53dbffd8c5529f61aded9beb12385"
+    },
+    {
+      "label": "equipment-gifts-four-27614065",
+      "passed": true,
+      "candidate": "C",
+      "profiles": 4,
+      "check_pass_lines": 75,
+      "result_sha256": "94317ab63a6fb03135667478602172bd8b6e1c4dbdbf4d496bb7ca758c59101e",
+      "pck_sha256": "4e7b4fa98d9fdfb02847ce4f4629e83b33c35cfe64ba843d18287292828bf163"
+    },
+    {
+      "label": "elixir-four-27614065",
+      "passed": true,
+      "candidate": "C",
+      "profiles": 4,
+      "check_pass_lines": 18,
+      "result_sha256": "2acb305063e412572b254aa69002820c229f56cc2ff8518f634122aa489cbc7b",
+      "pck_sha256": "4e7b4fa98d9fdfb02847ce4f4629e83b33c35cfe64ba843d18287292828bf163"
+    },
+    {
+      "label": "elixir-cold-four-27614065",
+      "passed": true,
+      "candidate": "C",
+      "profiles": 4,
+      "check_pass_lines": 3,
+      "result_sha256": "970dd8af47de258f1444287538c42658a300f5d39fc96876de2606d47a8c0bbe",
+      "pck_sha256": "4e7b4fa98d9fdfb02847ce4f4629e83b33c35cfe64ba843d18287292828bf163"
+    }
+  ],
+  "bridge": {
+    "install": {
+      "passed": true,
+      "checks": 22,
+      "result_sha256": "bda11ee124fe2498b070ceb9b32c64c546bdbc9e4e1fc80836443ef870013e84"
+    },
+    "upgrade": {
+      "passed": true,
+      "checks": 24,
+      "result_sha256": "67a76cbfe28a159c1a2e523e5c4134acbd51bf0170a94454d6c2bebaec5357dc"
+    }
+  },
+  "upgrade_from": "coop-v1.0.12",
+  "transport": "Isolated local release feed, genuine prior launcher. No live Steam configuration changes.",
+  "assets": {
+    "compatibility.json": {
+      "size": 177,
+      "sha256": "74b980f673ace784f20c424c06a1992041a0b4cfb820ade0ded667f436d9f9d4"
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "size": 1645209,
+      "sha256": "9d5b70ae37311922319e30bbe065296cd28e083005f20b074f3c50cda6c355ec"
+    }
+  }
+}

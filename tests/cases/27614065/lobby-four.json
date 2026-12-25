@@ -1,0 +1,66 @@
+{
+  "label": "lobby-four-27614065",
+  "scope": "Live local ENet lobby language switch, four peers and fifth rejection. No real Steam session.",
+  "port": 26304,
+  "timeout": 120,
+  "mute_audio": true,
+  "args": [
+    "--capacity=4",
+    "--check-lobby-language"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "lobby-four-27614065-host",
+      "gpu": false,
+      "connection": true,
+      "args": []
+    },
+    {
+      "role": "guest1",
+      "identity": "lobby-four-27614065-guest1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "lobby-four-27614065-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "lobby-four-27614065-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=7"
+      ]
+    },
+    {
+      "role": "guest4",
+      "identity": "lobby-four-27614065-guest4",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=10",
+        "--capacity-reject"
+      ]
+    }
+  ],
+  "required_markers": [
+    "CAPACITY_FINAL PASS"
+  ],
+  "failure_markers": [
+    "CAPACITY_CHECK FAIL",
+    "CAPACITY_FINAL FAIL",
+    "COOP_SOURCE_AUDIT REJECT"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/room_capacity_case.gd"
+  ]
+}

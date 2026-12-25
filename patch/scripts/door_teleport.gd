@@ -14,6 +14,7 @@ enum BlockedType{
 @export var destination_position_offset: Vector3
 @export var local_position_offset: bool
 @export var destination_rotation_y: float
+@export var face_away_on_arrival: bool = false
 @export var enter: bool = true
 @export var open_sound: AudioStream
 @export var locked_sound: AudioStream
@@ -245,6 +246,11 @@ func handle_teleport(angle: float):
 				Util.Player().global_position = dest_pos + Util.get_forward(destination_door) * (-1 if enter else 1)
 				if destination_door.destination_rotation_y > 0:
 					Util.Player().eye.global_rotation_degrees.y = destination_door.destination_rotation_y
+				elif destination_door.face_away_on_arrival:
+					var away: Vector3 = Util.Player().global_position - dest_pos
+					if Vector2(away.x, away.z).length_squared() > 0.0001:
+
+						Util.Player().eye.global_rotation.y = atan2( - away.x, - away.z)
 		)
 	Util.timer(self, transition_time + 0.25, func(): Util.Player().unfreeze())
 	if open_sound:

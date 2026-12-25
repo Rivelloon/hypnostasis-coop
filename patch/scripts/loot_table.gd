@@ -108,6 +108,13 @@ func _loot_table_events(npc_name: String) -> Array[LootEntry]:
 				{w = 0.25, id = "throwable_brick", c = 1}, 
 				{w = 1.0, id = "null", c = 0.5}, 
 			])
+		"intoxicated":
+			return _make_pool("intoxicated", [
+				{w = 1.0, id = "refreshment_beer", c = 1},
+				{w = 1.0, id = "refreshment_beer2", c = 1},
+				{w = 0.5, id = "refreshment_vodka", c = 1},
+				{w = 1.0, id = "null", c = 0.5},
+			])
 		"addiction":
 			return _make_pool("addiction", [
 				{w = 1.0, id = "painkiller", c = 1}, 

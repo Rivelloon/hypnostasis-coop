@@ -25,6 +25,8 @@ var touched: bool = false
 var event_luna_touch: EventEmit
 var event_attune: EventEmit
 var event_attune_confirm: EventEmit
+var event_erase: EventEmit
+var event_erase_confirm: EventEmit
 var event_sulfur_shop: EventShop
 var drawn_symbol: Symbol = Symbol.NONE
 static var sound_draw: AudioStream = load("res://sounds/player/draw.ogg")
@@ -33,6 +35,9 @@ static var sound_drawn: AudioStream = load("res://sounds/player/drawn.ogg")
 
 
 
+static var sound_erase: AudioStream = load("res://sounds/items/glass_shard_hit1.wav")
+
+const ERASE_ITEM: String = "tear_drop"
 const SULFUR_SHOP_ENABLED: bool = false
 const SulfurShop: = preload("res://scripts/sulfur_shop.gd")
 
@@ -128,6 +133,14 @@ func _ready() -> void :
 	event_attune_confirm.target = self
 	event_attune_confirm.emit_string = "attune_confirm"
 	event_attune_confirm.persist = false
+	event_erase = EventEmit.new()
+	event_erase.target = self
+	event_erase.emit_string = "erase"
+	event_erase.persist = false
+	event_erase_confirm = EventEmit.new()
+	event_erase_confirm.target = self
+	event_erase_confirm.emit_string = "erase_confirm"
+	event_erase_confirm.persist = false
 	event_sulfur_shop = EventShop.new()
 	event_sulfur_shop.shop_items = _sulfur_stock
 	event_sulfur_shop.shop_owner = self
@@ -141,6 +154,8 @@ func _ready() -> void :
 	add_child(event_luna_touch)
 	add_child(event_attune)
 	add_child(event_attune_confirm)
+	add_child(event_erase)
+	add_child(event_erase_confirm)
 	add_child(event_sulfur_shop)
 
 func emit(s: String) -> void :
@@ -180,6 +195,9 @@ func emit(s: String) -> void :
 
 				triggers.append(event_attune)
 				names.append(L10n.tr_msg("Attune"))
+				if can_erase():
+					triggers.append(event_erase)
+					names.append(L10n.tr_msg("tc_erase"))
 				if triggers.is_empty():
 					Util.simple_message(message)
 					return
@@ -260,6 +278,12 @@ func emit(s: String) -> void :
 			Util.Player().remove_item("powder_crimson")
 			_attune_to(drawn_symbol)
 
+		"erase":
+			if can_erase():
+				Util.multiple_messages([L10n.tr_msg("tc_erase_prompt")], true, [event_erase_confirm, null], [L10n.tr_msg("Yes"), L10n.tr_msg("No")])
+		"erase_confirm":
+			if can_erase():
+				erase_symbol()
 func _attune_to(symbol: Symbol) -> void :
 	Util.Player().last_drawn_symbol = symbol
 	Util.Player().sync_orb_stat_caps()
@@ -343,6 +367,39 @@ func draw_symbol(selected_symbol) -> void :
 
 
 
+
+func can_erase() -> bool:
+	return pre_drawn_symbol == Symbol.NONE and drawn_symbol != Symbol.NONE and Util.Player().has_item(ERASE_ITEM)
+
+
+func erase_symbol() -> void :
+	Util.Player().remove_item(ERASE_ITEM)
+	Util.Player().freeze()
+	Util.play_sound(sound_erase)
+	Util.screen_fade_in()
+	_forget_symbol()
+	Util.timer(self, 1.0,
+		func():
+			Util.screen_fade_out()
+			_show_blank()
+	)
+	Util.timer(self, 1.2,
+		func():
+			Util.Player().unfreeze()
+			Util.simple_message(L10n.tr_msg("tc_erased"))
+	)
+
+func _forget_symbol() -> void :
+	drawn_symbol = Symbol.NONE
+	_effect_cooldown = 0.0
+	_sulfur_stock.clear()
+
+
+func _show_blank() -> void :
+	if drawn_symbol != Symbol.NONE:
+		return
+	for symbol in symbols.values():
+		symbol.hide()
 
 func ensure_sulfur_stock() -> bool:
 	if not SULFUR_SHOP_ENABLED or drawn_symbol != Symbol.SULFUR or pre_drawn_symbol != Symbol.NONE:

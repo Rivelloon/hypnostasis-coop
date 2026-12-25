@@ -120,7 +120,46 @@ func _show_drawn(symbol: Symbol) -> void :
 	drawn_symbol = symbol
 	set_state()
 
+func erase_symbol() -> void :
+	if not can_erase() or _claimed_by != 0: return
+	var s: = _session()
+	if s == null or not s.is_online():
+		super ()
+		return
+	if multiplayer.is_server():
+		super ()
+		s.scene_rpc(self, "_net_erased")
+		return
+	s.host_rpc(self, "_req_erase", [int(drawn_symbol)])
+
+@rpc("any_peer", "call_remote", "reliable")
+func _req_erase(expected: int) -> void :
+	if not multiplayer.is_server():
+		return
+	var from: = multiplayer.get_remote_sender_id()
+	if from not in _session().peers_in_scene() or expected != drawn_symbol: return
+	var ok: = drawn_symbol != Symbol.NONE and pre_drawn_symbol == Symbol.NONE and _claimed_by == 0
+	print("TransformationCircleMP: erase by %d -> %s" % [from, ok])
+	if not ok:
+		return
+	_net_erased()
+	for id in _session().peers_in_scene():
+		if id != from:
+			_net_erased.rpc_id(id)
+	_erase_granted.rpc_id(from)
+
+@rpc("authority", "call_remote", "reliable")
+func _erase_granted() -> void :
+	super.erase_symbol()
+
+@rpc("authority", "call_remote", "reliable")
+func _net_erased() -> void :
+	_forget_symbol()
+	_show_blank()
+
 func _on_peer_entered_scene(id: int) -> void :
+	if multiplayer.is_server() and drawn_symbol == Symbol.NONE:
+		_net_erased.rpc_id(id)
 	if multiplayer.is_server() and drawn_symbol != Symbol.NONE:
 		_net_drawn.rpc_id(id, int(drawn_symbol))
 		if ensure_sulfur_stock():

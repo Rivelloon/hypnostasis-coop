@@ -104,6 +104,12 @@ const TUXEDO_DASH_STAMINA_COST: float = 10.0
 var _tuxedo_dash_timer: float = 0.0
 var _tuxedo_dash_cooldown_timer: float = 0.0
 var _tuxedo_dash_direction: Vector3 = Vector3.ZERO
+const POCKET_USE_COOLDOWN: float = 0.6
+var _pocket_use_cooldown_timer: float = 0.0
+
+
+var _pocket_pending_item: String = ""
+var _pocket_holding: bool = false
 var MOUSE_SENSITIVITY: float = 0.004
 var MOUSE_AXIS_X: int = 1
 var MOUSE_AXIS_Y: int = 1
@@ -1291,6 +1297,8 @@ func _process(delta) -> void :
 		_switch_weapon(2)
 	elif Input.is_action_just_pressed("slot3"):
 		_switch_weapon(3)
+	elif Input.is_action_just_pressed("slot4") and has_equipment("body_paramedic_coat"):
+		_use_pocket_item()
 	elif Input.is_action_just_pressed("slot4"):
 
 
@@ -1889,6 +1897,12 @@ func _physics_process(delta) -> void :
 	if _tuxedo_dash_cooldown_timer > 0:
 		_tuxedo_dash_cooldown_timer -= delta
 
+	if _pocket_use_cooldown_timer > 0:
+		_pocket_use_cooldown_timer -= delta
+
+
+	if _pocket_pending_item != "" and not animation.is_playing():
+		_pocket_pending_item = ""
 	if has_equipment("body_tuxedo") and Input.is_action_just_pressed("sprint") and _tuxedo_dash_cooldown_timer <= 0 and get_stamina() >= TUXEDO_DASH_STAMINA_COST and !_is_inventory_open() and !_reading_messages and _control_is_disabled_delay <= 0 and !Util.World().is_ending:
 		_tuxedo_dash_direction = direction if direction.length_squared() > 0.0 else - eye.transform.basis.z.slide(Vector3.UP).normalized()
 		_tuxedo_dash_timer = TUXEDO_DASH_DURATION
@@ -2131,10 +2145,14 @@ func _switch_to_any_weapon() -> void :
 	_switch_weapon(0)
 
 func _switch_weapon(slot: int) -> void :
+	if _pocket_holding or _pocket_pending_item != "":
+		return
 	if slot == weapon_slot || animation.is_playing() || (( not weapon_slots[slot - 1]) and slot < 4) || Util.World().is_ending:
 		return
 	if slot == 4:
 
+		if has_equipment("body_paramedic_coat"):
+			return
 		var throwables = Util.Player().inventory_data.get_throwable_items_list()
 		if throwables.values().size() <= 0:
 			return
@@ -2180,6 +2198,11 @@ func _holster_weapon(_wpn) -> void :
 func _on_animation_finish(anim_name) -> void :
 	if anim_name == "holster_weapon":
 		Util.disable(weapon)
+		if _pocket_pending_item != "" and _is_redrawing_weapon:
+			var pending_item: = _pocket_pending_item
+			_pocket_pending_item = ""
+			_take_out_and_use_pocket_item(pending_item, func(): _on_animation_finish("holster_weapon"))
+			return
 		if weapon_slot_switch_to == 0:
 			hand_animating = false
 			weapon_slot = 0
@@ -2609,6 +2632,9 @@ func equip_equipment(item: InventoryItemDataEquipment) -> bool:
 	inventory.update_equipment_gui(slot, item)
 	equipment_slots_item_data[slot - 1] = item
 	hud.update_volto_effect()
+	if item.unique_name == "body_paramedic_coat" and (weapon_slot == 4 or weapon_slot_switch_to == 4):
+		_switch_to_any_weapon()
+		hud.hide_ammo_throwable()
 	inventory_data.inventory_updated.emit(inventory_data)
 	return true
 
@@ -4062,7 +4088,74 @@ func swap_weapon_ammo(item: InventoryItemDataWeapon, new_ammo_type: int) -> Stri
 
 
 var _is_redrawing_weapon: bool = false
+func _use_pocket_item() -> void :
+	if _pocket_use_cooldown_timer > 0 or animation.is_playing() or hand_animating or _pocket_holding or _pocket_pending_item != "":
+		return
+	var coat: InventoryItemDataEquipment = equipment_slots_item_data[InventoryItemDataEquipment.EquipmentBodyPart.BODY - 1]
+	if coat == null or not coat.has_pocket_item() or not Items.item_table.has(coat.pocket_item):
+		Util.simple_message(L10n.tr_msg("PARAMEDIC_COAT_POCKET_EMPTY"))
+		return
+	var item_name: String = coat.pocket_item
+	var count_before: int = _count_in_bag(item_name)
+	if count_before <= 0:
+		Util.simple_message(tr("PARAMEDIC_COAT_POCKET_OUT") % ("[color=%s]%s[/color]" % [G.COLOR_ITEM_OTHER, Items.item_table[item_name].get_display_name()]))
+		return
+	_pocket_use_cooldown_timer = POCKET_USE_COOLDOWN
+	if Util.is_valid(weapon) and weapon_slot > 0:
+
+		_pocket_pending_item = item_name
+		_redraw_weapon()
+		if _is_redrawing_weapon:
+			return
+		_pocket_pending_item = ""
+	_take_out_and_use_pocket_item(item_name, func(): pass)
+
+
+
+func _take_out_and_use_pocket_item(item_name: String, done: Callable) -> void :
+	_pocket_holding = true
+	var take_out_time: = 0.2
+	var item = Items.item_table.get(item_name)
+	if item:
+		Util.play_item_pickup_sound(item)
+		if item.sound_pickup:
+			take_out_time = clampf(item.sound_pickup.get_length(), 0.2, 0.45)
+	Util.timer(self, take_out_time,
+		func():
+			var hold: float = _consume_pocket_item(item_name)
+			Util.timer(self, hold,
+				func():
+					_pocket_holding = false
+					done.call()
+			)
+	)
+
+
+
+
+func _consume_pocket_item(item_name: String) -> float:
+	var count_before: int = _count_in_bag(item_name)
+
+	inventory._refresh_ingredients_count()
+	inventory.use_item(item_name)
+	if _count_in_bag(item_name) >= count_before:
+		return 0.0
+	var item = Items.item_table.get(item_name)
+	if item is InventoryItemDataConsumable and item.use_sound:
+		return clampf(item.use_sound.get_length(), 0.3, 1.0)
+	return 0.3
+
+func _count_in_bag(unique_name: String) -> int:
+	var count: = 0
+	for uuid in inventory_data.item_datas:
+		var item_data: InventoryItemData = inventory_data.item_datas[uuid]
+		if item_data.unique_name == unique_name:
+			count += item_data.quantity
+	return count
+
 func _redraw_weapon() -> void :
+	if _pocket_holding:
+		return
 	if not Util.is_valid(weapon) or animation.is_playing() or weapon_slot <= 0:
 		return
 	weapon_slot_switch_to = weapon_slot

@@ -48,6 +48,9 @@ static func open(tree: SceneTree) -> String:
 		return "Opening the co-op lobby. Steam isn't running, so it only offers the LAN test."
 	return "Opening the co-op lobby."
 
+const LANGUAGE_PATH := "user://coop_lobby_language.cfg"
+var _language := "en"
+var _language_picker: OptionButton
 var _f: = 1.0
 var _window: PanelContainer
 var _status: Label
@@ -75,7 +78,32 @@ var _address_input: LineEdit
 var _capacity: OptionButton
 var _capacity_count: Label
 
+func _load_language() -> void:
+	_language = "zh_CN" if CoopUI.chinese() else "en"
+	var config := ConfigFile.new()
+	if config.load(LANGUAGE_PATH) == OK:
+		var code = config.get_value("lobby", "language", "")
+		if code in ["zh_CN", "en"]: _language = code
+
+func _select_language(index: int) -> void:
+	var code := "zh_CN" if index == 0 else "en"
+	if code == _language: return
+	_language = code
+	if _choosing: _games = _list_games()
+	var config := ConfigFile.new()
+	config.set_value("lobby", "language", code)
+	if config.save(LANGUAGE_PATH) != OK:
+		push_warning("Could not save co-op lobby language")
+	# Defer rebuilding until the popup finishes delivering item_selected.
+	_rebuild_language.call_deferred()
+
+func _rebuild_language() -> void:
+	if not is_inside_tree() or is_queued_for_deletion(): return
+	_rescale(_scaling())
+	_language_picker.grab_focus.call_deferred()
+
 func _ready() -> void :
+	_load_language()
 	layer = 50
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_lan_mode = "--mp-lobby-lan" in OS.get_cmdline_user_args() or not Steamworks.is_steam_enabled() or not ClassDB.class_exists("SteamMultiplayerPeer")
@@ -136,6 +164,7 @@ func _steam_ok() -> bool:
 
 func _build() -> void :
 	_window = PanelContainer.new()
+	_window.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_window.size = BASE_SIZE * _f
 	_window.add_theme_stylebox_override("panel", _flat(Color(0.102, 0.102, 0.102, 0.808), 0, Color.TRANSPARENT, 3))
 	add_child(_window)
@@ -158,6 +187,16 @@ func _build() -> void :
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	bar.add_child(title)
+	_language_picker = OptionButton.new()
+	_language_picker.name = "LobbyLanguage"
+	_language_picker.add_item("简体中文")
+	_language_picker.add_item("English")
+	_language_picker.select(0 if _language == "zh_CN" else 1)
+	_language_picker.tooltip_text = _tr("大厅语言", "Lobby language")
+	_language_picker.add_theme_font_size_override("font_size", roundi(17 * _f))
+	_language_picker.get_popup().add_theme_font_override("font", CoopUI.font())
+	_language_picker.item_selected.connect(_select_language)
+	bar.add_child(_language_picker)
 	var close: = Button.new()
 	close.flat = true
 	close.icon = CLOSE_ICON
@@ -391,7 +430,7 @@ func _refresh(force: bool) -> void :
 	_team_rule.set_pressed_no_signal(online and s.friendly_fire)
 	if s != null:
 		_capacity.select(s.player_limit() - 2)
-		_capacity.tooltip_text = s.player_limit_error()
+		_capacity.tooltip_text = _localized(s.player_limit_error())
 		_capacity.disabled = not _capacity.tooltip_text.is_empty()
 		var count: int = members.size() if steam and not members.is_empty() else (s.multiplayer.get_peers().size() + 1 if online else 1)
 		_capacity_count.text = "%d / %d" % [count, s.player_limit()]
@@ -480,7 +519,7 @@ func _fill_lan(s: Node, online: bool, server: bool, connecting: bool) -> void :
 	if s == null:
 		_status.text = "Starting the session..."
 		return
-	_status.text = _notice if not _notice.is_empty() else _tr("IP 直连", "Direct IP") + ": %s · UDP %d" % [s.get_role(), MPSession.port()]
+	_status.text = _notice if not _notice.is_empty() else _tr("IP 直连", "Direct IP") + ": %s · UDP %d" % [_localized(s.get_role()), MPSession.port()]
 	if server:
 		var addresses: Array[String] = []
 		for address in IP.get_local_addresses():
@@ -510,14 +549,14 @@ func _fill_lan(s: Node, online: bool, server: bool, connecting: bool) -> void :
 	))
 
 func _tr(zh: String, en: String) -> String:
-	return zh if TranslationServer.get_locale().begins_with("zh") else en
+	return zh if _language == "zh_CN" else en
 
 func _join_lan() -> void:
 	var s = _session()
 	if s == null or s.is_online() or not s.multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		return
 	if _lan_address.is_empty() or _lan_address.contains(" ") or _lan_address.contains("/"):
-		_notice = _tr("请输入房主的 IP 地址或主机名。", "Enter the host's IP address or hostname.")
+		_notice = "Enter the host's IP address or hostname."
 		_refresh(true)
 		return
 	_notice = ""
@@ -558,6 +597,33 @@ func _is_host() -> bool:
 	return s != null and s.is_online() and s.multiplayer.is_server()
 
 
+# Resolve the original location keys locally. Changing TranslationServer would
+# also change the campaign, and the underlying main menu, for this player.
+func _location(key: String) -> String:
+	var locations := load("res://translations/locations.%s.translation" % _language) as Translation
+	var name_local := str(locations.get_message(key)) if locations else ""
+	return key if name_local.is_empty() else name_local
+
+func _save_title(raw: String) -> String:
+	var parts := raw.split("|")
+	var difficulties := [_tr("普通", "Normal"), _tr("困难", "Hard"), _tr("混沌", "Chaos")]
+	if parts.size() == 4:
+		var mode := 0
+		match int(parts[3]):
+			G.Difficulty.HARD: mode = 1
+			G.Difficulty.CHAOS: mode = 2
+		return "[%s] %s  %s [%s]" % [_location(parts[0]), parts[1], parts[2], difficulties[mode]]
+	# Older checkpoints store a formatted title rather than the four fields.
+	if raw.begins_with("[") and raw.contains("]"):
+		var end := raw.find("]")
+		raw = "[" + _location(raw.substr(1, end - 1).strip_edges()) + raw.substr(end)
+	for labels in [["Normal", "普通"], ["Hard", "困难"], ["Chaos", "混沌"]]:
+		for label in labels:
+			var suffix := "[%s]" % label
+			if raw.ends_with(suffix):
+				return raw.trim_suffix(suffix) + "[%s]" % _tr(labels[1], labels[0])
+	return raw
+
 func _list_games() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var saves: = _saves()
@@ -566,7 +632,7 @@ func _list_games() -> Array[Dictionary]:
 	var headers: Array = saves.headers()
 	for slot in headers.size():
 		if headers[slot] != "":
-			out.append({"slot": slot, "text": FS.FormatSaveHeader(headers[slot]), "ok": saves.loadable(slot)})
+			out.append({"slot": slot, "text": _save_title(headers[slot]), "ok": saves.loadable(slot)})
 	return out
 
 func _start() -> void :
@@ -591,7 +657,7 @@ func _new_game() -> void :
 	_refresh(true)
 	if not get_node("/root/CoopBootstrap").start_campaign(START_SCENE):
 		_launching = false
-		_notice = _tr("队友连接中，稍后再试。", "A teammate is connecting. Try again shortly.")
+		_notice = "A teammate is connecting. Try again shortly."
 		_refresh(true)
 
 
@@ -676,26 +742,136 @@ func _clamp_window() -> void:
 
 func _localize_controls(node: Node) -> void:
 	if node is Control: node.add_theme_font_override("font", CoopUI.font())
-	if CoopUI.chinese() and (node is Label or node is Button) and not node.get_meta("literal_player_name", false):
-		var words := {
-			"Co-op":"合作战役", "Players":"队伍成员", "Friends in a lobby":"好友房间",
-			"Host":"创建房间", "Invite friends":"邀请好友", "Start":"开始", "Leave":"离开房间",
-			"Join":"加入", "Back":"返回", "New game":"新游戏", "Disconnect":"断开连接",
-			"Kick":"移出", "Ban":"禁止加入", "Sure?":"确认？", "(host)":"（房主）",
-			"(you)":"（你）", "(host, you)":"（房主 · 你）", "(not in a lobby)":"（未加入房间）",
-			"Host a lobby, or join a friend's.":"创建房间，或加入好友的房间。",
-			"None right now. Friends who host show up here.":"暂时没有好友房间；好友建房后会显示在这里。",
-			"Starting the session...":"正在建立会话…", "Choose a game":"选择战役",
-			"Start a new co-op game, or load a co-op save.":"开始新合作战役，或读取队伍存档。",
-			"Starting...":"正在开始…", "No co-op saves yet.":"尚无合作战役存档。",
-			"That save couldn't be loaded.":"无法读取此存档，请确认游戏与模组版本并检查存档。",
-			"Steam isn't running.":"Steam 未启动。", "Already connected; leave first.":"已连接，请先离开当前房间。",
-			"Creating a lobby...":"正在创建房间…", "Joining...":"正在加入…",
-			"Hosting. Invite friends, then start.":"房间已创建，邀请好友后即可开始。",
-			"Connected. The host starts the game.":"已连接，等待房主开始游戏。",
-			"Join from the main menu.":"请从主菜单加入房间。"
-		}
-		node.text = words.get(node.text, node.text)
-		if node.text.begins_with("Connecting to "):
-			node.text = "正在连接 " + node.text.trim_prefix("Connecting to ")
+	if (node is Label or node is Button) and not node is OptionButton and not node.get_meta("literal_player_name", false):
+		node.text = _localized(node.text)
 	for child in node.get_children(): _localize_controls(child)
+
+func _localized(value: String) -> String:
+	if _language == "en": return ENGLISH.get(value, value)
+	if value.begins_with("host · "):
+		return "房主 · " + _localized(value.trim_prefix("host · "))
+	if value.ends_with(" players"): return value.trim_suffix(" players") + " 人"
+	if value.begins_with("LAN connection rejected: "):
+		return "局域网连接被拒绝。" + _localized(value.trim_prefix("LAN connection rejected: "))
+	if value.begins_with("Connecting to "): return "正在连接 " + value.trim_prefix("Connecting to ")
+	if value.begins_with("connecting to "): return "正在连接 " + value.trim_prefix("connecting to ")
+	if value.begins_with("Co-op version mismatch: "): return "游戏或模组版本不同，请先统一版本。"
+	if value.begins_with("Co-op connection rejected: "):
+		return "联机请求被拒绝。" + CHINESE.get(value.trim_prefix("Co-op connection rejected: "), "请检查房间和版本。")
+	if value.begins_with("Couldn't create a lobby (Steam result "): return "建房失败，Steam 返回 " + value.get_slice("result ", 1).trim_suffix(").")
+	if value.begins_with("Couldn't join (response "): return "加入失败，Steam 返回 " + value.get_slice("response ", 1).trim_suffix(").")
+	if value.begins_with("Couldn't host (") or value.begins_with("host failed ("): return "建房失败"
+	if value.begins_with("Couldn't connect (") or value.begins_with("join failed ("): return "连接失败"
+	if value.begins_with("The co-op team is full ("): return "队伍已满。"
+	return CHINESE.get(value.strip_edges(), value)
+
+const ENGLISH := {
+	"请回到合作大厅设置人数上限。": "Return to the lobby to set the player limit.",
+	"只有房主可以设置人数上限；连接期间请稍候。": "Only the host can set the player limit. Wait until connected.",
+	"房间正在连接，或你不是房主，请稍候。": "Only the host can change the limit once connected.",
+	"有队员正在加入，请等连接完成后修改。": "Wait for teammates to finish joining.",
+	"人数上限只能选择 2、3 或 4 人（含房主）。": "Select 2, 3 or 4 players, including the host.",
+	"当前房间人数超过所选上限，请先让队员离开。": "The selected limit is below the current player count.",
+	"只有房主可以设置 2、3 或 4 人上限。": "Only the host can set a limit of 2, 3 or 4 players.",
+	"当前 Steam 房间人数超过所选上限，请先让队员离开。": "The selected limit is below the Steam lobby member count.",
+	"Steam 未能修改人数上限，请稍后重试。": "Steam could not change the player limit. Try again later.",
+	"人数设置失败，请重新创建房间。": "Could not set the player limit. Please recreate the lobby.",
+	"Steam 未能更新房间信息，人数设置未生效。": "Steam could not update the lobby. The player limit was not changed."
+}
+
+const CHINESE := {
+	"client · game and mod build verified": "客机 · 游戏和模组版本已验证",
+	"Checking the host's game and mod build...": "正在检查房主的游戏和模组版本…",
+	"A player did not complete the LAN version check. Use the same game and co-op mod build.": "有队友未完成版本检查，请统一游戏和联机模组版本。",
+	"Co-op": "合作战役",
+	"Players": "队伍成员",
+	"Friends in a lobby": "好友房间",
+	"Host": "创建房间",
+	"Invite friends": "邀请好友",
+	"Start": "开始",
+	"Leave": "离开房间",
+	"Join": "加入",
+	"Back": "返回",
+	"New game": "新游戏",
+	"Disconnect": "断开连接",
+	"Kick": "移出",
+	"Ban": "禁止加入",
+	"Sure?": "确认？",
+	"(host)": "（房主）",
+	"(you)": "（你）",
+	"(host, you)": "（房主 · 你）",
+	"(not in a lobby)": "（未加入房间）",
+	"Host a lobby, or join a friend's.": "创建房间，或加入好友的房间。",
+	"None right now. Friends who host show up here.": "暂时没有好友房间；好友建房后会显示在这里。",
+	"Starting the session...": "正在建立会话…",
+	"Choose a game": "选择战役",
+	"Start a new co-op game, or load a co-op save.": "开始新合作战役，或读取队伍存档。",
+	"Starting...": "正在开始…",
+	"No co-op saves yet.": "尚无合作战役存档。",
+	"That save couldn't be loaded.": "无法读取此存档，请确认游戏与模组版本并检查存档。",
+	"Steam isn't running.": "Steam 未启动。",
+	"Already connected; leave first.": "已连接，请先离开当前房间。",
+	"Creating a lobby...": "正在创建房间…",
+	"Joining...": "正在加入…",
+	"Hosting. Invite friends, then start.": "房间已创建，邀请好友后即可开始。",
+	"Connected. The host starts the game.": "已连接，等待房主开始游戏。",
+	"Join from the main menu.": "请从主菜单加入房间。",
+	"offline": "未连接",
+	"host": "房主",
+	"client": "客机",
+	"connection failed": "连接失败",
+	"Left the lobby.": "已离开房间。",
+	"That lobby no longer exists.": "房间已关闭。",
+	"Not allowed to join that lobby.": "无权加入此房间。",
+	"That lobby is full.": "房间已满。",
+	"Couldn't join (Steam error).": "Steam 出错，无法加入。",
+	"Couldn't join: you're banned from that lobby.": "房主已禁止你加入。",
+	"Couldn't join: limited Steam account.": "Steam 账号受限，无法加入。",
+	"Couldn't join: the lobby is locked.": "房间已锁定。",
+	"Couldn't join: community ban.": "账号受到社区封禁。",
+	"Couldn't join: a member has blocked you.": "有队员屏蔽了你。",
+	"Couldn't join: you have blocked a member.": "你屏蔽了房间内的队员。",
+	"Lobby player limit is incompatible.": "房间人数设置不兼容。",
+	"Lobby host identity is invalid. Reopen the lobby with the host.": "房主身份无效，请让房主重新开房。",
+	"Couldn't install Steam membership and version authentication.": "无法启用 Steam 成员和版本校验。",
+	"The host has a different game or co-op mod build. Rebuild both copies from the same game and mod files.": "游戏或联机模组版本与房主不同，请先统一版本。",
+	"Campaign in progress. Returning players wait for the host to reload a whole-team checkpoint; unsaved progress is not merged.": "战役进行中，请等房主读取队伍存档。未保存的进度将丢失。",
+	"A peer failed co-op authentication or timed out; the lobby remains open.": "一名队员验证失败或超时，房间仍然开放。",
+	"Couldn't reach or authenticate with the host. Check the lobby, game and mod builds.": "连接房主或身份验证失败，请检查房间和游戏、模组版本。",
+	"Co-op authentication timed out or was rejected. Check lobby membership and matching game/mod builds.": "联机验证超时或被拒绝，请核对房间成员和游戏、模组版本。",
+	"Enter the host's IP address or hostname.": "请输入房主的 IP 地址或主机名。",
+	"A teammate is connecting. Try again shortly.": "队友连接中，稍后再试。",
+	"Already connecting or connected. Disconnect before hosting.": "请先断开当前连接再创建房间。",
+	"The lobby owner changed. Host migration is unavailable.": "房主已变更，暂不支持转移房主。",
+	"Missing or unsupported co-op build manifest. Rebuild the local mod.": "联机版本信息无效，请重新安装模组。",
+	"The mod was built for another game build.": "模组与当前游戏版本不匹配。",
+	"Local co-op build manifest is unavailable.": "无法读取本机模组版本。",
+	"Connection rejected: the Steam account is not a member of this lobby.": "连接被拒绝，Steam 账号不在房间内。",
+	"Connection rejected: the lobby exceeds the player limit.": "连接被拒绝，房间人数超出上限。",
+	"Connection rejected: duplicate host identity.": "连接被拒绝，房主身份重复。",
+	"Connection rejected: duplicate Steam identity.": "连接被拒绝，Steam 身份重复。",
+	"Connection rejected: the team is full.": "连接被拒绝，队伍已满。",
+	"Connection rejected: the server is not the lobby owner.": "连接被拒绝，服务器与房主身份不符。",
+	"Invalid room capacity. Expected 2, 3 or 4 players.": "人数设置无效，可选 2 到 4 人。",
+	"Invalid connection nonce.": "连接凭据无效。",
+	"This player identity is already connected.": "该玩家已在房间内。",
+	"This player identity already has a connection in progress.": "该玩家正在连接。",
+	"A new teammate is still arriving. Retry after their arrival is complete and the team saves.": "新队友正在加入，请在加入完成并存档后重试。",
+	"Connection identity changed during authentication.": "验证期间玩家身份发生变化。",
+	"Couldn't send co-op authentication.": "无法发送联机验证。",
+	"Couldn't finish co-op authentication.": "无法完成联机验证。",
+	"Invalid co-op authentication packet.": "联机验证数据无效。",
+	"Invalid co-op authentication message type.": "联机验证消息类型无效。",
+	"Invalid host arrival permit.": "房主签发的加入许可无效。",
+	"Could not finish host admission.": "无法完成房主验证。",
+	"Co-op authentication belongs to another lobby.": "联机验证来自其他房间。",
+	"Missing join nonce.": "缺少加入凭据。",
+	"Missing persistent identity or join nonce.": "缺少玩家身份或加入凭据。",
+	"Could not send the arrival permit.": "无法发送加入许可。",
+	"LAN connection already in progress. Disconnect before retrying.": "局域网正在连接，请先断开再重试。",
+	"Another connection is still active. Disconnect before using LAN.": "请断开现有连接再使用局域网。",
+	"Could not send the LAN version check.": "无法发送局域网版本校验。",
+	"Invalid LAN version-check packet.": "局域网版本校验数据无效。",
+	"Could not complete the LAN version check.": "无法完成局域网版本校验。",
+	"Unsupported LAN handshake. Both players must use the same current co-op mod.": "局域网版本不兼容，请先统一联机模组版本。"
+}

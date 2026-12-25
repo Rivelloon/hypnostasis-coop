@@ -50,6 +50,8 @@ func occupied_ui(expected: int) -> void:
 	var panel = get_tree().root.get_node(Lobby.NODE_NAME)
 	panel._lan_mode = true
 	panel._refresh(true)
+	if "--check-lobby-language" in OS.get_cmdline_user_args():
+		await check_language(panel, expected)
 	for bounds in [Vector2i(1280,720), Vector2i(1920,1080), Vector2i(1024,768)]:
 		get_window().size = bounds
 		panel._rescale(panel._scaling())
@@ -137,3 +139,39 @@ func steam_suite() -> void:
 		check(lobby.advertised_player_limit() == value and s().player_limit() == value, "Steam metadata and session agree")
 	lobby.leave()
 	check(not lobby.in_lobby() and not s().is_online(), "test Steam room left cleanly")
+
+func check_language(panel: Node, expected: int) -> void:
+	var was_host := multiplayer.is_server()
+	var old_peers := multiplayer.get_peers()
+	var original_locale := TranslationServer.get_locale()
+	var friendly: bool = s().friendly_fire
+	var was_choosing: bool = panel._choosing
+	panel._address_input.text = "192.168.1.55"
+	panel._address_input.text_changed.emit(panel._address_input.text)
+	if was_host: panel._start()
+	for index in [0, 1]:
+		panel._language_picker.item_selected.emit(index)
+		await delay(0.15)
+		check(panel._localized("LAN connection rejected: The co-op team is full (4 players maximum).") == ("局域网连接被拒绝。队伍已满。" if index == 0 else "LAN connection rejected: The co-op team is full (4 players maximum)."), "LAN rejection localized")
+		check(panel._language_picker.selected == index, "picker reflects local choice")
+		check(panel._team_rule.text == ("多人设置 · 友军伤害" if index == 0 else "Multiplayer settings · Friendly fire"), "friendly fire text localized")
+		check(panel._connection_mode.get_item_text(1) == ("局域网 / IP 直连" if index == 0 else "LAN / direct IP"), "connection mode localized")
+		check(panel._address_input.text == "192.168.1.55", "address retained")
+		check(s().player_limit() == expected and s().friendly_fire == friendly and multiplayer.get_peers() == old_peers, "session and rules retained")
+		if was_host:
+			check(panel._choosing and panel._friends_header.text == ("选择战役" if index == 0 else "Choose a game"), "campaign choice stays open")
+			check(panel._friends.get_child(0).text == ("新游戏" if index == 0 else "New game"), "campaign action translated")
+		else:
+			check(panel._capacity.tooltip_text == ("只有房主可以设置人数上限；连接期间请稍候。" if index == 0 else "Only the host can set the player limit. Wait until connected."), "guest permission explanation localized")
+		check(panel._save_title("Tutorial|00:30|2026|0").ends_with("[普通]" if index == 0 else "[Normal]"), "local save difficulty label")
+		check(panel._save_title("[Tutorial] 00:30 [Hard]").ends_with("[困难]" if index == 0 else "[Hard]"), "legacy save difficulty label")
+		check(TranslationServer.get_locale() == original_locale, "base game locale unaffected")
+	if was_host and not was_choosing: panel._back()
+	var sample = panel._person_row(0, "房主", "(host)")
+	panel._localize_controls(sample)
+	check(sample.get_child(1).text == "房主" and sample.get_child(2).text == "(host)", "literal nickname preserved")
+	sample.free()
+	var reopened := Lobby.new()
+	reopened._load_language()
+	check(reopened._language == "en", "new panel reads saved local language")
+	reopened.free()

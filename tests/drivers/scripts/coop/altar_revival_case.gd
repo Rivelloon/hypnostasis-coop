@@ -58,6 +58,25 @@ func circle() -> Node: return Util.World().get_node_or_null(circle_path)
 func control(action: String,data: Variant=null) -> void:
 	var p=Util.Player()
 	match action:
+		"erase_setup":
+			var coat = Items.item_table["body_paramedic_coat"].duplicate()
+			check(coat.set_pocket_item("painkiller") == "", "assign coat pocket")
+			var saved := FS._item_save_dict(1, coat)
+			check(FS.load_inventory_item_from_data(saved).pocket_item == "painkiller", "coat pocket serializes")
+			saved.erase("pocket_item")
+			check(FS.load_inventory_item_from_data(saved).pocket_item == "", "legacy coat data defaults empty")
+			check(p.give_item("tear_drop"), "tear fits in inventory")
+			await get_tree().process_frame
+			await get_tree().process_frame
+			check(circle().can_erase(), "drawn circle can be erased")
+		"erase_try":
+			clear_dialogue()
+			circle().emit("erase_confirm")
+		"erase_check":
+			check(circle().drawn_symbol == TransformationCircle.Symbol.NONE, "shared symbol cleared")
+			check(p.has_item("tear_drop") == bool(data), "tear charged only to actor")
+			if p.has_item("tear_drop"): p.remove_item("tear_drop")
+			clear_dialogue()
 		"circle": circle_path=str(data)
 		"near": check(floor_near(Util.World().get_node(str(data))),"actual floor/capsule near "+str(data))
 		"hp": p.set_health(float(data))
@@ -137,6 +156,14 @@ func run() -> void:
 	if not check(await until(settled,60),"declared dark-room ready"):finish(false);return
 	command.rpc("setup");await delay(.5)
 	if not await setup_circle():finish(false);return
+	if "--check-erase" in OS.get_cmdline_user_args():
+		control.rpc("erase_setup")
+		await delay(.5)
+		ctrl(guest, "erase_try")
+		await delay(1.9)
+		for peer in roster: ctrl(peer, "erase_check", peer != guest)
+		await delay(.4)
+		if not await setup_circle():finish(false);return
 	if case_name in ["altar","downed"]:ctrl(roster.back(),"upgrade");await delay(.4)
 	control.rpc("hp",73);await delay(.4)
 	if not await save_now(1):finish(false);return

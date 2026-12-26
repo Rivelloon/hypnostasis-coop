@@ -1,0 +1,644 @@
+{
+  "build": "27614065",
+  "base": "1.0.21",
+  "scope": "Local 4-process ENet. Headless and muted. Authored scenes, position & test inventory fixtures. Not physical key presses or natural play. Final vote in the memories and laptop checks is injected at the host handler with a delayed position fixture. Other three votes and all prepare acknowledgments use real peers.",
+  "scripts_screened": 682,
+  "source_sha256": {
+    "patch/scripts/mp/world/butcher_passage_button.gd": "99038375c7264da4717a00b574c7afd774895bb03a8bd74a427acf5d860c9cb4",
+    "patch/scripts/mp/world/masked_servant_mp.gd": "6a2afe8e61ea4d3c6f92b85cd16f273ff6888c0a7efefc43cc8cf32faf90524d",
+    "patch/scripts/coop/room_sequence.gd": "de54994fdf3471670b6826fca042bf5b818bb6f16d89052ffc62e4f825f9b440",
+    "patch/scripts/mp/world/sequence_slaughter_memories_mp.gd": "f60fe1c0791a308fa6194b333fbdc05780d2117b2c98d804a6a24fbfdee416c9",
+    "tests/drivers/scripts/coop/butcher_passage_case.gd": "1babbd7778fa27216aa5c557783f3d176b2183ddd53e5c94f7667a8e431616f2"
+  },
+  "cases": [
+    {
+      "run": "source-a",
+      "pass": true,
+      "pck_sha256": "7917e000bd71e740ea2686aaa2f204121d00930f670d310f67b4005f14b9b5e1",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "0f2f069ac00e7f5eb18783535f9de8d1363dfa2d9fff90901543afa44b904205"
+        }
+      },
+      "markers": [
+        "COOP_SOURCE_AUDIT RESULT {\"accepted\":319,\"rejected\":[]}"
+      ]
+    },
+    {
+      "run": "gate-a",
+      "pass": true,
+      "pck_sha256": "7917e000bd71e740ea2686aaa2f204121d00930f670d310f67b4005f14b9b5e1",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 84,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "9be269130a5ff83719a34df28e506d96a46c512b09e083e7cbabba8e377be13b"
+        },
+        "guest": {
+          "exit": 0,
+          "checks": 8,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "f2e81559a4f55df8c9fd0497d35f4f4ca2d1a59f88403ae686eaef408adba5b7"
+        },
+        "guest2": {
+          "exit": 0,
+          "checks": 4,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "3eeff696d39f30381df747a98f33cc737ffbc8dec350509fcd2c758f30754d18"
+        },
+        "guest3": {
+          "exit": 0,
+          "checks": 4,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "b28e8fc95ed9c3b0849e4af7a2ac9573582e454050bb8090a13340274213af29"
+        }
+      },
+      "markers": [
+        "MATERIAL_SAVE slot=2 expected_block=false result=[\"[屠宰场第三层] 0:00:03  2026-12-26 [普通]\", \"\"]",
+        "MATERIAL_SAVE slot=1 expected_block=true result=[\"\", \"arriving\"]",
+        "MATERIAL_SAVE slot=3 expected_block=false result=[\"[屠宰场第三层] 0:00:15  2026-12-26 [普通]\", \"\"]",
+        "MATERIAL_SAVE slot=1 expected_block=true result=[\"\", \"freeze_refused\"]",
+        "MATERIAL_SAVE slot=3 expected_block=false result=[\"[屠宰场第三层] 0:00:15  2026-12-26 [普通]\", \"\"]",
+        "MATERIAL_FINAL host true"
+      ],
+      "checks_passed": [
+        "tutorial start",
+        "tutorial checkpoint",
+        "original guard map",
+        "equipment sync settled",
+        "save callback returns",
+        "whole group checkpoint committed",
+        "four observations",
+        "mask alone refused",
+        "four observations",
+        "first entrant still reading approval",
+        "other visitors cannot interrupt approval",
+        "other visitors cannot interrupt approval",
+        "other visitors cannot interrupt approval",
+        "four observations",
+        "guard dismissed and physical use collider remains",
+        "guard dismissed and physical use collider remains",
+        "guard dismissed and physical use collider remains",
+        "guard dismissed and physical use collider remains",
+        "disguised first entrant crossed",
+        "admitted state settled",
+        "crossing blocks competing travel",
+        "save callback returns",
+        "save is blocked during vote",
+        "four observations",
+        "immediate follow without save or reload",
+        "immediate follow without save or reload",
+        "immediate follow without save or reload",
+        "immediate follow without save or reload",
+        "save callback returns",
+        "whole group checkpoint committed",
+        "whole checkpoint load accepted",
+        "new World plus complete player/barrier restoration",
+        "four observations",
+        "saved admission retained on reload",
+        "saved admission retained on reload",
+        "saved admission retained on reload",
+        "saved admission retained on reload",
+        "follower lacks full costume",
+        "four observations",
+        "teammate without costume crossed and regained control",
+        "teammate without costume crossed and regained control",
+        "teammate without costume crossed and regained control",
+        "whole checkpoint load accepted",
+        "new World plus complete player/barrier restoration",
+        "costume fixture fits inventory",
+        "original item check sees costume",
+        "original dialogue visible",
+        "four observations",
+        "mask alone refused",
+        "costume fixture fits inventory",
+        "original item check sees costume",
+        "original dialogue visible",
+        "four observations",
+        "first entrant still reading approval",
+        "other visitors cannot interrupt approval",
+        "other visitors cannot interrupt approval",
+        "other visitors cannot interrupt approval",
+        "four observations",
+        "guard dismissed and physical use collider remains",
+        "guard dismissed and physical use collider remains",
+        "guard dismissed and physical use collider remains",
+        "guard dismissed and physical use collider remains",
+        "disguised first entrant crossed",
+        "admitted state settled",
+        "save callback returns",
+        "save is blocked during vote",
+        "four observations",
+        "immediate follow without save or reload",
+        "immediate follow without save or reload",
+        "immediate follow without save or reload",
+        "immediate follow without save or reload",
+        "save callback returns",
+        "whole group checkpoint committed",
+        "whole checkpoint load accepted",
+        "new World plus complete player/barrier restoration",
+        "four observations",
+        "saved admission retained on reload",
+        "saved admission retained on reload",
+        "saved admission retained on reload",
+        "saved admission retained on reload",
+        "four observations",
+        "teammate without costume crossed and regained control",
+        "teammate without costume crossed and regained control",
+        "teammate without costume crossed and regained control"
+      ]
+    },
+    {
+      "run": "memories-a",
+      "pass": true,
+      "pck_sha256": "7917e000bd71e740ea2686aaa2f204121d00930f670d310f67b4005f14b9b5e1",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 17,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "dd3170a4aca6e431589fc1d7a6d02bba92c64ee96488cc94f37bbd1db6535976"
+        },
+        "guest": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "685895a8556fcdd0bf77778c8f97827c27de45a5162183fc1dae88271ce36b89"
+        },
+        "guest2": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "d29ef74c26654ff6563940df9eafe4261bfa9acc75267d5e385c5c53ebe86053"
+        },
+        "guest3": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "c0d4ce2bfe09f9162d2ff26f4612af0d23e4d94cdfbc98101d8d4e7f6c1e8f97"
+        }
+      },
+      "markers": [
+        "MATERIAL_FINAL host true"
+      ],
+      "checks_passed": [
+        "tutorial start",
+        "tutorial checkpoint",
+        "timing map loaded",
+        "inside 1 at (-80.99837, -38.87502, -33.19766)",
+        "inside 1112059879 at (-83.01698, -37.79901, -34.98593)",
+        "inside 1624787893 at (-81.4222, -38.87179, -35.33212)",
+        "inside 1430218089 at (-82.6722, -38.87178, -35.33212)",
+        "first offer",
+        "first real client vote",
+        "decline cancels offer",
+        "decline kept door open",
+        "can re-offer",
+        "obsolete vote cannot satisfy new offer",
+        "three real votes, no premature start",
+        "vote retained with stale remote pose, door still open",
+        "door closed once after fresh position and prepare",
+        "door closed and player released"
+      ]
+    },
+    {
+      "run": "room-a",
+      "pass": true,
+      "pck_sha256": "7917e000bd71e740ea2686aaa2f204121d00930f670d310f67b4005f14b9b5e1",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 18,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "bdcdd6198769773ea6f9ac3a23c0a1c00142846b49be099951e938431ae07615"
+        },
+        "guest": {
+          "exit": 0,
+          "checks": 1,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "24bfff3dc0b74682e38937959f3af7c90414112eef3da38ae5a2cd9926eb7a93"
+        },
+        "guest2": {
+          "exit": 0,
+          "checks": 1,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "ccba82fdc5011c65cf5251b009edfb6652ac4074b1f33756069b7c227b50036f"
+        },
+        "guest3": {
+          "exit": 0,
+          "checks": 1,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "ee98cdaba1e476db015e823f3d8615bb03c96a1cd0020f2b14c2a97e729c25f1"
+        }
+      },
+      "markers": [
+        "MATERIAL_FINAL host true"
+      ],
+      "checks_passed": [
+        "tutorial start",
+        "tutorial checkpoint",
+        "timing map loaded",
+        "laptop floor",
+        "inside 1 at (6.1, 0.56, -0.56077)",
+        "inside 543936533 at (6.1, 0.56, -0.56077)",
+        "inside 1522973451 at (6.1, 0.56, -0.56077)",
+        "inside 1583565113 at (6.1, 0.56, -0.56077)",
+        "first offer",
+        "first real client vote",
+        "decline cancels offer",
+        "decline preserved charger",
+        "can re-offer",
+        "obsolete vote cannot satisfy new offer",
+        "three real votes, no premature start",
+        "vote retained with stale remote pose, door still open",
+        "all readers confirmed and page opened without second vote",
+        "single charger consumed after preparation"
+      ]
+    },
+    {
+      "run": "venue-a",
+      "pass": false,
+      "pck_sha256": "7917e000bd71e740ea2686aaa2f204121d00930f670d310f67b4005f14b9b5e1",
+      "members": {
+        "host": {
+          "exit": 2,
+          "checks": 7,
+          "failure": [
+            "MATERIAL_CHECK FAIL host visitor personal direction"
+          ],
+          "script_errors": 0,
+          "log_sha256": "1e96e9f1a268aee85065b7c8c79162c4ad29820e7f4074e5dceff5bb1e476f94"
+        },
+        "guest": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "3457d32f7b1d8490807f3b3decf02d8a948857c78080b7ecc7b799ada953a0d3"
+        },
+        "guest2": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "e118f221100f18c5fa0c9480f7f94bf802e297d2dff9c5a74110717c08aebd73"
+        },
+        "guest3": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "7566d7c069d632d42385b37ba085191d56478d5c3bfd6f05aa79dee010848b41"
+        }
+      },
+      "markers": [
+        "MATERIAL_SAVE slot=2 expected_block=false result=[\"[会馆] 0:00:05  2026-12-26 [普通]\", \"\"]",
+        "VENUE_VISIT [1978342104, true] { 1978342104: { \"ok\": false, \"position\": \"(-0.05, 0.002883, 7.9)\", \"rotation\": \"(0.0, 0.0, 0.0)\" } }",
+        "MATERIAL_FINAL host false"
+      ]
+    },
+    {
+      "run": "source-b",
+      "pass": true,
+      "pck_sha256": "e253a23114c712ac19ed02d2e7df29afe7303f2ce8879c1ffc6e2e07d185b523",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "e456ce6c62758935e89e2073d0a5582de2696c895cc4ac956152995f5765152e"
+        }
+      },
+      "markers": [
+        "COOP_SOURCE_AUDIT RESULT {\"accepted\":319,\"rejected\":[]}"
+      ]
+    },
+    {
+      "run": "drop-b",
+      "pass": true,
+      "pck_sha256": "e253a23114c712ac19ed02d2e7df29afe7303f2ce8879c1ffc6e2e07d185b523",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 25,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "362d42d857e97b44cca33fdd6dfa1e192f1f2490e0c4378fd669fd399736f45b"
+        },
+        "guest": {
+          "exit": 0,
+          "checks": 3,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "f218f74e37d575e3614d455d9733e1c42e6929d962e190b64b60400744ae7b36"
+        },
+        "guest2": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "9df61ac2cf3e435161da97cd83c26f68af61b09824ac312948e4461eb7c24b39"
+        },
+        "guest3": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "a2c21bba174bbe26d966e28b42ef38745e51016a88574ee0d001a0266e05fac4"
+        }
+      },
+      "markers": [
+        "MATERIAL_SAVE slot=2 expected_block=false result=[\"[屠宰场第三层] 0:00:03  2026-12-26 [普通]\", \"\"]",
+        "MATERIAL_SAVE slot=2 expected_block=false result=[\"[屠宰场第三层] 0:00:04  2026-12-26 [普通]\", \"\"]",
+        "MATERIAL_FINAL host true"
+      ],
+      "checks_passed": [
+        "tutorial start",
+        "tutorial checkpoint",
+        "original guard map",
+        "equipment sync settled",
+        "save callback returns",
+        "whole group checkpoint committed",
+        "save callback returns",
+        "whole group checkpoint committed",
+        "guest holds conversation",
+        "disconnect released guard lock",
+        "unread approval did not admit team",
+        "costume fixture fits inventory",
+        "original item check sees costume",
+        "original dialogue visible",
+        "host can speak after disconnect, mask alone still refused",
+        "same profile back for checkpoint",
+        "whole checkpoint load accepted",
+        "new World plus complete player/barrier restoration",
+        "same identity new connection",
+        "four observations",
+        "all peers see reopened passage after recovery",
+        "all peers see reopened passage after recovery",
+        "all peers see reopened passage after recovery",
+        "all peers see reopened passage after recovery",
+        "returning visitor can complete original approval"
+      ]
+    },
+    {
+      "run": "venue-b",
+      "pass": false,
+      "pck_sha256": "e253a23114c712ac19ed02d2e7df29afe7303f2ce8879c1ffc6e2e07d185b523",
+      "members": {
+        "host": {
+          "exit": 2,
+          "checks": 7,
+          "failure": [
+            "MATERIAL_CHECK FAIL host visitor personal direction"
+          ],
+          "script_errors": 0,
+          "log_sha256": "3093df34a8e38c34fb0e580fbbf6ed333b139c4e9a761a9036b5608fd9603d14"
+        },
+        "guest": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "8213634b89a56a08282bbe33a2aef56d92c0417a4369564ec89eae5e93398a79",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman"
+          ]
+        },
+        "guest2": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "648ddb19fa047da62bcaf5c1ceffb0accf822b1f53596beae3ce6a30f49f7c5a"
+        },
+        "guest3": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "96697cb8bf468e90c70e513ce89d50e548faab7a5e410c7eb194a0c7f9e54f22"
+        }
+      },
+      "markers": [
+        "MATERIAL_SAVE slot=2 expected_block=false result=[\"[会馆] 0:00:05  2026-12-26 [普通]\", \"\"]",
+        "VENUE_VISIT [1847014216, true] { 1847014216: { \"ok\": false, \"position\": \"(-0.05, 0.002883, 7.9)\", \"rotation\": \"(0.0, 0.0, 0.0)\" } }",
+        "MATERIAL_FINAL host false"
+      ]
+    },
+    {
+      "run": "source-c",
+      "pass": true,
+      "pck_sha256": "a4ad5549a5ccadc80b6049c07dcec22ac08ea98e38f4d3419922787ca353f492",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "d7a3c1874b7fee6eec7cae2f7f0a4bec808f20a12ff10e7136b16cf20caa7142"
+        }
+      },
+      "markers": [
+        "COOP_SOURCE_AUDIT RESULT {\"accepted\":319,\"rejected\":[]}"
+      ]
+    },
+    {
+      "run": "venue-c",
+      "pass": false,
+      "pck_sha256": "a4ad5549a5ccadc80b6049c07dcec22ac08ea98e38f4d3419922787ca353f492",
+      "members": {
+        "host": {
+          "exit": 2,
+          "checks": 23,
+          "failure": [
+            "MATERIAL_CHECK FAIL host visitor personal direction"
+          ],
+          "script_errors": 0,
+          "log_sha256": "c5bb04c5c58a361122842cb5968b5df5ac7c0d056900a52cd6eecb5d15589117",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman",
+            "VENUE_SIDE from=(-0.05, 0.002883, 5.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman",
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, 0.0, 0.0) servant=doorman"
+          ]
+        },
+        "guest": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "7ecfec8b9f345d2ad9aa41dbe9d97ccda5278771c1a5db1245815b7639d0bf53",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman",
+            "VENUE_SIDE from=(-0.05, 0.002883, 5.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman"
+          ]
+        },
+        "guest2": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "199167ba05b4e2b8a7347a5b397e8c11636c89a91c893aa7c334f76400eb39ba",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman"
+          ]
+        },
+        "guest3": {
+          "exit": 2,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "fce796895d19cf7a788355cc4a874e61479c7ea736f7ac6a61391b52c0ec699d",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman"
+          ]
+        }
+      },
+      "markers": [
+        "MATERIAL_SAVE slot=2 expected_block=false result=[\"[会馆] 0:00:05  2026-12-26 [普通]\", \"\"]",
+        "VENUE_VISIT [923910461, true] { 923910461: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 5.9)\", \"rotation\": \"(0.0, -180.0, 0.0)\" } }",
+        "VENUE_VISIT [1, true] { 1: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 5.9)\", \"rotation\": \"(0.0, -180.0, 0.0)\" } }",
+        "MATERIAL_SAVE slot=3 expected_block=false result=[\"[会馆] 0:00:10  2026-12-26 [普通]\", \"\"]",
+        "VENUE_VISIT [725500557, true] { 725500557: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 5.9)\", \"rotation\": \"(0.0, -180.0, 0.0)\" } }",
+        "VENUE_VISIT [923910461, false] { 923910461: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 7.9)\", \"rotation\": \"(0.0, 0.0, 0.0)\" } }",
+        "VENUE_VISIT [297332258, true] { 297332258: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 5.9)\", \"rotation\": \"(0.0, -180.0, 0.0)\" } }",
+        "VENUE_VISIT [1, false] { 1: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 7.9)\", \"rotation\": \"(0.0, 0.0, 0.0)\" } }",
+        "VENUE_VISIT [1, true, true] { 1: { \"ok\": false, \"position\": \"(-0.05, 0.002883, 7.9)\", \"rotation\": \"(0.0, 0.0, 0.0)\" } }",
+        "MATERIAL_FINAL host false"
+      ]
+    },
+    {
+      "run": "source-d",
+      "pass": true,
+      "pck_sha256": "461f72c01d15fb2ae079102c6d045194aa2eb428b5070c1f52d304d8106301c8",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "0422ea0c5ca93787be98f8389b5825d645dfcef07c06d2622d7c70194c81a149"
+        }
+      },
+      "markers": [
+        "COOP_SOURCE_AUDIT RESULT {\"accepted\":319,\"rejected\":[]}"
+      ]
+    },
+    {
+      "run": "venue-d",
+      "pass": true,
+      "pck_sha256": "461f72c01d15fb2ae079102c6d045194aa2eb428b5070c1f52d304d8106301c8",
+      "members": {
+        "host": {
+          "exit": 0,
+          "checks": 25,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "37f7bf64a3d78548441d43bedff860a9ffecf34c4b6ed7115a92f553b9a13e60",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman",
+            "VENUE_SIDE from=(-0.05, 0.002883, 5.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman",
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, 0.0, 0.0) servant=doorman"
+          ]
+        },
+        "guest": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "0564827d71deffd11c15ded2b4270c5811c32cfd3efe906cf9f83ab4217ece5a",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman",
+            "VENUE_SIDE from=(-0.05, 0.002883, 5.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman"
+          ]
+        },
+        "guest2": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "845360f89983e6354b4e3e506a36d90e29b1235b9dc244db3cb77850c13716fb",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman"
+          ]
+        },
+        "guest3": {
+          "exit": 0,
+          "checks": 0,
+          "failure": [],
+          "script_errors": 0,
+          "log_sha256": "106acb730b006885e52528783ecb95d5e88dccec37231cd515ea5bb640f9ba1f",
+          "approach": [
+            "VENUE_SIDE from=(-0.05, 0.002883, 7.9) enter=(-0.05, 0.147414, 5.9) exit=(-0.05, 0.147414, 7.9) rot=(0.0, -180.0, 0.0) servant=doorman"
+          ]
+        }
+      },
+      "markers": [
+        "MATERIAL_SAVE slot=2 expected_block=false result=[\"[会馆] 0:00:05  2026-12-26 [普通]\", \"\"]",
+        "VENUE_VISIT [2092419464, true] { 2092419464: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 5.9)\", \"rotation\": \"(0.0, -180.0, 0.0)\" } }",
+        "VENUE_VISIT [1, true] { 1: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 5.9)\", \"rotation\": \"(0.0, -180.0, 0.0)\" } }",
+        "MATERIAL_SAVE slot=3 expected_block=false result=[\"[会馆] 0:00:10  2026-12-26 [普通]\", \"\"]",
+        "VENUE_VISIT [543135908, true] { 543135908: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 5.9)\", \"rotation\": \"(0.0, -180.0, 0.0)\" } }",
+        "VENUE_VISIT [2092419464, false] { 2092419464: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 7.9)\", \"rotation\": \"(0.0, 0.0, 0.0)\" } }",
+        "VENUE_VISIT [1987355360, true] { 1987355360: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 5.9)\", \"rotation\": \"(0.0, -180.0, 0.0)\" } }",
+        "VENUE_VISIT [1, false] { 1: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 7.9)\", \"rotation\": \"(0.0, 0.0, 0.0)\" } }",
+        "VENUE_VISIT [1, true, true] { 1: { \"ok\": true, \"position\": \"(-0.05, 0.002883, 7.9)\", \"rotation\": \"(0.0, 0.0, 0.0)\" } }",
+        "MATERIAL_FINAL host true"
+      ],
+      "checks_passed": [
+        "tutorial start",
+        "tutorial checkpoint",
+        "timing map loaded",
+        "invitation fixture",
+        "save callback returns",
+        "whole group checkpoint committed",
+        "visitor finished",
+        "visitor personal direction",
+        "visitor finished",
+        "visitor personal direction",
+        "save callback returns",
+        "whole group checkpoint committed",
+        "whole checkpoint load accepted",
+        "new World plus complete player/barrier restoration",
+        "visitor finished",
+        "visitor personal direction",
+        "visitor finished",
+        "visitor personal direction",
+        "visitor finished",
+        "visitor personal direction",
+        "visitor finished",
+        "visitor personal direction",
+        "contraband equipped before visit",
+        "visitor finished",
+        "visitor personal direction"
+      ]
+    }
+  ],
+  "notes": {
+    "gate-a": "First visitor switched between host and guest. Dialogue contention, repeated use, attempted save during traversal, immediate and staggered restored following.",
+    "drop-b": "Reader ENet disconnect during actual approval text. Host could talk again, reader restored from checkpoint with new peer ID.",
+    "memories-a": "Decline, retry, old epoch ignored, delayed pose, unanimous prepare and closure.",
+    "room-a": "Decline preserved charger, then stale pose race resolved and single charger consumed.",
+    "venue-a": "Initial side probe inconclusive due to placement.",
+    "venue-b": "Authored outside marker z=7.9, doorman yaw -180. First visitor received the exit dialogue and stayed outside.",
+    "venue-c": "Six correct crossings. Armed refusal probe failed after driver started advancing with empty HUD messages.",
+    "venue-d": "Driver waited for populated HUD and original choice mode. Four admissions, two returns, one armed refusal. Same product as C."
+  }
+}

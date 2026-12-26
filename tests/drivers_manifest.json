@@ -1,7 +1,7 @@
 {
   "version": "G-26898169-exact-private-resources",
   "files": {
-    "scripts/coop/butcher_passage_case.gd": "512256241343be876b61600d07c0b070e650e2fb13dbe4e703b2bc17345482b1",
+    "scripts/coop/butcher_passage_case.gd": "1babbd7778fa27216aa5c557783f3d176b2183ddd53e5c94f7667a8e431616f2",
     "scripts/coop/rune_award_case.gd": "433c3b28303c983da040956cabb2c6831887b58f5afa66577d74de2b5caeae05",
     "scripts/coop/equipment_gift_case.gd": "b541fbd9bffdab8d56f1a62c9c83bf5cc2785558731e9360e35dd5c39aca87a6",
     "scripts/coop/effigy_award_case.gd": "a14b32618aa7d0b962c5c57d18245c3dc58f46609e0da79c83441926a524c6be",

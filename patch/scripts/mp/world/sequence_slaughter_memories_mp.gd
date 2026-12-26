@@ -272,8 +272,10 @@ func _host_vote(peer: int, epoch: int, agree: bool) -> void:
 	if not agree:
 		_host_cancel("declined")
 		return
-	if preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) or _inside(_actor(peer)):
-		_votes[peer] = true
+	# Reliable consent may arrive before the next position sample. Keep it
+	# only for this offer. _maybe_prepare still requires everyone inside,
+	# and every participant checks their own position again in _prepare.
+	_votes[peer] = true
 	_maybe_prepare()
 
 func _maybe_prepare() -> void:

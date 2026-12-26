@@ -282,15 +282,22 @@ func _host_vote(peer: int, epoch: String, next_stage: int, agree: bool, has_item
 		if _stage == 0: _publish("_cancel", [_epoch])
 		else: _publish("_recover", [_epoch])
 		return
-	if _stage == 0 and not preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) and not _inside(_actor(peer)): return
 	_votes[peer] = true
 	_offers[peer] = has_item and preload("res://scripts/coop/presentation_view.gd").living_actor(_session(),peer)
-	if _votes.size() != _members.size(): return
+	_try_prepare_votes()
+
+func _try_prepare_votes() -> void:
+	if _mode != "voting" or _votes.size() != _members.size(): return
+	# Confirmation and movement travel independently. Retain the vote, but
+	# require fresh room occupancy before freezing anyone or choosing a donor.
+	if _stage == 0:
+		for peer in _members:
+			if not preload("res://scripts/coop/presentation_view.gd").peer_dead(_session(),peer) and not _inside(_actor(peer)): return
 	if _blocked(): _publish("_cancel", [_epoch]) if _stage == 0 else _publish("_recover", [_epoch]); return
 	if _stage == 0:
 		_donor = 0
 		for id in _members:
-			if _offers.get(id, false): _donor = id; break
+			if _offers.get(id, false) and preload("res://scripts/coop/presentation_view.gd").living_actor(_session(),id): _donor = id; break
 		if _donor == 0 and not _laptop()._powered:
 			_publish("_cancel", [_epoch])
 			_notice("missing")
@@ -535,6 +542,7 @@ func _process(delta: float) -> void:
 		_publish("_recover", [_epoch])
 		return
 	_check_deadline(Time.get_ticks_msec())
+	if _stage == 0 and _mode == "voting": _try_prepare_votes()
 	if _finish_requested and _stage == 4 and _mode == "playing" and _end_is_real():
 		_finish_requested = false
 		_next_stage = 5

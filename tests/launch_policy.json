@@ -6,7 +6,7 @@
   "allowed_production_sources": {
     "scripts/coop/effigy_achievements.gd": "56b1a46eea3537bee23d4f6dcdddec80b31ead635d58102d0b3821786bca6a85",
     "scripts/coop/rune_achievements.gd": "9d364c6bb632b20a4fe20ade6a7dfb47f4c9c1e46944847548e0eb35de355832",
-    "scripts/mp/world/butcher_passage_button.gd": "db7637f9db88c2a07a6c14ba5810098e311a8b92f552c4d8508eaf1b2236554a",
+    "scripts/mp/world/butcher_passage_button.gd": "99038375c7264da4717a00b574c7afd774895bb03a8bd74a427acf5d860c9cb4",
     "project.godot": "510ddc84a8f3496d4a5183cb3a78dc6fec6be2bccc17bc743d1a038a8235ef4b",
     "scripts/clock.gd": "3528bf3b806aeb64b55f79e12aab3039b91df414894a71bc002e3956c10693f8",
     "scripts/door_teleport.gd": "a884ed62c4730fa0147117ea45c3312e027d75af9ef21b760b89b6c8368b9ebc",
@@ -65,7 +65,7 @@
     "scripts/coop/reward_sacrifice.gd": "ceb69e06942f386bccdc603beba843b9af950382c971ae64292f645734f1814c",
     "scripts/coop/reward_sources.gd": "8d4ae035ba060c6baaabbf8ea00d3fa9213e0bd791da6b79194ff0ed985065ac",
     "scripts/coop/reward_transaction.gd": "f0d8d0990d40304175af41854f6f5df339454db139d61b0727ec3e2f431b009e",
-    "scripts/coop/room_sequence.gd": "dbb31f8b989e4b018eaebf0583e671a6bc2aa6e2cf782ff8c35df1dbb6b6b28f",
+    "scripts/coop/room_sequence.gd": "de54994fdf3471670b6826fca042bf5b818bb6f16d89052ffc62e4f825f9b440",
     "scripts/coop/rope_consumption.gd": "283b45429139241c55358fbd378da3142b30904b795be61f9e45aeb943d5d9c8",
     "scripts/coop/scene_barrier.gd": "a33dc51b2848eeaebf98b9af50952bd27f794ba36194fa8298e1d6953a74791f",
     "scripts/coop/shop_hud.gd": "b14fc0a69d36ceefa12bc26491e73f6675ee09c4a8bed5838f8d7e5374cb6e97",
@@ -182,7 +182,7 @@
     "scripts/mp/world/event_spawn_mp.gd": "136540ab270efd36767d2458425e03121b5e77a0e696bd78cbb58270e4b6f251",
     "scripts/mp/world/garden_corpse_interact_mp.gd": "e746932aa62dd82ae47164a27945b9eba08847efc75a11aac5fe82d21ba6d6dc",
     "scripts/mp/world/masked_fear_mp.gd": "f504e1fb319e56a56b0b9b65ac03365a15a987726e591e2b2ec7474229eae213",
-    "scripts/mp/world/masked_servant_mp.gd": "7d9c767bb63130a8b6b7f1842e91d1bedac3564298e36344bc0c6f9cb6b4b11b",
+    "scripts/mp/world/masked_servant_mp.gd": "6a2afe8e61ea4d3c6f92b85cd16f273ff6888c0a7efefc43cc8cf32faf90524d",
     "scripts/mp/world/masked_sorrow_mp.gd": "b362def6c0fd4904cbbecbb6af0d3218ae82cf01da04eae3e9d7175033d37e81",
     "scripts/mp/world/net_pickups.gd": "4c0941155729b406957c5a49837160a00448b2685c19dedcca5c361fa0009233",
     "scripts/mp/world/net_world_state.gd": "459be04fa2af6f1d02e7789e4e24a534df6b4c837705f2c8681a916412bb9fa9",
@@ -207,7 +207,7 @@
     "scripts/mp/world/sequence_abyss_truth_mp.gd": "c5232be31305c24b307d3109b642257306a5280e95056abb163e49d917e8a97e",
     "scripts/mp/world/sequence_blame_mp.gd": "13f10f027f4838edf5fd666933532c9f2c062bbdb7ad24a33176a3359dbb9a77",
     "scripts/mp/world/sequence_chapel_mp.gd": "0656f4aab5b8a58137ce803a6a63fa0a235192eb21441e0ce86473a86a00fd54",
-    "scripts/mp/world/sequence_slaughter_memories_mp.gd": "df4cc29482506a2304fbb1a07c3d7299cb82bb633b14fb8dc657f3e5ba5257a8",
+    "scripts/mp/world/sequence_slaughter_memories_mp.gd": "f60fe1c0791a308fa6194b333fbdc05780d2117b2c98d804a6a24fbfdee416c9",
     "scripts/mp/world/sewer2a_camera_adapter.gd": "5259af2860fc8a20ec11a912293e2ce6e750d8677f995874d04f110c0cd00213",
     "scripts/mp/world/stasis_trap_coop.gd": "e768bbcd397b6a6fb5a574c2c475099c40634a2952560242af7927e512e36927",
     "scripts/mp/world/transformation_circle_mp.gd": "7e0e7d9746a94cadac23da6d222b076ca85a7ceeda4537166b8fd05ffd5a5e78",
@@ -4124,6 +4124,26 @@
     "route-fresh-27614065": {
       "game_build": "27614065",
       "spec_sha256": "ad33277a58af26123bcd520858d9b6f94b279f7f0834135b06479fde44440850"
+    },
+    "timing-gate-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "aff860a73a01de2b0dc7922a80c58328491091e0323727214733f0e48070c6be"
+    },
+    "timing-memories-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "560152a406f5de426aaad4ec1bf757e1d3603d5413663c5b081ea3504e081e0d"
+    },
+    "timing-room-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "eb3b362ec9c3cac057b10b50424839a2fc80caba8aa70eb5adf994f6ef4ab99c"
+    },
+    "timing-venue-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "a6039bd369d2e8d433f348fffd56209f052a8baa3dd929a0944d2a41717ed6df"
+    },
+    "timing-drop-four-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "9853b94ed31489cbe3af4bae78545a343a431d9552f41c79434ca014cfa92131"
     }
   }
 }

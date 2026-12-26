@@ -1,0 +1,155 @@
+{
+  "version": "1.0.20",
+  "game_build": "27614065",
+  "base": "f30199822d26394d66484379c2384c0644b95862",
+  "issues": [
+    "医护服快捷用药在倒地后仍消耗止痛药并回 30 HP。死亡停止未完成的用药和收枪动作，检查当前装备、口袋绑定和背包药品。只取消尚未结算的使用。",
+    "绘制盐阵后在效果生效前倒地仍回 50 HP 并弹窗。保留已经付款的图案，作废倒地前尚未生效的个人奖励和消息。擦除提示同样检查动作是否仍有效。"
+  ],
+  "baseline": {
+    "result_sha256": "e925341b0d80e97a8668820615295e2953effe62feb631a65c1608b355d687af",
+    "samples": {
+      "guest": "KIT_SAMPLE pocket dead=true hp=30.0 medicine=0 powder=1 reading=false holding=false",
+      "guest2": "KIT_SAMPLE living dead=false hp=70.0 medicine=0 powder=1 reading=false holding=false",
+      "guest3": "KIT_SAMPLE salt dead=true hp=50.0 medicine=1 powder=0 reading=true holding=false",
+      "host": "KIT_SAMPLE pocket dead=true hp=30.0 medicine=0 powder=1 reading=false holding=false"
+    }
+  },
+  "after": {
+    "guest": "KIT_SAMPLE armed dead=true hp=0.0 medicine=1 powder=1 reading=false holding=false",
+    "guest2": "KIT_SAMPLE living dead=false hp=70.0 medicine=0 powder=1 reading=false holding=false",
+    "guest3": "KIT_SAMPLE salt dead=true hp=0.0 medicine=1 powder=0 reading=false holding=false",
+    "host": "KIT_SAMPLE pocket dead=true hp=0.0 medicine=1 powder=1 reading=false holding=false"
+  },
+  "cases": [
+    {
+      "label": "interrupted-actions-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 43,
+      "result_sha256": "4cd71e188fac5d75ebb2dbe852d152f209541dab1bb971f4a16f4a6704ee7c70"
+    },
+    {
+      "label": "equipment-gifts-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 75,
+      "result_sha256": "0fdcf272b1338ebbb91d20a9ebd325785df3545d7377dee58cf0d609755e5eca"
+    },
+    {
+      "label": "npc-shops-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 219,
+      "result_sha256": "1af107866de59016664a3f88b440a41e41552bb6f27577ecc50c4976c650d1b4"
+    },
+    {
+      "label": "boss-bars-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 695,
+      "result_sha256": "76f1101016217e37714aefd9c33008fd09e0b6f55c97962afd26477ec6ced7a4"
+    },
+    {
+      "label": "elixir-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 18,
+      "result_sha256": "4276eb05c7373cd0ce6cf44e77f749cf8e4f081d6189b333d97c6c226a81724c"
+    },
+    {
+      "label": "elixir-cold-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 3,
+      "result_sha256": "0f176f1cf1d35fc7af73e1ff107052bb01f4dbff222fa265fecb592c5de2ec80"
+    },
+    {
+      "label": "circle-selection-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 95,
+      "result_sha256": "52122b1ecfc185f258e32c0203c6f73c3f7fece7249b55f0384d578285cb494b"
+    },
+    {
+      "label": "circle-selection-cold-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 29,
+      "result_sha256": "ac92a407f83ca258eb309ba73e2762171067269e0ddd89d8fdea0b03d437255a"
+    },
+    {
+      "label": "circle-race-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 73,
+      "result_sha256": "973038c2e8020d9f31577c9f35ddc5b59da5a4b7fa3a90fbae8cd353552be2f3"
+    },
+    {
+      "label": "lobby-four-27614065",
+      "passed": true,
+      "processes": 5,
+      "checks": 1042,
+      "result_sha256": "72bc4ffd398acfba43e37c46f2d61d29c466c4614bf25a9c5ebc52095b9f81ab"
+    },
+    {
+      "label": "altar-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 97,
+      "result_sha256": "cded9c8b65dba25cfdaace6fe0cc40f35ba0bfb69d18f1527319b8afb8e3be84"
+    },
+    {
+      "label": "previous-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 76,
+      "result_sha256": "392736c369c32c15574e0bfa4a0701e15af7415fbe0e1e0951e3e4e176c5f9da"
+    },
+    {
+      "label": "source-27614065",
+      "passed": true,
+      "processes": 1,
+      "checks": 0,
+      "result_sha256": "9f2d43a63c1fe3f9e7f89d7b6911339d835eacc87793fb24caa55770be4ee070"
+    }
+  ],
+  "compiled_scripts": 319,
+  "production_files": 218,
+  "test_pck_sha256": {
+    "b": "bca41feece91f56c7d9ebaf31f8a72cbb528155f03d6f556f3c230fbf967ddda",
+    "c": "ea881f19eec4b4e8cc72a12c5701a1894e77e1823c7a1bbda464db6d61ac498f"
+  },
+  "shop_check": {
+    "first_result_sha256": "7fa0943c5dbadf78827ff110c4aec43d49244da67bc2b597977cbb7e9e70ab37",
+    "observation": "B 版成交当帧读界面数量，接待员皇冠检测为 0。C 保持产品一致，实物 1、当帧界面 0、刷新后 1，三名队友均为 0。七类商店核验通过，未改商店产品逻辑。"
+  },
+  "caveats": [
+    "原引擎本机 ENet 静音无窗口。指定暗室、位置、装备、生命与死亡回调。复现时两人均在掏药时倒地，修复后客机改用手枪收枪阶段，房主依旧掏药。盐阵由另一客机绘制，第四人正常用药。",
+    "Boss 测实际血条控件和受控命中，未刷完整战斗和难度。法阵其他图案复用同一保护，但未逐一打断。未实测跨机 Steam、真人画面或完整剧情。安装与旧执行器升级使用隔离目录和本地模拟下载源。"
+  ],
+  "from_release": "coop-v1.0.19",
+  "bridge": {
+    "install": {
+      "checks": 22,
+      "passed": true,
+      "sha256": "5e92eb73331f2c77e3b6fa276835804f0fc62810ddb5148dd65708ac29c6ab9c"
+    },
+    "upgrade": {
+      "checks": 24,
+      "passed": true,
+      "sha256": "b0bd345c170d16df05ffa01a30a2a3777a6b0c8b46db25fb42ae56aa4d3890f3"
+    }
+  },
+  "save_archive_sha256": "ccfb855b2e37d9be404eea9f9bc834ce20b7dbd474b39dd3635fbd84b5ef7b0c",
+  "assets": {
+    "compatibility.json": {
+      "sha256": "9a8de2c54c1f1eacc8839a7ad6fae859ffb78657036836c10ccc4c4e1fe1a9bd",
+      "size": 177
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "sha256": "ad24ee848673878dbbbf8c7f64b9c9f6ab56e37cbd4b5180605377d44aa6167c",
+      "size": 1647105
+    }
+  }
+}

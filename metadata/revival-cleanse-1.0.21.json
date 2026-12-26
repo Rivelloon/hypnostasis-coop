@@ -1,0 +1,66 @@
+{
+  "version": "1.0.21",
+  "game_build": "27614065",
+  "cases": {
+    "source": {
+      "pass_all": true,
+      "sha256": "47e1494971a249a951d8b70dee8d448c67709c7b80957f0d6219e58fc5ab8e66",
+      "checks": 0
+    },
+    "revival-cleanse-four": {
+      "pass_all": true,
+      "sha256": "8386c6e0b0f7d1757afccbeff59ef6dfee285746c50b8495efd2d2ea90dce400",
+      "checks": 112
+    },
+    "altar-four": {
+      "pass_all": true,
+      "sha256": "2f4e65057e09f23418da9cb8e4c146be855cd2c45e954bd126bca875fb584764",
+      "checks": 97
+    },
+    "previous-four": {
+      "pass_all": true,
+      "sha256": "f6e5ad31de81325783a2434d2357046c4a8dd5b94382a9f40acda4cb91cb42ff",
+      "checks": 76
+    },
+    "interrupted-actions-four": {
+      "pass_all": true,
+      "sha256": "9c8a803c3967e4e6287a3760eec8ac19ef02baea917bd9996bf4b739648ddfe1",
+      "checks": 43
+    },
+    "install": {
+      "pass_all": true,
+      "sha256": "b2d07522d62497d13a4bdfdde82a65a1951468248ea31601960e00d976280077",
+      "checks": 22
+    },
+    "upgrade": {
+      "pass_all": true,
+      "sha256": "9c75aead534c7f29bd97203b2483996af8a6a7a67da3147a38031a2e1e70a8e6",
+      "checks": 24
+    }
+  },
+  "compiled": 319,
+  "production_sources": 218,
+  "samples": [
+    "REVIVAL_EFFECTS blocked ailments=10 hp=0.0/75 stamina_cap=75 sanity=67 lock=30.0 slow=0.3 boosts=true/true",
+    "REVIVAL_EFFECTS 10 ailments=0 hp=10.0/100 stamina_cap=100 sanity=67 lock=-1.25 slow=1.0 boosts=true/true",
+    "REVIVAL_EFFECTS untouched ailments=2 hp=73.0/75 stamina_cap=100 sanity=100 lock=-27.3364603333341 slow=1.0 boosts=false/false",
+    "REVIVAL_EFFECTS untouched ailments=2 hp=73.0/75 stamina_cap=100 sanity=100 lock=-26.7098763333341 slow=1.0 boosts=false/false",
+    "REVIVAL_EFFECTS blocked ailments=10 hp=0.0/82 stamina_cap=75 sanity=67 lock=30.0 slow=0.3 boosts=true/true",
+    "REVIVAL_EFFECTS 55 ailments=0 hp=55.0/110 stamina_cap=100 sanity=67 lock=-3.19987199999999 slow=1.0 boosts=true/true",
+    "REVIVAL_EFFECTS 55 ailments=0 hp=55.0/110 stamina_cap=100 sanity=67 lock=-2.57076066666667 slow=1.0 boosts=true/true",
+    "REVIVAL_EFFECTS 10 ailments=0 hp=10.0/100 stamina_cap=100 sanity=67 lock=-1.25 slow=1.0 boosts=true/true",
+    "REVIVAL_EFFECTS blocked ailments=10 hp=0.0/75 stamina_cap=75 sanity=67 lock=30.0 slow=0.3 boosts=true/true",
+    "REVIVAL_EFFECTS 50 ailments=0 hp=50.0/100 stamina_cap=100 sanity=67 lock=-3.21653733333333 slow=1.0 boosts=true/true",
+    "REVIVAL_EFFECTS 50 ailments=0 hp=50.0/100 stamina_cap=100 sanity=67 lock=-2.58680433333333 slow=1.0 boosts=true/true"
+  ],
+  "backup_sha256": "7939937b41e86b581f40fa02c15e41c35f13e27ac5b915d5beac5405941321ab",
+  "assets": {
+    "compatibility.json": "8b1d825293243cd18365706bbd91849cd5138b0bd9c98d5b12ed41e3537d772b",
+    "Hypnostasis-Coop-Steam-Windows.zip": "5087d92c649e1c09c3dcf5c1a80ef092f9a3e966c2c20abcbdac2d3be087ec29"
+  },
+  "scope": [
+    "本机四端隔离存档，指定暗室、站位、施加十种异常与减速、用药增益及死亡。使用实际纱布救援与法阵界面，缩短一人死亡倒计时。",
+    "救援取消及法阵写入失败不清除。纱布互救10 HP，法阵复活50/100和55/110，重复读档仍一致。另一个存活队友保留两项负面状态。",
+    "旧档副本与倒地用药回归通过。升级使用1.0.20执行器和本地模拟下载源，未进行跨机Steam。"
+  ]
+}

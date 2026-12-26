@@ -1,0 +1,58 @@
+{
+  "label": "revival-cleanse-four-27614065",
+  "scope": "Four local peers. Original dark-room circle and rescue coordinator. Declared gear-free status applications, placement, upgrade, death, accelerated final death clock and failed write. Verify both rescue directions, cancellation, altar load and repeat restore.",
+  "port": 27111,
+  "timeout": 450,
+  "mute_audio": true,
+  "args": [
+    "--altar-case=cleanse",
+    "--altar-players=4",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "altar-downed-26923420-a-0",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "altar-downed-26923420-a-1",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "altar-downed-26923420-a-2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "altar-downed-26923420-a-3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "RECOVERY_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/party_recovery_closure.gd",
+    "scripts/coop/recovery_fault_rescue.gd",
+    "scripts/coop/recovery_fault_saves.gd",
+    "scripts/coop/altar_revival_case.gd"
+  ]
+}

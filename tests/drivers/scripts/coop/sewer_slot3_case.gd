@@ -101,12 +101,12 @@ func run() -> void:
 			"position": live.position.distance_to(point) < 0.55,
 			"identity": live.identity == pid,
 			"inventory_and_storage": same_data(item_rows(live.files), item_rows(expected.files)),
-			"narrative": same_data(live.narrative, expected.narrative),
-			"campaign_story": same_data(live.story, body.narrative_campaign),
+			"narrative": same_data(live.narrative, expected_journal(expected.narrative, false)),
+			"campaign_story": same_data(live.story, expected_journal(body.narrative_campaign, true)),
 			"player_story": same_data(live.player_story, story_flags(expected.player)),
 			"wallet_balance": live.balance == body.team_wallet.balance,
 			"personal_receipts": same_data(live.receipts, expected.wallet_receipts),
-			"host_wallet": peer != 1 or same_data(live.wallet, body.team_wallet)
+			"host_wallet": peer != 1 or same_data(live.wallet, expected_wallet(body))
 		}
 		print("SLOT3_CHECK ", "host" if peer == 1 else "guest", " ", JSON.stringify(matched), " hp=", live.health, " position=", live.position, " expected=", point)
 		var role := "host" if peer == 1 else "guest"
@@ -136,6 +136,28 @@ func same_data(a: Variant, b: Variant) -> bool:
 	# returns floats. Compare the two through the same JSON representation.
 	return JSON.parse_string(JSON.stringify(a)) == JSON.parse_string(JSON.stringify(b))
 
+# Legacy saves lack the empty tutorial ledger, pocket and per-player wallet fields.
+# Compare the full migrated values, including the identity set and every receipt.
+func expected_journal(old: Dictionary, campaign: bool) -> Dictionary:
+	var result := old.duplicate(true)
+	if not result.has("tutorials"):
+		result["tutorials"] = {} if campaign else {"lessons": {}, "seen": {}}
+	return result
+
+func expected_wallet(body: Dictionary) -> Dictionary:
+	var result: Dictionary = body.team_wallet.duplicate(true)
+	if int(result.version) == 1:
+		result.version = 2
+		result.opening_balance = 0
+		result.scarab_opening = 0
+		result.stocks = {}
+		result.balances = {}
+		result.scarabs = {}
+		for pid in body.players:
+			result.balances[pid] = result.balance
+			result.scarabs[pid] = 0
+	return result
+
 func item_rows(files: Dictionary) -> Dictionary:
 	var result := {}
 	for name in files:
@@ -144,6 +166,7 @@ func item_rows(files: Dictionary) -> Dictionary:
 			var row: Dictionary = JSON.parse_string(line)
 			# The stock loader generates fresh object IDs for equipped items.
 			row.erase("uuid")
+			if not row.has("pocket_item"): row["pocket_item"] = ""
 			rows.append(row)
 		result[name] = rows
 	return result
@@ -265,7 +288,7 @@ func save_arrival(expected_scene: String, source_checkpoint: Dictionary = {}) ->
 		stop_case.rpc("FAIL_C_CHECKPOINT")
 		return
 	if not source_checkpoint.is_empty():
-		if not same_data(saved.team_wallet, source_checkpoint.team_wallet):
+		if not same_data(saved.team_wallet, expected_wallet(source_checkpoint)):
 			stop_case.rpc("FAIL_DOOR_CHANGED_WALLET")
 			return
 		for pid in source_checkpoint.players:

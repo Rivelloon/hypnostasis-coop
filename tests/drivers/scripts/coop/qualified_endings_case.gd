@@ -43,13 +43,20 @@ func run() -> void:
 	var snapshot=saves()._read_body(slot)
 	var ok=not snapshot.is_empty() and saves().load_slot(slot)
 	if ok: ok=await until(func():return ready(snapshot.scene) and not saves().loading(),90)
-	if ok and start=="fork_quit":
+	if ok and start in ["fork_quit","fork_direct"]:
 		var fork_hash=FileAccess.get_sha256(saves().mp_path(slot))
 		ok=await together("fork_ready") and await checkpoint("quit_check",0)
 		if ok:
-			menu_quit_check.rpc(fork_hash)
+			if start=="fork_direct":
+				ok=FileAccess.get_sha256(saves().mp_path(slot))==fork_hash and not fork_hash.is_empty()
+				end_abyss.rpc(ok,"direct_hotel_quit",failure)
+			else:
+				menu_quit_check.rpc(fork_hash)
 			return
 	if ok: ok=await qualify(start)
+	if ok and stage=="before_last_disc" and "--qual-menu-after-fork" in OS.get_cmdline_user_args():
+		menu_quit_check.rpc(FileAccess.get_sha256(saves().mp_path(4)))
+		return
 	end_abyss.rpc(ok,stage,failure)
 
 @rpc("authority","call_local","reliable")

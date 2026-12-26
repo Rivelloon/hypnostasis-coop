@@ -71,12 +71,164 @@ func control(action: String,data: Variant=null) -> void:
 			check(circle().can_erase(), "drawn circle can be erased")
 		"erase_try":
 			clear_dialogue()
+			circle().emit("erase")
+			clear_dialogue()
 			circle().emit("erase_confirm")
 		"erase_check":
 			check(circle().drawn_symbol == TransformationCircle.Symbol.NONE, "shared symbol cleared")
 			check(p.has_item("tear_drop") == bool(data), "tear charged only to actor")
 			if p.has_item("tear_drop"): p.remove_item("tear_drop")
 			clear_dialogue()
+		"prompt":
+			clear_dialogue()
+			# Use the same menu callback as the pre-fix reproduction. Do not
+			# open and dismiss the entire touch menu in the same frame.
+			circle().emit("erase")
+			await delay(.35)
+			check(p.is_reading_messages() and circle().event_erase_confirm in p.hud._choice_events, "original erase confirmation open")
+		"confirm_hud":
+			if not check(p.is_reading_messages() and circle().event_erase_confirm in p.hud._choice_events, "confirmation still open"): return
+			for i in p.hud._choice_events.size():
+				if p.hud._message_choice_idx == p.hud._choice_events.find(circle().event_erase_confirm): break
+				p.hud.next_choice(true)
+			await get_node("/root/OrdinaryEscrowCase")._press_use()
+		"circle_read":
+			var row = [int(circle().drawn_symbol), p._count_in_bag("tear_drop"), circle().is_busy(), circle()._circle_revision, p._count_in_bag("powder_crimson"), int(p.last_drawn_symbol)]
+			print("CIRCLE_SAMPLE ",data," ",row)
+			if multiplayer.is_server(): circle_samples[1] = row
+			else: circle_reply.rpc_id(1,row)
+		"erase_current":
+			circle().erase_symbol()
+		"no_powder":
+			p.remove_item("powder_crimson")
+			await delay(.25)
+			if not check(p._count_in_bag("powder_crimson") == 0,"empty powder prerequisite"): return
+			circle().draw_symbol(TransformationCircle.Symbol.SALT)
+		"drop_drawing":
+			# Stop polling after sending a real request, before the grant arrives.
+			get_tree().multiplayer_poll = false
+			circle().draw_symbol(TransformationCircle.Symbol.SALT)
+			multiplayer.multiplayer_peer.poll()
+			await delay(1.0)
+			multiplayer.multiplayer_peer.close()
+			await delay(.3)
+			print("MATERIAL_FINAL guest disconnected intentionally")
+			get_tree().quit(0)
+		"afflict":
+			p.set_sanity(67)
+			p.set_stimulant()
+			p.set_nootropics()
+			p._psychosis_apply_timer = 0.0
+			for effect in TransformationCircle.SALT_AILMENTS + TransformationCircle.SULFUR_AILMENTS:
+				p.set_status_effect(effect,true,30.0)
+				check(p.has_status_effect(effect),"applied " + str(effect))
+			p._slow_multiplier = .3
+			p.set_health(0)
+			p.die()
+		"untouched":
+			p.set_status_effect(G.StatusEffect.MUTILATED)
+			p.set_status_effect(G.StatusEffect.DEPRESSION)
+		"verify_effects":
+			var count := 0
+			for effect in TransformationCircle.SALT_AILMENTS + TransformationCircle.SULFUR_AILMENTS:
+				if p.has_status_effect(effect): count += 1
+			print("REVIVAL_EFFECTS ",data," ailments=",count," hp=",p.get_health(),"/",p.MAX_HEALTH," stamina_cap=",p.MAX_STAMINA," sanity=",p.get_sanity()," lock=",p._paralysis_duration," slow=",p._slow_multiplier," boosts=",p._is_affected_by_stimulant_shot,"/",p._is_affected_by_nootropics_shot)
+			if data == "untouched":
+				check(not p._dead and p._is_mutilated and p._is_depressed,"survivor keeps original debuffs")
+			elif data == "blocked":
+				check(p._dead and count == 10 and p.get_health() == 0,"failed or cancelled revival leaves debuffs")
+			else:
+				check(not p._dead and count == 0,"revival removes all ten debuffs")
+				check(p._paralysis_duration <= 0 and is_equal_approx(p._slow_multiplier,1.0),"movement lock and slow cleared")
+				check(p.MAX_HEALTH == p.get_base_max_health() and p.MAX_STAMINA == p.get_base_max_stamina(),"both caps restored")
+				check(is_equal_approx(p.get_health(),float(data)),"original revival HP with clean cap")
+				check(p._is_affected_by_stimulant_shot and p._is_affected_by_nootropics_shot,"both positive shots retained")
+				check(p.get_sanity() <= 67 and p.get_sanity() >= 60,"sanity not refilled")
+				check(p._ailment_immunity.is_empty(),"no free immunity")
+		"kit":
+			var coat = Items.item_table["body_paramedic_coat"].duplicate()
+			check(coat.set_pocket_item("painkiller") == "", "set coat pocket")
+			check(p.inventory_data.pick_up_item_data(coat) and p.equip_equipment(coat),"wear medical coat")
+			check(p.give_item("painkiller"),"medicine in bag")
+			check(p.give_item("powder_crimson"),"powder in bag")
+			p.set_health(40)
+			p.alchemy_symbols[TransformationCircle.Symbol.SALT] = true
+		"arm":
+			check(p.give_item("weapon_g17"),"pistol for holster interruption")
+			for item in p.inventory_data.item_datas.values():
+				if item.unique_name == "weapon_g17": p.equip_weapon(1,item)
+		"pocket_use":
+			clear_dialogue()
+			p._use_pocket_item()
+			if data == "armed":
+				check(p._is_redrawing_weapon and p._pocket_pending_item != "", "holster started with pending medicine")
+			else:
+				check(p._pocket_holding, "real pocket take-out started")
+			if data:
+				p.set_health(0)
+				p.die()
+		"salt_use":
+			clear_dialogue()
+			circle().draw_symbol(TransformationCircle.Symbol.SALT)
+			if not check(await until(func(): return circle().drawn_symbol == TransformationCircle.Symbol.SALT,1),"salt draw started"): return
+			p.set_health(0)
+			p.die()
+		"kit_check":
+			var amount: int = p._count_in_bag("painkiller")
+			print("KIT_SAMPLE ",data," dead=",p._dead," hp=",p.get_health()," medicine=",amount," powder=",p._count_in_bag("powder_crimson")," reading=",p.is_reading_messages()," holding=",p._pocket_holding)
+			if data == "living":
+				check(not p._dead and amount == 0 and not p._pocket_holding,"living player consumed exactly one dose")
+			elif data in ["armed","pocket"]:
+				check(not p.hand_animating and not p._is_redrawing_weapon and p._pocket_pending_item == "", "no orphaned hand action")
+				check(p._dead and amount == 1 and not p._pocket_holding,"death before use preserves dose and releases hand")
+				check(p.get_health() == 0,"no pocket healing after death")
+			else:
+				check(p._dead and p.get_health() == 0 and not p.is_reading_messages(),"no salt healing or messages after death")
+				check(p._count_in_bag("powder_crimson") == 0,"paid salt still drawn")
+			check(circle().drawn_symbol == TransformationCircle.Symbol.SALT and not circle().is_busy(),"shared salt remains")
+		"seed_choices":
+			p.alchemy_symbols[TransformationCircle.Symbol.AETHER] = true
+			p.alchemy_symbols[TransformationCircle.Symbol.VERDIGRIS] = true
+			for item in ["tear_drop","tear_drop","powder_crimson","powder_crimson"]:
+				check(p.give_item(item),"selection fixture " + item)
+			p.last_drawn_symbol = TransformationCircle.Symbol.AETHER
+		"open_choices":
+			clear_dialogue()
+			circle().emit("touch")
+			await delay(.65)
+			var events = p.hud._choice_events
+			if not check(events.has(circle().event_draw),"real draw choice offered"): return
+			for i in events.size():
+				if p.hud._message_choice_idx == events.find(circle().event_draw): break
+				p.hud.next_choice(true)
+			await get_node("/root/OrdinaryEscrowCase")._press_use()
+			await delay(.5)
+			check(p._interacting_transformation_circle == circle() and p.hud.message_symbol_selections.visible,"symbol picker open")
+		"pick":
+			var hud = p.hud
+			if not check(p._interacting_transformation_circle == circle() and hud.message_symbol_selections.visible,"picker still open"): return
+			for i in hud.active_symbols_selections.size():
+				if hud.active_symbols_selections[i].name == data:
+					hud.selected_symbol_index = i
+					await get_node("/root/OrdinaryEscrowCase")._press_use()
+					return
+			check(false,"missing choice " + str(data))
+		"dismiss":
+			clear_dialogue()
+			await delay(.4)
+			if p.hud.save_screen.visible: p.hud.save_screen._on_button_pressed()
+		"verify_choice":
+			var saved := {}
+			circle().save_vars(saved)
+			var visible_count := 0
+			for key in circle().symbols:
+				if circle().symbols[key].visible:
+					visible_count += 1
+					check(key == data.symbol,"matching visible texture")
+			check(visible_count == int(data.symbol != 0) and saved.get("drawn_symbol",-1) == data.symbol,"texture and serialized symbol agree")
+			check(p._interacting_transformation_circle == null and not p.hud.message_symbol_selections.visible,"picker closed")
+			check(p._count_in_bag("powder_crimson") == data.powder and p.last_drawn_symbol == data.last,"only successful drawer paid and attuned")
+			check(not p.is_frozen() and not p.is_reading_messages(),"controls released")
 		"circle": circle_path=str(data)
 		"near": check(floor_near(Util.World().get_node(str(data))),"actual floor/capsule near "+str(data))
 		"hp": p.set_health(float(data))
@@ -150,12 +302,47 @@ func run() -> void:
 	roster=[1]
 	for peer in multiplayer.get_peers():roster.append(peer)
 	guest=roster[1]
+	if "--circle-selection-cold" in OS.get_cmdline_user_args():
+		current_scene = DARK
+		if not check(saves().load_slot(3),"cold slot 3 accepted"): finish(false);return
+		if not check(await until(settled,80),"cold four-person restore"): finish(false);return
+		control.rpc("circle","ViewportContainer/Viewport/dark_room_base/TransformationCircle2")
+		await delay(.6)
+		await verify_selection(true)
+		finish(not failed)
+		return
 	if not check(get_node("/root/CoopBootstrap").start_campaign(TUTORIAL),"new tutorial party"):finish(false);return
 	if not check(await until(func():return ready(TUTORIAL),70),"opening checkpoint ready"):finish(false);return
 	current_scene=DARK;_fixture_entry.rpc(DARK)
 	if not check(await until(settled,60),"declared dark-room ready"):finish(false);return
 	command.rpc("setup");await delay(.5)
+	if "--interrupted-actions" in OS.get_cmdline_user_args():
+		control.rpc("circle","ViewportContainer/Viewport/dark_room_base/TransformationCircle2")
+		control.rpc("near",circle_path)
+		control.rpc("kit")
+		await delay(1.1)
+		if not await save_now(1):finish(false);return
+		ctrl(guest,"arm")
+		await delay(1.65)
+		ctrl(1,"pocket_use","pocket")
+		ctrl(guest,"pocket_use","armed")
+		ctrl(roster[2],"pocket_use","")
+		ctrl(roster[3],"salt_use")
+		await delay(3.2)
+		for peer in roster:
+			ctrl(peer,"kit_check","living" if peer == roster[2] else ("salt" if peer == roster[3] else ("armed" if peer == guest else "pocket")))
+		await delay(.6)
+		finish(not failed)
+		return
 	if not await setup_circle():finish(false);return
+	if "--circle-selection" in OS.get_cmdline_user_args():
+		await selection_race()
+		finish(not failed)
+		return
+	if "--circle-race" in OS.get_cmdline_user_args():
+		await circle_race()
+		finish(not failed)
+		return
 	if "--check-erase" in OS.get_cmdline_user_args():
 		control.rpc("erase_setup")
 		await delay(.5)
@@ -164,11 +351,12 @@ func run() -> void:
 		for peer in roster: ctrl(peer, "erase_check", peer != guest)
 		await delay(.4)
 		if not await setup_circle():finish(false);return
-	if case_name in ["altar","downed"]:ctrl(roster.back(),"upgrade");await delay(.4)
+	if case_name in ["altar","downed","cleanse"]:ctrl(roster.back(),"upgrade");await delay(.4)
 	control.rpc("hp",73);await delay(.4)
 	if not await save_now(1):finish(false);return
 	baseline=await snap("altar_baseline")
 	match case_name:
+		"cleanse":await cleanse_case()
 		"timer":await timer_case()
 		"altar":await altar_case()
 		"failure":await failure_case()
@@ -334,3 +522,172 @@ func travel_case() -> void:
 	ctrl(guest,"near",circle_path);await delay(.5)
 	var before=await snap("pre_altar_after_travel")
 	if await ui_revive(guest):await verify_revived(before,dead_peers,original)
+
+var circle_samples := {}
+
+@rpc("any_peer", "call_remote", "reliable")
+func circle_reply(row: Array) -> void:
+	if multiplayer.is_server(): circle_samples[multiplayer.get_remote_sender_id()] = row
+
+func expect_circle(stage: String, symbol: int, remaining: int, keep: int = 0) -> void:
+	circle_samples.clear()
+	control.rpc("circle_read", stage)
+	if not check(await until(func(): return circle_samples.size() == players, 5), stage + " replies"): return
+	var total := 0
+	for peer in roster:
+		var row = circle_samples[peer]
+		check(row[0] == symbol and not row[2] and row[3] == circle()._circle_revision, stage + " shared revision and no pending claim")
+		if peer == keep: check(row[1] == 1, stage + " preserved stale actor's tear")
+		total += int(row[1])
+	check(total == remaining, stage + " team tear count " + str(total))
+
+func circle_race() -> void:
+	control.rpc("erase_setup")
+	await delay(.5)
+	# Three open prompts for the initial symbol. Only the first one is current.
+	for actor in [guest, roster[2], roster[3]]: ctrl(actor,"prompt")
+	await delay(1.3)
+	ctrl(guest,"confirm_hud")
+	await delay(2.2)
+	await expect_circle("guest erased",0,3)
+	Util.Player().give_item("powder_crimson")
+	await delay(.35)
+	circle().draw_symbol(TransformationCircle.Symbol.AETHER)
+	await delay(2.2)
+	clear_dialogue()
+	ctrl(roster[2],"confirm_hud")
+	await delay(1.4)
+	await expect_circle("replacement survived",2,3,roster[2])
+	control("prompt")
+	await delay(1.1)
+	control("confirm_hud")
+	await delay(2.1)
+	await expect_circle("host erased",0,2)
+	Util.Player().give_item("powder_crimson")
+	await delay(.35)
+	circle().draw_symbol(TransformationCircle.Symbol.VERDIGRIS)
+	await delay(2.2)
+	clear_dialogue()
+	ctrl(roster[3],"confirm_hud")
+	await delay(1.4)
+	await expect_circle("same symbol redrawn",1,2,roster[3])
+	for actor in [roster[2],roster[3]]: ctrl(actor,"prompt")
+	await delay(1.2)
+	for actor in [roster[2],roster[3]]: ctrl(actor,"confirm_hud")
+	await delay(2.2)
+	await expect_circle("simultaneous erase",0,1)
+
+func verify_selection(cold: bool) -> void:
+	await expect_circle("cold selection" if cold else "cancel selection",1,7)
+	if circle_samples.size() != 4: return
+	var winners := 0
+	for actor in roster:
+		# Peer IDs change after restart. Check each pair and the total.
+		var winner: bool = circle_samples[actor][4] == 1 if cold else actor == roster[3]
+		if winner: winners += 1
+		ctrl(actor,"verify_choice",{"symbol":1,"powder":1 if winner else 2,"last":1 if winner else 2})
+	check(winners == 1, "exactly one drawer")
+	await delay(.6)
+
+func selection_race() -> void:
+	if not check(circle_path == "ViewportContainer/Viewport/dark_room_base/TransformationCircle2","authored blank circle anchor"): return
+	control.rpc("seed_choices")
+	await delay(.65)
+	circle().erase_symbol()
+	await delay(1.7)
+	clear_dialogue()
+	await delay(.5)
+	if not await save_now(1): return
+	for actor in roster: ctrl(actor,"open_choices")
+	await delay(2.0)
+	ctrl(roster[3],"pick","VERDIGRIS")
+	await delay(2.6)
+	ctrl(roster[3],"dismiss")
+	await delay(.9)
+	ctrl(1,"pick","Cancel")
+	ctrl(roster[2],"pick","VERDIGRIS")
+	await delay(.8)
+	ctrl(guest,"pick","Cancel")
+	await delay(.8)
+	control.rpc("dismiss")
+	await delay(.8)
+	await verify_selection(false)
+	if failed or not await save_now(3): return
+	# Blank -> filled -> blank must also invalidate a prior selection.
+	circle().erase_symbol()
+	await delay(1.8)
+	control.rpc("dismiss")
+	await delay(.7)
+	ctrl(guest,"open_choices")
+	ctrl(1,"open_choices")
+	await delay(2)
+	ctrl(1,"pick","VERDIGRIS")
+	await delay(2.6)
+	ctrl(1,"dismiss")
+	await delay(.9)
+	ctrl(roster[2],"erase_current")
+	await delay(2.0)
+	ctrl(guest,"pick","VERDIGRIS")
+	await delay(.9)
+	control.rpc("dismiss")
+	await delay(.9)
+	await expect_circle("stale blank after redraw",0,5)
+	ctrl(guest,"verify_choice",{"symbol":0,"powder":2,"last":2})
+	await delay(.6)
+	ctrl(roster[3],"no_powder")
+	await delay(.8)
+	await expect_circle("no free draw",0,5)
+	var departing: int = roster[2]
+	ctrl(departing,"drop_drawing")
+	check(await until(func(): return circle()._claimed_by == departing,2),"real pending draw claim")
+	check(await until(func(): return departing not in multiplayer.get_peers(),15),"drawing client disconnected")
+	check(not circle().is_busy() and circle().drawn_symbol == 0,"unpaid draw released without mutation")
+
+func afflict_and_down(peer: int) -> bool:
+	ctrl(peer,"afflict")
+	return check(await until(func(): return life().can_rescue(peer) and rescue()._dead(rescue()._player(peer)),5),"downed actor with debuffs")
+
+func cleanse_case() -> void:
+	await place_rescuers()
+	for target in [guest,1]:
+		var helper: int = 1 if target == guest else guest
+		if not await afflict_and_down(target): return
+		await delay(.5)
+		if helper == 1:
+			rescue().request(target)
+			if not check(not rescue()._local.is_empty(),"gauze channel started"): return
+			rescue().cancel_local()
+			if not check(await until(func(): return not rescue().is_busy(),5) and item_count("gauze")==3,"cancelled without charge"): return
+			ctrl(target,"verify_effects","blocked")
+			await delay(.4)
+		send(helper,"rescue",target)
+		if not check(await until(func(): return not rescue()._dead(rescue()._player(target)) and not rescue().is_busy(),13),"gauze revive completed"): return
+		await delay(1.2)
+		ctrl(target,"verify_effects",10)
+		await delay(.4)
+	if not await save_now(2): return
+	ctrl(roster[2],"untouched")
+	ctrl(guest,"near",circle_path)
+	await delay(.6)
+	if not await afflict_and_down(1) or not await afflict_and_down(roster.back()): return
+	if not await expire([roster.back()]): return
+	var path: String = saves().mp_path(2)
+	var digest := FileAccess.get_sha256(path)
+	if not check(DirAccess.make_dir_absolute(path+".tmp") == OK,"isolated write failure fixture"): return
+	# The saving actor must be alive. Use the guest's normal UI here too.
+	ctrl(guest,"ui_save",2)
+	await delay(3.5)
+	DirAccess.remove_absolute(path+".tmp")
+	check(not saves().saving() and not saves().loading() and FileAccess.get_sha256(path)==digest,"failed altar write preserves previous slot")
+	for actor in [1,roster.back()]: ctrl(actor,"verify_effects","blocked")
+	await delay(.5)
+	ctrl(guest,"dismiss")
+	await delay(1)
+	if not await ui_revive(guest,3): return
+	for attempt in range(2):
+		if attempt == 1 and not await restore_now(3):return
+		await delay(1.2)
+		ctrl(1,"verify_effects",50)
+		ctrl(roster.back(),"verify_effects",55)
+		ctrl(roster[2],"verify_effects","untouched")
+		await delay(.6)

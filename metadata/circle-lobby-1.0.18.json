@@ -1,0 +1,81 @@
+{
+  "version": "1.0.18",
+  "game_build": "27614065",
+  "base": "b05956beeb7a9eaff180e22a2c1408355cf04b5f",
+  "issues": [
+    "1.0.17 实测旧确认框能擦掉另一人重画的新图案，并扣第二颗泪滴。新版本对同图案重画也按房主维护的变更序号拒绝旧确认。客机重新核验材料，扣料后才由房主广播擦除。存读与切图检查未完成的法阵操作。",
+    "同类保护覆盖调谐和旧法阵菜单。绘制动画期间图案若已改变，不再按替换后的图案结算效果。这些附加分支做了代码审查，未逐一在真人环境验证。",
+    "队伍忙、恢复旧成员及缺少新成员检查点的拒绝提示按大厅语言显示，保留 Steam 和 LAN 前缀。使用实际翻译函数和拒绝消息样本，未连接真实远端 Steam。"
+  ],
+  "circle_samples": [
+    "四人暗室，指定站位、发物和绘制回调，原版擦除弹窗用 use 确认。每人初始一颗泪滴，逐次核对四端图案、序号和交易状态。",
+    "客机擦除后剩 3。换图案后旧确认仍剩 3。房主擦除后剩 2。重画初始图案后旧确认仍剩 2。两名客机同时确认仅扣 1，剩 1。"
+  ],
+  "cases": [
+    {
+      "label": "circle-race-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 73,
+      "result_sha256": "aacc3667aec3432c9d6dcd5d5e342d348a50ae65d6a8f1e3d0d6ecbd32b33d71"
+    },
+    {
+      "label": "lobby-four-27614065",
+      "passed": true,
+      "processes": 5,
+      "checks": 1042,
+      "result_sha256": "6ffb05fc56bb00f73a6e5899a0c90fe6d74526cad33d8d95a4c452e37c59d855"
+    },
+    {
+      "label": "altar-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 97,
+      "result_sha256": "bec5750f70a79aa442bd461218baa2a123f1c1a6f0d1340ec3972c960f53c091"
+    },
+    {
+      "label": "previous-four-27614065",
+      "passed": true,
+      "processes": 4,
+      "checks": 76,
+      "result_sha256": "d5eb167cdbcd34371ccbc15ca05a740f3c9719c7101872d7742855e5677df0e1"
+    },
+    {
+      "label": "source-27614065",
+      "passed": true,
+      "processes": 1,
+      "checks": 0,
+      "result_sha256": "eb1c05dfe1b2f275cb28d79d37cd4f293a4593227f0cdc5188e10b09f508c5b5"
+    }
+  ],
+  "compiled_scripts": 319,
+  "production_files": 218,
+  "test_pck_sha256": "cb6ffad6b48d7217c83bcbb33d92aba77f33751d93c91636ce40f7652bff13bb",
+  "caveats": [
+    "A 脚本类型推断失败，改为显式 bool。B 测试驱动同帧打开和关闭选择菜单导致原确认框未打开。C 改回原复现使用的擦除回调，产品文件与 B 一致。",
+    "本机无窗口、静音多进程。旧档使用归档副本。1.0.17 隔离安装完成后独立启动进程被系统取消，升级使用已安装副本的真实旧执行器和本地模拟下载源。1.0.18 单独通过原引擎启动检查。未做真实 Steam 跨机或公开源下载。"
+  ],
+  "from_release": "coop-v1.0.17",
+  "bridge": {
+    "install": {
+      "checks": 22,
+      "passed": true,
+      "sha256": "edf89fc6fb7abfc7570cb715375176d4127182580c62785c19122d58c7187a8b"
+    },
+    "upgrade": {
+      "checks": 24,
+      "passed": true,
+      "sha256": "eccfd074771c32292f1c384f9bfa04dfaebff7faa6771844df4784f76923cae3"
+    }
+  },
+  "assets": {
+    "compatibility.json": {
+      "sha256": "038249408ba1c8562c0779ee85dea8545c302fb99c071a3c3bda35801cc55656",
+      "size": 177
+    },
+    "Hypnostasis-Coop-Steam-Windows.zip": {
+      "sha256": "666c6a02aa416622570ea44185120c7d14ca1b405fb2f05e2a3816622e86409e",
+      "size": 1646581
+    }
+  }
+}

@@ -152,6 +152,10 @@ func check_language(panel: Node, expected: int) -> void:
 	for index in [0, 1]:
 		panel._language_picker.item_selected.emit(index)
 		await delay(0.15)
+		for pair in Lobby.Admission.ADMISSION_REASONS.values():
+			for incoming in pair:
+				for prefix in ["", "LAN connection rejected: ", "host · LAN connection rejected: ", "Co-op connection rejected: "]:
+					check(panel._localized(prefix + incoming).ends_with(pair[index]), "admission reason uses lobby language")
 		check(panel._localized("LAN connection rejected: The co-op team is full (4 players maximum).") == ("局域网连接被拒绝。队伍已满。" if index == 0 else "LAN connection rejected: The co-op team is full (4 players maximum)."), "LAN rejection localized")
 		check(panel._language_picker.selected == index, "picker reflects local choice")
 		check(panel._team_rule.text == ("多人设置 · 友军伤害" if index == 0 else "Multiplayer settings · Friendly fire"), "friendly fire text localized")

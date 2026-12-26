@@ -55,8 +55,14 @@ func connection_pending() -> bool:
 func has_late_reservation(peer: int) -> bool:
 	return _grants.has(peer) and bool(_grants[peer].pending) and not str(_grants[peer].ticket.scene).is_empty()
 
-func _message(zh: String, en: String) -> String:
-	return zh if TranslationServer.get_locale().begins_with("zh") else en
+const ADMISSION_REASONS := {
+	"busy": ["队伍正在存读档、切场或进行共同事件，请等到安全点后重新加入。", "The team is saving, loading, travelling or in a shared event. Retry at a safe point."],
+	"recovering": ["队伍正在恢复原队员的检查点。请等恢复完成，再以新队员加入。", "The team is recovering its existing roster. Join as a new player after recovery completes."],
+	"no_checkpoint": ["你加入后尚无完整检查点。请先离开，让房主与原队员共同回读你加入前的存档，再重试。回档后的未保存进度会丢弃。", "No complete checkpoint includes you. Leave while the host and original party restore a checkpoint from before you joined, then retry. Unsaved progress after that checkpoint is discarded."],
+}
+
+func _message(code: String) -> String:
+	return ADMISSION_REASONS[code][0 if TranslationServer.get_locale().begins_with("zh") else 1]
 
 func _recovering(service: Node) -> bool:
 	if service.has_method("requires_checkpoint"): return bool(service.requires_checkpoint())
@@ -100,14 +106,14 @@ func admission_error(pid: String, peer: int) -> String:
 			else: active = true
 	if Util.World() == null and not Util.is_in_main_menu(): active = true
 	if active:
-		return _message("队伍正在存读档、切场或进行共同事件，请等到安全点后重新加入。", "The team is saving, loading, travelling or in a shared event. Retry at a safe point.")
+		return _message("busy")
 	var known: bool = _saves().is_campaign_member(pid)
 	if known and normal_arrival:
 		return "A new teammate is still arriving. Retry after their arrival is complete and the team saves."
 	if recovery and not known:
-		return _message("队伍正在恢复原队员的检查点。请等恢复完成，再以新队员加入。", "The team is recovering its existing roster. Join as a new player after recovery completes.")
+		return _message("recovering")
 	if known and not _saves().has_rejoin_checkpoint(pid, reserved_rejoins):
-		return _message("你加入后尚无完整检查点。请先离开，让房主与原队员共同回读你加入前的存档，再重试。回档后的未保存进度会丢弃。", "No complete checkpoint includes you. Leave while the host and original party restore a checkpoint from before you joined, then retry. Unsaved progress after that checkpoint is discarded.")
+		return _message("no_checkpoint")
 	return ""
 
 func reserve(peer: int, pid: String, nonce: String) -> Dictionary:

@@ -19,6 +19,7 @@
 extends CanvasLayer
 
 const CoopUI = preload("res://scripts/coop/ui_input_guard.gd")
+const Admission = preload("res://scripts/coop/campaign_admission.gd")
 const ModVersion = preload("res://scripts/coop/mod_version.gd")
 
 const MPSession: = preload("res://scripts/mp/session/mp_session.gd")
@@ -747,17 +748,28 @@ func _localize_controls(node: Node) -> void:
 	for child in node.get_children(): _localize_controls(child)
 
 func _localized(value: String) -> String:
-	if _language == "en": return ENGLISH.get(value, value)
+	# Steam and LAN may add a transport prefix to a host-localized reason.
+	var prefix := ""
 	if value.begins_with("host · "):
-		return "房主 · " + _localized(value.trim_prefix("host · "))
-	if value.ends_with(" players"): return value.trim_suffix(" players") + " 人"
+		prefix = _tr("房主 · ", "host · ")
+		value = value.trim_prefix("host · ")
 	if value.begins_with("LAN connection rejected: "):
-		return "局域网连接被拒绝。" + _localized(value.trim_prefix("LAN connection rejected: "))
+		prefix += _tr("局域网连接被拒绝。", "LAN connection rejected: ")
+		value = value.trim_prefix("LAN connection rejected: ")
+	elif value.begins_with("Co-op connection rejected: "):
+		prefix += _tr("联机请求被拒绝。", "Co-op connection rejected: ")
+		value = value.trim_prefix("Co-op connection rejected: ")
+	return prefix + _local_reason(value)
+
+func _local_reason(value: String) -> String:
+	for pair in Admission.ADMISSION_REASONS.values():
+		if value in pair: return _tr(pair[0], pair[1])
+	if _language == "en": return ENGLISH.get(value, value)
+	if value.ends_with(" players"): return value.trim_suffix(" players") + " 人"
+	if value.begins_with("Invalid co-op build fingerprint: "): return "联机版本信息无效，请重新安装模组。"
 	if value.begins_with("Connecting to "): return "正在连接 " + value.trim_prefix("Connecting to ")
 	if value.begins_with("connecting to "): return "正在连接 " + value.trim_prefix("connecting to ")
 	if value.begins_with("Co-op version mismatch: "): return "游戏或模组版本不同，请先统一版本。"
-	if value.begins_with("Co-op connection rejected: "):
-		return "联机请求被拒绝。" + CHINESE.get(value.trim_prefix("Co-op connection rejected: "), "请检查房间和版本。")
 	if value.begins_with("Couldn't create a lobby (Steam result "): return "建房失败，Steam 返回 " + value.get_slice("result ", 1).trim_suffix(").")
 	if value.begins_with("Couldn't join (response "): return "加入失败，Steam 返回 " + value.get_slice("response ", 1).trim_suffix(").")
 	if value.begins_with("Couldn't host (") or value.begins_with("host failed ("): return "建房失败"
@@ -780,6 +792,10 @@ const ENGLISH := {
 }
 
 const CHINESE := {
+	"The player identity is invalid or already connected.": "玩家身份无效或已连接。",
+	"LAN connection failed or version check timed out. Check the address, player limit and matching game/mod build.": "局域网连接失败或版本检查超时，请核对地址、人数上限和游戏、模组版本。",
+	"authentication failed": "身份验证失败",
+	"incompatible build": "版本不兼容",
 	"client · game and mod build verified": "客机 · 游戏和模组版本已验证",
 	"Checking the host's game and mod build...": "正在检查房主的游戏和模组版本…",
 	"A player did not complete the LAN version check. Use the same game and co-op mod build.": "有队友未完成版本检查，请统一游戏和联机模组版本。",

@@ -1,0 +1,1728 @@
+{
+  "version": "1.0.21",
+  "steam_build": "27614065",
+  "mode": "ENet / local / headless / audio Dummy",
+  "production_manifest_sha256": "58def387bd49a8f29cd2f1e13aa2f97b4ea68fedbd176e2a4bf041159ccb0118",
+  "coverage": "分段回归。非同一新档全程、非 Steam 跨机验收、非难度或 GPU 画面验收。部分引用旧版队伍档；定位、满血与清敌只在测试分支。",
+  "four_player": [
+    "four-boss-bars",
+    "four-boss-pursuit-4",
+    "four-butcher-passage",
+    "four-circle-race",
+    "four-corpse-cancel",
+    "four-effigy-awards",
+    "four-elixir",
+    "four-equipment-gifts",
+    "four-normal-story",
+    "four-npc-shops",
+    "four-parking-search",
+    "four-story-contention"
+  ],
+  "additional": [
+    "refundHP",
+    "shopLast",
+    "bagReward",
+    "thirdWallet",
+    "risk-rescue",
+    "risk-gift-drop",
+    "risk-wipe",
+    "risk-disconnect",
+    "risk-corruption"
+  ],
+  "endings": {
+    "1": "judgement",
+    "2": "quest35",
+    "3": "quest34",
+    "fork_restore": "quest39",
+    "fork_sha256": "8bbcdf03c7c1649d0dc1bac5008f209f00f4bd9a1fd29e7fb6b4108247fe6c12"
+  },
+  "rechecks": [
+    {
+      "initial": [
+        "fresh",
+        "garden",
+        "gate"
+      ],
+      "followup": [
+        "gateHP"
+      ],
+      "note": "客机定位后再等位置同步。第一次开门前房主生命仅 2 且流血，隔离副本只把房主生命调为 100，保留流血和钥匙。"
+    },
+    {
+      "initial": [
+        "early07",
+        "debit",
+        "debitdiag",
+        "refundRead",
+        "refundNew"
+      ],
+      "followup": [
+        "refundHP"
+      ],
+      "note": "两端先读完本地教程。原电池档扣款后断线并拒存，按档内生命而非开始流血后的采样断言。"
+    },
+    {
+      "initial": [
+        "early08",
+        "power",
+        "powerdiag",
+        "powerRead",
+        "early10"
+      ],
+      "followup": [
+        "powerNew"
+      ],
+      "note": "双方读完消息后保存，原三块电池依次交付，停车场战斗进入 roar 后测试调用死亡，完成奖励和社区中心。"
+    },
+    {
+      "initial": [
+        "early19",
+        "bc",
+        "c-cold"
+      ],
+      "followup": [
+        "oldB",
+        "bcB",
+        "doorB",
+        "coldC"
+      ],
+      "note": "新字段含空口袋、教程账本、个人钱包与旧库存。旧数据逐项比较默认迁移值，保留身份与物品检查。"
+    },
+    {
+      "initial": [
+        "sulfur",
+        "vicarFull",
+        "mined",
+        "mineNew",
+        "alchemy",
+        "personalBrew"
+      ],
+      "followup": [
+        "brewDelivery",
+        "coldInvite"
+      ],
+      "note": "战斗阵亡后换战前满血档，开战后走测试死亡。等矿物结算；按人采硫、安装个人材料并读完首次教程。真实按钮调药与交药，冷启动复核。"
+    },
+    {
+      "initial": [
+        "quest02"
+      ],
+      "followup": [
+        "quest18",
+        "quest39"
+      ],
+      "note": "原护送分支阵亡，改用历史护送前档与允许的战斗辅助。后续结局从共同槽 4 分开。quest18 异常退出单列。"
+    },
+    {
+      "initial": [
+        "risk-purchase",
+        "bagFull",
+        "thirdJoin"
+      ],
+      "followup": [
+        "shopLast",
+        "bagReward",
+        "thirdWallet"
+      ],
+      "note": "设置权威库存的最后一件；区分玩家丢弃与世界奖励；新队员独立钱包。"
+    }
+  ],
+  "open": [
+    "quest18 已达成分支前断言，房主在测试进程退出时返回 0xC0000005。使用相同存档正常菜单退出、两种结局成功。不可当作整组通过。",
+    "换图待复核。房主 5 次出现 masked_jester 节点查询失败和无效 RPC，涉及公园、社区中心、下水道及洞穴。客机 4 次在社区中心演出前出现 TypedArray 类型错误。quest18 两端均无这两类报错。"
+  ],
+  "backup": {
+    "archive": "1.0.21-主线与四人异常复核.zip",
+    "sha256": "726c3e39414357e027451c841dc36f736388e3ddcc74fc90cb9e8a6fc5dc341c",
+    "files": 137,
+    "size": 4521892
+  },
+  "attempts": {
+    "abyss": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "ecd579e409121cb40892b066470b61545dceb37d75226f324948ed96f37317e6",
+      "log_sha256": {
+        "host": "94d0279f7129b35b8157f87c67ae34c467f7717183bcc578176ca9455cda0594",
+        "guest": "8fe1186331f7c64fcfede569c44f77824a9507b9b6631ed98731622d30b02d2a"
+      },
+      "args": [
+        "--abyss-campaign",
+        "--abyss-from=entry"
+      ],
+      "spec_sha256": "72704ef1bde448b9f952ab42a42e7504d064732c8eefda143f8f9fa2d001fce2",
+      "start": [
+        "fc1b1b87613d6431d491555335183bd93b67a9e46091959409d469634d110638"
+      ]
+    },
+    "alchemy": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "abbb021b383e7d21d137a8c086eb6b8b111f1aa7f74a609b2477ddd9c1f23210",
+      "log_sha256": {
+        "host": "6c24477e071f5a225f18dea6b2e4ef46bafbaff0a3451c28325174ee6c7b8706",
+        "guest": "f92786ba74a96c3830c98b490743d9b0b6896416ce0f8233473fa3c76c7591fc"
+      },
+      "args": [
+        "--sulfur-campaign",
+        "--sulfur-start=materials_ready"
+      ],
+      "spec_sha256": "5a93811f9c093398474ac20c0beb70c8b8f3ebe38588d41483d8aeedc77aa554",
+      "start": [
+        "5b4da14954fdc6dcd2185902dc03d97debfe1be95b606507cc704fc7f9978c4d"
+      ]
+    },
+    "bagFull": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "fcedf7b7d4f0b8fd969fefe36fcb948622dfe6a662650760382965b6ef2c03ea",
+      "log_sha256": {
+        "host": "8612aa4b5eaa2dac5cb508df183420c301994f64adbeed8d5a2b8f293bfea801",
+        "guest": "1b51d92c585bc8b065c52045f7cbad379adbda980f300510b4c5ac58b9ee229f"
+      },
+      "args": [
+        "--party-risks=owed",
+        "--inventory-admission-case"
+      ],
+      "spec_sha256": "581bb2bbd4c511e186406f702c28da81193de3a81188046bee7d78e8a2357fe4",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "bagReward": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "405b45bcf0b75eb660cf87c72458e7c377468909bc32a841a640091f93b2aab7",
+      "log_sha256": {
+        "host": "0919190d0e6bb6c74b2bb37b93b316145dbeadfbf72a3aed96c565329d006e47",
+        "guest": "352f26426942d4ced107c1bd42b6846d9fd1e52d834dccd84b8a9b236bd262fb"
+      },
+      "args": [
+        "--party-risks=owed",
+        "--inventory-admission-case"
+      ],
+      "spec_sha256": "43c81bfec0b203712eeb114ce76ec50cb703785560687c24630be561217a804b",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "bc": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "31d052ebdb07d4b16304fee20b77ffc156fee4dfce00b60d0743a5b01793d6d5",
+      "log_sha256": {
+        "host": "ad6a6d5b7fa21e7153b520996970819724a23f421c1a9303d848be3be3d4ffa4",
+        "guest": "269a446f5b18d134416377ad92b2b02045ff45daa85562eb579626378613d92e"
+      },
+      "args": [
+        "--slot3-case=guest-door"
+      ],
+      "spec_sha256": "2d5515e361813e5e28789635b09e8ca5fb40c4fe5816b4751bacbde285a18d48",
+      "start": [
+        "897ca76c5268e5082ea8fab5ca91ccdb5b4f8ebddd946ded42581b2ce1eb8de1"
+      ]
+    },
+    "bcB": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "ac7bb752747fc46c64902cc4d834482a664e7600e2e6a0f7cc2d8466645a8005",
+      "log_sha256": {
+        "host": "91583c128a1da42af2a8657a23ff4104722efbf7c256178e721c15ddfb2571d7",
+        "guest": "cf2fbfb6391d9a5ff5ddb6d3af0a4a936aedae7868a0b44768b6da05ce33d975"
+      },
+      "args": [
+        "--slot3-case=b-cold"
+      ],
+      "spec_sha256": "a779013cac8c2fbf044372c6f08f89519821d2e852065d96858567a44ab70dce",
+      "start": [
+        "b95206289e4ad1d26202574105f25878bc95e7860e98d8d521d8c3e03c3f7633"
+      ]
+    },
+    "brew": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "70824382f190a9c51cdf575f912632d010a1c3f33be3f6094413bdda4125def8",
+      "log_sha256": {
+        "host": "552066fca0055f6b6f82bf19c033149b9f37fa2994512b77e19536f6e28c8020",
+        "guest": "bc0dffb2fe46de3bff0c0dddcd1382456774c60c1faa17b82986a4f743c2a072"
+      },
+      "args": [
+        "--sulfur-campaign",
+        "--sulfur-start=red_invitation"
+      ],
+      "spec_sha256": "6d4f17c3f433cb8b874be9f9103b01807fe99b1c6cd4713d50b1abbebecb8c2a",
+      "start": [
+        "c80e4f33aab499f74645d34bac43922cb45da8b0fa0275c1f2aee0314960c42e"
+      ]
+    },
+    "brewDelivery": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "fb301372bd4a4e8366d594ad16b47d6b428637bea8ebef99f82f029c00dfcb82",
+      "log_sha256": {
+        "host": "cdd759c5c93c84de6fb453f4f74ec80c521968994f010a5f53268f4ea066ae38",
+        "guest": "7fdd8684d78ee34bcb29f14e5484fbb57c177dbb09b6258d64c58c402a9d04dc"
+      },
+      "args": [
+        "--sulfur-campaign",
+        "--sulfur-start=materials_ready"
+      ],
+      "spec_sha256": "cf1b71e7d5caebacdba9ec6f6156dbe33e58cb59a4090e4c2491b7e78cb55364",
+      "start": [
+        "dfb718e5bff4bcbb74f208807e3ae01accf25ac4008abe97527da6d9837383fa"
+      ]
+    },
+    "c-cold": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "08b5123488f181ed73ff794e42fd4f7da4ca9b00e1119b1d3501ea19d9c0fd6c",
+      "log_sha256": {
+        "host": "161616c271092152f6491bcb41049901c30d6727de2f4c98a10d072091056aba",
+        "guest": "8630fb5c05d9e2886ed82a73f5bc5398ad3c77d9ed22d70cb7755cea99946346"
+      },
+      "args": [
+        "--slot3-case=cold"
+      ],
+      "spec_sha256": "1f55c777f3473a8f3fcbef0f0830e4e56dc25cf8cc6d457692b5f2a07d79fcbc",
+      "start": [
+        "d4d020f3f08594154d3ab003f21546b42f8d5db1849c74e333fb5bbd7f72ef13"
+      ]
+    },
+    "chapel": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "e3d60fd88ba1232e2eeac9c1e2932a60261e91b334802074e805de3c26e7442b",
+      "log_sha256": {
+        "host": "163f6431fc3b5a55b7208018079fc21b1bec31de9c4b1d27a2c250008046733c",
+        "guest": "171412e3c9b90398df1ed5963455a01aa1da919cb20746b01d55045dd0588401"
+      },
+      "args": [
+        "--venue-campaign",
+        "--venue-from=eligible"
+      ],
+      "spec_sha256": "d759f494ac6cb2cb5a584a15cbe6badcd2a03d1e95a21105d8fb0480dddf4e00",
+      "start": [
+        "adf67986903b2d0eb4f7934cdfddd7baa033521ac19db5bfa5a4cbfe76b8e109"
+      ]
+    },
+    "coldC": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "190edf3a6b1d714545c0723919bb22940787f5647e7b649f46d4f1d9b4000a85",
+      "log_sha256": {
+        "host": "94334dc7e872c3b00c019d70f0c03458f486b47dd81b5f07028705ab0b6dc595",
+        "guest": "6da0c74a2a1957127534c36b674f682cd41142421243093db889fee5905d293b"
+      },
+      "args": [
+        "--slot3-case=cold"
+      ],
+      "spec_sha256": "c193c0cce3c1fc72b083bab778985d902bb92ce740bafb68a67b98a543292b12",
+      "start": [
+        "373994f42f740cb41587f5b1998d539c1c37e2a9d5300095df4a7ed9d0ec44bb"
+      ]
+    },
+    "coldInvite": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "f70b79e776a978def749c06728b17cddaed6fbe4e726b975e56d43b2fbbcd577",
+      "log_sha256": {
+        "host": "d0b64ad7931b7ad2953a16e70c1fdb1f6a09be4e7ea6807e63761fc6dae22b0f",
+        "guest": "6225a17b0466ef2bde4110ce6d4b118e2b663f6fac27697e9f67c99a5dfb5a01"
+      },
+      "args": [
+        "--sulfur-campaign",
+        "--sulfur-start=red_invitation"
+      ],
+      "spec_sha256": "f83855d49753793d10ed655fdc057ad2224ed1ed6aea641e68eb9f79e3124ac1",
+      "start": [
+        "3c43007ce35cee040f9c18e90a2ec017e3a54866743d43984d5f95c8cb6cd7bf"
+      ]
+    },
+    "debit": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "06049951c12bf7c2072cd6d010af784211b830e8bb603f580f19469367b40890",
+      "log_sha256": {
+        "host": "db85869db4a060a6420a3365733f301d59321e056d455b848ab7e83de5877572",
+        "guest": "532d10d35cb4aecbe18d53f79816ea4c4e6447f2de4a88188524a0cc71f9847c"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=refund",
+        "--early-slot=4"
+      ],
+      "spec_sha256": "f3924fde568a56d0da8431043ea8d06b78a5639839146cba808de14ff00991a1",
+      "start": [
+        "081c4df8be5314d247b1b32c5aead6068a57caffb79894d1ae4c2b28f09e2d18"
+      ]
+    },
+    "debitdiag": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "1546f414ce1fef5fa8b5575a57c18df65cf7a90257aefed5ed1b38ec90e48cc5",
+      "log_sha256": {
+        "host": "4afb9dcd7894ba4d93dda6ed0b355ddaef7b9c6e8fb19711cf5014f25f228366",
+        "guest": "9168d2c4530f522b85faf2a6a895cce0fc4534f3b5f389c79c940664d22c73c8"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=refund",
+        "--early-slot=4"
+      ],
+      "spec_sha256": "d91be74f3b3ccc2fab959c0ee0e43dfe9536724fc8bbffecc1fd5ae02b6c5bf2",
+      "start": [
+        "081c4df8be5314d247b1b32c5aead6068a57caffb79894d1ae4c2b28f09e2d18"
+      ]
+    },
+    "doorB": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "821dfb2e8d7e4e30bacd5a427a333857ea17dda10506f8c096b6dad6826d85a0",
+      "log_sha256": {
+        "host": "24ef0fc9e4d8acc2ea520a30efaaaccc3123ee1c7af30af01913860c08805558",
+        "guest": "71d41428e95bf6fa6151c78e5921b5cbfd61912eab0cc4b7450e45141b3622eb"
+      },
+      "args": [
+        "--slot3-case=guest-door"
+      ],
+      "spec_sha256": "5af554f24d1cc3e62cef9a76ec4cc78f6bb5cb5391e5b6825bf2e4eb044ecaee",
+      "start": [
+        "b95206289e4ad1d26202574105f25878bc95e7860e98d8d521d8c3e03c3f7633"
+      ]
+    },
+    "early05": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "c3c9e3cfc2e28a018bb6a2785aeaa1349d37cee3e4e1495b13997814a2873f37",
+      "log_sha256": {
+        "host": "1d2f83db9c03bde3a7a031d0934b39052c084d5169668cd032a32040f27eb32f",
+        "guest": "e3933ecb30680a24a0a6838b399ab7e9726e74b73d52f1fb5aa10d513dd4f8a9"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=entrance",
+        "--early-slot=4",
+        "--early-guard"
+      ],
+      "spec_sha256": "bd45b0e53c6255af22d3570587d74db21aa8dac53b4e32b98380dbc4014b316e",
+      "start": [
+        "f57d6b541df8b8e89419cfb8b7871fbb60b7a34be79efb82afd1a6c5d117579e"
+      ]
+    },
+    "early07": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "e50136d51b7bc7464a62a1ee6ed6e7041398724a79f5e9e9203c8b0fd4e90498",
+      "log_sha256": {
+        "host": "23f9998c81993643a3c5b7d2a51becc5d5f81090519037eac149c1f368c326aa",
+        "guest": "ca51e4332f0d45405ce1ff6b89ea76d2f2ef0951213cb92923bec51620a0a174"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=refund",
+        "--early-slot=4"
+      ],
+      "spec_sha256": "4f0c8f3261e220d87436329722e63077a87ef4f0758d58ad2eb46d95428ff055",
+      "start": [
+        "081c4df8be5314d247b1b32c5aead6068a57caffb79894d1ae4c2b28f09e2d18"
+      ]
+    },
+    "early08": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "aaf5f7b01f92e9963287341944d573b5e55ad8e10fb1d424b605beec01587d32",
+      "log_sha256": {
+        "host": "bc850c3e8e17bc68c82845eb616bde86eb61dd34a146dc94ca66e8d616e81034",
+        "guest": "ae7592871999f7bda4666d4f0e6ca63bad0678801be8020f9a9e67ac1c9deee1"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=power",
+        "--early-slot=4",
+        "--early-guard"
+      ],
+      "spec_sha256": "fbd9fd5287d61c1f8512100a9d9cfe99c52e025bc1513691703a6acc3857fd7c",
+      "start": [
+        "081c4df8be5314d247b1b32c5aead6068a57caffb79894d1ae4c2b28f09e2d18"
+      ]
+    },
+    "early09": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "e3bd6e3cc3a6df73874862223aebe59d34ef6c0aa48d0145369d8d747bc8e2f6",
+      "log_sha256": {
+        "host": "1f641d5fa69fe316154328ee347e03c81f23294da5f1055c75ca7c080399e572",
+        "guest": "e44377889ef1d8a58619fce86a44734c4317255828df63800ed0fec74117e168"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=lift",
+        "--early-slot=2",
+        "--early-guard"
+      ],
+      "spec_sha256": "2cf55b56b5eb49a0479d9f9a704e885c5e7b33adf90e670f81278c1d1916d660",
+      "start": [
+        "5d0d65abec9b4fa4725f79a911687e8e7aae486de6af6a0329537989511432d8"
+      ]
+    },
+    "early10": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "631f57237ec015723dafe4e2329d7f35810cf9110a985cdf104a7859788bcec7",
+      "log_sha256": {
+        "host": "80364f96b747d771da8cce98d860fca73dec57d61b87d6ad6b8fc42c97b7f3a1",
+        "guest": "2fc31ee35a5cbba09c7b40ef06dc15f4f7dd6f25e2ac50f0f3b5bec5a7b02817"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=post",
+        "--early-slot=3",
+        "--early-guard"
+      ],
+      "spec_sha256": "e5b48bfc83ddb64935ddf53a06fade951dc0ce5b34fdcc1abe00e7d3d090e039",
+      "start": [
+        "dd914770d5edd4f691c9bca87312ce4b9c8784a7b286531c188f346450bf7ca6"
+      ]
+    },
+    "early11": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "1369fba92d3d16b4aad21911005a6ac2776fa986aba230aacf98d23944580b9a",
+      "log_sha256": {
+        "host": "0c4552efb6f1830addf703f7ef06e175a9ff44ab8ba877bcb2378cdb829b8463",
+        "guest": "6125573ac384195978a390642f8bb59584add29d12e550c05586ca32fb3d3ac4"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=boss",
+        "--early-slot=0",
+        "--early-guard"
+      ],
+      "spec_sha256": "0ea6c7eaafa5e53328cdd14dc5db4bc497af2f042402c958d405b75ae6d8c397",
+      "start": [
+        "cafd839f676613c231345d19ba012648de0e84d21928e6ccba25736e26eaa6cc"
+      ]
+    },
+    "early16": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "dbb7b6869233c81d40a6ff38394dce5f3dcfc22346844a095e1f865c9900f61e",
+      "log_sha256": {
+        "host": "1fff183d2573bd1dd79218004e74b15cf409fac333288e3acc3a555bb2d2ce21",
+        "guest": "75da9359e367544ef2f3189ed2aa1617cb8a6f0507a20a70ba5de5cdde5ea74e"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=key",
+        "--early-slot=0",
+        "--early-guard"
+      ],
+      "spec_sha256": "d02979a6a12b7423f0776c4047c27c22064b9668daa719a577f8a5ceee4a3671",
+      "start": [
+        "e96145e6f89fd2b56c70233afa3874043b77b06e9c971bef9e24ddcb3a142d7f"
+      ]
+    },
+    "early17": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "dfb39193c1f6d1b9e0ac016113cd86fad18d8bd57675c6b2c1445a63405ae796",
+      "log_sha256": {
+        "host": "06b69792e1fea70407e7dadb53c76dcced9b3a1e1092ececb9f4add419e6b6c4",
+        "guest": "d188f8fc645bf184357acc2f3ab3e24ca4def32f974d16c7a4b9822f30598389"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=connector",
+        "--early-slot=3",
+        "--early-guard"
+      ],
+      "spec_sha256": "89d488508dec6f4ddeae765f3c496f8e82e498fea45a7dc7f753bc1b2c90e9d1",
+      "start": [
+        "5e47a37d222184c28360382f134cf77b667eeaf5ce4b6cfa197aae19d95b1035"
+      ]
+    },
+    "early19": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "d11f0fad640ce3abb42f071f0f13cf0c99377797d381ddad5c631fa885320959",
+      "log_sha256": {
+        "host": "7dd1867939b6bbd561f9be72a73bd19ccfb93afb5a98a68c7fe528625a707679",
+        "guest": "c1dd68069d12f43fc3fe6181f2c4077bca257327394a3988d17d39007c85db42"
+      },
+      "args": [
+        "--slot3-case=b-cold"
+      ],
+      "spec_sha256": "3832f24fa46cf520551283c0f06cbbc311d4a40643cf54f8336bc2c3b200d912",
+      "start": [
+        "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+      ]
+    },
+    "four-boss-bars": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "548157c151711e04c737645964fac8dc290da10919a901060a6a90fbe22376cb",
+      "log_sha256": {
+        "host": "a235ffd8eefdd83eefc856c2cf56ceff628e832d59d25bed2f12bab761131094",
+        "guest": "b175b23652f83bc02f079388208d0d17d08343160e2c39f5b35dbe1f917b4f76",
+        "guest2": "5575367115430f7e49d67bd39dce00459d663410c913a79564f01e834ff4a744",
+        "guest3": "7336996d77c7dd74402667e45c0e103aa5d93a2483137c9fd7af7cfe7147d328"
+      },
+      "args": [
+        "--boss-bars-four"
+      ],
+      "spec_sha256": "e24647223dffb63336700922eb807e9fbaeee050d4df84f348650ea01f469f94",
+      "start": []
+    },
+    "four-boss-pursuit-4": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "dce556a3fd414aa1bb528795775113a406a4aa33249990adda4d00aef45aa5f3",
+      "log_sha256": {
+        "host": "4ed07497cc9d4d3bf32ef06d7707cf231565d0365761fdff7a6841a533f5b478",
+        "guest": "f6e0af8a72f6fef07ae2bfa143de039a3795630f3d65f03b4f13ba49e7270aee",
+        "guest2": "a39197d30bd2d0fde00433d592a4e176e27d6f342412afdc0d9643e4f2b26099",
+        "guest3": "6ba5e4a303c2b48b5b8d9c18160f337c53b56da7659d8981ffec15fd2299d8eb"
+      },
+      "args": [
+        "--boss-pursuit=4"
+      ],
+      "spec_sha256": "3c416d66ca69760b3becc51b7311b46cf7e67910203a4e7f2ed00ce8a986dd76",
+      "start": []
+    },
+    "four-butcher-passage": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "ca20c5ef28ba92539251f6d57d5833c0f6661d0f977236463b22ad344a8b69dd",
+      "log_sha256": {
+        "host": "2021631cbb22ec96277d3241780224a641ed41bd92200f1fbf1a00d44e0f9e6c",
+        "guest": "c9396f95f861145f7f78eff40d92bf9993a31fd527088e7c77277322c98eb9f3",
+        "guest2": "82dbb538c6e7e3e8b62b51bf1454b83c408e147bea82cc1e2bd1ae667d9f3570",
+        "guest3": "57a8b8a5b73638abd132d588139ee19cdb5e22a18328c3311c9c9a4dc2f3019f"
+      },
+      "args": [
+        "--butcher-passage-four"
+      ],
+      "spec_sha256": "43d9c9fb593b5a230a3bcacc23ba2356ea47cfabed01c3cd5aa4d281fa4e76b8",
+      "start": []
+    },
+    "four-circle-race": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "eb237cfa4764b81b8ffc102f676578b49fba205f24192786f16ace9f02d870f3",
+      "log_sha256": {
+        "host": "98fc70e0e9f65549b58d658f8ed6cc3524410d2020af4cd853353e4675f520b3",
+        "guest": "02601986e0f723d80bb5d825bd1c428d366a716e046bf572397d9daef60c5b47",
+        "guest2": "00fadeac0846f47df1bdb9d06eb3d2e3997747e26a850dd8e55c51f10e52e105",
+        "guest3": "e7d85a8cb82a04a10ebb5c8516d773b297a3b079bd18cc3e17e1fc3cf0d93e58"
+      },
+      "args": [
+        "--altar-case=downed",
+        "--altar-players=4",
+        "--mp-lobby-lan",
+        "--circle-race"
+      ],
+      "spec_sha256": "3f8c0e55f09d091d059b74e07b28b1ab93a4ba471572bc2f96589fec2a62a10e",
+      "start": []
+    },
+    "four-corpse-cancel": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "46935fb156cdf3b7fdf6fd0bf60153402e1ea2b10ba5fa7479e9572192102b85",
+      "log_sha256": {
+        "host": "dfb8bf7d9275d11950adebee27ea09fcb45cd108fe256b0537def82b015bd97f",
+        "guest": "90f85a083b063499e0b7828f94b77395fb68b60932680a78565d6597904cdc52",
+        "guest2": "ecb0fb96f19291513977835eb11514a29774141899eca9bf3602a302f38d4bf9",
+        "guest3": "52b876bc2593c769a0f93ff6648d934ae62caff0316351ace42e507523f59e54"
+      },
+      "args": [
+        "--party-loot-case=corpse_cancel",
+        "--party-loot-players=4",
+        "--mp-lobby-lan"
+      ],
+      "spec_sha256": "cd70c1a52bf842f37b16949805ffba60889a08f476c06b7ce0c27826724dda9d",
+      "start": []
+    },
+    "four-effigy-awards": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "8f237b1d3b4e223965aeb45efc1d1de91267c1b8d5a1c95250d08411884b14c1",
+      "log_sha256": {
+        "host": "ec2ae6bddb01ca1511da82c5171e2932479d110e25cda2213d7fd05a73e64933",
+        "guest": "e9ee30c96c1783bbeafc76ef8bd1122977ea1afe138ea14b8b3e8c99963f6ba8",
+        "guest2": "bcbcbae05f3cd07093aa1b33e127c35383ece8359775fb0e174cdad92f732fb7",
+        "guest3": "7c5910ed31b590f716e2e5a24aea36187944a37d97c01f82d7a8e7008af91e37"
+      },
+      "args": [
+        "--effigy-awards-four"
+      ],
+      "spec_sha256": "52d35043823e6ba07109fc39d93f878957f392b7262dba31ba9b5a0eff298881",
+      "start": []
+    },
+    "four-elixir": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "8276273155564faf04b28bfba12f1f760dcff95d307afc6b9b236d928bb75a76",
+      "log_sha256": {
+        "host": "9beede62e2aaf0c12eff8680cfc65a265ae9e0778aaf619b442a22e77a63cf7a",
+        "guest": "1853fef84b8d6e074a345a7aa0ca521482b3b7671f0e6e6bbb7e019e272a258a",
+        "guest2": "1c13be30e04642cea18461d02a65a91e812d9fe5f49a2277833accd81991098e",
+        "guest3": "65edddb804b6d00b29360cb7535e84b186e48db28c608c75ce50ccd9e0c5a583"
+      },
+      "args": [
+        "--elixir-four"
+      ],
+      "spec_sha256": "301d10ca992300bba2008c68e2ac61779f1dc8223f493d723b15276f301a7f14",
+      "start": []
+    },
+    "four-equipment-gifts": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "cc589d949a53a47cd764ab4116c7c29b8fb383af9932d9b270b9449eff4cd41c",
+      "log_sha256": {
+        "host": "736bcdab4a7ea5757059517b9d96a2eeb5d48bfacaf1dad85f7d11bf86bc0e88",
+        "guest": "e1b51d73887b927fc17059b8ccd6a77e38ab10b2fd45115442864d17318ed588",
+        "guest2": "dc2cb3789af1ed8f012288e6888932984eb78a1fbf589ac9460e7c9ad90c9595",
+        "guest3": "736b9694320d172a7891feea07c2a35c7d0359274360827f88e866f3547e7ed8"
+      },
+      "args": [
+        "--equipment-gifts-four"
+      ],
+      "spec_sha256": "b55490ed0bba24d17ec91c7ba91d893eeb4a29e75a1432c245a378fcdab7e740",
+      "start": []
+    },
+    "four-normal-story": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "8e4a9873f6e726d7df58d16a280bd7857ff29dccf00bbfa3ca86c04121a3c4a2",
+      "log_sha256": {
+        "host": "d5ed426610514d418d74dfc1654ff3c0e5b50a564e81df154464f22843c2272a",
+        "guest": "e4956da92f294fdb9a876e1afece5c79c54b18d7843f7e8b3a077fc78d476aed",
+        "guest2": "cbc1ca39d903609a537dbc21a6617decf1a682c28769e55b1202d686eec9475f",
+        "guest3": "c84cb2177bf5f6523a8f790e2355cdd31b643617ef10a4b8d2ce0dc058245b21"
+      },
+      "args": [
+        "--normal-story-four"
+      ],
+      "spec_sha256": "ffae9a5de3988accff8bf263c24857199111acb7349c639e002d6ab286e7ba62",
+      "start": []
+    },
+    "four-npc-shops": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "0fa1c2fb83deea5f7dd4305fd560dddbe7e521c8813acdb8c48b26a44fd2b457",
+      "log_sha256": {
+        "host": "e9b775a3b504a437bf17c6201a3986bd22d76a4f0bda64d0558071515d0e2e44",
+        "guest": "34835bffc29f81a95594231cabbcf8fbe9594a8e27efc7680f468b9088df6252",
+        "guest2": "8365f4c3e3ef9a5985becbaada3420a15fd6e484af48be11b97661565765cb33",
+        "guest3": "0e29adeb163ebdbfb3355fa3384046522cc0ad4a3b2b70bee79b2c3fedeeafdc"
+      },
+      "args": [
+        "--economy-case=all-shops",
+        "--economy-players=4"
+      ],
+      "spec_sha256": "ec252fd0593ac0d8190aa659070019855f2754c561efb3ff98eede37447bc406",
+      "start": []
+    },
+    "four-parking-search": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "312950ecfc17d255b63947b439cacc544d7d390c72d1837f798244e2095df0b1",
+      "log_sha256": {
+        "host": "7c85cc2bc102460ebf508aff1b17cc3c4ef5101a30c25bc451d0ed761186e098",
+        "guest": "d23a2fc3f7a0d52a62a494f2e9d0541e962981e6bddbe9175002d4899daa007a",
+        "guest2": "c98ac39d7976ff5bfb1b16b9eebaf340261410dc200dc2c52814985d1c1e0f81",
+        "guest3": "9fabc5dbddd2301a8c94b9a36ce3d9318187b5ecb7d81ea04d0087def4a0f31a"
+      },
+      "args": [
+        "--parking-search"
+      ],
+      "spec_sha256": "676f343ee842314fdf1513d9bfa0c7463f90819bdb291d0979a4cb6f3c5319aa",
+      "start": []
+    },
+    "four-story-contention": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "f47ff7f94ae737742cbbc15a86f57c8571d6aae65774305b619e94efb9c9c31f",
+      "log_sha256": {
+        "host": "974518ad5245c7b8c9d41d9414d03ff4dab6daf1ca78f9d502f14c15ead3a7e9",
+        "guest": "56b46e48cd5b8331b6bf57bc874c2d4b07431511e86a2f898a649e8bf25fdd3c",
+        "guest2": "b7c46d5c5a7ec1dbf46d3dc4d8a3edc5c3a4fd47b9b79ac36833634e7ccb3251",
+        "guest3": "2f00e786767565dbd70565bb0a989cda9728c456c67653a5b04f47033e1993d3"
+      },
+      "args": [
+        "--story-contention"
+      ],
+      "spec_sha256": "c19f3898cf71a05d843c020d654737a651aed34bc16ee4e2422af547177c73db",
+      "start": []
+    },
+    "freshB": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "c3a4145112ff35085f0c1424941218d5ec8d0298b41f45253d1e3e99c398bf11",
+      "log_sha256": {
+        "host": "011533b8566de9c36f5eb590848cf8edcad0fde661d011ac51a84f8a12ab16aa",
+        "guest": "61d8f2c82bd19bf9248e930104f2c452417d881028158cb521bd3793dfe04d0b"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=connector",
+        "--early-slot=3",
+        "--early-guard"
+      ],
+      "spec_sha256": "ac9a13bbfcb09bc813f0d48433ecbe8660e82f1b07751d0463d3a15b128f5fe4",
+      "start": [
+        "f29fc6bb6e334c613e6742239cfa210d3d3639ae04c12d2badd7f04cc33289fd"
+      ]
+    },
+    "freshCold": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "322315697155d8f5a68bede51ed51433c029fdd837c5ef3e61d55e036f586086",
+      "log_sha256": {
+        "host": "167c42205a267526a8cff11efbf151529ff20a0d4b6b34f9b19c0be28d1fb055",
+        "guest": "ef8b87ca36438607efa3948ebcbe1bda699549e56489a887a0edcf4121b9bca3"
+      },
+      "args": [
+        "--slot3-case=cold"
+      ],
+      "spec_sha256": "9f1e3eb2241dada52f77b9ea7fb18d0045c9d8361296077c96a3082148ff3c81",
+      "start": [
+        "4af936d4afb5e7666c8ee750bb13a4da498735fa032d9a4ecb4d79b4f5f4c13d"
+      ]
+    },
+    "freshDoor": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "6e4fa32e7d5aebd42275f4ffddf50f13d48ef6d53e2f2877552c4f6c0b87e870",
+      "log_sha256": {
+        "host": "d4be905e47bed6f8309790bc8e13168eb8fffbab295e2f4e9eb991b9529c9cda",
+        "guest": "a0054884874f24773c7754e045291ee4de5cc74f8ee720da6255f23236dabb7a"
+      },
+      "args": [
+        "--slot3-case=guest-door"
+      ],
+      "spec_sha256": "27163f10dc857a43d4c6704fb3dcc03020754ba4559bc3a672fde2899037e712",
+      "start": [
+        "cfe236a5d5e2f829f9ee60960d127d18ddb68dfb987e26f4cadfd319457adc6d"
+      ]
+    },
+    "garden": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "45f7b7fb06eeb6761890a0dc9c2a74268a97132fca97f0eaa8deb7ea55d1bdf9",
+      "log_sha256": {
+        "host": "d9ccefb33b07fb4f660fd7a577d8e7f034ef1c139b6847923d07f4d4b10d9d4a",
+        "guest": "311db2a987af6893a0b201b0b872af8031d0369d27485cf727e41322f68b2fd9"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=garden",
+        "--early-slot=0",
+        "--early-guard"
+      ],
+      "spec_sha256": "e2f54d62bcb14896384da2cb9dafb1bcdf243faf420ac6a900943cda820d83cc",
+      "start": [
+        "676169f312274e1d673a44c6deb7bcfbdacea124b1bc4c8d6f1948a2ad39ca04"
+      ]
+    },
+    "gate": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "e778bc4a552b55f99f4af73df252f168cdefe06e8e5626cfd0f202fad1d0b241",
+      "log_sha256": {
+        "host": "489e05f6c64b1378c7544d858fcbdc53c95c0cf805879031d53a549264b9928f",
+        "guest": "58a1cd0a88ef0c5db69dee127f1f62344327764ac096e2dc88566d299dfdd6b5"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=parking_gate",
+        "--early-slot=1",
+        "--early-guard"
+      ],
+      "spec_sha256": "7e5b7bc271bccc4931255aa5ad00fc127adba3b58ea820913bdf7969b4ac2775",
+      "start": [
+        "a1460a84d0322649f5d0a6f615db2176bccb9cc17e29caedfc4e7fffccf0b4c0"
+      ]
+    },
+    "gateHP": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "b93478c6a586c618ec524745644904836f5d4aa7d292ed9eda54f966e045e520",
+      "log_sha256": {
+        "host": "5bd9dbd000350e8206181d8a3ba9b8772bac862c9b23e5dd49eb08e4963e3c7b",
+        "guest": "f99fa000f3f686701b1725610ce1d8655a7d275701de2902d88d2e0efd6f9af7"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=parking_gate",
+        "--early-slot=1",
+        "--early-guard"
+      ],
+      "spec_sha256": "d020b87c4b0ed606da5b3f4e806f73c52b9031b9a33e0dafcaad3b89e1c27b2c",
+      "start": [
+        "0482ce2b62c7af05a779649997fd73ba7ab9cb0cca1b820112b35b543570a9c4"
+      ]
+    },
+    "invited": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "a202a917ac3f1afc7b909e8455cd92a920b92191b397f561bee5a24c377d0083",
+      "log_sha256": {
+        "host": "39d8363b0d4730aff3c9639094dbac457937b6526bdd36713e5e09d1ec71841f",
+        "guest": "a59281f1684f8bb8506ed0f684cb5f3b4a40df26d5ee549bd7d4221b5c1bfbf0"
+      },
+      "args": [
+        "--venue-campaign",
+        "--venue-from=invited"
+      ],
+      "spec_sha256": "e0c3f53fed7a6902c8f34a144432bf4434d42486eb14b7613063be3a02334474",
+      "start": [
+        "b41ef0922fbe773d9be1dd7ebc63f4fb89a95684cd91edc0416d39a24cd1f152"
+      ]
+    },
+    "judgement": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "1002d1d0ea63501f0976201660049de41720afaab8f8d9227df04670a0cf4500",
+      "log_sha256": {
+        "host": "f7c3fd0452fd00bdfd65c3b5968c678a8d1115ad59a91915f0dd051a4ab76e56",
+        "guest": "8cdbc3003a9053c7f0b71e08060a022946b0108081122382faa68c742f49187b"
+      },
+      "args": [
+        "--abyss-campaign",
+        "--abyss-from=four",
+        "--test-wrath-death"
+      ],
+      "spec_sha256": "54768c0a31f2f81567de61d5c4a7ac8dd750ecbfb40ce43d4d2ff199c9fc2121",
+      "start": [
+        "b8457fec0b7c38a549e90b5642915f5bd3bb25bb48171aff4ea66e6b3450dcaa"
+      ]
+    },
+    "mined": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "53462f6e8a441d4e4a335aa0825c59fe4084f68bb81a581e717267356bbae1f0",
+      "log_sha256": {
+        "host": "446eceed36b90ffce8190c076ce6488fe9c3bdb9bd6e1c9b266e6b4635e5e910",
+        "guest": "29768a08ac580c9cb99e3a46c3c5cc5a61565a87f3d654ef992f641fead37c7f"
+      },
+      "args": [
+        "--sulfur-campaign",
+        "--sulfur-start=sulfur_mined"
+      ],
+      "spec_sha256": "aaaded883e6082f3f9f96ac9d21902a2a2b6fd39154a226540dbb1c0f3cfc5a1",
+      "start": [
+        "c2a9f0efad5cddba03cc5dfc06510ec5c4da52d31be9875ebec1cabff7a81049"
+      ]
+    },
+    "mineNew": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "b992b3e62f01d79cc46b3b31dbd5d40ba02d6cd24337a3ad1d640efe5734133f",
+      "log_sha256": {
+        "host": "d275154a4337b8d672e00cca832d85cca83d8fbb00563196cb7e4d4ffc2d046a",
+        "guest": "4416b27e0ea1356f29a9830c7681b5f3e51d0318e78eb5efe01c9b229cbe3fd5"
+      },
+      "args": [
+        "--sulfur-campaign",
+        "--sulfur-start=sulfur_mined"
+      ],
+      "spec_sha256": "f39da322e774d7faf19122775704c9478557589db83b6252ddfc8ffee7e69c0a",
+      "start": [
+        "c2a9f0efad5cddba03cc5dfc06510ec5c4da52d31be9875ebec1cabff7a81049"
+      ]
+    },
+    "oldB": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "4e224b1049759daa5b861eb232fd1808e4c3b8d040154e9982695c564255eacf",
+      "log_sha256": {
+        "host": "c374fd15bd012bb43e306db818d50f47ddacb515213f1573b17a246848da1bc6",
+        "guest": "70c56fae5197486c541e58dd937b1f0622ed1b6676f962b80a4fbb8fd4af17b0"
+      },
+      "args": [
+        "--slot3-case=b-cold"
+      ],
+      "spec_sha256": "9ba235e0ea340784f25dff9ab856a7e5a5094057ca33a888c7074410d4eaa534",
+      "start": [
+        "3403c78319ca5a3ce874e623cd141eca649e76dc1f5a9962e2f497356f25095e"
+      ]
+    },
+    "personalBrew": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "612ae97ac87a219e7b30281960049d740404b27153c43c018621c77d2fc13e73",
+      "log_sha256": {
+        "host": "61f78cf1c8cb8c785389103d49a9048f7ccaa7a15dffc5623352a81232b45a2e",
+        "guest": "9b08e22c12772d928ef19a882037fb927f8ad51239eddb70f906abea25280056"
+      },
+      "args": [
+        "--sulfur-campaign",
+        "--sulfur-start=sulfur_mined"
+      ],
+      "spec_sha256": "4822ed4c77700e06f004343d3ba3b9eb157e465e79c73a86e1eb06bf2a55bbe5",
+      "start": [
+        "c2a9f0efad5cddba03cc5dfc06510ec5c4da52d31be9875ebec1cabff7a81049"
+      ]
+    },
+    "power": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "4f834f4efafe8f0d8658ede20881d5d835ee937f24591cfa4b0cd6d1b003b68e",
+      "log_sha256": {
+        "host": "00cf79f2841688c5d41904c187c9a7c27ca8a5f59fe4cbea1afaaa2f54354539",
+        "guest": "3a787e05f53f6b6b26fadd8228b253a9154433c808769d28e99f99f78069aad0"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=power",
+        "--early-slot=4",
+        "--early-guard"
+      ],
+      "spec_sha256": "99a6a53111336824d32cee02b4d766bb06f66b4cee37cf752227c4cd397f6a3f",
+      "start": [
+        "081c4df8be5314d247b1b32c5aead6068a57caffb79894d1ae4c2b28f09e2d18"
+      ]
+    },
+    "powerdiag": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "db816162125278c0614bdd1bb62e5247e3f0b8240fa4b25bdf7b5ba8535fa702",
+      "log_sha256": {
+        "host": "f44c07c95cd6998ca5c5d2feb66c3718704264cf5cc3f1de35f0bf2d42ce000e",
+        "guest": "c29f364fcfe97c3bc7ad9e6724a32882b9596fa7d39b43069949db858eea3caf"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=power",
+        "--early-slot=4",
+        "--early-guard"
+      ],
+      "spec_sha256": "98436afaf00d2db5058547b761725414fc3c407e0de3aed576a53ce6a8e8ec73",
+      "start": [
+        "081c4df8be5314d247b1b32c5aead6068a57caffb79894d1ae4c2b28f09e2d18"
+      ]
+    },
+    "powerNew": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "ac69123b0a703712bafd1b9e11ca2488890bae6bd0664b95b7421597018d11ad",
+      "log_sha256": {
+        "host": "eff71224ae9b93a4fb52f92944e01235ec2c3358b99543da35e39b21fae041d8",
+        "guest": "43a8c653269c7f088f1ab7334dac39b2ff586cea30433d991d68f77b77204207"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=power",
+        "--early-slot=4",
+        "--early-guard"
+      ],
+      "spec_sha256": "d267897dd52cc1ba5b18639ab49f8262abcc994e11bd1ed4e2ad3bb2714693fd",
+      "start": [
+        "028b23924fb8de9090dccc34e5f393fbdebd718254110bb9c1ba252f7263dcc0"
+      ]
+    },
+    "powerRead": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "529f19bcb23a56233c3e302f26a6656cd62ebbd172c4b849c47a6e6df1c02044",
+      "log_sha256": {
+        "host": "ab3610ef44936bb4deaa23f05f0d301e0b08d7a278cc4c86b7891ff89123804a",
+        "guest": "4eb6e6c9e2310f19b0319060469470e32840a69efe8cf313c395ba757a180ec3"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=power",
+        "--early-slot=4",
+        "--early-guard"
+      ],
+      "spec_sha256": "ccae56d918e088330409cc03ab0cfc3bc230d12d76298bf1dad86614aa821ffb",
+      "start": [
+        "081c4df8be5314d247b1b32c5aead6068a57caffb79894d1ae4c2b28f09e2d18"
+      ]
+    },
+    "quest02": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "8b426c9619440ae577f4dc91ded15ea254fd6001b11a2e8064f40e372b56aea3",
+      "log_sha256": {
+        "host": "acff1b0ceb41276a396ba7bb05247389d4ccbfe428c7ad1e376d2cfdd64d2a35",
+        "guest": "dd0d48eb7c533bcb932bf566f4df652deb6201b9dc0191e0730b8527621c2bea"
+      },
+      "args": [
+        "--qualified-endings",
+        "--qual-start=cave_gate",
+        "--qual-slot=4"
+      ],
+      "spec_sha256": "ffe1e1d1471d0d32e9ff466a8eb6111bdbd0bc9eb6f36bc775fb94701e849080",
+      "start": [
+        "c80e4f33aab499f74645d34bac43922cb45da8b0fa0275c1f2aee0314960c42e"
+      ]
+    },
+    "quest18": {
+      "pass": false,
+      "exit_codes": [
+        3221225477,
+        0
+      ],
+      "timeout": false,
+      "sha256": "32822f50a698e1b0b0ee920869b085979b79114fc3c813c5714f12fa92528594",
+      "log_sha256": {
+        "host": "7fa2cd3c77adf899469a4b31796a585b72d0b485d0f2d736233dd836073e5e8d",
+        "guest": "5abfd58ffd134074ee7f52dd66e1d47d3edbb594198018b5afb02ca6ea88aa04"
+      },
+      "args": [
+        "--qualified-endings",
+        "--qual-start=slaughter2",
+        "--qual-slot=0",
+        "--qual-combat-assist"
+      ],
+      "spec_sha256": "3d258e39e8e85e96c9de4a400f64af1a87692ffb837f45b64c90540656d10013",
+      "start": [
+        "4751be5c1f1692fef573a890c111c90475e89be34164f8e66d64b4ba79dba831"
+      ]
+    },
+    "quest34": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "70aae5917c84f6f7a6c43985c417498fa3d4bcc7062c7f5932ec06c9ea183dbb",
+      "log_sha256": {
+        "host": "3faa7e009ddb63ace46e0a0efda09ffc2d2e5da80c1366df528f41929527b6ca",
+        "guest": "6a0b72c22eeb7055cf4438a39506b2a428d2772c11ec249e0ee77b07ba35e549"
+      },
+      "args": [
+        "--qualified-endings",
+        "--qual-start=ending3",
+        "--qual-slot=4",
+        "--qual-combat-assist",
+        "--test-wrath-death"
+      ],
+      "spec_sha256": "c6d3613ba4dcfdfe89a74b73567ab3fea55d9de73d0b03639d903536eea0bf2a",
+      "start": [
+        "8bbcdf03c7c1649d0dc1bac5008f209f00f4bd9a1fd29e7fb6b4108247fe6c12"
+      ]
+    },
+    "quest35": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "1e7d4d9135e4cf30d50e266aba279d9f2de6df059fa94087a7a774064585d58b",
+      "log_sha256": {
+        "host": "5f41e19dbfe0596721ae44687e68dd0e7e0c2b63e3ea37bf10b1f031c171f7d1",
+        "guest": "e4df2f47957095c23dbcb89c7fa0b03026a759f1d8bf1887080af2784cec7fc6"
+      },
+      "args": [
+        "--qualified-endings",
+        "--qual-start=ending2",
+        "--qual-slot=4",
+        "--qual-combat-assist",
+        "--test-wrath-death"
+      ],
+      "spec_sha256": "b53fef4aa00f93f3ecc2dd5b02e14ce70471b2b7374dbec9bc5e36652829a867",
+      "start": [
+        "8bbcdf03c7c1649d0dc1bac5008f209f00f4bd9a1fd29e7fb6b4108247fe6c12"
+      ]
+    },
+    "quest39": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "bbe76d4dd967806c5ad48b1230bc49284aa007176abe673586a9b0e090f7baba",
+      "log_sha256": {
+        "host": "4d140e4dd5b7b14d9f6388c2cdb6731f58ac60de3ded4d193687c74c34d78697",
+        "guest": "44d2b4688fb39b6b68e7e7e24272e9eab2471ee64af810a04c2898af9a282441"
+      },
+      "args": [
+        "--qualified-endings",
+        "--qual-start=fork_quit",
+        "--qual-slot=4",
+        "--qual-combat-assist"
+      ],
+      "spec_sha256": "51233affc566ffc8167fd01f3ff14f5ac84f5ce01a139b6b0e7f73b98a1ee588",
+      "start": [
+        "8bbcdf03c7c1649d0dc1bac5008f209f00f4bd9a1fd29e7fb6b4108247fe6c12"
+      ]
+    },
+    "refundHP": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "8e414380df2a0694eebdec62c565a641f9b85737079e083b103f9e6dea1a79ea",
+      "log_sha256": {
+        "host": "3df31222dd893813c2d2ff1375a769306816ed88d5376c288a7335dd9887dcaa",
+        "guest": "816eaf0930ea5f1eec4729784dcbf4b41d1e42dd47014e118a11d36bbfd50f3a"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=refund",
+        "--early-slot=4"
+      ],
+      "spec_sha256": "3379913c25d45c28096658c4c835d48cf1d49f6a24da325dbc991864bd41e987",
+      "start": [
+        "028b23924fb8de9090dccc34e5f393fbdebd718254110bb9c1ba252f7263dcc0"
+      ]
+    },
+    "refundNew": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "bf1f93c7cef10e3c3ca9a2a9d701cf37c4eb3806fdb8960aa0bfa38201d153f9",
+      "log_sha256": {
+        "host": "80ca1ba77ae8aea3f0c32962764ef6425ba3d059552dac753f59cb4942fa5fdc",
+        "guest": "1e44a40cb7e92ed3c465e0fc93d800bd641aef0391cbae7f14bd146f4c7b4fcb"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=refund",
+        "--early-slot=4"
+      ],
+      "spec_sha256": "412702a983406f82dc546e3e930d9a643dd9fa91904d7ddd7788c36e18764a77",
+      "start": [
+        "028b23924fb8de9090dccc34e5f393fbdebd718254110bb9c1ba252f7263dcc0"
+      ]
+    },
+    "refundRead": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "5b48e86dfd3ac05735488d9eea0784d73e153b50a24539f89f45e16eee541361",
+      "log_sha256": {
+        "host": "7b6ab4992e5a55fa84860c861ce2ed171657f97c22032532e45c6fc3143dcf17",
+        "guest": "c567e0c37ceafb443563f2d1357cfb3ba3aed5764af802a303eb3662cc26d164"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=refund",
+        "--early-slot=4"
+      ],
+      "spec_sha256": "49fcfac122c5f1d2458cedd32b690ec93cede0838139c54eae2119cdfc15709f",
+      "start": [
+        "081c4df8be5314d247b1b32c5aead6068a57caffb79894d1ae4c2b28f09e2d18"
+      ]
+    },
+    "risk-corruption": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "8ee0b9002cc62ba7a2aea0e1ac1613451a757deaa70a8fbc7150db673ba5ea3e",
+      "log_sha256": {
+        "host": "1fc35cd67c6ffef0150cb35ee550eee27f29fa84a8a61bf722158c23588ed7e1",
+        "guest": "b47783d66eb6b90cf87eeafcecc93d9467464414fafdc2c17a755e9ff96bb839"
+      },
+      "args": [
+        "--party-risks=corruption"
+      ],
+      "spec_sha256": "f3d5a0eba2fb2fc80f750eae66a30ad6e5fb82a507ad2c6610447c777e01bfa7",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "risk-disconnect": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "ecd4f87f0495ce2008c87f39ce206bcf084d7b461fce796cc4644c559186aba6",
+      "log_sha256": {
+        "host": "0a984e2bbecec3ce3f6928562b176bd89d2624921666939e0044ac9cbd835c2c",
+        "guest": "a636daacfc20157e2518539eaa396a4b13016855112402f86e9d258a858ea069"
+      },
+      "args": [
+        "--party-risks=disconnect"
+      ],
+      "spec_sha256": "400189aa91873a8d26ce2574a4f534b9d9f840fe34fc5510fa48ab9233993ea6",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "risk-gift-drop": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "9a4a5dbb1409530e15799f9443e538553f6b97033e802dfbb448e684c80ca7c2",
+      "log_sha256": {
+        "host": "a78778909283d52c3432731ce25726e681b091ecda24031a166ce0fc9f4d5bbe",
+        "guest": "bbc710beff060c5cdf09b9fcda38a21f5a7cd3b0839217086d6d613a68ba5a16"
+      },
+      "args": [
+        "--party-risks=gift-drop"
+      ],
+      "spec_sha256": "ed3a258aecc79c1c6d2085aea340470b6e595fa56e6a80f8fb2c0741dbcfa102",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "risk-purchase": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "45e9644f9774d6f13943a2e3ebb5a71d4f1d55ea82c6d69fed3bf45fe8af599d",
+      "log_sha256": {
+        "host": "0701ac8faeb6ce08119531baccf5ecbeec4d356a12df88104a0530c2595426b1",
+        "guest": "f83e8b4535d324c0c9641cef320b4514c7c9ae387dd1f103b01d78291bd7cd76"
+      },
+      "args": [
+        "--party-risks=purchase"
+      ],
+      "spec_sha256": "46f05a7c229053ffc9202f8252037d5031d3bae9e8e009fccc62a97dc61fbae7",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "risk-rescue": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "b5369c326231a56795f1d91915ab43ea28c17c3444c35c4998d069aca6670d59",
+      "log_sha256": {
+        "host": "b0f08738570a1a3dc94a68bee1c903c8c218bccd052766291d039b8f5cc5dd24",
+        "guest": "16f387b239115a66fbba647c4d74b1d21a374f9f5e65b0a473751f6ca6e14633"
+      },
+      "args": [
+        "--party-risks=rescue"
+      ],
+      "spec_sha256": "cdcd95bc8cc2aa59009903f5bc4286fb7223e967b09a98faaa298452b3c86a59",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "risk-wipe": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "f4d3fa900552c5c6d81e6e3141c0219f71c75b0c79269139bf7340690a110b66",
+      "log_sha256": {
+        "host": "8b69d067e2860fc6a943d2c835f34a7d6bc2bf37e57f05e2535337a89a3b3bf7",
+        "guest": "4c147ebc7af15d288afc2f6e04ef34de5f6a7d5c1c453f58251aafdb2f3895d6"
+      },
+      "args": [
+        "--party-risks=wipe"
+      ],
+      "spec_sha256": "007fa0cec9f0bfb61efed45044690368e3a80f9da4032fd43c5061c4f91f94f7",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "shopLast": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "3212c1521a3d8f4fdef331b8a3ee8b09b46d275acaccb0b37a9e5860e370d609",
+      "log_sha256": {
+        "host": "d97666ae4493b17f684f9bfd743298d647ef4cd7df5ce0688232885f885bea2d",
+        "guest": "1ed87fe44a3ae011a81a8e08decd3402832f9b2632cc474be664965c70b720e3"
+      },
+      "args": [
+        "--party-risks=purchase"
+      ],
+      "spec_sha256": "8c9b8897a0a26a16a7a0982d45c5910e377961f01e9be8bc35d24533475df738",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "sulfur": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "2e6b159d1685df8cd686bd27e9a5aa019f9678f131fc1b6405db713d5668c91b",
+      "log_sha256": {
+        "host": "179d38e967df0c3640ce54f347653da5e9d6053c2a44a87b002e660e79d2aae1",
+        "guest": "0ad057969f89e884d1c03c59eb47a0c3ba38e0adeb25a66429b5aa74c648a9c1"
+      },
+      "args": [
+        "--sulfur-campaign"
+      ],
+      "spec_sha256": "b039f4c5337618d4c4a38cf4da55caee1744eb7238e2855316004c6aaf36c104",
+      "start": [
+        "1412b67c12c0a041da673850258184e9cd43dbf6b31ff898860f23f57dd5ce15"
+      ]
+    },
+    "thirdJoin": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "6aca938c7998c6c39d483003052b4355e4d83e9990f66263ff3b9c3d5d63c4d2",
+      "log_sha256": {
+        "host": "b714c65e0d8eaa4a15600f0401c25d5a01cc1eef864796b8166d580d986be6b0",
+        "guest": "49b95b9d1c7ce183ee9affa928c788741d597507dde3dd50ec88f7c1c6c69fae",
+        "third": "44f626fd116766e57d8ef0302c03083edadba8638426fa4e8fc77fba632476bf"
+      },
+      "args": [
+        "--party-risks=late-third",
+        "--inventory-admission-case"
+      ],
+      "spec_sha256": "3020c907f2e3fc1065d8c822e49e1b9107b52ad4f46253a522a3a587fae0e5e2",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "thirdWallet": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "ffaa5a63640017ecdc890ba436b5817cd9157804930ab64922d1bf7f0454f974",
+      "log_sha256": {
+        "host": "04cfd6e3c771895995c5a05d486716f7cc13dfc4f0f6d9a41ed702f2f96a30eb",
+        "guest": "21e5372d3352cd9b42ac9fc1127d63e3077fba6ad7d5809a6e33ab0576b84354",
+        "third": "4daa81dd7e64b25f63b5ee71db8f38ee3adf14bbd5837431f514ae2c106e2b74"
+      },
+      "args": [
+        "--party-risks=late-third",
+        "--inventory-admission-case"
+      ],
+      "spec_sha256": "5c2c7de6a3200e7504de334438d8cafd9e542c6b41a99952eec505bd67800c62",
+      "start": [
+        "01af13cb9ef1cc4f9e37fb32400e074bb959932ecff7fcda47c0bf1ad0093427"
+      ]
+    },
+    "venue": {
+      "pass": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "timeout": false,
+      "sha256": "8ed862226648f30e4fb7521a6da507785ffa92ced2efb09b927b544ebec0f77b",
+      "log_sha256": {
+        "host": "157487ca6cab14aa8d661fb6f49d2f4e8de8d7220b9e45af7157dd72d203897f",
+        "guest": "d71681d1cb59a2bef2b44ece0547327f76f377c514e8a88732eb54031e2d8c13"
+      },
+      "args": [
+        "--venue-campaign",
+        "--venue-from=C"
+      ],
+      "spec_sha256": "a63cb236945e19b22d1b3c885164c7bf891619467d4713dba4d2dab41cbdb66b",
+      "start": [
+        "d4d020f3f08594154d3ab003f21546b42f8d5db1849c74e333fb5bbd7f72ef13"
+      ]
+    },
+    "vicarFull": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "81d8e4d3dea8406d4f59230ebfc3f538b06b3bba08072d001cc03718ede7f55d",
+      "log_sha256": {
+        "host": "271c26a17b05a8d962e8be299e87162879687f452c9ea2436a9b068e687db1d5",
+        "guest": "e56c2031be1820c42015de54fe6f698c9ec326ddad6384aaf9196b8a9bcf3e06"
+      },
+      "args": [
+        "--sulfur-campaign",
+        "--sulfur-start=full_health_vicar",
+        "--test-vicar-death"
+      ],
+      "spec_sha256": "f2fea8a6cdece2272d793ef16af08c0b00e3737d17ba19f2c7657d760f1090b8",
+      "start": [
+        "e86b67768502191e78c988dc5bd0518f330416d79462eceeace15ce2d7a958ef"
+      ]
+    },
+    "fresh": {
+      "pass": false,
+      "exit_codes": [
+        2,
+        2
+      ],
+      "timeout": false,
+      "sha256": "b818def0d90a404eef8d627ac65378d81423d694ca4dbbb92401950607bcff15",
+      "log_sha256": {
+        "host": "ce1c9029b13c4d77bb00a346340769e780665e40bd9c4536c31e96a8d60f7c17",
+        "guest": "81bee84788c4ad0c41b3464a7bb9623484ea76486f706e15a5c60dad509d6f0b"
+      },
+      "args": [
+        "--early-campaign",
+        "--early-start=fresh",
+        "--early-slot=0"
+      ],
+      "spec_sha256": "ad33277a58af26123bcd520858d9b6f94b279f7f0834135b06479fde44440850",
+      "start": []
+    }
+  }
+}

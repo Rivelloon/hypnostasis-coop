@@ -1,0 +1,55 @@
+{
+  "label": "timing-drop-four-27614065",
+  "scope": "Clean ENet disconnect during approval dialogue, guard unlock, rejoin and reload. Four muted headless local players. Placement and costume fixtures.",
+  "port": 28615,
+  "timeout": 300,
+  "mute_audio": true,
+  "args": [
+    "--butcher-passage-four",
+    "--passage-timing=drop",
+    "--mp-lobby-lan"
+  ],
+  "members": [
+    {
+      "role": "host",
+      "identity": "butcher-passage-host",
+      "gpu": false,
+      "args": []
+    },
+    {
+      "role": "guest",
+      "identity": "butcher-passage-guest",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=4"
+      ]
+    },
+    {
+      "role": "guest2",
+      "identity": "butcher-passage-guest2",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=5"
+      ]
+    },
+    {
+      "role": "guest3",
+      "identity": "butcher-passage-guest3",
+      "gpu": false,
+      "args": [
+        "--mp-test-join-delay=6"
+      ]
+    }
+  ],
+  "required_markers": [
+    "MATERIAL_FINAL"
+  ],
+  "failure_markers": [
+    "MATERIAL_CHECK FAIL"
+  ],
+  "launch_enabled": true,
+  "external_profile_required": false,
+  "driver_resources": [
+    "scripts/coop/butcher_passage_case.gd"
+  ]
+}

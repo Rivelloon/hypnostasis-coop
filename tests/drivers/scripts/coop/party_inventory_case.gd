@@ -84,6 +84,9 @@ func deferred_knife() -> bool:
 	if full.size()!=2 or full[key].can_fit or full[key].knife!=0 or full[host].knife!=0 or not full[host].can_fit: return false
 	if not await save_slot(1): return false
 	var pickup=load("res://entities/weapons/w_knife.tscn").instantiate()
+	# A runtime-spawned knife without this flag is a player drop (NetDrop)
+	# and must never generate a new party entitlement.
+	pickup.set_meta("coop_world_reward",true)
 	Util.World().add_child(pickup)
 	pickup.global_position=Util.Player().global_position+Vector3.UP*.5
 	await delay(.4)
@@ -195,7 +198,7 @@ func new_member() -> bool:
 	for id in original:
 		if joined[id]!=original[id]: return false
 	var third=joined[newcomer]
-	if not third.ready or not third.alive or third.scene!=OWL or third.ammo!=0 or third.coins!=original[saves().player_id].coins or third.invitation!=1: return false
+	if not third.ready or not third.alive or third.scene!=OWL or third.ammo!=0 or third.coins!=0 or third.invitation!=1: return false
 	if third.revolver!=1 or third.g17!=1 or third.flashlight!=1 or third.receipts.items!=old.reward_ledger.unlocks: return false
 	if not await save_slot(4): return false
 	fault="three-person save and live restore by identity"

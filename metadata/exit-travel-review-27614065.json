@@ -1,0 +1,872 @@
+{
+  "build": "27614065",
+  "baseline": "1.0.21",
+  "scope": "Local ENet, muted headless, two isolated identities except source checks. Test-only positioning and existing route assists. No cross-PC, Steam installation, achievement or balance validation.",
+  "builds": {
+    "a": "307adfab1d4834240c33b09a38941d17ef49c7df48cf807f65760e342aa467f0",
+    "b": "e35c41c6ee885f374703adbbf08ef580ebdb859b421a5467ca278ba40f4bfd06",
+    "c": "6d4675a1adb6dc8769f37ecf21640794cda7ee62b7d904b8ae78c32ce6606d6a",
+    "d": "50cf090193a465df071ee11efcc6867627b48c490cc0d646ad4463bee7e146c6"
+  },
+  "attempts": [
+    {
+      "case": "hotel-long",
+      "runtime": "a",
+      "runner_pass": false,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 4294967295,
+          "process_log_sha256": "601c9542c6d1e81a642fb5f0144888a5d5ae1cd4f778382ef2f577bb688813c1",
+          "barriers": 0,
+          "markers": [],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        },
+        "guest": {
+          "exit": 4294967295,
+          "process_log_sha256": "484066fb6b849ba070a00c0abed88be792c2552c9f63e55aabaa0f8500d1a40e",
+          "barriers": 0,
+          "markers": [],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "hotel-trace",
+      "runtime": "a",
+      "runner_pass": false,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 2,
+          "process_log_sha256": "6ff840a6fd37bc6d430e0255b693fba2702b81e6ff41d1a35d8e2348142281b1",
+          "barriers": 31,
+          "markers": [
+            "ABYSS_CAMPAIGN STOP pickup_throwable_molotov interaction stopped: owns throwable_molotov"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        },
+        "guest": {
+          "exit": 2,
+          "process_log_sha256": "261342a2b2d32b494206134cfa0e28973d6c8c355609d02009350bc39f4214bb",
+          "barriers": 31,
+          "markers": [
+            "ABYSS_CAMPAIGN STOP pickup_throwable_molotov interaction stopped: owns throwable_molotov"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "seed-exit",
+      "runtime": "a",
+      "runner_pass": false,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 2,
+          "process_log_sha256": "fb5f5ee04016933a7335df7b0ad8dd71ec522e716366e505cfd1c4e7008e55db",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN STOP door_to_garden1.scn "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 8
+          },
+          "rid_leaks": [
+            [
+              "1",
+              "class GodotBody3D * __ptr64"
+            ],
+            [
+              "1",
+              "class GodotArea3D * __ptr64"
+            ],
+            [
+              "2",
+              "class GodotShape3D * __ptr64"
+            ],
+            [
+              "20",
+              "struct RendererDummy::TextureStorage::DummyTexture * __ptr64"
+            ],
+            [
+              "17",
+              "struct RendererDummy::DummyMesh"
+            ],
+            [
+              "15",
+              "struct RendererDummy::MaterialStorage::DummyMaterial"
+            ],
+            [
+              "12",
+              "struct RendererDummy::MaterialStorage::DummyShader"
+            ],
+            [
+              "12",
+              "struct RendererSceneCull::Instance"
+            ]
+          ],
+          "native_debug_attached": true
+        },
+        "guest": {
+          "exit": 2,
+          "process_log_sha256": "2116beb9fa9a2b859ee6becb509e76838f02788e46cb3a495cac73ac5c7bd01d",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN STOP door_to_garden1.scn "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "center-trace",
+      "runtime": "b",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "dc6c55e89b16b12d99eea8451c5053022b7c21c451dcad0744dc04d6d222af06",
+          "barriers": 4,
+          "markers": [
+            "EARLY_CAMPAIGN PASS key scene=res://scenes/community_center/community_center1.tscn"
+          ],
+          "target_counts": {
+            "npc_missing": 1,
+            "typed_find": 0,
+            "cached_node": 1,
+            "prophecy_started": 1,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "8bbf4e98d279b809632eedc7d8ab9c96727b8b65152643fd4b83f110463bb448",
+          "barriers": 4,
+          "markers": [
+            "EARLY_CAMPAIGN PASS key scene=res://scenes/community_center/community_center1.tscn"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 1,
+            "cached_node": 0,
+            "prophecy_started": 1,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "center-fixed",
+      "runtime": "c",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "2989efd3eeb6df40b96415236ecc695716d0b30bceaed338cf2b0cc0d464ef46",
+          "barriers": 4,
+          "markers": [
+            "EARLY_JESTER_REMOTE_REPORT stale_rejected res://scenes/apartment/apartment1.scn",
+            "EARLY_JESTER_REMOTE_REPORT stale_rejected res://scenes/garden/garden1.scn",
+            "EARLY_JESTER_REMOTE_REPORT stale_rejected res://scenes/community_center/community_center1.tscn",
+            "EARLY_CAMPAIGN PASS key scene=res://scenes/community_center/community_center1.tscn"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 1,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "e1c8a005d1349992eb0a2bbe4c05aaadacd0223fd232ecafbd078be944592a40",
+          "barriers": 4,
+          "markers": [
+            "EARLY_CAMPAIGN PASS key scene=res://scenes/community_center/community_center1.tscn"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 1,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "hotel-direct",
+      "runtime": "c",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "69f8b8b7c0d576426883511743a096481b8e008fe60c2628e807e7906f04d3cb",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS direct_hotel_quit "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          },
+          "native_debug_attached": true
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "eb10bdee04b60fb926486bae08bf7713a58aff390b60d04804d1ad5272723346",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS direct_hotel_quit "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "hotel-menu",
+      "runtime": "c",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "3ec2dc44b4151db05a23f4f77d78dffd2068dee1431ce1c46fc1720a1b5e5927",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS original_hotel_menu_quit"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          },
+          "native_debug_attached": true
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "2b301f34d7438aa56db45d28f8861d434d0b7efb3971657bee3a96dc15b18a04",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS original_hotel_menu_quit"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "fire-hotel",
+      "runtime": "c",
+      "runner_pass": false,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 3221225477,
+          "process_log_sha256": "95431971a2d94969662755d4a7d4d53c5a9573657b5e34ca74bb481db2120e6c",
+          "barriers": 6,
+          "markers": [
+            "SULFUR_CHECKPOINT before_last_disc slot=4 sha256=07fe5ac02ca46db0415c7b2de201f8b323a1ec07a5c7d6612e317c02b6b9ece4",
+            "ABYSS_CAMPAIGN PASS before_last_disc "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 8
+          },
+          "rid_leaks": [
+            [
+              "5",
+              "class GodotBody3D * __ptr64"
+            ],
+            [
+              "5",
+              "class GodotArea3D * __ptr64"
+            ],
+            [
+              "2",
+              "class GodotShape3D * __ptr64"
+            ],
+            [
+              "20",
+              "struct RendererDummy::TextureStorage::DummyTexture * __ptr64"
+            ],
+            [
+              "17",
+              "struct RendererDummy::DummyMesh"
+            ],
+            [
+              "15",
+              "struct RendererDummy::MaterialStorage::DummyMaterial"
+            ],
+            [
+              "12",
+              "struct RendererDummy::MaterialStorage::DummyShader"
+            ],
+            [
+              "60",
+              "struct RendererSceneCull::Instance"
+            ]
+          ],
+          "native_debug_attached": true,
+          "native": {
+            "code": "0xc0000005",
+            "module": "HypnostasisCoop.exe",
+            "offset": "0xf4c245",
+            "stack_offsets": [
+              "0xf4c245",
+              "0x247b0e4",
+              "0x247ad31",
+              "0x247b985",
+              "0x247c184",
+              "0x2023835",
+              "0x68feb",
+              "0x848f",
+              "0x852e",
+              "0x2d23bc6"
+            ],
+            "local_dump_sha256": "98dede833acd85ddf70a38b2c687f69058a8337c3e06b1de338d4ee78161a988"
+          }
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "42966aa57c24c5681bdd130885d4da4f73493474578beeaf1f69adaccd067641",
+          "barriers": 6,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS before_last_disc "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "source-c",
+      "runtime": "c",
+      "runner_pass": false,
+      "timed_out": true,
+      "terminated": [
+        "host"
+      ],
+      "members": {
+        "host": {
+          "exit": 1,
+          "process_log_sha256": "88cd5923315401b63ca55dd4dd7ef95077699c34b1229065afa4d522a2778d60",
+          "barriers": 0,
+          "markers": [],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "sewer-fixed",
+      "runtime": "c",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "670f8748e076d0e17be585c812190ac830a047c04ed3f4626153b83c5a6df810",
+          "barriers": 8,
+          "markers": [
+            "SULFUR_CHAIN PASS red_invitation "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "6d41dcbb00de9321448ae1450e651316abf5c722c1b89e4ee69197f14a86f1f1",
+          "barriers": 8,
+          "markers": [
+            "SULFUR_CHAIN PASS red_invitation "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "seed-verbose",
+      "runtime": "c",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "51295acbdf943089dbac37a150f5a5c98f9405d7ffa926bfd315e8162e8b7d48",
+          "barriers": 6,
+          "markers": [
+            "SULFUR_CHECKPOINT before_last_disc slot=4 sha256=91659378a677e94caf623a5ed115c96e41d778f158d45cc21ddd63a258b63309",
+            "ABYSS_CAMPAIGN PASS before_last_disc "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 8
+          },
+          "rid_leaks": [
+            [
+              "5",
+              "class GodotBody3D * __ptr64"
+            ],
+            [
+              "5",
+              "class GodotArea3D * __ptr64"
+            ],
+            [
+              "2",
+              "class GodotShape3D * __ptr64"
+            ],
+            [
+              "20",
+              "struct RendererDummy::TextureStorage::DummyTexture * __ptr64"
+            ],
+            [
+              "17",
+              "struct RendererDummy::DummyMesh"
+            ],
+            [
+              "15",
+              "struct RendererDummy::MaterialStorage::DummyMaterial"
+            ],
+            [
+              "12",
+              "struct RendererDummy::MaterialStorage::DummyShader"
+            ],
+            [
+              "60",
+              "struct RendererSceneCull::Instance"
+            ]
+          ],
+          "native_debug_attached": true
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "21be30cc0063b1ea35173c32cf6652d5702e6e2195dc3229af00a3905921fa89",
+          "barriers": 6,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS before_last_disc "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "crash-reload",
+      "runtime": "c",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "1813e29451014a79ea802823ae053c6cddc6b74c9179ae01e458abf4d6f7a2d0",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS original_hotel_menu_quit"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "9c04a097f04942def3c33e8dba2c8884b96feceea0774d1b76b86393045394e9",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS original_hotel_menu_quit"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "source-d",
+      "runtime": "d",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "908951f2eebd8d1d553fed0b505512071179ddac4527df49d614c27ae9b39700",
+          "barriers": 0,
+          "markers": [
+            "COOP_SOURCE_AUDIT RESULT {\"accepted\":319,\"rejected\":[]}"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "fire-fixed-verbose",
+      "runtime": "d",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "c57e5a9cc9bf45293c1f2257fd6d1d80bc53d7246a96d0496ab18894861924e7",
+          "barriers": 6,
+          "markers": [
+            "SULFUR_CHECKPOINT before_last_disc slot=4 sha256=7cecf50c5401745b98e477f9d14c5c2c9df1cea5f7d9e0dbb852fb9aeba65725",
+            "ABYSS_CAMPAIGN PASS before_last_disc "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          },
+          "native_debug_attached": true
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "b2521e8d47b38a16b07fc6c8a83bcc32fba76c94649ea0f9fc66865f6338cbd0",
+          "barriers": 6,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS before_last_disc "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "fire-menu",
+      "runtime": "d",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "c690232faa5f28afe4ad632f9c5b094a6fe5b95a8195ec6c0b05e654383efd6b",
+          "barriers": 6,
+          "markers": [
+            "SULFUR_CHECKPOINT before_last_disc slot=4 sha256=e874c895162c7f150464bd3317c8cd564ef08ef09e9a5cf8f0190bcfd9c47742",
+            "ABYSS_CAMPAIGN PASS original_hotel_menu_quit"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          },
+          "native_debug_attached": true
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "536c59ca42b00e12bb4f1b977cdeb5455683768755801330c6a0aa8d22127f1b",
+          "barriers": 6,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS original_hotel_menu_quit"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "fixed-reload",
+      "runtime": "d",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "8abbe44aafead2382ed4c8fa639b7c95939b2fedffbecf691912f5d45e6efece",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS original_hotel_menu_quit"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "a33fec3da4752830ca0553ace03020b735060187fbd3a71ef4da34d9b6ea8876",
+          "barriers": 1,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS original_hotel_menu_quit"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "live-throw",
+      "runtime": "d",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "9446dc93ec1802e2c664ee69353440b9c7ba5ed06cf6e22dc7fc3465d62e4dda",
+          "barriers": 6,
+          "markers": [
+            "QUAL_THROW item=throwable_molotov source=(1.604826, -11.34916, -0.290273) target=(0.0, -13.36, 0.0)",
+            "SULFUR_CHECKPOINT before_last_disc slot=4 sha256=fde5d7cf2ee1ec6b7f7b5438f34d551525a936ef59556a38a19e1e3fe4aa6736",
+            "ABYSS_CAMPAIGN PASS before_last_disc "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          },
+          "native_debug_attached": true
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "4a0217db68d9faa08bf0b70048d8eaac5c9637db9c60a137c04955b3fbb5d7a6",
+          "barriers": 6,
+          "markers": [
+            "ABYSS_CAMPAIGN PASS before_last_disc "
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 0,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "center-final",
+      "runtime": "d",
+      "runner_pass": true,
+      "timed_out": false,
+      "terminated": [],
+      "members": {
+        "host": {
+          "exit": 0,
+          "process_log_sha256": "6cc4563ecf729d21dadf2b64e94d8672e0cb32e222b151316c4122963f904947",
+          "barriers": 4,
+          "markers": [
+            "EARLY_JESTER_REMOTE_REPORT stale_rejected res://scenes/apartment/apartment1.scn",
+            "EARLY_JESTER_REMOTE_REPORT stale_rejected res://scenes/garden/garden1.scn",
+            "EARLY_JESTER_REMOTE_REPORT stale_rejected res://scenes/community_center/community_center1.tscn",
+            "EARLY_CAMPAIGN PASS key scene=res://scenes/community_center/community_center1.tscn"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 1,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        },
+        "guest": {
+          "exit": 0,
+          "process_log_sha256": "2cabb86b6e867e3096737f49f1c8a88dfe5b051eb3e43f6a91af60c407f58f8e",
+          "barriers": 4,
+          "markers": [
+            "EARLY_CAMPAIGN PASS key scene=res://scenes/community_center/community_center1.tscn"
+          ],
+          "target_counts": {
+            "npc_missing": 0,
+            "typed_find": 0,
+            "cached_node": 0,
+            "prophecy_started": 1,
+            "script_errors": 0,
+            "rid_leak_lines": 0
+          }
+        }
+      }
+    }
+  ],
+  "inputs": {
+    "mp_save1.save": "a86e5644b6a5d5ef770d75076c11563280880c25fd46252b0b470caf59062fc1",
+    "mp_save4.save": "8bbcdf03c7c1649d0dc1bac5008f209f00f4bd9a1fd29e7fb6b4108247fe6c12",
+    "qual_lighthouse.save": "438268cd4cf901ee7d800cbafbb273942d150fbf75488adf07e9f5fc16096ca7"
+  },
+  "product_sha256": {
+    "patch/scripts/player/player.gd": "44e16fcab1ad83021285a9cf9cee7caca3d27d06a457885b335d30246239b8e1",
+    "patch/scripts/coop/community_party_phase.gd": "6bae0b26149293b051a0f552f4715635e2fba87d8a9863a852bee6b217097a66",
+    "patch/scripts/mp/npc/masked_jester_coop.gd": "c371a1874622c9f94d350128ef6df2e030df2d25e974948fa4f32f27caa457f0",
+    "patch/scripts/mp/session/mp_session.gd": "b05020fe88284b5a9e30ac6b10c69d63372bb53796a29a05caab602fa8713958"
+  },
+  "interpretation": {
+    "a": "Baseline. Steam initialization blocked hotel-long. Hotel-trace stopped at the molotov ownership check and seed-exit at the garden door. Neither reached hotel exit.",
+    "b": "Temporary stack logging only. Runner markers passed but center-trace reproduced both engine errors.",
+    "c": "Scene routing and light guard. Fire-hotel reproduced a native host crash after both markers. Seed-verbose still leaked physics and rendering objects despite exit 0. Source-c sandbox startup timed out.",
+    "d": "Also release detached queued projectile at player exit. Source-d compiled 319 scripts. Same fire checkpoint, both exit paths, cold read and live throw. Targeted local validation only."
+  }
+}

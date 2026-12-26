@@ -60,6 +60,11 @@ func _observe_cameras() -> void:
 
 func _battery_state() -> Dictionary:
 	var p=Util.Player(); var g=_generator(); var service=_service()
+	var active: Array = []
+	for group in ["CoopInventoryTransactions","CoopNarrativeSequences"]:
+		for svc in get_tree().get_nodes_in_group(group):
+			if svc.has_method("is_busy") and svc.is_busy(): active.append(svc.name)
+	print("BATTERY_SYNC sample peer=",multiplayer.get_unique_id()," transactions=",active," saving=",_saves().saving()," load=",_saves().loading()," travel=",_saves()._travel_busy()," inventory=",_saves()._inventory_busy()," shared=",_saves()._shared().ready_for_checkpoint()," dead=",p._dead)
 	var inventory := {}; var ids: Array=[]
 	for item in p.inventory_data.item_datas.values():
 		inventory[item.unique_name]=int(inventory.get(item.unique_name,0))+int(item.quantity)
@@ -206,10 +211,17 @@ func _battery_local(serial: int,command: String,value: String) -> void:
 				print("BATTERY_ORIGINAL_BUTTON_API control=",control.get_path()," no_aim_claim=true")
 				control.interact()
 		"read":
-			for step in range(12):
-				if not p.is_reading_messages(): break
-				p.hud.next_message(); await _delay(.15)
-			ok=not p.is_reading_messages()
+			var presenter = _session().get_node_or_null("TutorialPresenter")
+			# Newly restored clients can receive a lesson after the scene is ready.
+			var quiet := 0
+			for step in range(72):
+				if p.is_reading_messages() and not p.hud._use_choice: p.hud.next_message()
+				if not p.is_reading_messages() and (presenter==null or (not presenter.is_presenting() and presenter._queue.is_empty())):
+					quiet+=1
+					if quiet>=9: break
+				else: quiet=0
+				await _delay(.15)
+			ok=not p.is_reading_messages() and (presenter==null or not presenter.is_presenting())
 	if multiplayer.is_server(): _answers[serial]=ok
 	else: _battery_answer.rpc_id(1,serial,ok)
 

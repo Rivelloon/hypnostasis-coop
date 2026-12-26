@@ -163,6 +163,18 @@ func sample(id: int,label: String) -> void:
 	var p=Util.Player()
 	var counts := {}
 	for item in sample_items: counts[item]=p.get_item_count(item)
+	if case_name == "all-shops" and label.get_slice("_",1) in ["Butcher","Anima","Owl","Mannequin","Reception"] and (label.begins_with("before_") or label.begins_with("after_")):
+		# Host delivery can finish synchronously before the UI cache refreshes.
+		# Capture the actual bag at settlement; also require the UI to catch up.
+		var goods := {"Butcher":"weapon_deagle","Anima":"powder_crimson","Owl":"gauze","Mannequin":"attachment_tactical_light","Reception":"head_hollowed_crown"}
+		var item_name: String = goods[label.get_slice("_",1)]
+		var actual: int = p._count_in_bag(item_name)
+		var cached: int = counts[item_name]
+		if actual != cached:
+			await until(func(): return p.get_item_count(item_name) == actual, 1.0)
+		print("SHOP_DELIVERY ",label," bag=",actual," immediate=",cached," settled=",p.get_item_count(item_name))
+		check(actual == p._count_in_bag(item_name) and p.get_item_count(item_name) == actual, "physical delivery and UI agree " + label)
+		counts[item_name] = actual
 	var row={"part":saves()._player_part() if case_name=="cold" else {},"pid":saves().player_id,"counts":counts,"dead":p._dead,"claims":claims().serialize_player(),"level":p.get_symbol_level(TransformationCircle.Symbol.SALT),"attune":p.last_drawn_symbol,"wallet":wallet().serialize_campaign() if multiplayer.is_server() else {},"rows":session().get_node("Scoreboard").rows.duplicate(true),"orbs":[p._orb_health_upgrades,p._orb_damage_upgrades,p._orb_stamina_upgrades],"chat":session().get_node("Chat").history.duplicate(true),"recipe":Items.crafting_recipe_notes.get("recipe_medicine1",false),"lessons":session().get_node("TutorialPresenter").serialize_player()}
 	print("ECONOMY_SAMPLE ",label," ",JSON.stringify(row))
 	if multiplayer.is_server(): reports[1]=row

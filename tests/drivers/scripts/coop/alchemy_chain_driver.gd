@@ -155,7 +155,7 @@ func _total(name: String) -> int:
 func _observation() -> Dictionary:
 	var p=Util.Player(); var inventory:={}
 	for name in GOODS: inventory[name]=_count(name)
-	return {"peer":multiplayer.get_unique_id(),"items":inventory,"health":p.get_health(),"alive":p.alive(),"reading":p.is_reading_messages(),"focused":p.in_focus(),"frozen":p.is_frozen(),"available":_table()._ingredient_availability.duplicate(),"pressed":_table()._pressed_ingredients.duplicate(),"revision":_table()._coop_revision,"busy":_service().is_busy(),"recovery":_service().requires_checkpoint(),"held":_service()._held.size(),"blood_before":_blood_before,"blood_after":_blood_after,"third_elapsed_ms":Time.get_ticks_msec()-_third_ms if _third_ms>0 else -1,"position":p.global_position}
+	return {"peer":multiplayer.get_unique_id(),"items":inventory,"health":p.get_health(),"alive":p.alive(),"reading":p.is_reading_messages(),"focused":p.in_focus(),"frozen":p.is_frozen(),"available":_table()._ingredient_availability.duplicate(),"pressed":_table()._pressed_ingredients.duplicate(),"revision":_table().get("_coop_revision"),"busy":_table().is_busy(),"recovery":_service().requires_checkpoint() if _service()!=null else false,"held":_service()._held.size() if _service()!=null else 0,"blood_before":_blood_before,"blood_after":_blood_after,"third_elapsed_ms":Time.get_ticks_msec()-_third_ms if _third_ms>0 else -1,"position":p.global_position}
 
 func _close_original() -> bool:
 	var p=Util.Player(); var hud=Util.HUD()
@@ -217,6 +217,11 @@ func _execute(serial: int,command: String,args: Array) -> void:
 			ok=_use_table()
 			if ok: ok=await _until(func():return p.in_focus(),3)
 		"press":
+			# Read the local first-use instructions without leaving the bench.
+			for step in range(24):
+				if not p.is_reading_messages() or hud._use_choice: break
+				hud.next_message()
+				await _delay(.15)
 			ok=p.alive() and p.in_focus() and not p.is_reading_messages()
 			for name in args:
 				if not ok: break

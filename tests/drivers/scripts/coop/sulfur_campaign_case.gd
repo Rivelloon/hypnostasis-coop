@@ -79,6 +79,9 @@ func route() -> bool:
 		if not await travel_to(SULFUR) or not await mine_state(true): return false
 		if not await task(guest,"gather","mine") or not await checkpoint("sulfur_mined",4): return false
 	if idx<=3:
+		# Both recipes now require individually installed sulfur. The guest
+		# already mined it before this checkpoint. Use the same original vein.
+		if start!="sewer_materials" and not await task(1,"gather","mine"): return false
 		if start!="sewer_materials" and not await travel_to(LOWER): return false
 		if not await travel_to(WORKSHOP): return false
 		if not await task(1,"gather","gold"): return false
@@ -146,6 +149,8 @@ func travel_to(destination: String) -> bool:
 	if selected==null:
 		failure = "no eligible authored door to "+destination
 		return false
+	for peer in [1, guest]:
+		if not await task(peer,"finish_lessons",""): return false
 	if not await task(guest,"door",str(Util.World().get_path_to(selected))): return false
 	return await until(func():return ready(destination) and not session().get_node("TravelCoordinator").is_busy(),55)
 
@@ -244,11 +249,29 @@ func perform(id:int,op:String,arg:String) -> void:
 	var p=Util.Player()
 	var ok:=false
 	match op:
+		"finish_lessons":
+			var lessons=session().get_node_or_null("TutorialPresenter")
+			# Collecting gold can open another message after the item arrives.
+			var quiet:=0
+			for step in range(85):
+				if p.is_reading_messages() and not p.hud._use_choice: p.hud.next_message()
+				if not p.is_reading_messages() and (lessons==null or (not lessons.is_presenting() and lessons._queue.is_empty())) and not saves()._travel_busy() and not saves()._inventory_busy():
+					quiet+=1
+					if quiet>=5: break
+				else: quiet=0
+				await delay(.15)
+			ok=not p.is_reading_messages() and not saves()._travel_busy() and not saves()._inventory_busy()
+			if not ok:
+				for group in ["CoopInventoryTransactions","CoopNarrativeSequences"]:
+					for svc in get_tree().get_nodes_in_group(group):
+						if svc.has_method("is_busy") and svc.is_busy(): print("SULFUR_BUSY ",svc.name)
+				print("SULFUR_BLOCKED peer=",multiplayer.get_unique_id()," travel=",saves()._travel_busy()," inv=",saves()._inventory_busy()," reading=",p.is_reading_messages())
 		"door":
 			var door=w.get_node_or_null(arg)
 			await until(func():return ready(w.scene_file_path) and not saves().loading() and not p.is_frozen(),8)
 			ok=approach(door) and not door.is_locked and not door.is_blocked
 			if ok:
+				await get_tree().create_timer(.45).timeout
 				print("SULFUR_DOOR ",arg," -> ",door.destination_scene)
 				door.interact()
 				if not door.confirm_enter_messages.is_empty(): ok=await original_choice(door._event_enter_confirmed)
@@ -324,16 +347,19 @@ func perform(id:int,op:String,arg:String) -> void:
 
 func brew() -> bool:
 	stage="brew_personal_elixirs"
-	if not await until(func():return alchemy._service()!=null and alchemy._service()._ready_peers.has(guest),18): return false
 	for peer in [1,guest]:
+		if not await task(peer,"finish_lessons",""): return false
 		if not await alchemy._command(peer,"approach",[]): return false
-		if not await until(func():return alchemy._service()._near(peer),6): return false
-		for installed in range(2):
+		for installed in range(3 if peer==1 else 2):
 			if not await alchemy._command(peer,"install_if_missing",[]): return false
-			if not await until(alchemy._settled,12): return false
 			if not await alchemy._command(peer,"close",[]): return false
-	if not (false not in alchemy._table()._ingredient_availability): return false
+	await alchemy._party("personal_catalysts")
+	if alchemy._failed: return false
 	for peer in [1,guest]:
+		var expected=[true,peer==1,true,peer==1,peer==guest]
+		if alchemy._rows[peer].available!=expected:
+			failure="personal catalysts "+str(alchemy._rows[peer].available)
+			return false
 		if not await alchemy._command(peer,"focus",[]): return false
 	if not await alchemy._command(1,"press",["Gold","Blood"]): return false
 	if not await alchemy._command(guest,"press",["Mercury","Vitriol"]): return false

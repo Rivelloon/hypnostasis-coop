@@ -302,23 +302,39 @@ func _can_attune() -> bool:
 
 func set_state() -> void :
 	if drawn_symbol == Symbol.NONE:
+		_show_blank()
 		return
 	for symbol in symbols.values():
 		symbol.hide()
 	symbols[drawn_symbol].show()
 
+# Runtime only. A circle may be erased and redrawn with the same symbol.
+var _circle_revision := 0
+
+func finish_selection(selected_symbol: Symbol, revision: int) -> void:
+	if revision == _circle_revision and drawn_symbol == Symbol.NONE:
+		draw_symbol(selected_symbol)
+
 func draw_symbol(selected_symbol) -> void :
-	drawn_symbol = selected_symbol
-	if drawn_symbol == Symbol.NONE:
+	if selected_symbol == Symbol.NONE or not symbols.has(selected_symbol):
 		return
+	drawn_symbol = selected_symbol
 	if drawn_symbol == Symbol.AETHER and Util.get_simple_filename(Util.World()).begins_with("venue"):
 		drawn_symbol = Symbol.NONE
 		Util.simple_message(L10n.tr_msg("tc_no_draw_here"))
 		return
+	_circle_revision += 1
+	var drawing := _circle_revision
 	Util.screen_fade_in()
 	Util.Player().freeze()
 	Util.play_sound(sound_draw)
 	Util.Player().remove_item("powder_crimson")
+	# Only the player actually paying for this draw becomes attuned.
+	var actor := Util.Player()
+	var epoch := actor._coop_death_epoch
+	actor.last_drawn_symbol = drawn_symbol
+	actor.sync_orb_stat_caps()
+	actor._sulfur_cloak_survive_cooldown = 0.0
 	Util.timer(self, 1.6, 
 		func():
 			Util.screen_fade_out()
@@ -326,14 +342,19 @@ func draw_symbol(selected_symbol) -> void :
 	)
 	Util.timer(self, 1.8, 
 		func():
+			# Keep the paid world change, but never apply personal effects to a
+			# downed, revived or replaced player.
+			if not is_instance_valid(actor) or not actor.action_still_active(epoch): return
 			Util.play_sound(sound_drawn)
-			Util.Player().unfreeze()
+			actor.unfreeze()
 
 
 
 
 
 
+			# Finish the animation, but don't award a replacement symbol's effect.
+			if drawing != _circle_revision: return
 			var attunement_text: String = Util.Player().take_attunement_explanation(drawn_symbol)
 			var pages: Array[String] = []
 			var page_end_event: Event = null
@@ -373,7 +394,9 @@ func can_erase() -> bool:
 
 
 func erase_symbol() -> void :
-	Util.Player().remove_item(ERASE_ITEM)
+	var actor := Util.Player()
+	var epoch := actor._coop_death_epoch
+	actor.remove_item(ERASE_ITEM)
 	Util.Player().freeze()
 	Util.play_sound(sound_erase)
 	Util.screen_fade_in()
@@ -385,11 +408,13 @@ func erase_symbol() -> void :
 	)
 	Util.timer(self, 1.2,
 		func():
-			Util.Player().unfreeze()
+			if not is_instance_valid(actor) or not actor.action_still_active(epoch): return
+			actor.unfreeze()
 			Util.simple_message(L10n.tr_msg("tc_erased"))
 	)
 
 func _forget_symbol() -> void :
+	_circle_revision += 1
 	drawn_symbol = Symbol.NONE
 	_effect_cooldown = 0.0
 	_sulfur_stock.clear()

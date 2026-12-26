@@ -241,7 +241,7 @@ func restore_managed_light(node: Node) -> void:
 	# Original turn_on is a visual operation; preserve its original _is_on
 	# value while rebuilding only these two lights after a generic snapshot.
 	if not _applied or not _post or _cohort.is_empty() or _cohort != _current_cohort(): return
-	if node in _world.door_owl_lights: node.turn_on(true)
+	if node is LightDynamic and node in _world.door_owl_lights: node.turn_on(true)
 
 func _mark_failed() -> void:
 	if not _failed: print("COOP_COMMUNITY_RECOVERY_REQUIRED: ", _cohort)

@@ -406,6 +406,7 @@ const FLASHLIGHT_BASE_ENERGY: float = 1.0
 const COMPACT_FLASHLIGHT_BASE_ENERGY: float = 0.9
 const WIDE_BEAM_FLASHLIGHT_BASE_ENERGY: float = 1.25
 var _interacting_transformation_circle: TransformationCircle
+var _selection_revision := -1
 var _pma: bool = false
 var _last_teleported_door_position: Vector3
 var _last_used_door: DoorTeleport
@@ -477,6 +478,13 @@ var _trauma_reduction_rate: float = 1.0
 
 func _notification(what: int) -> void :
 	if what == NOTIFICATION_EXIT_TREE:
+		# The weapon pre-instantiates one projectile outside the scene tree.
+		# Eject/drop transfers ownership to the world and clears this slot.
+		if is_instance_valid(weapon_throwable):
+			var spare = weapon_throwable.get("_queued_throwable")
+			if is_instance_valid(spare) and spare.get_parent() == null and not spare.is_queued_for_deletion():
+				weapon_throwable.set("_queued_throwable", null)
+				spare.free()
 		collision_standing.shape.height = _original_capsule_height
 		collision_standing.position.y = _original_capsule_height / 2
 	elif what == NOTIFICATION_PREDELETE:
@@ -2889,8 +2897,22 @@ func take_damage(damage: float, slow_multipler = 1, damage_type = G.DamageType.N
 var _coop_death_epoch := 0
 var _coop_death_blur: Tween
 
+func action_still_active(epoch: int) -> bool:
+	return epoch == _coop_death_epoch and alive() and is_inside_tree() and self == Util.Player()
+
 func cancel_death_presentation() -> void:
 	_coop_death_epoch += 1
+	if _pocket_holding or not _pocket_pending_item.is_empty():
+		_pocket_pending_item = ""
+		_pocket_holding = false
+		# Holstering detached the weapon. Restore its owner without starting
+		# a late draw animation over death, spectator or revival.
+		if _is_redrawing_weapon:
+			_is_redrawing_weapon = false
+			hand_animating = false
+			if Util.is_valid(weapon) and weapon_slot > 0 and weapon_slots[weapon_slot - 1] == weapon:
+				Util.enable(weapon)
+				weapon.set_player(self)
 	if _coop_death_blur != null and _coop_death_blur.is_valid(): _coop_death_blur.kill()
 
 func _leave_cutscene_for_death() -> void :
@@ -3735,17 +3757,19 @@ func is_in_day_scene() -> bool:
 
 func set_interacting_with_transformation_circle(transformation_cirlce: TransformationCircle) -> void :
 	_interacting_transformation_circle = transformation_cirlce
+	_selection_revision = transformation_cirlce._circle_revision
 	Util.HUD().display_symbol_selections()
 
 func end_interacting_with_transformation_circle(selected_symbol: TransformationCircle.Symbol) -> void :
-	set_reading_messages(false)
-	_interacting_transformation_circle.draw_symbol(selected_symbol)
-	if _interacting_transformation_circle.drawn_symbol != TransformationCircle.Symbol.NONE:
-		last_drawn_symbol = _interacting_transformation_circle.drawn_symbol
-		sync_orb_stat_caps()
-
-		_sulfur_cloak_survive_cooldown = 0.0
+	var circle := _interacting_transformation_circle
+	var revision := _selection_revision
 	_interacting_transformation_circle = null
+	_selection_revision = -1
+	set_reading_messages(false)
+	if selected_symbol == TransformationCircle.Symbol.NONE or not is_instance_valid(circle):
+		return
+	if circle.is_inside_tree() and alchemy_symbols.has(selected_symbol):
+		circle.finish_selection(selected_symbol, revision)
 
 func enable_utility(enable: bool, silent: bool = false) -> void :
 	var utility: = equipment_slots_item_data[3]
@@ -4089,7 +4113,7 @@ func swap_weapon_ammo(item: InventoryItemDataWeapon, new_ammo_type: int) -> Stri
 
 var _is_redrawing_weapon: bool = false
 func _use_pocket_item() -> void :
-	if _pocket_use_cooldown_timer > 0 or animation.is_playing() or hand_animating or _pocket_holding or _pocket_pending_item != "":
+	if _dead or _pocket_use_cooldown_timer > 0 or animation.is_playing() or hand_animating or _pocket_holding or _pocket_pending_item != "":
 		return
 	var coat: InventoryItemDataEquipment = equipment_slots_item_data[InventoryItemDataEquipment.EquipmentBodyPart.BODY - 1]
 	if coat == null or not coat.has_pocket_item() or not Items.item_table.has(coat.pocket_item):
@@ -4113,6 +4137,7 @@ func _use_pocket_item() -> void :
 
 
 func _take_out_and_use_pocket_item(item_name: String, done: Callable) -> void :
+	var epoch := _coop_death_epoch
 	_pocket_holding = true
 	var take_out_time: = 0.2
 	var item = Items.item_table.get(item_name)
@@ -4122,9 +4147,16 @@ func _take_out_and_use_pocket_item(item_name: String, done: Callable) -> void :
 			take_out_time = clampf(item.sound_pickup.get_length(), 0.2, 0.45)
 	Util.timer(self, take_out_time,
 		func():
+			if not action_still_active(epoch): return
+			var coat = equipment_slots_item_data[InventoryItemDataEquipment.EquipmentBodyPart.BODY - 1]
+			if coat == null or coat.unique_name != "body_paramedic_coat" or coat.pocket_item != item_name or _count_in_bag(item_name) == 0:
+				_pocket_holding = false
+				done.call()
+				return
 			var hold: float = _consume_pocket_item(item_name)
 			Util.timer(self, hold,
 				func():
+					if not action_still_active(epoch): return
 					_pocket_holding = false
 					done.call()
 			)

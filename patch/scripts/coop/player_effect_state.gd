@@ -16,6 +16,41 @@ static func online(p: Node) -> bool:
 	var session = p.get_node_or_null("/root/MPSession")
 	return session != null and session.is_online()
 
+# Gauze revives the existing body. Do not use clear_all_ailments(): that
+# grants fresh immunity and leaves the movement lock timer running.
+static func cleanse_revived(p: Node) -> void:
+	for effect in TransformationCircle.SALT_AILMENTS + TransformationCircle.SULFUR_AILMENTS:
+		if effect == G.StatusEffect.PSYCHOSIS:
+			# PMA blocks the ordinary setter even when removing stacks.
+			p._psychosis_level = 0
+			p.hud.set_status_effect(effect, false)
+		else:
+			p.set_status_effect(effect, false)
+	p._paralysis_duration = 0.0
+	p._nausea_wearoff_countdown = 0.0
+	p._slow_multiplier = 1.0
+	p._bleeding_cooldown = p.BLEED_INTERVAL
+	p._poison_cooldown = p.POISON_INTERVAL
+	p._burning_cooldown = p.BURNING_INTERVAL
+	p._psychosis_wearoff_timer = p.PSYCHOSIS_WEAROFF_INTERVAL
+
+# Verdigris loads a new body. Strip only negative state from the candidate
+# checkpoint; loading uses fresh defaults. Never mutate the live downed body.
+static func cleanse_revival_snapshot(data: Dictionary) -> void:
+	for field in [
+		"_is_bleeding", "_bleeding_cooldown", "_bleeding_wear_off_timer",
+		"_is_poisoned", "_poison_cooldown", "_poison_wear_off_timer",
+		"_is_burning", "_burning_cooldown", "_burning_wear_off_timer",
+		"_is_paralyzed", "_paralysis_duration", "_is_mutilated",
+		"_is_in_dyspnea", "_is_in_nausea", "_nausea_wearoff_countdown",
+	]:
+		data.erase(field)
+	var personal = data.get("coop_personal_effects")
+	if personal is Dictionary:
+		personal["psychosis"] = 0
+		personal["depression"] = false
+		personal.erase("_psychosis_wearoff_timer")
+
 static func capture(p: Node) -> Dictionary:
 	var data = {"version": 1, "psychosis": p._psychosis_level, "depression": p._is_depressed, "immunity": {}}
 	for key in TIMERS: data[key] = p.get(key)

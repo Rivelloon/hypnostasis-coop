@@ -14,7 +14,7 @@ import build_overlay
 class ToolingTests(unittest.TestCase):
  def test_stable_executable_selection(self):
   with tempfile.TemporaryDirectory() as tmp:
-   root=Path(tmp);config=root/'runner_config.json';runtime=root/'changing-runtime';stable=root/'stable'/'HypnostasisCoop.exe'
+   root=Path(tmp).resolve();config=root/'runner_config.json';runtime=root/'changing-runtime';stable=root/'stable'/'HypnostasisCoop.exe'
    self.assertEqual(run_case.select_executable(runtime,config=config),runtime/'HypnostasisCoop.exe')
    config.write_text(json.dumps({'stable_executable':str(stable)}),encoding='utf-8')
    self.assertEqual(run_case.select_executable(runtime,config=config),stable)

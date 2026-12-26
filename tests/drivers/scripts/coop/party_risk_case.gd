@@ -107,11 +107,15 @@ func purchase() -> bool:
 	var item=""
 	for key in shop()._shop_items:
 		var entry=shop()._shop_items[key]
-		if Items.item_table.has(key) and int(entry.limit)>0 and int(entry.price)>0:
+		if preload("res://scripts/coop/item_policy.gd").supplies(key) and int(entry.limit)>0 and int(entry.price)>0:
 			item=key
 			break
 	if item=="": return false
 	var price=int(shop()._shop_items[item].price)
+	# Stage the last shared consumable in the host ledger as well as both UIs.
+	# Equipment has personal limits and cannot exercise this race.
+	var stock: Dictionary = wallet()._stock(shop(),item)
+	stock.remaining=1
 	setup_shop.rpc(item)
 	wallet().account.credit("private:last-unit",100)
 	wallet()._broadcast_balance()
@@ -126,10 +130,12 @@ func purchase() -> bool:
 	if after.is_empty(): return false
 	var wins=0
 	for peer in roster:
-		if after[peer].stock!=0 or before[peer].coins-after[peer].coins!=price: return false
+		if after[peer].stock!=0 or int(stock.remaining)!=0: return false
 		var diff=int(after[peer].count)-int(before[peer].count)
-		if diff==int(Items.item_table[item].quantity): wins+=1
-		elif diff!=0: return false
+		var paid=int(before[peer].coins)-int(after[peer].coins)
+		print("RISK_LAST_UNIT peer=",peer," diff=",diff," paid=",paid," price=",price)
+		if diff==int(Items.item_table[item].quantity) and paid==price: wins+=1
+		elif diff!=0 or paid!=0: return false
 	return wins==1 and await save_and_compare(after,item)
 
 func add_gauze() -> bool:

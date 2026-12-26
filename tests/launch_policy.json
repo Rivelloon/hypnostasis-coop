@@ -30,7 +30,7 @@
     "scripts/coop/campaign_test_driver.gd": "18053cb4d2cfcec7ad6503ececb66f84fb2c82e68d9713929a438b47ea4473c0",
     "scripts/coop/checkpoint_store.gd": "f76cb72cd5ed6670a982faaaf49b2b967eb7fa696cd18c7892e6a0a80c75ebfd",
     "scripts/coop/checkpoint_validation.gd": "686e4cc8f94c49583ec74981696aaab39bfc4619a7c1a88773548632ac2b4447",
-    "scripts/coop/community_party_phase.gd": "f2e617dd4c4880a5fb1a570182546a861ade83097a7d8c25c6d21767adb68571",
+    "scripts/coop/community_party_phase.gd": "6bae0b26149293b051a0f552f4715635e2fba87d8a9863a852bee6b217097a66",
     "scripts/coop/dark_altar_transactions.gd": "f596c68b085a7b88218b7751858d643bdefc0001e02396e1e9efe706acfe7f11",
     "scripts/coop/ending_sequence.gd": "fc084078a16d9f07e220da0692aebb7bb8244cec448ae298afd41ac34be1ef67",
     "scripts/coop/enemy_pressure.gd": "edefe7516e88499dad09ab8c7a4b6fb949f0c5acb20121ee49e72ba648ee6c78",
@@ -100,7 +100,7 @@
     "scripts/npc/masked.gd": "4b8d59432add0fdbeff48a914eb9f5cd72aa229eb87564015e4036e17899553a",
     "scripts/npc/vicar.gd": "a84db6fa575dd4e67288cc46e6c7823eccf5652c289ee0198a695ad631310bac",
     "scripts/npc/visage.gd": "d8664fff2a488bd8ff44ade94775fb74261aac8792e5fe041c1b251df63c5bb9",
-    "scripts/player/player.gd": "6db5b50a67bf33241ab8d5549e22c026a68e2c1f06bcba9a9d6872de2b1295cc",
+    "scripts/player/player.gd": "44e16fcab1ad83021285a9cf9cee7caca3d27d06a457885b335d30246239b8e1",
     "scripts/props/prop_contraption_occult_spin.gd": "8aba0ff85702ef8ab9788e4519e4876a8668bc631f439cf96fd9eef4e69413df",
     "scripts/props/prop_dark_altar.gd": "108536294146b601589a5bcc6f5baf38661120ffc68a61d4c135392d5ec25e50",
     "scripts/props/prop_gramophone.gd": "9dfa4bb63a08e399371f06ed5c099d0f08400159798d4de4615a2e4065f061b6",
@@ -138,7 +138,7 @@
     "scripts/mp/npc/hanged_ambush_coop.gd": "e44b06ede788680732f6e763c502e15029756e1cf7576067921a2acbc9b43005",
     "scripts/mp/npc/hollow_orb_target_coop.gd": "8ac94921944e33dfc0bdeb1e0f662c67125839181d2912e5821fecfa0da26ffa",
     "scripts/mp/npc/holy_sword_coop.gd": "2658aa516c529c92a43497b3277c83782d77361d0cff1ec2827a4ab8fb3b0c3b",
-    "scripts/mp/npc/masked_jester_coop.gd": "e97af92e2eb5040436906df47ea9df58272f343db0ad73daa4f2c26c83f122e3",
+    "scripts/mp/npc/masked_jester_coop.gd": "c371a1874622c9f94d350128ef6df2e030df2d25e974948fa4f32f27caa457f0",
     "scripts/mp/npc/masked_wrath_mp.gd": "eeab78e6e4beff31b3391443e157704b5fec0788a0999dd2c5b264cfb6bc3996",
     "scripts/mp/npc/negative2_coop.gd": "a5ff710c4aabed93cf813d4a98ccf838ce6fb8a6db0d0c714d5ff01090981d60",
     "scripts/mp/npc/npc_net.gd": "b1ee9c47a707e786ea335458098cc46a4cf41b35a2a1e3c306797cb6573035e8",
@@ -154,7 +154,7 @@
     "scripts/mp/session/level_injector.gd": "b5960f2fda30964fab58ccc22acb61812c959b55638ff5750000d5741d9b4b04",
     "scripts/mp/session/mp_player_body.gd": "ef6a5aaedb29da46100755e676b2c3931629968acbcde05bce8e22e343774871",
     "scripts/mp/session/mp_saves.gd": "b4cfcb7ecc48bfea8c833e6dc2bd333c54c0fe2a8d91a6f54412ff3a6a87b558",
-    "scripts/mp/session/mp_session.gd": "cc8ea39cdb2a957726bd2b9eaeccf25f2c493ac999d292930c369895c8f1a179",
+    "scripts/mp/session/mp_session.gd": "b05020fe88284b5a9e30ac6b10c69d63372bb53796a29a05caab602fa8713958",
     "scripts/mp/session/remote_player.gd": "7a829184b1e8c352ba6eb6596fcbe1549bd38406751d9592a8f7237d9c199f2e",
     "scripts/mp/session/revive_trigger.gd": "6bcac41152cb1c46a362f7950e58950e1bffab0473f1ca7cb8fb0e2fed0e7c48",
     "scripts/mp/session/scoreboard.gd": "fc85f8eda31ad696487e94413fb1cd676fc303c29073d88b79fb55c79815c8c6",
@@ -4120,6 +4120,10 @@
     "revival-cleanse-four-27614065": {
       "game_build": "27614065",
       "spec_sha256": "e632fae3d5b65ad573a03caa9b5e86729ff605a9f2a2cbc3fd6102303331e9c8"
+    },
+    "route-fresh-27614065": {
+      "game_build": "27614065",
+      "spec_sha256": "ad33277a58af26123bcd520858d9b6f94b279f7f0834135b06479fde44440850"
     }
   }
 }

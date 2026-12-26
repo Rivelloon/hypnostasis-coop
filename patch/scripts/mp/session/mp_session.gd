@@ -1120,22 +1120,84 @@ func scene_rpc(node: Node, method: StringName, args: Array = []) -> void :
 	if _coop_defer_rpc("scene", 0, node, method, args):
 		return
 	for id in peers_in_scene():
-		node.callv("rpc_id", [id, method] + args)
+		_send_scene_call(id, node, method, args)
 
 
 func scene_rpc_to(id: int, node: Node, method: StringName, args: Array = []) -> void :
 	if _coop_defer_rpc("to", id, node, method, args):
 		return
 	if peers_in_scene().has(id):
-		node.callv("rpc_id", [id, method] + args)
+		_send_scene_call(id, node, method, args)
 
 
 func host_rpc(node: Node, method: StringName, args: Array = []) -> void :
 	if _coop_defer_rpc("host", 1, node, method, args):
 		return
 	if is_online() and _my_scene != "" and _peer_scene.get(1, "") == _my_scene:
-		node.callv("rpc_id", [1, method] + args)
+		_send_scene_call(1, node, method, args)
 
+
+
+# A packet addressed to the NPC itself is resolved by Godot before any
+# GDScript guard runs. Route the four jester messages via the session so
+# in-flight packets cannot resolve a freed NPC or reach a subsequent visit.
+func _send_scene_call(id: int, node: Node, method: StringName, args: Array) -> void:
+	if not node.is_in_group(&"coop_masked_jesters"):
+		node.callv("rpc_id", [id, method] + args)
+		return
+	var epoch := _jester_epoch()
+	if epoch <= 0 or not _world.is_ancestor_of(node):
+		return
+	var path := _world.get_path_to(node)
+	match method:
+		&"_net_report": _jester_report.rpc_id(id, _my_scene, epoch, path, args[0], args[1], args[2])
+		&"_net_haunted": _jester_target.rpc_id(id, _my_scene, epoch, path, args[0])
+		&"_net_jester": _jester_state.rpc_id(id, _my_scene, epoch, path, args[0], args[1], args[2], args[3], args[4])
+		&"_net_hit": _jester_hit.rpc_id(id, _my_scene, epoch, path, args[0], args[1])
+		_: node.callv("rpc_id", [id, method] + args)
+
+func _jester_epoch() -> int:
+	var barrier := get_node_or_null("SceneBarrier")
+	if barrier == null or barrier.is_waiting() or not is_instance_valid(_world) or _world != Util.World():
+		return 0
+	if barrier._scene != _my_scene or barrier._late_world == null or barrier._late_world.get_ref() != _world:
+		return 0
+	return barrier._epoch if multiplayer.is_server() else barrier._completed_epoch
+
+func _current_jester(sender: int, scene: String, epoch: int, path: NodePath) -> Node:
+	if not is_online() or scene.is_empty() or scene != _my_scene or _peer_scene.get(sender, "") != scene:
+		return null
+	if epoch <= 0 or epoch != _jester_epoch():
+		return null
+	for npc in get_tree().get_nodes_in_group(&"coop_masked_jesters"):
+		if not npc.is_queued_for_deletion() and _world.is_ancestor_of(npc) and _world.get_path_to(npc) == path:
+			return npc
+	return null
+
+@rpc("any_peer", "call_remote", "unreliable")
+func _jester_report(scene: String, epoch: int, path: NodePath, sanity: int, wants: bool, busy: bool) -> void:
+	if not multiplayer.is_server(): return
+	var sender := multiplayer.get_remote_sender_id()
+	var npc := _current_jester(sender, scene, epoch, path)
+	if npc == null: return
+	if not npc._reports.has(sender):
+		_jester_target.rpc_id(sender, scene, epoch, path, npc._haunted)
+	npc._net_report(sanity, wants, busy)
+
+@rpc("authority", "call_remote", "reliable")
+func _jester_target(scene: String, epoch: int, path: NodePath, target: int) -> void:
+	var npc := _current_jester(multiplayer.get_remote_sender_id(), scene, epoch, path)
+	if npc != null: npc._net_haunted(target)
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func _jester_state(scene: String, epoch: int, path: NodePath, pos: Vector3, yaw: float, anim: String, looks: Array, asleep: bool) -> void:
+	var npc := _current_jester(multiplayer.get_remote_sender_id(), scene, epoch, path)
+	if npc != null: npc._net_jester(pos, yaw, anim, looks, asleep)
+
+@rpc("any_peer", "call_remote", "reliable")
+func _jester_hit(scene: String, epoch: int, path: NodePath, dmg: float, hit_group: int) -> void:
+	var npc := _current_jester(multiplayer.get_remote_sender_id(), scene, epoch, path)
+	if npc != null: npc._net_hit(dmg, hit_group)
 
 
 func _coop_is_subtitle_scene(world: Node) -> bool:

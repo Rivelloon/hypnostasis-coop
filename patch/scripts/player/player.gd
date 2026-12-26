@@ -478,6 +478,13 @@ var _trauma_reduction_rate: float = 1.0
 
 func _notification(what: int) -> void :
 	if what == NOTIFICATION_EXIT_TREE:
+		# The weapon pre-instantiates one projectile outside the scene tree.
+		# Eject/drop transfers ownership to the world and clears this slot.
+		if is_instance_valid(weapon_throwable):
+			var spare = weapon_throwable.get("_queued_throwable")
+			if is_instance_valid(spare) and spare.get_parent() == null and not spare.is_queued_for_deletion():
+				weapon_throwable.set("_queued_throwable", null)
+				spare.free()
 		collision_standing.shape.height = _original_capsule_height
 		collision_standing.position.y = _original_capsule_height / 2
 	elif what == NOTIFICATION_PREDELETE:

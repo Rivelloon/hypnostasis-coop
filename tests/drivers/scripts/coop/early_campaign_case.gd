@@ -40,9 +40,27 @@ func _restore_health() -> void:
 		print("EARLY_HEALTH_BRANCH ",p.get_health()," -> ",p.MAX_HEALTH)
 		p.set_health(p.MAX_HEALTH)
 
+var _jester_checked := {}
+
+func _check_jester(session: Node) -> void:
+	var world=Util.World()
+	if not is_instance_valid(world) or _jester_checked.has(world.get_instance_id()): return
+	var epoch: int=session._jester_epoch()
+	if epoch<=0: return
+	for npc in get_tree().get_nodes_in_group(&"coop_masked_jesters"):
+		if not world.is_ancestor_of(npc) or not npc._reports.has(_guest): continue
+		var path=world.get_path_to(npc)
+		var scene=world.scene_file_path
+		if session._current_jester(_guest,scene,epoch,path)!=npc: return
+		if session._current_jester(_guest,scene,epoch+1,path)!=null: return
+		if session._current_jester(_guest,"old",epoch,path)!=null: return
+		_jester_checked[world.get_instance_id()]=true
+		print("EARLY_JESTER_REMOTE_REPORT stale_rejected ",scene)
+
 func _process(delta: float) -> void:
 	if _finished: return
 	var session=_session()
+	if _started and _guest>0 and session!=null and session.is_online() and multiplayer.is_server(): _check_jester(session)
 	if session!=null and session.is_online() and multiplayer.is_server() and not _started and not _expect_disconnect:
 		if multiplayer.get_peers().size()==1 and _saves()._peer_ids.size()==1 and Util.is_in_main_menu() and not session.get_node("CampaignAdmission").connection_pending():
 			_started=true
@@ -92,6 +110,11 @@ func _begin() -> void:
 				_finish.rpc(false); return
 			await _apartment_start()
 		"apartment": await _apartment_start()
+		"parking_gate":
+			opening_step="garden"
+			_restore_health.rpc()
+			await _delay(.5)
+			await _parking_gate()
 		"garden":
 			opening_step="garden"
 			await _garden_puzzle()
@@ -182,6 +205,14 @@ func _before_battery() -> bool:
 	await _battery_collect("natural_first_battery")
 	return _check(_rows.size()==2 and _rows[_guest].batteries==1 and _rows[1].batteries==0 and _generator()._inserted_batteries==0,"first real battery belongs only to guest; nothing installed") and await _save(4,"before_battery")
 
+# On a legacy save each endpoint may have its own tutorial waiting.
+# Advance the real HUD before opening the transaction or freezing a save.
+func _read_battery_messages() -> bool:
+	for peer in [1, _guest]:
+		if not await _battery_command(peer,"read",""): return false
+	await _delay(.3)
+	return true
+
 func _approach_control() -> bool:
 	var target=_generator().get_node("control")
 	reach.expected_scene=B1
@@ -190,13 +221,17 @@ func _approach_control() -> bool:
 
 func _disconnect_debit() -> bool:
 	if not await _until(_ready_world,25) or not await _approach_control(): return false
+	if not await _read_battery_messages(): return false
 	await _battery_collect("before_loss")
 	var prior=_rows.duplicate(true)
+	var checkpoint: Dictionary = _saves()._read_body(4)
 	var old=_guest
 	var marker=ProjectSettings.globalize_path("user://early_held_%d.json"%Time.get_ticks_usec())
 	if not await _battery_command(old,"observe_debit",marker) or not await _battery_command(old,"expect_disconnect",""): return false
+	print("EARLY_DEBIT_BEFORE blocked=",_service()._blocked()," near=",_service()._near(1)," ready=",_service()._ready_peers," held=",_service()._held.size()," queued=",_service()._queue.size())
 	get_tree().multiplayer_poll=false
 	_generator().get_node("control").interact()
+	print("EARLY_DEBIT_AFTER phase=",_service()._tx.get("phase","none")," pending=",_service()._ticket!=""," queued=",_service()._queue.size())
 	var end=Time.get_ticks_msec()+4000
 	while Time.get_ticks_msec()<end and _service()._tx.get("phase","")!="consume":
 		multiplayer.poll()
@@ -213,7 +248,9 @@ func _disconnect_debit() -> bool:
 		print("EARLY_DROP real debit, no commit, save refused, donor=",prior[old].canonical)
 		multiplayer.multiplayer_peer.disconnect_peer(old,false)
 	get_tree().multiplayer_poll=true
-	if not observed: return _check(false,"genuine debit before disconnect")
+	if not observed:
+		print("EARLY_DEBIT_TRACE phase=",_service()._tx.get("phase","none")," marker=",FileAccess.file_exists(marker)," busy=",_saves()._inventory_busy()," load=",_saves().loading())
+		return _check(false,"genuine debit before disconnect")
 	if not await _until(func():return old not in multiplayer.get_peers(),15): return false
 	if _generator()._inserted_batteries!=0 or not _generator()._coop_receipts.is_empty(): return false
 	if not await _until(func():return multiplayer.get_peers().size()==1 and multiplayer.get_peers()[0]!=old and _saves()._join_wait_peers.size()==1 and _session().get_node("CampaignAdmission").can_restore_checkpoint(),75): return false
@@ -223,15 +260,19 @@ func _disconnect_debit() -> bool:
 	for pair in [[1,1],[old,_guest]]:
 		var before=prior[pair[0]]
 		var after=_rows[pair[1]]
-		if not _check(before.canonical==after.canonical and before.inventory==after.inventory and before.hp==after.hp and after.count==0 and after.receipts.is_empty() and after.held==0 and not after.recovery,"whole-party rollback conserved donor inventory "+str(after.canonical)): return false
+		# Bleeding can tick between the checkpoint and the debit. Recovery must
+		# restore the saved health, even if it differs from the pre-debit sample.
+		var hp = checkpoint.players[before.canonical].player._health
+		print("EARLY_REFUND_HP ",before.canonical," saved=",hp," pre_debit=",before.hp," restored=",after.hp)
+		if not _check(before.canonical==after.canonical and before.inventory==after.inventory and hp==after.hp and after.count==0 and after.receipts.is_empty() and after.held==0 and not after.recovery,"whole-party rollback conserved donor inventory "+str(after.canonical)): return false
 	return await _install(1)
 
 func _install(count: int) -> bool:
-	if not await _approach_control(): return false
+	if not await _approach_control() or not await _read_battery_messages(): return false
 	_generator().get_node("control").interact()
 	if not await _until(func():return _generator()._inserted_batteries==count,12): return false
 	await _delay(6 if count!=2 else 1)
-	if not await _battery_command(1,"read",""): return false
+	if not await _read_battery_messages(): return false
 	await _battery_collect("natural_install_"+str(count))
 	for row in _rows.values():
 		if not _check(row.count==count and row.receipts.size()==count and row.held==0 and not row.recovery,"same power level and unique receipts "+str(count)):return false

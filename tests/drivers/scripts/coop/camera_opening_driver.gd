@@ -267,6 +267,9 @@ func _garden_puzzle() -> void:
 	for id in _samples: _check("parking_entrance_key" in _samples[id].keys,"earned original parking key shared "+str(id))
 	if _failed: _finish.rpc(false);return
 	if not await _save(1,"garden fountain solved and original parking key claimed"): _finish.rpc(false);return
+	await _parking_gate()
+
+func _parking_gate() -> void:
 	var entrance := "ViewportContainer/Viewport/NavigationRegion3D/Map/doubledoor1"
 	_action.rpc("gather",entrance);_action("door",entrance);await _delay(0.6)
 	if not _check(not Util.World().get_node(entrance).is_locked,"original parking door accepts earned fountain key"): _finish.rpc(false);return
@@ -318,6 +321,11 @@ func _action(kind: String,path: String) -> void:
 		_floor_place(node,can_circle)
 	elif kind=="pickup":
 		if not _floor_place(node,true):return
+		# Our floor placement can move farther than the host's pickup radius in one
+		# frame. Let the actual position packet arrive before the interaction RPC.
+		if not multiplayer.is_server() and get_node("/root/MPSession/CampaignItems").eligible_pickup(node):
+			await _delay(.45)
+			if not is_instance_valid(node): return
 		print("OPENING_ORIGINAL_PICKUP ",path," visible=",node.visible," process=",node.process_mode)
 		node.interact()
 	elif kind=="door":

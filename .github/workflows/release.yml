@@ -1,0 +1,55 @@
+name: Steam release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish changed files from main as a stable Steam update
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: steam-${{ (github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish)) && 'publish' || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: python -X utf8 tools/check_repo.py --allow-product-changes
+      - run: python -X utf8 -m unittest discover -s tests/tools -p test_tooling.py
+      - run: python -X utf8 -m unittest discover -s tests/tools -p test_steam_release.py
+      - name: Build and verify preview
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.publish)
+        run: python -X utf8 tools/steam_release.py
+
+  publish:
+    needs: check
+    if: >-
+      github.repository == 'Rivelloon/hypnostasis-coop' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
+    runs-on: windows-2022
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Build, verify and publish changed Steam bundle
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -X utf8 tools/steam_release.py --publish
